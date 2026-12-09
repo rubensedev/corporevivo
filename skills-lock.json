@@ -1,0 +1,21 @@
+{
+  "skills": {
+    "brand-identity": {
+      "commit": "fc4836730b5cb5307ace56bdcbd61372e31f67aa",
+      "computedHash": "29df693fef19deb49a6e5b1b3ee66de53037a3b7b47c0ddaa0db770a77cfbbe7",
+      "installMode": "copy",
+      "skillPath": "skills/brand-identity/SKILL.md",
+      "source": "fatihaydost/brand-identity-skill",
+      "sourceType": "github"
+    },
+    "design-taste-frontend": {
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "computedHash": "b10eab0a9684cd09cf34c31ef04a3bf530a5f4404422f9c520d42372d670c7fc",
+      "installMode": "copy",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
