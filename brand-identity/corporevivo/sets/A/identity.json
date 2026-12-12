@@ -1,0 +1,506 @@
+{
+  "schema": "brand-identity/identity@1",
+  "brand": {
+    "name": "CorporeVivo",
+    "tagline": "Feel at home in your body",
+    "languages": [
+      "en"
+    ],
+    "doc_lang": "en",
+    "sector": "movement and integral-health studio in Donostia",
+    "numbers": true,
+    "copy": {
+      "sentence": {
+        "en": "A movement studio in Donostia for people who never felt at home in a gym."
+      },
+      "nav": [
+        "Approach",
+        "Sessions",
+        "Prices",
+        "About",
+        "Contact"
+      ],
+      "cta": "Book your initial assessment"
+    }
+  },
+  "components": {
+    "logo": {
+      "mode": "refresh",
+      "status": "proposed",
+      "source": "source/corporevivo_pictograma.svg",
+      "sha256": null
+    },
+    "type": {
+      "mode": "new",
+      "status": "proposed",
+      "source": null,
+      "sha256": null
+    },
+    "palette": {
+      "mode": "keep",
+      "status": "fixed",
+      "source": "source/corporevivo-palette.json",
+      "sha256": "03597d1345f1d3709bf8b6fa4ff5264febb6fe6f75dc43e8265e28b57974b4ce"
+    }
+  },
+  "derived": [
+    {
+      "file": "card.png",
+      "requires": [
+        "logo",
+        "type",
+        "palette"
+      ],
+      "inputs_sha256": "e12cf22261b394475ff18bc473943ba4f4c004482bc029cc30626ecfe6cfa5d9"
+    }
+  ],
+  "audit": {
+    "schema": "brand-identity/audit@1",
+    "passed": true,
+    "counts": {
+      "gate": 0,
+      "warn": 8,
+      "info": 10
+    },
+    "findings": [
+      {
+        "id": "palette.contrast.light.primary-on-background",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 2.78,
+        "threshold": 3.0,
+        "message": "light: primary #ef7c13 on background #ffffff is 2.78:1, below 3.0:1 (primary fill against the page (needs a label or border if lower); WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.light.primary",
+          "from": "#ef7c13",
+          "to": "#c4640a",
+          "how": "use primary-600 (same scale)",
+          "ratio_after": 4.06
+        },
+        "roles": [
+          "light.primary",
+          "light.background"
+        ]
+      },
+      {
+        "id": "palette.contrast.light.accent-on-background",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 1.84,
+        "threshold": 3.0,
+        "message": "light: accent #f9b217 on background #ffffff is 1.84:1, below 3.0:1 (accent fill against the page (needs a label or border if lower); WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.light.accent",
+          "from": "#f9b217",
+          "to": "#c8850d",
+          "how": "use accent-500 (same scale)",
+          "ratio_after": 3.08
+        },
+        "roles": [
+          "light.accent",
+          "light.background"
+        ]
+      },
+      {
+        "id": "palette.cvd.light.deutan.primary-accent",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 9.12,
+        "threshold": 10.0,
+        "message": "light: primary and accent collapse to CIEDE2000 9.1 for deutanopia (#baa50f vs #dec622)",
+        "suggested_fix": {
+          "change": "modes.light.accent",
+          "from": "#f9b217",
+          "to": "#feb722",
+          "how": "never carry meaning by colour alone (icon/label); or lighten by OKLCH L +0.02, same hue"
+        },
+        "roles": [
+          "light.primary",
+          "light.accent"
+        ]
+      },
+      {
+        "id": "palette.cvd.dark.deutan.primary-accent",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 9.12,
+        "threshold": 10.0,
+        "message": "dark: primary and accent collapse to CIEDE2000 9.1 for deutanopia (#baa50f vs #dec622)",
+        "suggested_fix": {
+          "change": "modes.dark.accent",
+          "from": "#f9b217",
+          "to": "#feb722",
+          "how": "never carry meaning by colour alone (icon/label); or lighten by OKLCH L +0.02, same hue"
+        },
+        "roles": [
+          "dark.primary",
+          "dark.accent"
+        ]
+      },
+      {
+        "id": "palette.structure.lightness-range",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 13.3,
+        "threshold": 25,
+        "message": "brand and action colours span only Delta L* 13.3; without a clear light/dark step between them the palette reads flat (lightness contrast is the strongest harmony predictor, O'Donovan 2011)",
+        "suggested_fix": {
+          "change": "brand/accent",
+          "how": "move the accent (not a locked brand colour) at least 25 L* away from the primary"
+        },
+        "roles": [
+          "brand",
+          "light.primary",
+          "light.accent"
+        ]
+      },
+      {
+        "id": "palette.extended.on.dark.ext-1",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 4.48,
+        "threshold": 4.5,
+        "message": "dark: text #ffffff on ext-1 #777777 is 4.48:1: large labels only (>= 24 px or 18.5 px bold), not body text",
+        "suggested_fix": null,
+        "roles": [
+          "ext-1"
+        ]
+      },
+      {
+        "id": "palette.contrast.light.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.25,
+        "threshold": 3.0,
+        "message": "light: border #e9e5e3 on background #ffffff is 1.25:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.light.border",
+          "from": "#e9e5e3",
+          "to": "#7c706a",
+          "how": "use neutral-500 (same scale)",
+          "ratio_after": 4.79
+        },
+        "roles": [
+          "light.border",
+          "light.background"
+        ]
+      },
+      {
+        "id": "palette.contrast.dark.link-on-text",
+        "component": "palette",
+        "severity": "info",
+        "measured": 2.49,
+        "threshold": 3.0,
+        "message": "dark: link #ef7c13 on text #f5f2f1 is 2.49:1, below 3.0:1 (underline links in dark mode (WCAG G183: without underline a link needs 3:1 against body text); WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.dark.link",
+          "from": "#ef7c13",
+          "to": "#c4640a",
+          "how": "use primary-600 (same scale)",
+          "ratio_after": 3.64
+        },
+        "roles": [
+          "dark.link",
+          "dark.text"
+        ]
+      },
+      {
+        "id": "palette.contrast.dark.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.86,
+        "threshold": 3.0,
+        "message": "dark: border #4b3e36 on background #160d08 is 1.86:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.dark.border",
+          "from": "#4b3e36",
+          "to": "#7c706a",
+          "how": "use neutral-500 (same scale)",
+          "ratio_after": 4.0
+        },
+        "roles": [
+          "dark.border",
+          "dark.background"
+        ]
+      },
+      {
+        "id": "palette.gamut.brand-1",
+        "component": "palette",
+        "severity": "info",
+        "measured": 0.97,
+        "threshold": 0.9,
+        "message": "#ef7c13 sits at the sRGB gamut edge (97% of max chroma); vivid colours like this often fall outside CMYK process gamut: specify Lab D50 + tolerance, check with the printer, consider a spot colour",
+        "suggested_fix": null,
+        "roles": [
+          "brand-1"
+        ]
+      },
+      {
+        "id": "palette.gamut.brand-2",
+        "component": "palette",
+        "severity": "info",
+        "measured": 0.98,
+        "threshold": 0.9,
+        "message": "#f9b217 sits at the sRGB gamut edge (98% of max chroma); vivid colours like this often fall outside CMYK process gamut: specify Lab D50 + tolerance, check with the printer, consider a spot colour",
+        "suggested_fix": null,
+        "roles": [
+          "brand-2"
+        ]
+      },
+      {
+        "id": "palette.structure.greyscale.brand-1-brand-2",
+        "component": "palette",
+        "severity": "info",
+        "measured": 13.3,
+        "threshold": 15.0,
+        "message": "#ef7c13 and #f9b217 differ by only Delta L* 13.3; side by side in a logo they merge in greyscale/one-colour print",
+        "suggested_fix": null,
+        "roles": [
+          "brand-1",
+          "brand-2"
+        ]
+      },
+      {
+        "id": "type.display.coverage.en_Latn.extended",
+        "component": "type",
+        "severity": "info",
+        "measured": "95/102",
+        "threshold": "100% auxiliary + punctuation",
+        "message": "Bricolage Grotesque lacks English auxiliary/punctuation characters: Ĕ Ĭ Ŏ ĕ ĭ ŏ ʻ",
+        "suggested_fix": "fine if the brand never writes them (loanwords, names); else another family"
+      },
+      {
+        "id": "type.display.confusables",
+        "component": "type",
+        "severity": "info",
+        "measured": 0.92,
+        "threshold": "0.9 (heuristic, uncalibrated)",
+        "message": "Bricolage Grotesque: I/l look alike at small sizes (IoU 0.92 at 48 px)",
+        "suggested_fix": "no ss/cv alternates; choose another face for small text and data"
+      },
+      {
+        "id": "type.display.web-weight",
+        "component": "type",
+        "severity": "info",
+        "measured": 126,
+        "threshold": null,
+        "message": "Bricolage Grotesque: ~126 KB WOFF2 for the brief's characters (one variable file, all weights; estimate)",
+        "suggested_fix": null
+      },
+      {
+        "id": "type.text.web-weight",
+        "component": "type",
+        "severity": "info",
+        "measured": 40,
+        "threshold": null,
+        "message": "Source Sans 3: ~40 KB WOFF2 for the brief's characters (one variable file, all weights; estimate)",
+        "suggested_fix": null
+      },
+      {
+        "id": "logo.thin-feature",
+        "component": "logo",
+        "severity": "warn",
+        "measured": {
+          "stroke_px2": 3.5,
+          "gap_px2": 4.21
+        },
+        "threshold": ">= 1 px = 4.2 units (heuristic, uncalibrated)",
+        "message": "symbol at 24 px (min size): strokes/gaps thinner than 1 px (lost 3.5 px², clogged 4.21 px²)",
+        "suggested_fix": "add symbol_small_svg for small sizes, or raise logo.min_size.px (or thicken the thin part / widen the gap)"
+      },
+      {
+        "id": "logo.small-size",
+        "component": "logo",
+        "severity": "warn",
+        "measured": {
+          "stroke_px2": 12.06,
+          "gap_px2": 3.13
+        },
+        "threshold": "1 px (raster erosion test, heuristic, uncalibrated)",
+        "message": "symbol at 16 px: features narrower than 1 px (lost 12.06 px², clogged 3.13 px²)",
+        "suggested_fix": "add or simplify symbol-small.svg: fewer, bolder parts"
+      }
+    ],
+    "defaults": {
+      "matched": []
+    }
+  },
+  "palette": "palette.json",
+  "set": {
+    "id": "A",
+    "name": "Watercolour Body",
+    "recommended": false,
+    "mechanism": "The owner's pictogram is the brand: the brush-arced kneeling figure stays untouched, and the new wordmark and the site's type are chosen to serve it.",
+    "expression_move": "The untouched watercolour figure itself is the one loud thing; wordmark and layout serve it.",
+    "differs_by": "Inspiration, not competition: Blok's single-accent confidence, Third Space's editorial calm and Equinox's discipline are the register to move toward, and what keeps this set CorporeVivo's own is the untouched brush-arced figure and the measured watercolour orange — a warmth none of the three prints (measured: only Blok carries a warm accent, #E8A400, ΔE2000 3.9 from the kept ochre #F9B217).",
+    "axes": {
+      "warm_cool": 2,
+      "quiet_loud": 1,
+      "friend_authority": 2,
+      "classic_contemporary": 0
+    },
+    "type": {
+      "pairing_mode": "contrast",
+      "display": {
+        "family": "Bricolage Grotesque",
+        "source": "google",
+        "license": "OFL-1.1",
+        "weights": [
+          600
+        ],
+        "location": {
+          "opsz": 48,
+          "wdth": 100,
+          "wght": 600
+        }
+      },
+      "text": {
+        "family": "Source Sans 3",
+        "source": "google",
+        "license": "OFL-1.1",
+        "weights": [
+          400
+        ],
+        "location": {
+          "wght": 400
+        }
+      }
+    },
+    "logo": {
+      "type": "symbol+wordmark",
+      "concept": "The current pictogram kept untouched — the brush-arced kneeling figure, no text block below it — beside a new 'CorporeVivo' wordmark.",
+      "symbol": "logo/symbol.svg",
+      "wordmark": {
+        "text": "CorporeVivo",
+        "case": "as-is",
+        "tracking": -15
+      },
+      "colors": {
+        "kept-1": "text",
+        "kept-2": "text",
+        "kept-3": "text",
+        "kept-4": "text",
+        "kept-5": "text"
+      },
+      "lockup": {
+        "symbol_scale": 1.2
+      },
+      "tags": [],
+      "defect": null
+    },
+    "card": {
+      "ground": "light"
+    },
+    "defaults_used": [],
+    "rationale": [
+      {
+        "claim": "The pictogram is kept exactly as drawn: the extracted one-ink figure (negro paths 1-5 of 39, geometry unchanged) carries the print versions, and the watercolour remains the primary master where the toolchain allows it.",
+        "evidence": "judgement"
+      },
+      {
+        "claim": "Bricolage Grotesque 600 and Source Sans 3 400 both measure PASS on the brief's characters, licences and tabular figures.",
+        "evidence": "measured"
+      },
+      {
+        "claim": "On the measured reference shelf only Blok prints a warm accent (#E8A400, ΔE2000 3.9 from the kept ochre #F9B217); Third Space and Equinox print monochrome, so the kept watercolour owns a warmth the references admire but do not print.",
+        "evidence": "measured"
+      }
+    ]
+  },
+  "axes": {
+    "warm_cool": 2,
+    "quiet_loud": 1,
+    "friend_authority": 2,
+    "classic_contemporary": 0
+  },
+  "type": {
+    "pairing_mode": "contrast",
+    "display": {
+      "family": "Bricolage Grotesque",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        600
+      ],
+      "location": {
+        "opsz": 48,
+        "wdth": 100,
+        "wght": 600
+      }
+    },
+    "text": {
+      "family": "Source Sans 3",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        400
+      ],
+      "location": {
+        "wght": 400
+      }
+    }
+  },
+  "logo": {
+    "type": "symbol+wordmark",
+    "concept": "The current pictogram kept untouched — the brush-arced kneeling figure, no text block below it — beside a new 'CorporeVivo' wordmark. In use: the full-colour primary lockup is the original watercolour (source/corporevivo_pictograma.svg), untouched, beside the wordmark; one-ink versions (black/white) use the dedicated one-ink figure (source/corporevivo_pictograma_one-ink.svg); the watercolour is never redrawn, simplified or re-traced for any version.",
+    "symbol": "logo/symbol.svg",
+    "wordmark": {
+      "text": "CorporeVivo",
+      "case": "as-is",
+      "tracking": -15
+    },
+    "colors": {
+      "kept-1": "text",
+      "kept-2": "text",
+      "kept-3": "text",
+      "kept-4": "text",
+      "kept-5": "text"
+    },
+    "lockup": {
+      "symbol_scale": 1.2
+    },
+    "tags": [],
+    "defect": null,
+    "misuse": [
+      {
+        "do": "stretch"
+      },
+      {
+        "do": "recolour"
+      },
+      {
+        "do": "effects"
+      },
+      {
+        "do": "low-contrast"
+      },
+      {
+        "svg": "logo/misuse-1.svg",
+        "label": "Never redraw, simplify or recolour the watercolour figure"
+      },
+      {
+        "svg": "logo/misuse-2.svg",
+        "label": "Never set the old text block under the figure"
+      }
+    ]
+  },
+  "palette_build": {},
+  "card": {
+    "ground": "light"
+  },
+  "defaults_used": [],
+  "rationale": [
+    {
+      "claim": "The pictogram is kept exactly as drawn: the extracted one-ink figure (negro paths 1-5 of 39, geometry unchanged) carries the print versions, and the watercolour remains the primary master where the toolchain allows it.",
+      "evidence": "judgement"
+    },
+    {
+      "claim": "Bricolage Grotesque 600 and Source Sans 3 400 both measure PASS on the brief's characters, licences and tabular figures.",
+      "evidence": "measured"
+    },
+    {
+      "claim": "On the measured reference shelf only Blok prints a warm accent (#E8A400, ΔE2000 3.9 from the kept ochre #F9B217); Third Space and Equinox print monochrome, so the kept watercolour owns a warmth the references admire but do not print.",
+      "evidence": "measured"
+    }
+  ]
+}

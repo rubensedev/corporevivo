@@ -1,0 +1,39 @@
+{
+  "schema": "brand-identity/brief@1",
+  "brand": "CorporeVivo",
+  "tagline": "Feel at home in your body",
+  "site": null,
+  "languages": [
+    "en"
+  ],
+  "doc_lang": "en",
+  "numbers": true,
+  "sources": {},
+  "sets": 3,
+  "sector": "movement and integral-health studio in Donostia",
+  "audience": "adults who do not fit in a gym or dislike sport: inactivity, stiffness, fear of injury",
+  "attributes": [
+    "close",
+    "calm",
+    "alive"
+  ],
+  "competitors": [
+    "https://www.bloklondon.com/",
+    "https://www.thirdspace.london/",
+    "https://www.equinox.com"
+  ],
+  "axes": [],
+  "copy": {
+    "sentence": {
+      "en": "A movement studio in Donostia for people who never felt at home in a gym."
+    },
+    "nav": [
+      "Approach",
+      "Sessions",
+      "Prices",
+      "About",
+      "Contact"
+    ],
+    "cta": "Book your initial assessment"
+  }
+}

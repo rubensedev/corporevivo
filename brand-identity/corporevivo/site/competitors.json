@@ -1,0 +1,402 @@
+{
+  "schema": "brand-identity/competitors@1",
+  "measuredAt": "2026-12-12T15:22:34.680Z",
+  "note": "Measured hex values approximate public websites; roles are unconfirmed proposals.",
+  "sites": [
+    {
+      "url": "https://www.bloklondon.com/",
+      "host": "bloklondon.com",
+      "status": "ok",
+      "untrusted_text": {
+        "title": "BLOK | Award-Winning Fitness Studios in London",
+        "description": "25+ class types, Reformer Pilates, HOT + COLD recovery and on-demand workouts. Studios in Clapton and Shoreditch. Build a routine that lasts.",
+        "siteName": null,
+        "font_families": [
+          "suisse",
+          "suisse Fallback",
+          "Arial",
+          "sans-serif",
+          "Inter",
+          "Inter Fallback"
+        ],
+        "final_url": "https://www.bloklondon.com/"
+      },
+      "lang": "en-GB",
+      "themeColor": "#ffffff",
+      "darkModeSupport": false,
+      "roles": {
+        "background": "#ffffff",
+        "surface": "#f4f4f4",
+        "text": "#111111",
+        "textMuted": "#8a8a8a",
+        "primary": "#e8a400",
+        "accent": "#008066",
+        "link": "#000000"
+      },
+      "confidence": {
+        "background": 0.85,
+        "surface": 0.9,
+        "text": 0.85,
+        "textMuted": 0.76,
+        "primary": 0.15,
+        "accent": 0.65,
+        "link": 0.97
+      },
+      "notes": [],
+      "brandColors": [
+        "#e8a400",
+        "#008066"
+      ],
+      "topColors": [
+        {
+          "hex": "#ffffff",
+          "oklch": "oklch(100.0% 0.000 90)",
+          "score": 702.35,
+          "areaShare": 0.6078,
+          "roles": [
+            "background"
+          ]
+        },
+        {
+          "hex": "#0e0e0e",
+          "oklch": "oklch(16.4% 0.000 90)",
+          "score": 320.97,
+          "areaShare": 0.2647,
+          "roles": []
+        },
+        {
+          "hex": "#4a4a4a",
+          "oklch": "oklch(40.9% 0.000 90)",
+          "score": 108.39,
+          "areaShare": 0,
+          "roles": []
+        },
+        {
+          "hex": "#f4f4f4",
+          "oklch": "oklch(96.7% 0.000 90)",
+          "score": 172.26,
+          "areaShare": 0.1771,
+          "roles": [
+            "surface"
+          ]
+        },
+        {
+          "hex": "#111111",
+          "oklch": "oklch(17.8% 0.000 90)",
+          "score": 92.17,
+          "areaShare": 0.0014,
+          "roles": [
+            "text"
+          ]
+        },
+        {
+          "hex": "#555555",
+          "oklch": "oklch(45.0% 0.000 90)",
+          "score": 13.39,
+          "areaShare": 0,
+          "roles": []
+        },
+        {
+          "hex": "#000000",
+          "oklch": "oklch(0.0% 0.000 0)",
+          "score": 10.37,
+          "areaShare": 0.0013,
+          "roles": [
+            "link"
+          ]
+        },
+        {
+          "hex": "#8a8a8a",
+          "oklch": "oklch(63.3% 0.000 90)",
+          "score": 9.36,
+          "areaShare": 0,
+          "roles": [
+            "textMuted"
+          ]
+        }
+      ],
+      "nHues": 3,
+      "hues": [
+        79,
+        172,
+        307
+      ],
+      "lightnessRange": [
+        0,
+        1
+      ],
+      "strategy": "tokens",
+      "fonts": {
+        "heading": "suisse, \"suisse Fallback\", Arial, sans-serif",
+        "body": "suisse, \"suisse Fallback\", Arial, sans-serif",
+        "paragraph": "suisse, \"suisse Fallback\", Arial, sans-serif",
+        "loaded": [
+          "suisse 400 normal",
+          "suisse 500 normal",
+          "Inter 100 900 normal",
+          "Inter Fallback normal normal"
+        ]
+      },
+      "screenshot": "competitors/bloklondon-com.png"
+    },
+    {
+      "url": "https://www.thirdspace.london/",
+      "host": "thirdspace.london",
+      "status": "ok",
+      "untrusted_text": {
+        "title": "Third Space - London Health Clubs and Luxury Gyms",
+        "description": "Your workout can be the difference between good day and bad. Luxury gyms and Health Clubs in London from Third Space, each with their own individual style.",
+        "siteName": "Third Space",
+        "font_families": [
+          "GTSectra",
+          "sans-serif",
+          "Circular",
+          "Roboto"
+        ],
+        "final_url": "https://www.thirdspace.london/"
+      },
+      "lang": "en-gb",
+      "themeColor": "#ffffff",
+      "darkModeSupport": false,
+      "roles": {
+        "background": "#000000",
+        "surface": "#1e1e1e",
+        "surfaceAlt": "#141414",
+        "border": "#808080",
+        "text": "#ffffff"
+      },
+      "confidence": {
+        "background": 0.83,
+        "surface": 0.5,
+        "surfaceAlt": 0.4,
+        "border": 0.94,
+        "text": 0.93
+      },
+      "notes": [],
+      "brandColors": [],
+      "topColors": [
+        {
+          "hex": "#000000",
+          "oklch": "oklch(0.0% 0.000 0)",
+          "score": 545.98,
+          "areaShare": 0.6861,
+          "roles": [
+            "background"
+          ]
+        },
+        {
+          "hex": "#ffffff",
+          "oklch": "oklch(100.0% 0.000 90)",
+          "score": 239.29,
+          "areaShare": 0.0901,
+          "roles": [
+            "text"
+          ]
+        },
+        {
+          "hex": "#f1efef",
+          "oklch": "oklch(95.4% 0.002 17)",
+          "score": 117.4,
+          "areaShare": 0.1702,
+          "roles": []
+        },
+        {
+          "hex": "#e5e3df",
+          "oklch": "oklch(91.6% 0.006 85)",
+          "score": 45.84,
+          "areaShare": 0.0664,
+          "roles": []
+        },
+        {
+          "hex": "#1e1e1e",
+          "oklch": "oklch(23.5% 0.000 90)",
+          "score": 13.02,
+          "areaShare": 0.0189,
+          "roles": [
+            "surface"
+          ]
+        },
+        {
+          "hex": "#808080",
+          "oklch": "oklch(60.0% 0.000 90)",
+          "score": 11.07,
+          "areaShare": 0,
+          "roles": [
+            "border"
+          ]
+        },
+        {
+          "hex": "#141414",
+          "oklch": "oklch(19.1% 0.000 90)",
+          "score": 9.41,
+          "areaShare": 0.0134,
+          "roles": [
+            "surfaceAlt"
+          ]
+        },
+        {
+          "hex": "#f5f5f5",
+          "oklch": "oklch(97.0% 0.000 90)",
+          "score": 0.38,
+          "areaShare": 0.0005,
+          "roles": []
+        }
+      ],
+      "nHues": 0,
+      "hues": [],
+      "lightnessRange": [
+        0,
+        1
+      ],
+      "strategy": "tokens",
+      "fonts": {
+        "heading": "GTSectra, sans-serif",
+        "body": "Circular, sans-serif",
+        "paragraph": "Circular, sans-serif",
+        "loaded": [
+          "Roboto 400 normal",
+          "Roboto 500 normal",
+          "Circular 300 normal",
+          "Circular 450 normal",
+          "Circular 700 normal",
+          "GTSectra 300 normal",
+          "GTSectra 300 italic"
+        ]
+      },
+      "screenshot": "competitors/thirdspace-london.png"
+    },
+    {
+      "url": "https://www.equinox.com/",
+      "host": "equinox.com",
+      "status": "ok",
+      "untrusted_text": {
+        "title": "Equinox Fitness Club - It's Not Fitness. It's Life.",
+        "description": "Join Equinox today and experience Expert Personal Training, Unlimited Signature Classes, Unrivaled Spaces, and access to the Equinox+ app. It’s Not Fitness. It’s Life.",
+        "siteName": null,
+        "font_families": [
+          "Equinox Sans",
+          "Arial",
+          "sans-serif",
+          "Messina Sans Mono"
+        ],
+        "final_url": "https://www.equinox.com/"
+      },
+      "lang": "en",
+      "themeColor": null,
+      "darkModeSupport": false,
+      "roles": {
+        "background": "#000000",
+        "surface": "#151515",
+        "border": "#000000",
+        "text": "#aaaaaa",
+        "textMuted": "#7a7a7a",
+        "primary": "#aaaaaa",
+        "onPrimary": "#000000",
+        "link": "#aaaaaa"
+      },
+      "confidence": {
+        "background": 0.95,
+        "surface": 0.71,
+        "border": 0.96,
+        "text": 0.85,
+        "textMuted": 0.69,
+        "primary": 0.15,
+        "onPrimary": 0.91,
+        "link": 0.75
+      },
+      "notes": [],
+      "brandColors": [
+        "#aaaaaa"
+      ],
+      "topColors": [
+        {
+          "hex": "#000000",
+          "oklch": "oklch(0.0% 0.000 0)",
+          "score": 1763.17,
+          "areaShare": 1.8101,
+          "roles": [
+            "background",
+            "border",
+            "onPrimary"
+          ]
+        },
+        {
+          "hex": "#ffffff",
+          "oklch": "oklch(100.0% 0.000 90)",
+          "score": 193.02,
+          "areaShare": 0.1205,
+          "roles": []
+        },
+        {
+          "hex": "#aaaaaa",
+          "oklch": "oklch(73.8% 0.000 90)",
+          "score": 147.21,
+          "areaShare": 0.0745,
+          "roles": [
+            "text",
+            "link",
+            "primary"
+          ]
+        },
+        {
+          "hex": "#7a7a7a",
+          "oklch": "oklch(58.0% 0.000 90)",
+          "score": 10.11,
+          "areaShare": 0,
+          "roles": [
+            "textMuted"
+          ]
+        },
+        {
+          "hex": "#767676",
+          "oklch": "oklch(56.6% 0.000 90)",
+          "score": 6.45,
+          "areaShare": 0,
+          "roles": []
+        },
+        {
+          "hex": "#ededed",
+          "oklch": "oklch(94.6% 0.000 90)",
+          "score": 5.55,
+          "areaShare": 0.0032,
+          "roles": []
+        },
+        {
+          "hex": "#151515",
+          "oklch": "oklch(19.6% 0.000 90)",
+          "score": 3.07,
+          "areaShare": 0.0034,
+          "roles": [
+            "surface"
+          ]
+        },
+        {
+          "hex": "#5a5a5a",
+          "oklch": "oklch(46.8% 0.000 90)",
+          "score": 2.87,
+          "areaShare": 0,
+          "roles": []
+        }
+      ],
+      "nHues": 0,
+      "hues": [],
+      "lightnessRange": [
+        0,
+        1
+      ],
+      "strategy": "computed",
+      "fonts": {
+        "heading": "\"Equinox Sans\", Arial, sans-serif",
+        "body": "\"Equinox Sans\", Arial, sans-serif",
+        "paragraph": "\"Equinox Sans\", Arial, sans-serif",
+        "loaded": [
+          "Equinox Sans 400 normal",
+          "Equinox Sans 600 normal",
+          "Messina Sans Mono 600 normal"
+        ]
+      },
+      "screenshot": "competitors/equinox-com.png"
+    }
+  ],
+  "errors": []
+}

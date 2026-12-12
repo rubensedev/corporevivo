@@ -1,0 +1,589 @@
+{
+  "schema": "brand-identity/sets@1",
+  "sets": [
+    {
+      "identity": {
+        "set": {
+          "id": "A",
+          "name": "Watercolour Body",
+          "recommended": false,
+          "mechanism": "The owner's pictogram is the brand: the brush-arced kneeling figure stays untouched, and the new wordmark and the site's type are chosen to serve it.",
+          "expression_move": "The untouched watercolour figure itself is the one loud thing; wordmark and layout serve it.",
+          "differs_by": "Inspiration, not competition: Blok's single-accent confidence, Third Space's editorial calm and Equinox's discipline are the register to move toward, and what keeps this set CorporeVivo's own is the untouched brush-arced figure and the measured watercolour orange — a warmth none of the three prints (measured: only Blok carries a warm accent, #E8A400, ΔE2000 3.9 from the kept ochre #F9B217).",
+          "axes": {
+            "warm_cool": 2,
+            "quiet_loud": 1,
+            "friend_authority": 2,
+            "classic_contemporary": 0
+          },
+          "type": {
+            "pairing_mode": "contrast",
+            "display": {
+              "family": "Bricolage Grotesque",
+              "source": "google",
+              "license": "OFL-1.1",
+              "weights": [
+                600
+              ],
+              "location": {
+                "opsz": 48,
+                "wdth": 100,
+                "wght": 600
+              }
+            },
+            "text": {
+              "family": "Source Sans 3",
+              "source": "google",
+              "license": "OFL-1.1",
+              "weights": [
+                400
+              ],
+              "location": {
+                "wght": 400
+              }
+            }
+          },
+          "logo": {
+            "type": "symbol+wordmark",
+            "concept": "The current pictogram kept untouched — the brush-arced kneeling figure, no text block below it — beside a new 'CorporeVivo' wordmark.",
+            "symbol": "logo/symbol.svg",
+            "wordmark": {
+              "text": "CorporeVivo",
+              "case": "as-is",
+              "tracking": -15
+            },
+            "colors": {
+              "kept-1": "text",
+              "kept-2": "text",
+              "kept-3": "text",
+              "kept-4": "text",
+              "kept-5": "text"
+            },
+            "lockup": {
+              "symbol_scale": 1.2
+            },
+            "tags": [],
+            "defect": null
+          },
+          "card": {
+            "ground": "light"
+          },
+          "defaults_used": [],
+          "rationale": [
+            {
+              "claim": "The pictogram is kept exactly as drawn: the extracted one-ink figure (negro paths 1-5 of 39, geometry unchanged) carries the print versions, and the watercolour remains the primary master where the toolchain allows it.",
+              "evidence": "judgement"
+            },
+            {
+              "claim": "Bricolage Grotesque 600 and Source Sans 3 400 both measure PASS on the brief's characters, licences and tabular figures.",
+              "evidence": "measured"
+            },
+            {
+              "claim": "On the measured reference shelf only Blok prints a warm accent (#E8A400, ΔE2000 3.9 from the kept ochre #F9B217); Third Space and Equinox print monochrome, so the kept watercolour owns a warmth the references admire but do not print.",
+              "evidence": "measured"
+            }
+          ]
+        },
+        "axes": {
+          "warm_cool": 2,
+          "quiet_loud": 1,
+          "friend_authority": 2,
+          "classic_contemporary": 0
+        },
+        "type": {
+          "pairing_mode": "contrast",
+          "display": {
+            "family": "Bricolage Grotesque",
+            "source": "google",
+            "license": "OFL-1.1",
+            "weights": [
+              600
+            ],
+            "location": {
+              "opsz": 48,
+              "wdth": 100,
+              "wght": 600
+            }
+          },
+          "text": {
+            "family": "Source Sans 3",
+            "source": "google",
+            "license": "OFL-1.1",
+            "weights": [
+              400
+            ],
+            "location": {
+              "wght": 400
+            }
+          }
+        },
+        "logo": {
+          "type": "symbol+wordmark",
+          "concept": "The current pictogram kept untouched — the brush-arced kneeling figure, no text block below it — beside a new 'CorporeVivo' wordmark. In use: the full-colour primary lockup is the original watercolour (source/corporevivo_pictograma.svg), untouched, beside the wordmark; one-ink versions (black/white) use the dedicated one-ink figure (source/corporevivo_pictograma_one-ink.svg); the watercolour is never redrawn, simplified or re-traced for any version.",
+          "symbol": "logo/symbol.svg",
+          "wordmark": {
+            "text": "CorporeVivo",
+            "case": "as-is",
+            "tracking": -15
+          },
+          "colors": {
+            "kept-1": "text",
+            "kept-2": "text",
+            "kept-3": "text",
+            "kept-4": "text",
+            "kept-5": "text"
+          },
+          "lockup": {
+            "symbol_scale": 1.2
+          },
+          "tags": [],
+          "defect": null,
+          "misuse": [
+            {
+              "do": "stretch"
+            },
+            {
+              "do": "recolour"
+            },
+            {
+              "do": "effects"
+            },
+            {
+              "do": "low-contrast"
+            },
+            {
+              "svg": "logo/misuse-1.svg",
+              "label": "Never redraw, simplify or recolour the watercolour figure"
+            },
+            {
+              "svg": "logo/misuse-2.svg",
+              "label": "Never set the old text block under the figure"
+            }
+          ]
+        },
+        "palette_build": {},
+        "card": {
+          "ground": "light"
+        },
+        "defaults_used": [],
+        "rationale": [
+          {
+            "claim": "The pictogram is kept exactly as drawn: the extracted one-ink figure (negro paths 1-5 of 39, geometry unchanged) carries the print versions, and the watercolour remains the primary master where the toolchain allows it.",
+            "evidence": "judgement"
+          },
+          {
+            "claim": "Bricolage Grotesque 600 and Source Sans 3 400 both measure PASS on the brief's characters, licences and tabular figures.",
+            "evidence": "measured"
+          },
+          {
+            "claim": "On the measured reference shelf only Blok prints a warm accent (#E8A400, ΔE2000 3.9 from the kept ochre #F9B217); Third Space and Equinox print monochrome, so the kept watercolour owns a warmth the references admire but do not print.",
+            "evidence": "measured"
+          }
+        ]
+      },
+      "palette": {
+        "schema": "brand-identity/palette@1",
+        "name": "Current brush",
+        "direction": "Kept as measured from the current logo: watercolour orange, ochre, brush black.",
+        "brand": [
+          {
+            "id": "brand-1",
+            "name": "Ember orange",
+            "hex": "#EF7C13",
+            "source": "measured",
+            "locked": true
+          },
+          {
+            "id": "brand-2",
+            "name": "Ochre gold",
+            "hex": "#F9B217",
+            "source": "measured",
+            "locked": true
+          },
+          {
+            "id": "brand-3",
+            "name": "Brush black",
+            "hex": "#1E1E1E",
+            "source": "measured",
+            "locked": true
+          }
+        ]
+      },
+      "symbol_small_svg": null,
+      "symbol_svg": "<svg viewBox=\"0 0 100 100\"><g transform=\"translate(-15.21,-5.38) scale(0.16391)\"><path id=\"kept-1\" data-color=\"text\" d=\"M494,59c0,.33,0,.66,0,1c-.62,.01-1.23,.01-1.87,.02c-58.1,.57-58.1,.57-79.13,3.98c-.56,.09-.56,.09-3.37,.52C350.02,73.75,291.07,97.79,244,136c-.66-.33-1.32-.66-2-1c14-18.85,33.36-31.39,54-42c.91-.47,1.81-.94,2.75-1.42C353.66,63.47,433.17,37.71,494,59Z\"/><path id=\"kept-2\" data-color=\"text\" d=\"M494,86c0,.99,0,1.98,0,3c-15.57,2.51-31.16,4.23-46.86,5.73c-19.33,1.85-38.59,4.3-57.33,9.58c-1.08,.3-2.16,.6-3.27,.91C347.26,116.29,310.45,134.9,279,161c-.55,.45-1.1,.9-1.67,1.36C263.26,173.86,250.1,186.6,239,201c-.85,1.05-1.7,2.1-2.56,3.15C225.12,218.11,215.4,233.12,207,249c-.17,.32-.17,.32-1.01,1.91C187.87,285.37,176.92,322.26,173,361c-.13,1.28-.26,2.56-.4,3.88c-.31,3.71-.49,7.4-.6,11.12c-.03,.85-.05,1.69-.08,2.56c-1.33,48.16,9.27,94.55,29.46,138.13c.31,.68,.62,1.37,.95,2.08c7.65,16.06,17.87,30.78,27.8,45.48C252.06,596.83,252.06,596.83,253,602c-6.3-1.49-10.92-5.17-16-9c-.41-.3-.41-.3-2.46-1.83C219.26,579.24,206.09,564.85,195,549c-.46-.65-.92-1.29-1.39-1.96c-31.1-44.27-52.37-103.61-52.85-158.06c-.01-.93-.02-1.86-.03-2.81c-.74-88.6,35.07-167.84,96.77-230.86c5.22-5.16,10.74-9.78,16.5-14.31c1.09-.88,2.19-1.77,3.28-2.65C313.2,93.29,423.9,50.95,494,86Z\"/><path id=\"kept-3\" data-color=\"text\" d=\"M459,123c2.5,1.38,2.5,1.38,5,3c6.71,3,12.71,4.26,20,4c.19,.39,.19,.39,1.14,2.34c.51,1,1.02,2,1.55,3.04c.25,.49,.25,.49,1.51,3.02c2.55,3.68,5.12,4.18,9.3,5.23c3.33,1.83,4.44,4.19,6.19,7.5c1.55,2.21,2.81,2.91,5.31,3.87c.68,.06,1.36,.12,2.06,.19c1.94,.81,1.94,.81,3.54,3.86c1.58,3.93,1.86,7.69,1.78,11.89c-.01,.35-.01,.35-.02,2.13c-.14,5.31-1.16,9.15-3.36,13.93c0,1.32,0,2.64,0,4c.59,.21,1.18,.42,1.78,.64c2.73,.98,5.44,1.98,8.16,2.99c.92,.33,1.85,.66,2.8,1c8.68,3.23,15.55,6.97,21.26,14.37c2.39,2.01,4.93,3.79,7.5,5.56c.74,.52,1.47,1.03,2.23,1.56C568.95,225.53,581.82,233.2,595,240c.58,.32,1.16,.63,1.76,.96c4.96,2.62,9.79,4.18,15.24,5.48c6.16,1.54,12.26,3.19,18.31,5.12c7.19,2.3,14.42,4.41,21.69,6.44c-.66,1.65-1.32,3.3-2,5c1.65,0,3.3,0,5,0c0,1.32,0,2.64,0,4c-5,0-10,0-15,0c5.63,5.63,5.63,5.63,8.81,7.31c1.05,.56,2.11,1.12,3.19,1.69c0,.99,0,1.98,0,3c-10.89,.93-17.33,.18-26-7c-2.13-1.82-4.22-3.67-6.3-5.55c-4.25-3.62-8.26-3.85-13.7-3.45c-.49,.33-.49,.33-3,2c.85,.89,1.69,1.77,2.56,2.69c2.47,2.91,2.47,2.91,2.25,6.19c-.27,.7-.53,1.4-.81,2.12c-3.11-.08-5.29-.36-7.64-2.48c-1.15-1.26-2.29-2.51-3.43-3.76c-2.64-2.41-5.42-3.34-8.82-4.35c-2.48-1.66-2.74-2.66-3.86-5.36c-1.1-2.4-1.74-3.74-4.01-5.12c-2.17-.74-4.31-1.27-6.55-1.74c-.8-.2-1.6-.39-2.42-.59c-4.98-1.19-9.99-2.12-15.02-3.04c-10.4-1.97-19.68-6.61-29.04-11.43c-1.36-.7-2.75-1.37-4.14-2.01c-4.52-2.09-8.51-4.75-12.57-7.62c-8.19-5.72-14.18-8.56-24.08-10.06c-6.28-1.1-11.42-3.62-16.84-6.92c-3.48-2-5.89-2.82-9.78-2.01c-3.58,1.17-5.64,2.8-8.11,5.68c-4,4.31-8.15,7.24-13.21,10.2c-5.51,3.57-9.27,8.43-11.1,14.75c-1.84,9.1-1.57,18.13-1.44,27.36c.03,3.24,.06,6.48,.09,9.72c0,.77,.01,1.55,.02,2.35c.01,5.08-.34,10.03-.89,15.09c-.21,3.02,.13,5.82,.55,8.82c.65,5.64,.68,11.35,.85,17.02c.05,1.27,.09,2.53,.13,3.84c.22,6.56,.34,13.1,.31,19.66c.17,8.24,3.81,12.64,9.38,18.5c.26,.25,.26,.25,1.62,1.5c-1.32,0-2.64,0-4,0c.66,.99,.66,.99,4,6c-4.75-1.87-4.75-1.87-7-3c.33,2.31,.66,4.62,1,7c-.43-.66-.87-1.32-1.31-2c-.56-.66-1.12-1.32-1.69-2c-.99,0-1.98,0-3,0c.55,4.58,2.56,7.83,5,11.63c3.61,5.78,6.63,11.66,9.44,17.87c13.62,29.78,13.62,29.78,25.56,34.5c5.94,.67,10.41-.32,16.13-2c12.22-3.53,22.13-2.58,33.87,2c1.97,.72,3.94,1.44,5.92,2.16c13.44,4.99,26.24,10.66,38.96,17.27c12.79,6.58,12.79,6.58,19.12,5.57c1.35-1.31,2.69-2.65,4-4c4.5-1.53,7.81-.91,12.07,.86c2.72,1.61,4.26,3.71,6.18,6.18c4.63,5.19,10.88,9.1,17.06,12.21c4.48,2.37,8.22,5.48,12.07,8.75c.6,.51,1.21,1.02,1.84,1.55c5.53,4.81,8.15,9.75,10.47,16.7c.22,.66,.44,1.32,.67,2c1.64,5.15,2.11,9.39,1.64,14.75c-2.97,.88-4.55,1.17-7.5,.07c-.83-.45-1.65-.91-2.5-1.38c-3.29-1.79-6.5-3.35-10-4.69c-12.49-4.94-24.37-10.86-36-17.56c-7.74-4.46-15.75-8.04-24-11.44c-.39-.17-.39-.17-2.33-1.02c-11.14-4.08-24.67-3.68-36.42-4.48c-3.41-.24-6.82-.47-10.23-.72c-.85-.06-1.69-.12-2.55-.18c-5.56-.41-11.07-1.01-16.6-1.69c-9.02-1.08-17.93-1.14-26.99-1.03c-1.56,.01-3.12,.01-4.67,.02c-3.74,.02-7.47,.06-11.21,.1c1.74,5.61,3.77,10,8.87,13.16c2.12,1.07,4.26,2.03,6.44,2.97c1.46,.64,2.91,1.29,4.37,1.94c.71,.32,1.42,.63,2.15,.96c2.21,.99,4.41,1.99,6.59,3.02c.64,.31,1.28,.61,1.94,.92C486,498,486,498,488,501c-.68,.11-1.35,.22-2.05,.33c-.44,.08-.44,.08-2.7,.48c-.88,.15-1.76,.3-2.67,.46c-2.58,.73-2.58,.73-4.63,2.35C474,506,474,506,471.88,505.93c-.77-.21-1.53-.41-2.32-.62c-5.04-1.22-10.05-1.98-15.19-2.65c-3.46-.68-6.6-1.71-9.92-2.86c-23.01-7.52-42.55-6.93-65.8-1.33c-5.98,1.42-11.94,2.46-18.02,3.28c-.44,.06-.44,.06-2.62,.36c-3.5,.46-7.01,.89-10.53,1.27c-5.93,.71-10.97,2.13-16.49,4.36c-9.06,3.67-15.32,5.24-24.99,2.26c-.43-.1-.43-.1-2.58-.58c-5.92-1.52-9.2-4.27-12.42-9.42c-4-6.81-4.5-13.79-5.15-21.48c-.75-8.1-2.86-15.56-5.21-23.33c-1.06-3.62-1.98-7.28-2.89-10.94c-.31-1.25-.63-2.51-.95-3.8c-6.2-26.87-.18-52.64,8.27-78.11c3.18-9.67,5.92-19.4,8.37-29.28c.31-1.27,.63-2.54,.96-3.85c3.39-13.93,5.88-27.75,7.29-42.02c.13-1.22,.26-2.44,.39-3.7c.73-7.19,1.09-14.26,.92-21.49c-5.47,6.27-10.37,12.79-15,19.69c-.46,.68-.92,1.36-1.4,2.06c-8.68,13.11-15.71,27.18-22.66,41.25c-.78,1.57-1.56,3.13-2.34,4.7c-1.87,3.76-3.74,7.53-5.6,11.3c-.99-.33-1.98-.66-3-1c-.95-6.48-.93-12.05,.13-18.5c.13-.87,.27-1.73,.41-2.63c6.64-39.36,30.78-72.04,58.98-99.23c2.55-2.72,4.49-5.49,6.48-8.64c7.78-11.41,15.31-22.35,27-30c5.39-4.22,10.6-8.6,15.63-13.25c8.66-7.64,16.88-9.78,28.04-11.86c2.51-.47,4.48-.95,6.83-1.98c3.85-1.4,7.69-1.17,11.75-1.22c7.52-.24,12.56-1.21,18.75-5.69c.99-.39,1.98-.78,3-1.19c2-.81,2-.81,3-2.81c1.37-.49,2.74-.94,4.13-1.37c5.67-2.37,7.52-6.42,10.17-11.75c2.79-4.72,6.02-7.87,11.7-6.88ZM392,261c-4.51,7.05-5.18,13.72-4,22c2.19,3.06,2.19,3.06,3.56,4.32c6.84,7.96,7.58,19.75,7.29,29.71c-.03,1.28-.07,2.57-.1,3.9c-.06,2-.13,4.01-.22,6.01c-.4,8.51-.07,14.07,5.66,20.62C406,349,406,349,409,349c2.54-7.62,.7-14.73-1.37-22.27c-1.54-5.85-2.39-11.67-3.13-17.67c-.92-7.4-2.18-14.53-4.01-21.76c-2.08-8.33-3.26-16.81-4.49-25.3c-1.32-.33-2.64-.66-4-1ZM351,389c-1.5,5.65-2.55,11.22-3.37,17c-2.54,16.62-7.15,32.34-13.83,47.78c-.84,2.34-1.01,4.06-.92,6.53c.04,1.22,.08,2.44,.12,3.69c1.3-.16,2.6-.33,3.94-.5c4.98-.5,9.93-.61,14.94-.62c.36-.01,.36-.01,2.23-.02c5.41,.02,5.41,.02,7.77,.63c2.6,.63,5.06,.74,7.73,.87c15.13,.82,29.85,2.4,44.78,4.96c6.29,1.07,12.22,1.99,18.61,1.68c0-1.32,0-2.64,0-4c-.73-.29-1.45-.59-2.2-.89c-9.19-4.1-15.18-9.67-21.8-17.11c-.8-.9-1.61-1.8-2.44-2.73c-5.04-5.93-9.24-12.21-13.32-18.81c-4.64-7.27-9.45-12.88-16.3-18.15c-1.39-1.08-2.78-2.17-4.16-3.26c-.65-.51-1.3-1.02-1.97-1.55c-1.67-1.39-3.18-2.83-4.68-4.39C364,398,364,398,362,398c-.19-.56-.37-1.11-.56-1.69c-2.08-3.34-5.05-5.36-8.44-7.31c-.66,0-1.32,0-2,0Z\"/><path id=\"kept-4\" data-color=\"text\" d=\"M378,139c-2.35,1.57-4.3,2.64-6.86,3.74c-30.99,13.51-59.93,30.23-84.91,53.21c-2.06,1.9-4.17,3.73-6.29,5.55c-7.21,6.29-13.8,13.17-19.94,20.5c-.45,.53-.9,1.06-1.36,1.6C245.88,238.72,234.9,254.89,225,272c-2.43-6.74,1.88-14.5,4.63-20.62c4.93-9.99,11.41-18.73,18.37-27.38c.47-.59,.94-1.17,1.42-1.78c11.66-14.43,24.9-27.87,39.58-39.22c1.16-.95,2.32-1.9,3.47-2.85c8.49-6.97,17.22-13.31,26.53-19.15c.33-.21,.33-.21,2.02-1.27c16.6-10.36,36.74-22.15,56.98-20.73Z\"/><path id=\"kept-5\" data-color=\"text\" d=\"M299,211c.99,.33,1.98,.66,3,1c-1.44,4.22-3.52,7.16-6.31,10.63C285.41,235.66,276.15,249.54,268,264c-.4,.7-.8,1.4-1.21,2.12c-16.62,29.53-28.68,64.32-29.03,98.5c-.01,.8-.02,1.61-.03,2.44c-.18,18.69,.23,36.61,4.27,54.94c.21,.97,.42,1.93,.63,2.93c4.68,20.94,12.08,41.23,22.37,60.07c.32,.59,.64,1.19,.96,1.8c26.69,49.71,73.56,85.84,127.1,102.48c14.06,4.17,28.34,7.29,42.94,8.72c1.12,.11,2.24,.22,3.39,.34c59.39,5.02,113.89-14.47,162.62-47.24c.94-.63,1.89-1.26,2.87-1.9c.84-.57,1.68-1.14,2.55-1.72c2.78-1.6,5.5-2.56,8.57-3.48c-2.86,16.06-27.54,32.81-39.98,41.6c-48.53,33.54-114.38,45.02-172.13,34.6c-8.43-1.67-16.69-3.65-24.89-6.2c-.79-.24-1.58-.48-2.39-.73C351.93,605.61,329.24,592.99,309,577c-.91-.72-1.82-1.44-2.76-2.18C290.81,562.43,276.15,548.65,264,533c-1.02-1.28-2.04-2.55-3.05-3.83c-7.84-9.92-14.66-20.21-20.95-31.17c-.37-.64-.74-1.27-1.12-1.93c-15.94-27.64-25.9-60.89-26.08-92.89c-.01-.81-.02-1.63-.02-2.46c-.12-17.41-.22-34.58,3.22-51.72c.23-1.13,.45-2.27,.68-3.44c4.72-23.02,10.88-46.15,22.35-66.82c.97-1.74,1.9-3.5,2.83-5.26c6.83-12.56,15.45-23.92,25.19-34.38c1.75-1.88,3.38-3.81,5.01-5.79c7.24-8.49,17.21-16.85,26.94-22.31Z\"/></g></svg>",
+      "misuse_svgs": {
+        "misuse-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\">\n  <circle cx=\"47\" cy=\"51\" r=\"37\" fill=\"none\" stroke=\"#ef7c13\" stroke-width=\"6\"/>\n  <g fill=\"#1e1e1e\">\n    <ellipse cx=\"60\" cy=\"17\" rx=\"6.5\" ry=\"7.5\"/>\n    <path d=\"M57 22 C44 32 36 44 37 58 L47 60 C47 47 52 36 62 29 Z\"/>\n    <path d=\"M39 56 C52 62 68 64 84 61 L85 69 C66 73 49 71 38 65 Z\"/>\n    <path d=\"M64 25 C72 22 80 23 86 27 L84 34 C78 30 70 30 64 32 Z\"/>\n  </g>\n</svg>",
+        "misuse-2": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 154\"><path id=\"part-text\" data-color=\"text\" data-parts=\"kept-1 kept-2 kept-3 kept-4 kept-5\" data-area=\"2777.189\" d=\"M60.025 14.781C60.434 15.007 60.434 15.007 60.844 15.273C61.944 15.764 62.928 15.971 64.122 15.928L64.309 16.312C64.393 16.476 64.476 16.64 64.563 16.81C64.604 16.89 64.604 16.89 64.811 17.305C65.229 17.908 65.65 17.99 66.335 18.162C66.881 18.462 67.063 18.849 67.35 19.392C67.604 19.754 67.81 19.869 68.22 20.026C68.332 20.036 68.443 20.046 68.558 20.057C68.876 20.19 68.876 20.19 69.138 20.69C69.397 21.334 69.443 21.95 69.43 22.639C69.428 22.696 69.428 22.696 69.427 22.988C69.404 23.858 69.236 24.488 68.876 25.271L68.876 25.927C68.973 25.961 69.069 25.996 69.168 26.032C69.615 26.192 70.059 26.356 70.505 26.522C70.656 26.576 70.808 26.63 70.964 26.686C72.387 27.215 73.513 27.828 74.449 29.041C74.841 29.371 75.257 29.662 75.678 29.952C75.799 30.038 75.919 30.121 76.044 30.208C78.047 31.587 80.156 32.844 82.316 33.958C82.412 34.011 82.507 34.062 82.605 34.116C83.418 34.545 84.21 34.801 85.103 35.014C86.113 35.266 87.112 35.537 88.104 35.853C89.283 36.23 90.468 36.576 91.659 36.909L91.332 37.728L92.151 37.728L92.151 38.384L89.692 38.384C90.615 39.307 90.615 39.307 91.136 39.582C91.309 39.674 91.482 39.766 91.659 39.859L91.659 40.351C89.874 40.503 88.819 40.38 87.398 39.204C87.049 38.905 86.706 38.602 86.365 38.294C85.668 37.7 85.011 37.663 84.119 37.728C84.039 37.782 84.039 37.782 83.628 38.056C83.767 38.202 83.905 38.346 84.047 38.497C84.263 38.751 84.364 38.87 84.405 39.007C84.442 39.127 84.433 39.26 84.416 39.512C84.372 39.626 84.329 39.741 84.283 39.859C83.774 39.846 83.416 39.8 83.031 39.453C82.843 39.246 82.656 39.041 82.469 38.836C82.036 38.441 81.58 38.289 81.023 38.123C80.617 37.851 80.574 37.687 80.391 37.245C80.21 36.851 80.105 36.632 79.733 36.406C79.378 36.284 79.027 36.197 78.66 36.12C78.528 36.088 78.397 36.056 78.263 36.024C77.447 35.829 76.626 35.676 75.801 35.525C74.096 35.202 72.575 34.442 71.041 33.652C70.818 33.537 70.59 33.427 70.362 33.322C69.622 32.98 68.968 32.544 68.302 32.073C66.96 31.136 65.978 30.67 64.355 30.424C63.326 30.244 62.483 29.831 61.595 29.29C61.025 28.962 60.63 28.828 59.992 28.961C59.405 29.153 59.067 29.42 58.663 29.892C58.007 30.598 57.327 31.078 56.497 31.564C55.594 32.149 54.978 32.945 54.678 33.981C54.395 35.378 54.416 36.765 54.438 38.178L54.438 38.178C54.439 38.274 54.441 38.37 54.442 38.466L54.457 40.059C54.457 40.185 54.458 40.313 54.46 40.444C54.462 41.277 54.404 42.088 54.314 42.918C54.28 43.413 54.335 43.872 54.404 44.363C54.511 45.288 54.516 46.224 54.544 47.153C54.552 47.361 54.558 47.568 54.565 47.783C54.601 48.858 54.621 49.93 54.616 51.005C54.644 52.356 55.24 53.077 56.153 54.037C56.196 54.078 56.196 54.078 56.419 54.283L55.763 54.283L56.419 55.267C55.64 54.96 55.64 54.96 55.271 54.775L55.435 55.922C55.365 55.814 55.293 55.706 55.22 55.595C55.129 55.486 55.037 55.378 54.943 55.267L54.452 55.267C54.542 56.017 54.871 56.55 55.271 57.173C55.863 58.12 56.358 59.084 56.819 60.102C59.051 64.983 59.051 64.983 61.008 65.757C61.982 65.867 62.714 65.704 63.652 65.429C65.655 64.851 67.279 65.006 69.204 65.757C69.527 65.875 69.849 65.993 70.174 66.111C72.377 66.929 74.475 67.858 76.56 68.942C77.979 69.672 78.437 69.908 78.907 69.933C79.132 69.944 79.358 69.908 79.694 69.855C79.915 69.64 80.135 69.42 80.35 69.199C81.087 68.948 81.63 69.05 82.328 69.34C82.774 69.604 83.026 69.948 83.341 70.353C84.1 71.204 85.124 71.845 86.137 72.354C86.872 72.743 87.485 73.253 88.116 73.789C88.214 73.872 88.314 73.956 88.417 74.043C89.324 74.831 89.753 75.641 90.133 76.78C90.169 76.888 90.205 76.996 90.243 77.108C90.512 77.952 90.589 78.647 90.512 79.525C90.025 79.67 89.766 79.717 89.283 79.537C89.147 79.463 89.012 79.388 88.873 79.311C88.334 79.017 87.807 78.762 87.234 78.542C85.187 77.732 83.239 76.762 81.333 75.664C80.064 74.933 78.751 74.346 77.399 73.789C77.335 73.761 77.335 73.761 77.017 73.621C75.191 72.953 72.974 73.018 71.048 72.887C70.489 72.848 69.93 72.81 69.371 72.769C69.232 72.759 69.094 72.749 68.953 72.74C68.042 72.672 67.138 72.574 66.232 72.463C64.753 72.285 63.293 72.276 61.808 72.294C61.552 72.295 61.297 72.295 61.043 72.297C60.43 72.3 59.818 72.307 59.205 72.313C59.49 73.233 59.823 73.952 60.659 74.47C61.007 74.646 61.357 74.803 61.715 74.957C61.954 75.062 62.192 75.169 62.431 75.275C62.547 75.328 62.664 75.378 62.783 75.433C63.146 75.595 63.506 75.759 63.863 75.928C63.968 75.978 64.073 76.028 64.181 76.078C64.45 76.247 64.45 76.247 64.778 76.739C64.667 76.757 64.557 76.775 64.442 76.793C64.37 76.806 64.37 76.806 64 76.872C63.855 76.896 63.711 76.921 63.562 76.947C63.139 77.067 63.139 77.067 62.803 77.332C62.635 77.451 62.555 77.508 62.466 77.533C62.387 77.555 62.3 77.552 62.136 77.547C62.01 77.513 61.885 77.48 61.756 77.445C60.929 77.245 60.108 77.121 59.266 77.011C58.699 76.9 58.184 76.731 57.64 76.542C53.868 75.31 50.665 75.406 46.855 76.324C45.874 76.557 44.897 76.727 43.901 76.862C43.829 76.872 43.829 76.872 43.471 76.921C42.898 76.996 42.322 77.067 41.745 77.129C40.773 77.245 39.947 77.478 39.043 77.844C37.558 78.445 36.531 78.703 34.946 78.214C34.876 78.198 34.876 78.198 34.524 78.119C33.553 77.87 33.016 77.419 32.488 76.575C31.832 75.459 31.75 74.315 31.644 73.054C31.521 71.727 31.175 70.504 30.79 69.23C30.616 68.637 30.465 68.037 30.316 67.437C30.265 67.232 30.213 67.026 30.16 66.814C29.144 62.41 30.131 58.186 31.516 54.011C32.037 52.426 32.486 50.831 32.888 49.212C32.939 49.004 32.991 48.796 33.045 48.581C33.601 46.298 34.009 44.032 34.24 41.693C34.261 41.493 34.283 41.293 34.304 41.087C34.424 39.908 34.483 38.749 34.455 37.564C33.558 38.592 32.755 39.661 31.996 40.792C31.921 40.903 31.845 41.015 31.767 41.129C30.344 43.278 29.192 45.585 28.052 47.891C27.925 48.148 27.797 48.404 27.669 48.661C27.362 49.277 27.056 49.895 26.751 50.513L26.259 50.349C26.104 49.287 26.107 48.374 26.281 47.317C26.302 47.174 26.325 47.033 26.348 46.886C27.436 40.434 31.393 35.078 36.015 30.621C36.433 30.175 36.751 29.721 37.077 29.205C38.353 27.335 39.587 25.542 41.503 24.288C42.386 23.596 43.24 22.878 44.065 22.116C45.484 20.864 46.832 20.513 48.661 20.172C49.072 20.095 49.395 20.016 49.78 19.847C50.319 19.652 50.856 19.65 51.416 19.649C51.512 19.649 51.609 19.649 51.706 19.647C52.939 19.608 53.765 19.449 54.78 18.715C54.942 18.651 55.104 18.587 55.271 18.52C55.599 18.387 55.599 18.387 55.763 18.059C55.988 17.979 56.212 17.905 56.44 17.835C57.369 17.446 57.673 16.782 58.107 15.909C58.564 15.135 59.094 14.619 60.025 14.781ZM65.762 8.716L65.762 9.208C63.209 9.619 60.654 9.901 58.081 10.147C54.912 10.45 51.755 10.852 48.684 11.717C48.507 11.767 48.33 11.816 48.148 11.867C41.709 13.681 35.676 16.731 30.521 21.01C30.431 21.083 30.341 21.157 30.247 21.232C27.941 23.117 25.784 25.206 23.964 27.566C23.825 27.738 23.686 27.91 23.545 28.082C21.689 30.37 20.096 32.831 18.719 35.434C18.692 35.486 18.692 35.486 18.554 35.747C15.584 41.395 13.789 47.442 13.146 53.792C13.125 54.001 13.104 54.211 13.081 54.427C13.03 55.036 13.001 55.64 12.983 56.25C12.978 56.389 12.974 56.527 12.969 56.67C12.751 64.564 14.489 72.167 17.798 79.311C17.849 79.422 17.9 79.535 17.954 79.652C19.208 82.284 20.883 84.697 22.511 87.106C26.105 92.446 26.105 92.446 26.259 93.294C25.227 93.05 24.469 92.446 23.637 91.819C23.569 91.769 23.569 91.769 23.233 91.519C20.729 89.563 18.57 87.205 16.752 84.607C16.677 84.5 16.602 84.395 16.525 84.285C11.427 77.029 7.941 67.303 7.862 58.378C7.86 58.225 7.859 58.073 7.857 57.917C7.736 43.395 13.605 30.406 23.719 20.077C24.574 19.231 25.479 18.474 26.423 17.731C26.602 17.587 26.782 17.441 26.961 17.297C36.127 9.911 54.271 2.971 65.762 8.716ZM33.799 29.205L34.291 29.369C34.055 30.061 33.714 30.543 33.257 31.111C31.572 33.247 30.054 35.522 28.718 37.892C28.652 38.007 28.587 38.122 28.52 38.24C25.795 43.08 23.819 48.782 23.761 54.385C23.76 54.516 23.758 54.649 23.756 54.785C23.727 57.848 23.794 60.786 24.456 63.79C24.491 63.949 24.525 64.106 24.559 64.27C25.327 67.703 26.54 71.028 28.226 74.116C28.279 74.213 28.331 74.311 28.384 74.411C32.758 82.559 40.441 88.481 49.216 91.209C51.521 91.892 53.862 92.404 56.255 92.638C56.438 92.656 56.622 92.674 56.81 92.694C66.545 93.517 75.478 90.322 83.465 84.951C83.62 84.848 83.775 84.744 83.936 84.639C84.074 84.546 84.211 84.453 84.354 84.357C84.81 84.095 85.255 83.938 85.759 83.787C85.29 86.419 81.244 89.165 79.205 90.606C71.251 96.103 60.457 97.985 50.992 96.277C49.61 96.003 48.256 95.679 46.912 95.261C46.782 95.221 46.653 95.182 46.52 95.141C42.475 93.886 38.756 91.817 35.438 89.196C35.289 89.078 35.14 88.96 34.986 88.839C32.457 86.808 30.054 84.549 28.062 81.984C27.895 81.774 27.728 81.566 27.562 81.356C26.277 79.73 25.159 78.044 24.128 76.247C24.068 76.142 24.007 76.039 23.945 75.931C21.332 71.4 19.7 65.95 19.67 60.705C19.668 60.572 19.667 60.438 19.667 60.302C19.647 57.448 19.631 54.634 20.195 51.825C20.232 51.639 20.268 51.453 20.306 51.261C21.08 47.488 22.089 43.696 23.969 40.308C24.128 40.023 24.281 39.735 24.433 39.446C25.553 37.387 26.966 35.525 28.562 33.811C28.849 33.503 29.116 33.186 29.383 32.862C30.57 31.47 32.204 30.1 33.799 29.205ZM42.322 58.381C42.077 59.307 41.904 60.22 41.77 61.167C41.354 63.892 40.598 66.468 39.503 68.999C39.365 69.383 39.338 69.665 39.352 70.069C39.359 70.269 39.365 70.469 39.372 70.674C39.585 70.648 39.798 70.62 40.018 70.592C40.834 70.51 41.645 70.492 42.467 70.491C42.526 70.489 42.526 70.489 42.832 70.487C43.719 70.491 43.719 70.491 44.106 70.591C44.532 70.694 44.935 70.712 45.373 70.733C47.853 70.868 50.265 71.127 52.713 71.546C53.744 71.722 54.716 71.872 55.763 71.822L55.763 71.166C55.643 71.118 55.525 71.069 55.402 71.02C53.896 70.348 52.914 69.435 51.829 68.216C51.698 68.068 51.565 67.921 51.429 67.768C50.603 66.796 49.915 65.767 49.246 64.685C48.485 63.493 47.697 62.574 46.574 61.71C46.346 61.533 46.119 61.354 45.892 61.176C45.786 61.092 45.679 61.008 45.569 60.922C45.296 60.694 45.048 60.458 44.802 60.202C44.453 59.856 44.453 59.856 44.125 59.856C44.094 59.764 44.065 59.674 44.034 59.579C43.693 59.032 43.206 58.701 42.65 58.381ZM65.762 4.291L65.762 4.455C65.66 4.456 65.56 4.456 65.455 4.458C55.932 4.551 55.932 4.551 52.485 5.11C52.393 5.125 52.393 5.125 51.932 5.195C42.162 6.708 32.499 10.649 24.784 16.912L24.456 16.748C26.751 13.658 29.924 11.603 33.307 9.864C33.457 9.787 33.604 9.71 33.758 9.631C42.758 5.023 55.791 0.801 65.762 4.291ZM46.748 17.403C46.363 17.661 46.043 17.836 45.624 18.017C40.544 20.231 35.8 22.972 31.706 26.738C31.368 27.05 31.022 27.35 30.675 27.648C29.493 28.679 28.413 29.807 27.407 31.008C27.333 31.095 27.259 31.182 27.184 31.27C25.092 33.749 23.292 36.399 21.67 39.204C21.316 38.224 21.832 37.112 22.268 36.174C22.323 36.054 22.378 35.937 22.429 35.824C23.237 34.186 24.299 32.754 25.44 31.336C25.517 31.239 25.594 31.144 25.672 31.044C27.584 28.679 29.754 26.476 32.16 24.616C32.35 24.46 32.54 24.304 32.729 24.148C34.12 23.006 35.551 21.967 37.077 21.01C37.131 20.975 37.131 20.975 37.408 20.801C40.129 19.103 43.43 17.171 46.748 17.403ZM49.043 37.401C48.303 38.556 48.194 39.649 48.387 41.007C48.746 41.508 48.746 41.508 48.971 41.715C50.092 43.019 50.213 44.952 50.166 46.584C50.161 46.794 50.154 47.006 50.149 47.224C50.139 47.551 50.128 47.881 50.113 48.209C50.047 49.604 50.102 50.515 51.041 51.589C51.337 51.825 51.337 51.825 51.829 51.825C52.246 50.576 51.944 49.41 51.605 48.174C51.352 47.215 51.213 46.261 51.092 45.278C50.941 44.065 50.734 42.896 50.434 41.711C50.093 40.346 49.9 38.956 49.698 37.564Z\"/><rect x=\"20\" y=\"118\" width=\"60\" height=\"9\" data-color=\"text\"/><rect x=\"28\" y=\"133\" width=\"44\" height=\"5.5\" data-color=\"text\"/><rect x=\"28\" y=\"143.5\" width=\"34\" height=\"5.5\" data-color=\"text\"/></svg>"
+      }
+    },
+    {
+      "identity": {
+        "set": {
+          "id": "B",
+          "name": "Pressed Ink",
+          "recommended": true,
+          "mechanism": "The kneeling stretch prints instead of paints: head, arch and folded shin fuse into one solid clay-ink mass, a sturdy slab sets it like a studio seal, and the palette presses the orange family deeper and calmer.",
+          "expression_move": "The whole figure as one solid ink mass.",
+          "differs_by": "Inspiration, not competition: the register of the three references — Blok's bold single-accent graphics, Third Space's editorial restraint, Equinox's monochrome discipline — carried by what is already CorporeVivo's own: the kneeling gesture stays the mark, pressed into solid ink, and the orange family is deepened to burnt clay (ΔE2000 19.5 from the kept #EF7C13) instead of borrowed.",
+          "axes": {
+            "warm_cool": 1,
+            "quiet_loud": -1,
+            "friend_authority": -1,
+            "classic_contemporary": -1
+          },
+          "type": {
+            "pairing_mode": "single-family",
+            "display": {
+              "family": "Zilla Slab",
+              "source": "google",
+              "license": "OFL-1.1",
+              "weights": [
+                600
+              ],
+              "location": {}
+            },
+            "text": {
+              "family": "Zilla Slab",
+              "source": "google",
+              "license": "OFL-1.1",
+              "weights": [
+                400
+              ],
+              "location": {}
+            }
+          },
+          "logo": {
+            "type": "symbol+wordmark",
+            "concept": "The kneeling stretch printed as one solid clay mass: head, arched back and folded shin fused into a single confident silhouette.",
+            "symbol": "logo/symbol.svg",
+            "wordmark": {
+              "text": "CorporeVivo",
+              "case": "as-is",
+              "tracking": -15
+            },
+            "colors": {
+              "head": "primary",
+              "back": "primary",
+              "shin": "primary"
+            },
+            "lockup": {
+              "symbol_scale": 1.2
+            },
+            "tags": [],
+            "defect": null
+          },
+          "card": {
+            "ground": "light"
+          },
+          "defaults_used": [
+            {
+              "id": "terracotta-clay",
+              "why": "The burnt-clay signature is the owner's orange family pressed deeper (ΔE2000 19.5 from the kept #EF7C13, measured): inherited, not proposed from a stereotype."
+            },
+            {
+              "id": "gold-brass-accent",
+              "why": "The wheat ochre is the owner's current ochre #F9B217 softened (ΔE2000 9.8 from Blok's #E8A400, measured): the ochre family is inherited, not proposed."
+            }
+          ],
+          "rationale": [
+            {
+              "claim": "A solid mass is the figure treatment that keeps the owner's kneeling gesture readable at 16 px, where thin lines clog and the kept watercolour cannot be processed at all.",
+              "evidence": "judgement"
+            },
+            {
+              "claim": "Zilla Slab is a sturdy slab absent from the measured shelf (Blok: Suisse grotesk; Third Space: GT Sectra serif with Circular; Equinox: its own grotesk) and from the AI-defaults sector list.",
+              "evidence": "measured"
+            },
+            {
+              "claim": "Deep clay reads calmer than the kept orange at lower lightness and chroma while staying in the family (ΔE2000 19.5, measured).",
+              "evidence": "measured"
+            }
+          ]
+        },
+        "axes": {
+          "warm_cool": 1,
+          "quiet_loud": -1,
+          "friend_authority": -1,
+          "classic_contemporary": -1
+        },
+        "type": {
+          "pairing_mode": "single-family",
+          "display": {
+            "family": "Zilla Slab",
+            "source": "google",
+            "license": "OFL-1.1",
+            "weights": [
+              600
+            ],
+            "location": {}
+          },
+          "text": {
+            "family": "Zilla Slab",
+            "source": "google",
+            "license": "OFL-1.1",
+            "weights": [
+              400
+            ],
+            "location": {}
+          }
+        },
+        "logo": {
+          "type": "symbol+wordmark",
+          "concept": "The kneeling stretch printed as one solid clay mass: head, arched back and folded shin fused into a single confident silhouette.",
+          "symbol": "logo/symbol.svg",
+          "wordmark": {
+            "text": "CorporeVivo",
+            "case": "as-is",
+            "tracking": -15
+          },
+          "colors": {
+            "head": "primary",
+            "back": "primary",
+            "shin": "primary"
+          },
+          "lockup": {
+            "symbol_scale": 1.2
+          },
+          "tags": [],
+          "defect": "Round 1: the mark read as a shrimp - head ball, arch and shin bar read as three separate shapes; round 2 fuses them into one mass (longer sweep, deeper head overlap, shin merged into the arch end)."
+        },
+        "palette_build": {},
+        "card": {
+          "ground": "light"
+        },
+        "defaults_used": [
+          {
+            "id": "terracotta-clay",
+            "why": "The burnt-clay signature is the owner's orange family pressed deeper (ΔE2000 19.5 from the kept #EF7C13, measured): inherited, not proposed from a stereotype."
+          },
+          {
+            "id": "gold-brass-accent",
+            "why": "The wheat ochre is the owner's current ochre #F9B217 softened (ΔE2000 9.8 from Blok's #E8A400, measured): the ochre family is inherited, not proposed."
+          }
+        ],
+        "rationale": [
+          {
+            "claim": "A solid mass is the figure treatment that keeps the owner's kneeling gesture readable at 16 px, where thin lines clog and the kept watercolour cannot be processed at all.",
+            "evidence": "judgement"
+          },
+          {
+            "claim": "Zilla Slab is a sturdy slab absent from the measured shelf (Blok: Suisse grotesk; Third Space: GT Sectra serif with Circular; Equinox: its own grotesk) and from the AI-defaults sector list.",
+            "evidence": "measured"
+          },
+          {
+            "claim": "Deep clay reads calmer than the kept orange at lower lightness and chroma while staying in the family (ΔE2000 19.5, measured).",
+            "evidence": "measured"
+          }
+        ]
+      },
+      "palette": {
+        "schema": "brand-identity/palette@1",
+        "name": "Deep press",
+        "direction": "The orange family pressed deeper and calmer: burnt-clay signature, wheat ochre warmth, espresso ink; white stays the page so the clay carries.",
+        "brand": [
+          {
+            "id": "brand-1",
+            "name": "Burnt clay",
+            "hex": "#B0532C",
+            "source": "derived"
+          },
+          {
+            "id": "brand-2",
+            "name": "Wheat ochre",
+            "hex": "#E9BE6C",
+            "source": "derived"
+          },
+          {
+            "id": "brand-3",
+            "name": "Espresso ink",
+            "hex": "#362A22",
+            "source": "derived"
+          }
+        ]
+      },
+      "symbol_svg": "<svg viewBox=\"0 0 100 100\"><path id=\"back\" data-color=\"primary\" d=\"M35.6,61.4 A24,24 0 0 1 72.4,30.6 L60.9,40.2 A9,9 0 0 0 47.1,51.8 Z\"/><circle id=\"head\" data-color=\"primary\" cx=\"75\" cy=\"24\" r=\"9\"/><rect id=\"shin\" data-color=\"primary\" x=\"22\" y=\"56\" width=\"34\" height=\"14\" rx=\"7\"/></svg>",
+      "symbol_small_svg": "<svg viewBox=\"0 0 100 100\"><path id=\"back-small\" data-color=\"primary\" d=\"M29,67.3 A30,30 0 0 1 75,28.7 L59.7,41.6 A10,10 0 0 0 44.3,54.4 Z\"/><circle id=\"head-small\" data-color=\"primary\" cx=\"77\" cy=\"17\" r=\"10\"/><rect id=\"shin-small\" data-color=\"primary\" x=\"18\" y=\"62\" width=\"36\" height=\"15\" rx=\"7.5\"/></svg>"
+    },
+    {
+      "identity": {
+        "set": {
+          "id": "C",
+          "name": "Floor Line",
+          "recommended": false,
+          "mechanism": "Come home to the floor: a warm bone ground, a deep sea-pine wordmark, and one floor line that every body rests on.",
+          "expression_move": "The final 'o' of the wordmark rests on a cut floor line.",
+          "differs_by": "Inspiration, not competition: Third Space's editorial serif calm and Blok's typographic confidence are the register to move toward (Equinox proves the restraint), and what keeps this set CorporeVivo's own is the warm bone ground and the sea-pine wordmark — a home, not a club.",
+          "axes": {
+            "warm_cool": -1,
+            "quiet_loud": -1,
+            "friend_authority": 1,
+            "classic_contemporary": 2
+          },
+          "type": {
+            "pairing_mode": "contrast",
+            "display": {
+              "family": "Bricolage Grotesque",
+              "source": "google",
+              "license": "OFL-1.1",
+              "weights": [
+                600
+              ],
+              "location": {
+                "opsz": 48,
+                "wdth": 100,
+                "wght": 600
+              }
+            },
+            "text": {
+              "family": "Source Sans 3",
+              "source": "google",
+              "license": "OFL-1.1",
+              "weights": [
+                400
+              ],
+              "location": {
+                "wght": 400
+              }
+            }
+          },
+          "logo": {
+            "type": "wordmark",
+            "concept": "A deep sea-pine wordmark whose final 'o' rests on a cut floor line: the ground every body returns to.",
+            "wordmark": {
+              "text": "CorporeVivo",
+              "case": "as-is",
+              "tracking": -15
+            },
+            "tags": [],
+            "defect": "The previous small mark read as a mound with a ball; replaced (S16) by a body rising from the floor line, same construction discipline."
+          },
+          "palette_build": {
+            "light_bg": "#F6F1E7",
+            "dark_bg": "#132420"
+          },
+          "card": {
+            "ground": "light"
+          },
+          "defaults_used": [
+            {
+              "id": "cream-ground",
+              "why": "'Feel at home in your body': the measured reference grounds are white (bloklondon.com) or black (thirdspace.london, equinox.com); a warm bone ground is both the empty space on the shelf and the home feeling, paired with green and berry, not the terracotta-plus-gold cluster."
+            }
+          ],
+          "rationale": [
+            {
+              "claim": "Deep sea-pine measures ΔE2000 12.8 from Blok's green accent #008066 — close in hue, far in role and lightness: Blok's green is a small accent on white, this set's green is the wordmark itself on warm bone.",
+              "evidence": "measured"
+            },
+            {
+              "claim": "Green pairs well with warm yellow-family colours (here bone sand) and a small differing-hue accent; the berry accent stays small and out of small text.",
+              "evidence": "strong"
+            },
+            {
+              "claim": "The floor line ties the small mark to the wordmark's cut 'o': one idea, two expressions.",
+              "evidence": "judgement"
+            }
+          ]
+        },
+        "axes": {
+          "warm_cool": -1,
+          "quiet_loud": -1,
+          "friend_authority": 1,
+          "classic_contemporary": 2
+        },
+        "type": {
+          "pairing_mode": "contrast",
+          "display": {
+            "family": "Bricolage Grotesque",
+            "source": "google",
+            "license": "OFL-1.1",
+            "weights": [
+              600
+            ],
+            "location": {
+              "opsz": 48,
+              "wdth": 100,
+              "wght": 600
+            }
+          },
+          "text": {
+            "family": "Source Sans 3",
+            "source": "google",
+            "license": "OFL-1.1",
+            "weights": [
+              400
+            ],
+            "location": {
+              "wght": 400
+            }
+          }
+        },
+        "logo": {
+          "type": "wordmark",
+          "concept": "A deep sea-pine wordmark whose final 'o' rests on a cut floor line: the ground every body returns to.",
+          "wordmark": {
+            "text": "CorporeVivo",
+            "case": "as-is",
+            "tracking": -15
+          },
+          "tags": [],
+          "defect": "Round 1: the rising body read as a wave/seal - the head was too subtle; round 2 enlarges the head and sinks the base into the floor line so it reads as a body resting on and rising from the floor."
+        },
+        "palette_build": {
+          "light_bg": "#F6F1E7",
+          "dark_bg": "#132420"
+        },
+        "card": {
+          "ground": "light"
+        },
+        "defaults_used": [
+          {
+            "id": "cream-ground",
+            "why": "'Feel at home in your body': the measured reference grounds are white (bloklondon.com) or black (thirdspace.london, equinox.com); a warm bone ground is both the empty space on the shelf and the home feeling, paired with green and berry, not the terracotta-plus-gold cluster."
+          }
+        ],
+        "rationale": [
+          {
+            "claim": "Deep sea-pine measures ΔE2000 12.8 from Blok's green accent #008066 — close in hue, far in role and lightness: Blok's green is a small accent on white, this set's green is the wordmark itself on warm bone.",
+            "evidence": "measured"
+          },
+          {
+            "claim": "Green pairs well with warm yellow-family colours (here bone sand) and a small differing-hue accent; the berry accent stays small and out of small text.",
+            "evidence": "strong"
+          },
+          {
+            "claim": "The floor line ties the small mark to the wordmark's cut 'o': one idea, two expressions.",
+            "evidence": "judgement"
+          }
+        ]
+      },
+      "palette": {
+        "schema": "brand-identity/palette@1",
+        "name": "Floor line",
+        "direction": "A deep sea-pine green on warm bone: one calm hue, sand for surfaces, a small dried-berry accent.",
+        "brand": [
+          {
+            "id": "brand-1",
+            "name": "Sea pine",
+            "hex": "#175B4C",
+            "source": "chosen"
+          },
+          {
+            "id": "brand-2",
+            "name": "Bone sand",
+            "hex": "#E5CFA8",
+            "source": "chosen"
+          },
+          {
+            "id": "brand-3",
+            "name": "Dried berry",
+            "hex": "#A64B58",
+            "source": "chosen"
+          }
+        ]
+      },
+      "wordmark_detail_svg": "<svg viewBox=\"0 0 900 110\"><rect id=\"floor-slit\" data-op=\"subtract\" data-glyph=\"11\" x=\"755\" y=\"78\" width=\"90\" height=\"6\"/></svg>",
+      "symbol_small_svg": "<svg viewBox=\"0 0 100 100\"><rect id=\"floor\" data-color=\"primary\" x=\"8\" y=\"77\" width=\"84\" height=\"6\" rx=\"3\"/><path id=\"body\" data-color=\"primary\" d=\"M31.2,86 A24,24 0 0 1 64,53.2 L58,63.6 A12,12 0 0 0 41.6,80 Z\"/><circle id=\"head\" data-color=\"primary\" cx=\"65\" cy=\"44\" r=\"8\"/></svg>"
+    }
+  ]
+}

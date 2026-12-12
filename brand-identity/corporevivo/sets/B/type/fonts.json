@@ -1,0 +1,24 @@
+{
+  "display": {
+    "family": "Zilla Slab",
+    "file": "C:\\Users\\ruben\\AppData\\Local\\gentle-shell\\install\\home\\.cache\\brand-identity\\fonts\\google\\ofl\\zillaslab\\ZillaSlab-SemiBold.ttf",
+    "location": {
+      "wght": 600
+    },
+    "weights": [
+      600
+    ],
+    "features": []
+  },
+  "text": {
+    "family": "Zilla Slab",
+    "file": "C:\\Users\\ruben\\AppData\\Local\\gentle-shell\\install\\home\\.cache\\brand-identity\\fonts\\google\\ofl\\zillaslab\\ZillaSlab-Regular.ttf",
+    "location": {
+      "wght": 400
+    },
+    "weights": [
+      400
+    ],
+    "features": []
+  }
+}

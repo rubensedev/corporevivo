@@ -1,0 +1,325 @@
+{
+  "schema": "brand-identity/identity@1",
+  "brand": {
+    "name": "CorporeVivo",
+    "tagline": "Feel at home in your body",
+    "languages": [
+      "en"
+    ],
+    "doc_lang": "en",
+    "sector": "movement and integral-health studio in Donostia",
+    "numbers": true,
+    "copy": {
+      "sentence": {
+        "en": "A movement studio in Donostia for people who never felt at home in a gym."
+      },
+      "nav": [
+        "Approach",
+        "Sessions",
+        "Prices",
+        "About",
+        "Contact"
+      ],
+      "cta": "Book your initial assessment"
+    }
+  },
+  "components": {
+    "logo": {
+      "mode": "refresh",
+      "status": "proposed",
+      "source": "source/corporevivo_pictograma.svg",
+      "sha256": null
+    },
+    "type": {
+      "mode": "new",
+      "status": "proposed",
+      "source": null,
+      "sha256": null
+    },
+    "palette": {
+      "mode": "refresh",
+      "status": "proposed",
+      "source": "source/corporevivo_pictograma.svg",
+      "sha256": null
+    }
+  },
+  "derived": [
+    {
+      "file": "card.png",
+      "requires": [
+        "logo",
+        "type",
+        "palette"
+      ],
+      "inputs_sha256": "523f6c4ae2bc21c40e596ee4402cdcaed9638cc53c8a6dc5b465a69708c8e950"
+    }
+  ],
+  "audit": {
+    "schema": "brand-identity/audit@1",
+    "passed": true,
+    "counts": {
+      "gate": 0,
+      "warn": 2,
+      "info": 5
+    },
+    "findings": [
+      {
+        "id": "palette.contrast.light.accent-on-background",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 1.74,
+        "threshold": 3.0,
+        "message": "light: accent #e9be6c on background #ffffff is 1.74:1, below 3.0:1 (accent fill against the page (needs a label or border if lower); WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.light.accent",
+          "from": "#e9be6c",
+          "to": "#a0713a",
+          "how": "use accent-600 (same scale)",
+          "ratio_after": 4.27
+        },
+        "roles": [
+          "light.accent",
+          "light.background"
+        ]
+      },
+      {
+        "id": "palette.contrast.light.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.25,
+        "threshold": 3.0,
+        "message": "light: border #e9e5e4 on background #ffffff is 1.25:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.light.border",
+          "from": "#e9e5e4",
+          "to": "#7d706b",
+          "how": "use neutral-500 (same scale)",
+          "ratio_after": 4.77
+        },
+        "roles": [
+          "light.border",
+          "light.background"
+        ]
+      },
+      {
+        "id": "palette.contrast.dark.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.85,
+        "threshold": 3.0,
+        "message": "dark: border #4c3d38 on background #160d09 is 1.85:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.dark.border",
+          "from": "#4c3d38",
+          "to": "#7d706b",
+          "how": "use neutral-500 (same scale)",
+          "ratio_after": 4.02
+        },
+        "roles": [
+          "dark.border",
+          "dark.background"
+        ]
+      },
+      {
+        "id": "type.display+text.coverage.en_Latn.extended",
+        "component": "type",
+        "severity": "info",
+        "measured": "101/102",
+        "threshold": "100% auxiliary + punctuation",
+        "message": "Zilla Slab lacks English auxiliary/punctuation characters: ʻ",
+        "suggested_fix": "fine if the brand never writes them (loanwords, names); else another family"
+      },
+      {
+        "id": "type.display+text.coverage.gf-latin-core",
+        "component": "type",
+        "severity": "info",
+        "measured": "304/319",
+        "threshold": "GF Latin Core",
+        "message": "Zilla Slab misses 15/319 GF Latin Core codepoints (reach beyond the brief's languages)",
+        "suggested_fix": "matters only if the brand may add more Latin-script languages"
+      },
+      {
+        "id": "type.display+text.web-weight",
+        "component": "type",
+        "severity": "info",
+        "measured": 33,
+        "threshold": null,
+        "message": "Zilla Slab: ~33 KB WOFF2 for the brief's characters (per weight file; estimate)",
+        "suggested_fix": null
+      },
+      {
+        "id": "cohesion.competitor-colour",
+        "component": "cohesion",
+        "severity": "warn",
+        "measured": 9.8,
+        "threshold": 10,
+        "message": "Wheat ochre #e9be6c is ΔE2000 9.8 from bloklondon.com's primary #e8a400",
+        "suggested_fix": "move lightness or hue until ΔE2000 >= 10, or say why sharing it is deliberate"
+      }
+    ],
+    "defaults": {
+      "matched": [
+        "terracotta-clay",
+        "gold-brass-accent"
+      ]
+    }
+  },
+  "palette": "palette.json",
+  "set": {
+    "id": "B",
+    "name": "Pressed Ink",
+    "recommended": true,
+    "mechanism": "The kneeling stretch prints instead of paints: head, arch and folded shin fuse into one solid clay-ink mass, a sturdy slab sets it like a studio seal, and the palette presses the orange family deeper and calmer.",
+    "expression_move": "The whole figure as one solid ink mass.",
+    "differs_by": "Inspiration, not competition: the register of the three references — Blok's bold single-accent graphics, Third Space's editorial restraint, Equinox's monochrome discipline — carried by what is already CorporeVivo's own: the kneeling gesture stays the mark, pressed into solid ink, and the orange family is deepened to burnt clay (ΔE2000 19.5 from the kept #EF7C13) instead of borrowed.",
+    "axes": {
+      "warm_cool": 1,
+      "quiet_loud": -1,
+      "friend_authority": -1,
+      "classic_contemporary": -1
+    },
+    "type": {
+      "pairing_mode": "single-family",
+      "display": {
+        "family": "Zilla Slab",
+        "source": "google",
+        "license": "OFL-1.1",
+        "weights": [
+          600
+        ],
+        "location": {}
+      },
+      "text": {
+        "family": "Zilla Slab",
+        "source": "google",
+        "license": "OFL-1.1",
+        "weights": [
+          400
+        ],
+        "location": {}
+      }
+    },
+    "logo": {
+      "type": "symbol+wordmark",
+      "concept": "The kneeling stretch printed as one solid clay mass: head, arched back and folded shin fused into a single confident silhouette.",
+      "symbol": "logo/symbol.svg",
+      "wordmark": {
+        "text": "CorporeVivo",
+        "case": "as-is",
+        "tracking": -15
+      },
+      "colors": {
+        "head": "primary",
+        "back": "primary",
+        "shin": "primary"
+      },
+      "lockup": {
+        "symbol_scale": 1.2
+      },
+      "tags": [],
+      "defect": null
+    },
+    "card": {
+      "ground": "light"
+    },
+    "defaults_used": [
+      {
+        "id": "terracotta-clay",
+        "why": "The burnt-clay signature is the owner's orange family pressed deeper (ΔE2000 19.5 from the kept #EF7C13, measured): inherited, not proposed from a stereotype."
+      },
+      {
+        "id": "gold-brass-accent",
+        "why": "The wheat ochre is the owner's current ochre #F9B217 softened (ΔE2000 9.8 from Blok's #E8A400, measured): the ochre family is inherited, not proposed."
+      }
+    ],
+    "rationale": [
+      {
+        "claim": "A solid mass is the figure treatment that keeps the owner's kneeling gesture readable at 16 px, where thin lines clog and the kept watercolour cannot be processed at all.",
+        "evidence": "judgement"
+      },
+      {
+        "claim": "Zilla Slab is a sturdy slab absent from the measured shelf (Blok: Suisse grotesk; Third Space: GT Sectra serif with Circular; Equinox: its own grotesk) and from the AI-defaults sector list.",
+        "evidence": "measured"
+      },
+      {
+        "claim": "Deep clay reads calmer than the kept orange at lower lightness and chroma while staying in the family (ΔE2000 19.5, measured).",
+        "evidence": "measured"
+      }
+    ]
+  },
+  "axes": {
+    "warm_cool": 1,
+    "quiet_loud": -1,
+    "friend_authority": -1,
+    "classic_contemporary": -1
+  },
+  "type": {
+    "pairing_mode": "single-family",
+    "display": {
+      "family": "Zilla Slab",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        600
+      ],
+      "location": {}
+    },
+    "text": {
+      "family": "Zilla Slab",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        400
+      ],
+      "location": {}
+    }
+  },
+  "logo": {
+    "type": "symbol+wordmark",
+    "concept": "The kneeling stretch printed as one solid clay mass: head, arched back and folded shin fused into a single confident silhouette.",
+    "symbol": "logo/symbol.svg",
+    "wordmark": {
+      "text": "CorporeVivo",
+      "case": "as-is",
+      "tracking": -15
+    },
+    "colors": {
+      "head": "primary",
+      "back": "primary",
+      "shin": "primary"
+    },
+    "lockup": {
+      "symbol_scale": 1.2
+    },
+    "tags": [],
+    "defect": "Round 1: the mark read as a shrimp - head ball, arch and shin bar read as three separate shapes; round 2 fuses them into one mass (longer sweep, deeper head overlap, shin merged into the arch end)."
+  },
+  "palette_build": {},
+  "card": {
+    "ground": "light"
+  },
+  "defaults_used": [
+    {
+      "id": "terracotta-clay",
+      "why": "The burnt-clay signature is the owner's orange family pressed deeper (ΔE2000 19.5 from the kept #EF7C13, measured): inherited, not proposed from a stereotype."
+    },
+    {
+      "id": "gold-brass-accent",
+      "why": "The wheat ochre is the owner's current ochre #F9B217 softened (ΔE2000 9.8 from Blok's #E8A400, measured): the ochre family is inherited, not proposed."
+    }
+  ],
+  "rationale": [
+    {
+      "claim": "A solid mass is the figure treatment that keeps the owner's kneeling gesture readable at 16 px, where thin lines clog and the kept watercolour cannot be processed at all.",
+      "evidence": "judgement"
+    },
+    {
+      "claim": "Zilla Slab is a sturdy slab absent from the measured shelf (Blok: Suisse grotesk; Third Space: GT Sectra serif with Circular; Equinox: its own grotesk) and from the AI-defaults sector list.",
+      "evidence": "measured"
+    },
+    {
+      "claim": "Deep clay reads calmer than the kept orange at lower lightness and chroma while staying in the family (ΔE2000 19.5, measured).",
+      "evidence": "measured"
+    }
+  ]
+}

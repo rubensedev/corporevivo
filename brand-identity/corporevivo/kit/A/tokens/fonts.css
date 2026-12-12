@@ -1,0 +1,9 @@
+:root {
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-display-weight: 600;
+  --font-display-tracking: 0.000em;
+  --font-display-variation: "opsz" 48, "wdth" 100;
+  --font-text: "Source Sans 3", sans-serif;
+  --font-text-weight: 400;
+  --font-text-tracking: 0.000em;
+}
