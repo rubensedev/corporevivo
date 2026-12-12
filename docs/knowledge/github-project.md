@@ -121,6 +121,11 @@ Both are legitimate. The first buys a board that explains itself; the second
 buys a production branch that never receives unplanned work.
 `gh repo edit --default-branch <branch>` moves the landing branch.
 
+This repository uses the first: `develop` is the default branch, so closing
+keywords in pull request bodies link and close their issues when the pull
+request merges. The compensation below stays installed and harmless — it is
+only needed if the default branch ever moves back to `main`.
+
 When the default stays production, this package compensates without a hand click:
 
 1. **Workflow.** `.github/workflows/link-pull-requests.yml` runs on pull request

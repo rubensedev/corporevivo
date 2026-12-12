@@ -73,9 +73,10 @@ branch. When production and integration are different branches, those two are
 not the same, and a release workflow that drifts to the default branch opens its
 release pull request in the wrong place.
 
-If the integration branch *is* the default branch (allowed: both answers name
-the same branch), steps 2 and 5 disappear, the sync job is skipped, and the
-release pull request simply targets it.
+The sync job skips only when the integration branch is `main` itself — then
+there is one long-lived branch and nothing to sync. In this repository the
+default branch is `develop`, the integration branch, while production stays on
+`main`: the two names differ, so steps 2 and 5 both still run after a release.
 
 So the release notes are the changelog section for that version, and the
 changelog is generated from the commits — never hand-written, never edited
@@ -110,8 +111,11 @@ interface), or to close and reopen the pull request, before merging.
 ## Branches
 
 `main` receives merges only when a release is cut. Day-to-day work
-integrates on `develop`. After a release, sync production back into
-integration (step 5) so the next work does not sit on a stale version.
+integrates on `develop`, which is also the repository's default branch: pull
+requests from work branches target it, and a closing keyword (`Closes #N`) in
+the body closes its issue when the pull request merges. `main` is production
+only. After a release, sync production back into integration (step 5) so the
+next work does not sit on a stale version.
 
 ## Why the integration branch must stay protected
 
