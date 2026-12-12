@@ -31,7 +31,7 @@ Read this file until `## Log`. Issue #1 body is the brief: `gh issue view 1` (ru
 | T1 | S1-S13 | gentle-ai-worker: skill steps 1-5 (init, research, sets.json, logos, build) up to the checkpoint | done (uncommitted) |
 | T2 | S13 | owner: pick a set at the checkpoint | done: set A (L11) |
 | T4 | S14-S18 | gentle-ai-worker: revise sets A and C, swap references, rebuild board, stop at checkpoint | done (S14 watercolour: owner accepted, noted in L10) |
-| T3 | S6, S12, S14, L10 | gentle-ai-worker: skill step 7, guidelines kit for set A | done (see commit log) |
+| T3 | S6, S12, S14, L10 | gentle-ai-worker: skill step 7, guidelines kit for set A | done, 22a549c |
 
 ## Log
 
@@ -47,3 +47,4 @@ Read this file until `## Log`. Issue #1 body is the brief: `gh issue view 1` (ru
 - L10 (2026-12-12, owner): "Dejarlo sin incluirla, porque yo ya se que irá ahí, anótalo" — the board keeps the one-ink figure for set A. Note for the kit and the landing: in set A the full-colour primary lockup uses the original watercolour `corporevivo_pictograma.svg`, untouched, beside the wordmark; one-ink versions use the black/white figure. S14 closed by this decision.
 - L11 (2026-12-12, owner): "Me quedo con el set A" — T2 done; T3 builds the kit for set A.
 - L12 (2026-12-12): T3 done. Kit at `brand-identity/corporevivo/kit/A/` (8-page PDF, 16 logo files, 7 token files). Parent spot check: `brand.py validate`: ok (3 sets); page 05 reviewed (2 mark-specific misuses for L10 present). Known: rendered full-colour files show the one-ink figure (L10 note on page 02); A at 16 px does not read; provisional sentence and nav cannot be labelled as draft inside an English kit.
+- L13 (2026-12-12): commit 22a549c holds T1-T4 (228 files, mostly generated renders and fonts; one slice by nature: the skill writes the whole work folder). Native assess: medium, review not due. Untracked and not committed: `brand-identity/corporevivo/.cache/`, `_fig_path.json` (worker scratch).
