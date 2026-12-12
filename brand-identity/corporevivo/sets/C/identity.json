@@ -1,0 +1,369 @@
+{
+  "schema": "brand-identity/identity@1",
+  "brand": {
+    "name": "CorporeVivo",
+    "tagline": "Feel at home in your body",
+    "languages": [
+      "en"
+    ],
+    "doc_lang": "en",
+    "sector": "movement and integral-health studio in Donostia",
+    "numbers": true,
+    "copy": {
+      "sentence": {
+        "en": "A movement studio in Donostia for people who never felt at home in a gym."
+      },
+      "nav": [
+        "Approach",
+        "Sessions",
+        "Prices",
+        "About",
+        "Contact"
+      ],
+      "cta": "Book your initial assessment"
+    }
+  },
+  "components": {
+    "logo": {
+      "mode": "new",
+      "status": "proposed",
+      "source": null,
+      "sha256": null
+    },
+    "type": {
+      "mode": "new",
+      "status": "proposed",
+      "source": null,
+      "sha256": null
+    },
+    "palette": {
+      "mode": "new",
+      "status": "proposed",
+      "source": null,
+      "sha256": null
+    }
+  },
+  "derived": [
+    {
+      "file": "card.png",
+      "requires": [
+        "logo",
+        "type",
+        "palette"
+      ],
+      "inputs_sha256": "1504efcc29ba8f0704e40b81e7c33b4faeeb202e12de825e76c741ae30643f8a"
+    }
+  ],
+  "audit": {
+    "schema": "brand-identity/audit@1",
+    "passed": true,
+    "counts": {
+      "gate": 0,
+      "warn": 1,
+      "info": 9
+    },
+    "findings": [
+      {
+        "id": "palette.contrast.light.accent-on-background",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 1.35,
+        "threshold": 3.0,
+        "message": "light: accent #e5cfa8 on background #f6f1e7 is 1.35:1, below 3.0:1 (accent fill against the page (needs a label or border if lower); WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.light.accent",
+          "from": "#e5cfa8",
+          "to": "#967e64",
+          "how": "use accent-600 (same scale)",
+          "ratio_after": 3.41
+        },
+        "roles": [
+          "light.accent",
+          "light.background"
+        ]
+      },
+      {
+        "id": "palette.contrast.light.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.36,
+        "threshold": 3.0,
+        "message": "light: border #d7d0c2 on background #f6f1e7 is 1.36:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.light.border",
+          "from": "#d7d0c2",
+          "to": "#928b7e",
+          "how": "darken by OKLCH L -0.22, same hue",
+          "ratio_after": 3.0
+        },
+        "roles": [
+          "light.border",
+          "light.background"
+        ]
+      },
+      {
+        "id": "palette.contrast.dark.link-on-text",
+        "component": "palette",
+        "severity": "info",
+        "measured": 2.57,
+        "threshold": 3.0,
+        "message": "dark: link #5ba793 on text #f1f4f3 is 2.57:1, below 3.0:1 (underline links in dark mode (WCAG G183: without underline a link needs 3:1 against body text); WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.dark.link",
+          "from": "#5ba793",
+          "to": "#3c8976",
+          "how": "use primary-600 (same scale)",
+          "ratio_after": 3.77
+        },
+        "roles": [
+          "dark.link",
+          "dark.text"
+        ]
+      },
+      {
+        "id": "palette.contrast.dark.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 2.19,
+        "threshold": 3.0,
+        "message": "dark: border #4a5955 on background #132420 is 2.19:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.dark.border",
+          "from": "#4a5955",
+          "to": "#697773",
+          "how": "use neutral-500 (same scale)",
+          "ratio_after": 3.45
+        },
+        "roles": [
+          "dark.border",
+          "dark.background"
+        ]
+      },
+      {
+        "id": "palette.structure.lightness-range",
+        "component": "palette",
+        "severity": "info",
+        "measured": [
+          34.4,
+          84.0
+        ],
+        "threshold": [
+          30,
+          85
+        ],
+        "message": "no brand/action colour is very light (L* >= 85) and none is very dark (L* <= 30); the neutrals carry the extremes, which is fine for most identities",
+        "suggested_fix": null,
+        "roles": [
+          "brand",
+          "light.primary",
+          "light.accent"
+        ]
+      },
+      {
+        "id": "palette.structure.greyscale.brand-1-brand-3",
+        "component": "palette",
+        "severity": "info",
+        "measured": 9.6,
+        "threshold": 15.0,
+        "message": "#175b4c and #a64b58 differ by only Delta L* 9.6; side by side in a logo they merge in greyscale/one-colour print",
+        "suggested_fix": null,
+        "roles": [
+          "brand-1",
+          "brand-3"
+        ]
+      },
+      {
+        "id": "type.display.coverage.en_Latn.extended",
+        "component": "type",
+        "severity": "info",
+        "measured": "95/102",
+        "threshold": "100% auxiliary + punctuation",
+        "message": "Bricolage Grotesque lacks English auxiliary/punctuation characters: Ĕ Ĭ Ŏ ĕ ĭ ŏ ʻ",
+        "suggested_fix": "fine if the brand never writes them (loanwords, names); else another family"
+      },
+      {
+        "id": "type.display.confusables",
+        "component": "type",
+        "severity": "info",
+        "measured": 0.92,
+        "threshold": "0.9 (heuristic, uncalibrated)",
+        "message": "Bricolage Grotesque: I/l look alike at small sizes (IoU 0.92 at 48 px)",
+        "suggested_fix": "no ss/cv alternates; choose another face for small text and data"
+      },
+      {
+        "id": "type.display.web-weight",
+        "component": "type",
+        "severity": "info",
+        "measured": 126,
+        "threshold": null,
+        "message": "Bricolage Grotesque: ~126 KB WOFF2 for the brief's characters (one variable file, all weights; estimate)",
+        "suggested_fix": null
+      },
+      {
+        "id": "type.text.web-weight",
+        "component": "type",
+        "severity": "info",
+        "measured": 40,
+        "threshold": null,
+        "message": "Source Sans 3: ~40 KB WOFF2 for the brief's characters (one variable file, all weights; estimate)",
+        "suggested_fix": null
+      }
+    ],
+    "defaults": {
+      "matched": [
+        "cream-ground"
+      ]
+    }
+  },
+  "palette": "palette.json",
+  "set": {
+    "id": "C",
+    "name": "Floor Line",
+    "recommended": false,
+    "mechanism": "Come home to the floor: a warm bone ground, a deep sea-pine wordmark, and one floor line that every body rests on.",
+    "expression_move": "The final 'o' of the wordmark rests on a cut floor line.",
+    "differs_by": "Inspiration, not competition: Third Space's editorial serif calm and Blok's typographic confidence are the register to move toward (Equinox proves the restraint), and what keeps this set CorporeVivo's own is the warm bone ground and the sea-pine wordmark — a home, not a club.",
+    "axes": {
+      "warm_cool": -1,
+      "quiet_loud": -1,
+      "friend_authority": 1,
+      "classic_contemporary": 2
+    },
+    "type": {
+      "pairing_mode": "contrast",
+      "display": {
+        "family": "Bricolage Grotesque",
+        "source": "google",
+        "license": "OFL-1.1",
+        "weights": [
+          600
+        ],
+        "location": {
+          "opsz": 48,
+          "wdth": 100,
+          "wght": 600
+        }
+      },
+      "text": {
+        "family": "Source Sans 3",
+        "source": "google",
+        "license": "OFL-1.1",
+        "weights": [
+          400
+        ],
+        "location": {
+          "wght": 400
+        }
+      }
+    },
+    "logo": {
+      "type": "wordmark",
+      "concept": "A deep sea-pine wordmark whose final 'o' rests on a cut floor line: the ground every body returns to.",
+      "wordmark": {
+        "text": "CorporeVivo",
+        "case": "as-is",
+        "tracking": -15
+      },
+      "tags": [],
+      "defect": "The previous small mark read as a mound with a ball; replaced (S16) by a body rising from the floor line, same construction discipline."
+    },
+    "palette_build": {
+      "light_bg": "#F6F1E7",
+      "dark_bg": "#132420"
+    },
+    "card": {
+      "ground": "light"
+    },
+    "defaults_used": [
+      {
+        "id": "cream-ground",
+        "why": "'Feel at home in your body': the measured reference grounds are white (bloklondon.com) or black (thirdspace.london, equinox.com); a warm bone ground is both the empty space on the shelf and the home feeling, paired with green and berry, not the terracotta-plus-gold cluster."
+      }
+    ],
+    "rationale": [
+      {
+        "claim": "Deep sea-pine measures ΔE2000 12.8 from Blok's green accent #008066 — close in hue, far in role and lightness: Blok's green is a small accent on white, this set's green is the wordmark itself on warm bone.",
+        "evidence": "measured"
+      },
+      {
+        "claim": "Green pairs well with warm yellow-family colours (here bone sand) and a small differing-hue accent; the berry accent stays small and out of small text.",
+        "evidence": "strong"
+      },
+      {
+        "claim": "The floor line ties the small mark to the wordmark's cut 'o': one idea, two expressions.",
+        "evidence": "judgement"
+      }
+    ]
+  },
+  "axes": {
+    "warm_cool": -1,
+    "quiet_loud": -1,
+    "friend_authority": 1,
+    "classic_contemporary": 2
+  },
+  "type": {
+    "pairing_mode": "contrast",
+    "display": {
+      "family": "Bricolage Grotesque",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        600
+      ],
+      "location": {
+        "opsz": 48,
+        "wdth": 100,
+        "wght": 600
+      }
+    },
+    "text": {
+      "family": "Source Sans 3",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        400
+      ],
+      "location": {
+        "wght": 400
+      }
+    }
+  },
+  "logo": {
+    "type": "wordmark",
+    "concept": "A deep sea-pine wordmark whose final 'o' rests on a cut floor line: the ground every body returns to.",
+    "wordmark": {
+      "text": "CorporeVivo",
+      "case": "as-is",
+      "tracking": -15
+    },
+    "tags": [],
+    "defect": "Round 1: the rising body read as a wave/seal - the head was too subtle; round 2 enlarges the head and sinks the base into the floor line so it reads as a body resting on and rising from the floor."
+  },
+  "palette_build": {
+    "light_bg": "#F6F1E7",
+    "dark_bg": "#132420"
+  },
+  "card": {
+    "ground": "light"
+  },
+  "defaults_used": [
+    {
+      "id": "cream-ground",
+      "why": "'Feel at home in your body': the measured reference grounds are white (bloklondon.com) or black (thirdspace.london, equinox.com); a warm bone ground is both the empty space on the shelf and the home feeling, paired with green and berry, not the terracotta-plus-gold cluster."
+    }
+  ],
+  "rationale": [
+    {
+      "claim": "Deep sea-pine measures ΔE2000 12.8 from Blok's green accent #008066 — close in hue, far in role and lightness: Blok's green is a small accent on white, this set's green is the wordmark itself on warm bone.",
+      "evidence": "measured"
+    },
+    {
+      "claim": "Green pairs well with warm yellow-family colours (here bone sand) and a small differing-hue accent; the berry accent stays small and out of small text.",
+      "evidence": "strong"
+    },
+    {
+      "claim": "The floor line ties the small mark to the wordmark's cut 'o': one idea, two expressions.",
+      "evidence": "judgement"
+    }
+  ]
+}

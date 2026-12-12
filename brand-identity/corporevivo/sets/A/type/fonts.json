@@ -1,0 +1,26 @@
+{
+  "display": {
+    "family": "Bricolage Grotesque",
+    "file": "C:\\Users\\ruben\\AppData\\Local\\gentle-shell\\install\\home\\.cache\\brand-identity\\fonts\\instances\\BricolageGrotesque-45987ee64c8e500d.ttf",
+    "location": {
+      "opsz": 48,
+      "wdth": 100,
+      "wght": 600
+    },
+    "weights": [
+      600
+    ],
+    "features": []
+  },
+  "text": {
+    "family": "Source Sans 3",
+    "file": "C:\\Users\\ruben\\AppData\\Local\\gentle-shell\\install\\home\\.cache\\brand-identity\\fonts\\instances\\SourceSans3-14fc1abeb9ba9741.ttf",
+    "location": {
+      "wght": 400
+    },
+    "weights": [
+      400
+    ],
+    "features": []
+  }
+}

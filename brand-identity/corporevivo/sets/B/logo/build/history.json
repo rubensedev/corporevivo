@@ -1,0 +1,22 @@
+[
+  {
+    "sha256": "648bc73502d23a839d0519ffc9a85fae3fb6e666e15a7020257e15e767f4feae",
+    "anchors": 31,
+    "defect": ""
+  },
+  {
+    "sha256": "4cc7decf4250cfcfb938f0702386b6e073cff3ba753744999209cc44ed77ae8a",
+    "anchors": 27,
+    "defect": "At 16-32 px the arm spike read as a beak and the merged mass as a tadpole; arm removed, arch thinned and separated from the cradle."
+  },
+  {
+    "sha256": "93e913e2cd1b2935e30d89c47d975122596a3a5e84dcfdb0d27b0394051fe0fd",
+    "anchors": 19,
+    "defect": ""
+  },
+  {
+    "sha256": "eb04f15998c2554684246124fa341d2b89b5ba929986fa963e0b6ce0f4f93150",
+    "anchors": 19,
+    "defect": "Round 1: the mark read as a shrimp - head ball, arch and shin bar read as three separate shapes; round 2 fuses them into one mass (longer sweep, deeper head overlap, shin merged into the arch end)."
+  }
+]

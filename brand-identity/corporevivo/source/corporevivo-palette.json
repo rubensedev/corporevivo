@@ -1,0 +1,10 @@
+{
+  "schema": "brand-identity/palette@1",
+  "name": "Current brush",
+  "direction": "Kept as measured from the current logo: watercolour orange, ochre, brush black.",
+  "brand": [
+    { "id": "brand-1", "name": "Ember orange", "hex": "#EF7C13", "source": "measured", "locked": true },
+    { "id": "brand-2", "name": "Ochre gold", "hex": "#F9B217", "source": "measured", "locked": true },
+    { "id": "brand-3", "name": "Brush black", "hex": "#1E1E1E", "source": "measured", "locked": true }
+  ]
+}
