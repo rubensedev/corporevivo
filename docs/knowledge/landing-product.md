@@ -34,6 +34,20 @@ Drafted by the agent and reviewed by the owner: "Borrador del agente que yo revi
 
 The owner already has a photo shoot: "tengo ya sesión de fotos. Pero de momento, añade fotos provisionales de stock para hacerme una idea". Stock photos are provisional placeholders until the shoot is integrated.
 
+## Testimonials
+
+Written and video testimonials. Owner, verbatim: "Añade al issue correspondiente o crea uno nuevo en el que se tenga en cuenta que le quiero añadir a la web testimonios e incluso tengo testimonios en video que están subidos al canal de youtube https://www.youtube.com/@CORPOREVIVO-j6d/shorts"
+
+Agreed approach, tracked in #14:
+
+- Written testimonials plus video testimonials from the owner's YouTube Shorts channel, https://www.youtube.com/@CORPOREVIVO-j6d/shorts.
+- Click-to-load from `youtube-nocookie.com`: a poster with a play button, player loaded only after the visitor clicks — no third-party requests before a click, so no cookie banner is needed.
+- Vertical (9:16) video layout that works on mobile and desktop.
+- Captions and a transcript or summary on the page in es/eu/en.
+- Each featured video marked up as `VideoObject` JSON-LD.
+- Documented consent to reuse each video on the website.
+- YouTube (Google) named as the video provider in the privacy policy (#19).
+
 ## Theme
 
 Light and dark, with an option that follows the device setting: "me gustaría tener en cuenta un modo oscuro, y una opción para que detecte el tema del dispositivo".
