@@ -9,6 +9,10 @@ Read this before searching anything else. Every question has exactly one owning 
 | What is this project? | [README.md](../README.md) |
 | How do I write or register a document? | [writing-docs.md](knowledge/writing-docs.md) |
 | Why was decision X taken? | [0001-record-architecture-decisions.md](adr/0001-record-architecture-decisions.md) |
+| Which stack and architecture does the site use? | [0002-landing-architecture.md](adr/0002-landing-architecture.md) |
+| Why own CSS instead of Tailwind? | [0003-styling-approach.md](adr/0003-styling-approach.md) |
+| What must the landing contain? | [landing-product.md](knowledge/landing-product.md) |
+| How do AI assistants find the site? | [ai-discoverability.md](knowledge/ai-discoverability.md) |
 | May I, or must I? (issues, branches, commits, pull requests) | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | How do I triage, and what does priority mean? | [triage.md](knowledge/triage.md) |
 | How is the GitHub Project set up? | [github-project.md](knowledge/github-project.md) |
