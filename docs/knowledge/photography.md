@@ -8,7 +8,9 @@ Every file under `src/assets/photos/provisional/` is a temporary stand-in, chose
 
 **The rule: no provisional photo remains at launch.** The owner already has a photo shoot booked ("tengo ya sesión de fotos", [landing-product.md](landing-product.md)); when its photos are integrated, every provisional file is deleted and its credits row removed.
 
-All photos come from Pexels under the [Pexels License](https://www.pexels.com/license/) — free for commercial web use, no attribution required. Each photo's page stated "Free to use" when retrieved on 2026-12-13. Unsplash was also considered but its pages could not be reached for licence verification during retrieval, so no Unsplash photo was used.
+All stock photos come from Pexels under the [Pexels License](https://www.pexels.com/license/) — free for commercial web use, no attribution required. Each photo's page stated "Free to use" when retrieved on 2026-12-13. Unsplash was also considered but its pages could not be reached for licence verification during retrieval, so no Unsplash photo was used.
+
+One slot has no stock photo: the clubbells image is a **generated placeholder** drawn locally (no third-party content), clearly marked as such in the image itself. It follows the same launch rule: it must be replaced by the owner's shoot and deleted.
 
 ## Credits
 
@@ -20,6 +22,7 @@ Retrieved on 2026-12-13, each at ~1600 px wide JPEG (the `provisional-who-its-fo
 | `provisional-who-its-for-senior-woman-mat.jpg` | Who it is for | Yan Krukau | [pexels.com/photo/…8436937](https://www.pexels.com/photo/elderly-woman-sitting-on-yoga-mat-8436937/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-approach-breathing-outdoors.jpg` | Approach / method | Vlada Karpovich | [pexels.com/photo/…8940009](https://www.pexels.com/photo/photo-of-people-meditating-8940009/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-session-kettlebells-pair.jpg` | Sessions: strength (kettlebells) | Anastasia Shuraeva | [pexels.com/photo/…4945525](https://www.pexels.com/photo/a-couple-exercising-outdoors-4945525/) | [Pexels License](https://www.pexels.com/license/) |
+| `provisional-session-clubbells-placeholder.jpg` | Sessions: clubbells | — | generated placeholder, no third-party content | n/a |
 | `provisional-session-stretching-mat.jpg` | Sessions: stretching | Ron Lach | [pexels.com/photo/…10223015](https://www.pexels.com/photo/close-up-on-woman-stretching-on-mat-10223015/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-session-ground-movement.jpg` | Sessions: floor / ground movement | Marta Wave | [pexels.com/photo/…6454024](https://www.pexels.com/photo/active-woman-practicing-utthita-supta-hasta-padangusthasana-posture-6454024/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-session-one-to-one-assessment.jpg` | Sessions: one-to-one assessment | Kampus Production | [pexels.com/photo/…6922123](https://www.pexels.com/photo/man-talking-to-a-woman-while-doing-stretching-6922123/) | [Pexels License](https://www.pexels.com/license/) |
@@ -31,7 +34,9 @@ Retrieved on 2026-12-13, each at ~1600 px wide JPEG (the `provisional-who-its-fo
 
 ## Known gap: clubbells
 
-No on-brand licensed photo of clubbells (Indian clubs) could be found: the only matches on the free stock libraries are jugglers' props or a street wrestler with traditional *mugdars* — neither fits the calm, natural-light studio brand. The sessions section carries no clubbell photo for now; make sure the owner's shoot covers clubbells so the launch does not inherit this gap.
+No on-brand licensed photo of clubbells (Indian clubs) could be found: the only matches on the free stock libraries are jugglers' props or a street wrestler with traditional *mugdars* — neither fits the calm, natural-light studio brand.
+
+The sessions section therefore uses `provisional-session-clubbells-placeholder.jpg`, a placeholder generated locally (1600×1067 JPEG): a warm neutral background with a drawn outline of a pair of Indian clubs, the text "PLACEHOLDER — Clubbells" and "Foto pendiente de la sesión de CorporeVivo", so the slot is not an empty hole in the design. It is a stand-in, not a substitute for photography; make sure the owner's shoot covers clubbells so the launch does not inherit this gap.
 
 ## Draft alt text
 
@@ -44,6 +49,7 @@ Spanish is the source; English is an agent draft; Basque is an unreviewed agent 
 | `provisional-approach-breathing-outdoors.jpg` | Dos personas adultas respirando con calma, sentadas sobre colchonetas al aire libre | Two adults breathing calmly, seated on mats outdoors | Bi heldu lasai arnasten, kanpoan matetan eserita *(pending review)* |
 | `provisional-session-kettlebells-pair.jpg` | Dos adultos entrenando con kettlebells al aire libre | Two adults training with kettlebells outdoors | Bi heldu kettlebell-ekin entrenatzen kanpoan *(pending review)* |
 | `provisional-session-stretching-mat.jpg` | Primer plano de una mujer adulta estirando la pierna sobre una colchoneta | Close-up of an adult woman stretching her leg on a mat | Emakume heldu bat hanka luzatzen mat batean, hurbiletik *(pending review)* |
+| `provisional-session-clubbells-placeholder.jpg` | Marcador de posición: par de clubbells (palos indios) dibujados sobre un fondo neutro cálido, con el texto «PLACEHOLDER — Clubbells» y «Foto pendiente de la sesión de CorporeVivo» | Placeholder: a drawn pair of clubbells (Indian clubs) on a warm neutral background, with the text "PLACEHOLDER — Clubbells" and "Foto pendiente de la sesión de CorporeVivo" | Lekuz izendatzailea: clubbell-marrazki bat (klube indiarrak) hondo neutral bero baten gainean, «PLACEHOLDER — Clubbells» eta «Foto pendiente de la sesión de CorporeVivo» testuekin *(pending review)* |
 | `provisional-session-ground-movement.jpg` | Mujer adulta practicando movilidad en el suelo junto a una ventana | An adult woman practising mobility on the floor by a window | Emakume heldu bat mugikortasuna lantzen lurrean, leiho baten ondoan *(pending review)* |
 | `provisional-session-one-to-one-assessment.jpg` | Entrenadora conversando con un hombre mayor sentado en una colchoneta durante una valoración | A trainer talking with an older man seated on a mat during an assessment | Entrenatzailea adineko gizon batekin hitz egiten, mat batean eserita, balorazio batean *(pending review)* |
 | `provisional-session-small-group.jpg` | Grupo pequeño estirando en el suelo en un estudio de madera con luz natural | A small group stretching on the floor in a wood-panelled, natural-light studio | Pertsona gutxiko talde bat lurrean luzatzen, egurrezko estudio batean *(pending review)* |
