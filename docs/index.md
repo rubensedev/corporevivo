@@ -12,6 +12,7 @@ Read this before searching anything else. Every question has exactly one owning 
 | Which stack and architecture does the site use? | [0002-landing-architecture.md](adr/0002-landing-architecture.md) |
 | Why own CSS instead of Tailwind? | [0003-styling-approach.md](adr/0003-styling-approach.md) |
 | What must the landing contain? | [landing-product.md](knowledge/landing-product.md) |
+| Where does the site copy live, and what is still a placeholder? | [site-copy.md](knowledge/site-copy.md) |
 | How do AI assistants find the site? | [ai-discoverability.md](knowledge/ai-discoverability.md) |
 | May I, or must I? (issues, branches, commits, pull requests) | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | How do I triage, and what does priority mean? | [triage.md](knowledge/triage.md) |
