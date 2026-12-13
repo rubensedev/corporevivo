@@ -1,0 +1,48 @@
+/* Site styles (ADR 0003: own CSS on the brand tokens).
+   Tokens are imported from src/styles/tokens.css — a verbatim copy of
+   brand-identity kit A — and nothing else defines colour or spacing here.
+   stylelint forbids raw colour and spacing values in site CSS. */
+
+:root {
+  /* Font custom properties, adapted from kit/A/tokens/fonts.css. The family
+     names carry the "Variable" suffix because the fonts are self-hosted with
+     the @fontsource-variable packages; the kit ships no font files
+     (kit/A/fonts.md) and variable fonts are the only way to pin the opsz 48 /
+     wdth 100 axes the kit specifies for the display face. */
+  --font-display: "Bricolage Grotesque Variable", sans-serif;
+  --font-display-weight: 600;
+  --font-display-tracking: 0.000em;
+  --font-display-variation: "opsz" 48, "wdth" 100;
+  --font-text: "Source Sans 3 Variable", sans-serif;
+  --font-text-weight: 400;
+  --font-text-tracking: 0.000em;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bi-background);
+  color: var(--bi-text);
+  font-family: var(--font-text);
+  font-weight: var(--font-text-weight);
+  letter-spacing: var(--font-text-tracking);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  letter-spacing: var(--font-display-tracking);
+  font-variation-settings: var(--font-display-variation);
+}
+
+a {
+  color: var(--bi-link);
+}
+
+a:focus-visible {
+  outline: var(--bi-focus);
+}
