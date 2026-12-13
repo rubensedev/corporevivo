@@ -16,8 +16,8 @@ Read this file until `## Log`. Branch `feat/6-astro-scaffold` from origin/develo
 
 | ID | Specs | Route | Commit |
 |---|---|---|---|
-| T1 | S1-S6 | gentle-ai-worker: scaffold, tokens, stylelint, tests, docs | pending |
-| T2 | S1-S5 | parent spot check + gentle-ai-verify (Risk: item 5, new dependencies), commit | pending |
+| T1 | S1-S6 | gentle-ai-worker: scaffold, tokens, stylelint, tests, docs | 7ea9acc |
+| T2 | S1-S6 | parent spot check + gentle-ai-verify (Risk: item 5, new dependencies), commit | 7ea9acc; merge of origin/develop 09277be |
 
 ## Log
 
@@ -28,3 +28,4 @@ Read this file until `## Log`. Branch `feat/6-astro-scaffold` from origin/develo
 - L5 (2026-12-13, owner): "Vale" to the proposal "actualizo los dos en un cambio aparte cuando termine #6" (CI workflows + AGENTS.md to nub). Separate change after #6, not part of this branch.
 - L6 (2026-12-13): T1 writer done; parent spot check `nub run test` 7/7, `nub run lint` exit 0. gentle-ai-verify: S1-S5 met, S6 partial (README lacks `nub add`, `nubx`); deps ok (5 direct, lockfile frozen-check ok, all registry.npmjs.org). Fix round sent to the writer: S6 docs, colour rule allowing inherit/currentColor/transparent, override-scoping test, `engines` (CI pins node 20, deps need >=22; CI is the separate nub/#21 change). Kept as advisories: font tokens re-declared in base.css with "Variable" families; kit A has no spacing/type scale; tsconfig strict without a typecheck script.
 - L7 (2026-12-13, owner): "Cuándo puedas mergea devlop en esta rama, para actualizar y resolver conflictos" → after T2 commit, merge origin/develop (brings #10 mock copy, #11 photos, docs) and rerun checks.
+- L8 (2026-12-13): fix round done; spot check `nub run test` 17/17. Commits 7ea9acc (feature), c375587 (this doc). Merged origin/develop (09277be) without conflicts; after the merge `nub run lint` exit 0, `nub run test` 3 files / 17 tests passed, `node tools/check-docs.mjs` ok, dist HTML `<script` count 0. Not pushed; no PR.
