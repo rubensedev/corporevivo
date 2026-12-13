@@ -4,15 +4,15 @@ lang: eu
 review: pending-native
 title: "CorporeVivoren atzean"
 person:
-  name: "[[PLACEHOLDER: jabearen izena (elkarrizketan ez da agertzen)]]"
+  name: "Iker Etxeberria"
   role: "Estudioaren buruan dagoen pertsona, saio guztiak eta laguntza osoa berak garatzen dituena."
-  photo_caption: "[[PLACEHOLDER: argazki behin-behinekoaren oharra, benetako argazki-saioa integratu arte]]"
+  photo_caption: "Iker Etxeberria, CorporeVivo estudioan (argazki behin-behinekoa)."
 credentials:
   - "Goi Teknikaria: aktibitate fisiko-kirolarrak (TAFAD)"
   - "Kirol-prestakuntza, kirol-nutrizioa, naturapatia eta coaching holistikoa"
   - "Programazio Neuromotorrea (PNM), Ground eta Clubbells"
   - "Iyengar yogaren praktika pertsonala"
-placeholders: [person]
+mocks: [person]
 ---
 
 Estudioa Donostiako Antiguo–Benta Berri auzoan dago. Proiektuaren atzean, denborarekin asmo profesional bihurtu den ibilbide pertsonal bat dago.

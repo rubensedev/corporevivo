@@ -44,20 +44,32 @@ Section-specific structured fields, which the section issues will render as list
 
 The Markdown body carries the narrative prose of each section; the frontmatter carries the structured data. Descriptions in `sessions[].blurb` are short card texts; the body elaborates.
 
-## Placeholder rule
+## Mock data
 
-Every invented value — prices, schedule hours, testimonials, phone, email, owner's name, photo captions, TidyCal URL, group sizes, spoken languages — is wrapped in the literal marker `[[PLACEHOLDER: …]]` so no reader can mistake it for real data (spec S3: "Prices and schedules come from the owner, never invented"). Files containing any placeholder also list the affected field names in a `placeholders` frontmatter key.
+Every invented value — prices, schedule hours, testimonials, email, owner's name, photo captions, TidyCal URL, group sizes, spoken languages — ships as a realistic mock value so the copy reads as a real site (decision of 2026-12-13, task T5 of [landing-content](../../odd/tasks/landing-content.md), spec S3). Mock values are never presented as confirmed facts: the table below is the record of what the owner must confirm or replace. Files containing any mock value list the affected field paths in a `mocks:` frontmatter key (body text, when applicable, is listed as `body`); files with no mock carry no `mocks:` key.
 
-Find every placeholder, with its file and line:
+The mock values are identical across `es`, `en` and `eu` — same prices, hours, names and URLs; only the wording is translated.
+
+| Field (file) | Mock value | The owner must confirm |
+| --- | --- | --- |
+| Booking URL (01-hero `cta.href`, 09-faq, 11-contact `cta.href`) | https://tidycal.com/corporevivo/valoracion-inicial | the real TidyCal booking link |
+| Initial assessment (05 `prices`) | free, 45-minute session | whether it is free, and its length |
+| Individual session (05 `prices`) | 45 € per session | the real price |
+| Session bundle (05 `prices`) | 380 €, 10 sessions | the real price and number of sessions |
+| Small group (05 `prices`) | 110 €/month (2 sessions/week) or 140 €/month (3 sessions/week) | the real fees and frequencies |
+| Weekly schedule (06 `schedule`) | Mon–Fri mornings 7:30, 9:30, 11:00; Mon–Fri evenings 17:30, 19:00, 20:15; Saturday 10:00 | the real timetable |
+| Group size (09 `faq`) | maximum 6 people per group | the real maximum |
+| Languages (09 `faq`) | Spanish and Basque; English on request | the languages the sessions are taught in |
+| Email (11-contact `email`) | hola@corporevivo.com | the real email address |
+| Owner name (07-about `person`) | Iker Etxeberria (an invented mock name) | the owner's real name |
+| Photo caption (07-about `person.photo_caption`) | "Iker Etxeberria, en el estudio de CorporeVivo (foto provisional)" | the caption after the real photo shoot |
+| Map (10-location `map_embed`) | the Google Maps link https://maps.app.goo.gl/bv62j5JbMxi23bSL8 as a stand-in | the cookieless interactive embed, delivered with #15 |
+| Testimonials (08 `testimonials`) | 3 written mock testimonials: Miren G., 52, back to exercise after years; Jon A., 46, knee discomfort; Ainhoa L., 68, active retiree | real testimonials, collected with consent |
+
+**No mock value remains at launch.** Before launch the owner confirms or replaces every value in the table above; a file stops being mocked only when its `mocks:` key is updated or removed with it. Find the files that still declare mocks:
 
 ```bash
-grep -rn "\[\[PLACEHOLDER" src/content/copy
-```
-
-And the files that declare them:
-
-```bash
-grep -rn "placeholders:" src/content/copy
+grep -rln "^mocks:" src/content/copy
 ```
 
 ## Real facts already used
@@ -73,7 +85,7 @@ These are confirmed, not placeholders:
 ## Source of facts
 
 - Interview with the founder, https://euskadiactual.com/corporevivo/ (2026-12-11): story, training background, methods (Ground, Functional+/PNM, restorative/postural work, K-Stretch), philosophy, audience, address. It was used and improved into copy; nothing is quoted verbatim.
-- Everything else is a placeholder until the owner supplies it: prices, schedules, testimonials, email, owner's name, TidyCal URL.
+- Everything else ships as a mock until the owner supplies it; the full list of mocked values and what each needs from the owner is the table under [Mock data](#mock-data).
 
 ## Tone
 

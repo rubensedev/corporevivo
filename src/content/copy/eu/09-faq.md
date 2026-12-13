@@ -12,14 +12,14 @@ faq:
   - q: "Zer gertatzen da hasierako ebaluazioan?"
     a: "Elkar ezagutzeko eta hitz egiteko espazioa da: zure historia, nola sentitzen zaren, zer kezkatzen dizun eta zer lortu nahi duzun. Ondoren zure abiapuntua aztertzen dugu eta zure bizitzako unearentzat zentzua duen proposamena eraikitzen dugu."
   - q: "Zenbat pertsona daude saio bakoitzean?"
-    a: "Talde txikitan lantzen da, ariketa bakoitza behatu, gidatu eta egokitu ahal izateko, besteekin saioa partekatzearen aberastasuna galdu gabe. [[PLACEHOLDER: taldeko gehienezko pertsona kopurua]]"
+    a: "Talde txikitan lantzen da, ariketa bakoitza behatu, gidatu eta egokitu ahal izateko, besteekin saioa partekatzearen aberastasuna galdu gabe. Talde bakoitzean gehienez 6 pertsona lantzen ditugu."
   - q: "Zer arropa behar dut?"
-    a: "Askatasunez mugitzeko arropa erosoak; lurreko lanean gorputza bera da erreminta nagusia. Oinetakoak bezalako xehetasunak lehen saioan ikusten ditugu. [[PLACEHOLDER: xehetasunak jabearekin baieztatu]]"
+    a: "Askatasunez mugitzeko arropa erosoak; lurreko lanean gorputza bera da erreminta nagusia. Oinetakoak bezalako xehetasunak lehen saioan ikusten ditugu. Lurreko lanerako oinutsik edo oinetako finekin lan egin nahi baduzu, ohiko aukera da hori ere."
   - q: "Zein hizkuntzatan ematen dira saioak?"
-    a: "[[PLACEHOLDER: saioak ematen diren hizkuntzak (gaztelania, euskara, ingelesa…): jabearekin baieztatu]]"
+    a: "Saioak gaztelaniaz eta euskaraz ematen dira, eta ingelesez ere bai behar izanez gero: esan erreserbatzean."
   - q: "Zenbat balio du?"
-    a: "Formatuak eta prezioak prezioen atalean daude; azken zifrak jabeak baieztatuko ditu. Hasierako ebaluazioa denetarako sarrera da."
+    a: "Formatuak eta prezioak prezioen atalean daude. Hasierako ebaluazioa doakoa da eta denetarako sarrera da."
   - q: "Nola erreserbatu dezaket?"
-    a: "Orri honetako erreserba-botoitik hasierako ebaluazioa erreserbatzen du. [[PLACEHOLDER: TidyCal URL]]"
-placeholders: [faq]
+    a: "Erreserbatu hasierako ebaluazioa orri honetako erreserba-botoitik edo zuzenean https://tidycal.com/corporevivo/valoracion-inicial helbidean."
+mocks: [faq]
 ---
