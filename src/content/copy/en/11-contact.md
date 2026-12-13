@@ -4,13 +4,13 @@ lang: en
 title: "Take the first step"
 cta:
   label: "Book your initial assessment"
-  href: "[[PLACEHOLDER: TidyCal URL for booking the initial assessment]]"
+  href: "https://tidycal.com/corporevivo/valoracion-inicial"
 phone: "611 13 06 57"
 phone_href: "tel:+34611130657"
-email: "[[PLACEHOLDER: email address]]"
+email: "hola@corporevivo.com"
 instagram: "https://www.instagram.com/corporevivo/"
 address: "Zarautz Kalea, 33, 20018 Donostia / San Sebastián, Gipuzkoa"
-placeholders: [cta.href, email]
+mocks: [cta.href, email]
 ---
 
 You don't need to wait until you lose your abilities to start looking after them. Movement can be much more than exercise: a tool to know yourself, widen your possibilities and keep enjoying what gives your life meaning.

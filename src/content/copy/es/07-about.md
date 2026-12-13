@@ -3,15 +3,15 @@ section: about
 lang: es
 title: "Detrás de CorporeVivo"
 person:
-  name: "[[PLACEHOLDER: nombre del propietario (no aparece en la entrevista)]]"
+  name: "Iker Etxeberria"
   role: "Quien está al frente del estudio y desarrolla personalmente todas las sesiones y el acompañamiento."
-  photo_caption: "[[PLACEHOLDER: pie de foto provisional, hasta integrar la sesión de fotos real]]"
+  photo_caption: "Iker Etxeberria, en el estudio de CorporeVivo (foto provisional)."
 credentials:
   - "Técnico Superior en Actividades Físico-Deportivas"
   - "Formación en preparación física, nutrición deportiva, naturopatía y coaching holístico"
   - "Programación Neuromotriz (PNM), Ground y Clubbells"
   - "Práctica personal de yoga en el enfoque de Iyengar"
-placeholders: [person]
+mocks: [person]
 ---
 
 El estudio está en el barrio del Antiguo–Benta Berri, en Donostia. Detrás del proyecto hay un recorrido personal que, con el tiempo, se convirtió en un propósito profesional.
