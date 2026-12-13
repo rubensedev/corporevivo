@@ -1,0 +1,30 @@
+# CorporeVivo Astro scaffold (issue #6)
+
+Feature: the site foundation — Astro static project with the set A brand tokens, lint, tests and docs. No landing sections or content are built here.
+Read this file until `## Log`. Branch `feat/6-astro-scaffold` from origin/develop. Architecture: `docs/adr/0002-landing-architecture.md`; styling: `docs/adr/0003-styling-approach.md`; tokens source: `brand-identity/corporevivo/kit/A/tokens/` (read-only).
+
+## Specs
+
+- S1 — Issue #6 outcome, verbatim: "Astro static output, layout and folder structure per ADR 0002 (proposal: site at the repository root, `src/`, `public/`, content collections for sessions, prices, schedule, FAQ, testimonials)."
+- S2 — "Own CSS with brand tokens per ADR 0003: tokens imported from the chosen brand kit (#1) as custom properties; a stylelint rule forbids raw colour/spacing values outside the tokens file." Chosen kit: set A (`brand-identity/corporevivo/selection.json`).
+- S3 — "`npm run build`, `npm run lint`, `npm test` exist; `hot-start-gh.json` build/lint/test commands filled."
+- S4 — "README \"Working on this project\" updated."
+- S6 — Tooling: "Para este proyecto quiero que uses nubjs en vez de npm para ejecutar scripts y manejar paquetes". Scripts run with `nub run`, packages with `nub add` / `nub install`, CLIs with `nubx`; README documents it.
+- S5 — Acceptance: "`npm run build` produces static HTML with zero client JS by default." and "Docs and router updated in the same change."
+
+## Tasks
+
+| ID | Specs | Route | Commit |
+|---|---|---|---|
+| T1 | S1-S6 | gentle-ai-worker: scaffold, tokens, stylelint, tests, docs | pending |
+| T2 | S1-S5 | parent spot check + gentle-ai-verify (Risk: item 5, new dependencies), commit | pending |
+
+## Log
+
+- L1 (2026-12-13, owner): "Hazme las preguntas que necesites para el #6, sino aprueba y empieza"
+- L2 (2026-12-13): #6 approved via `tools/approve-issue.mjs` with L1. No open questions: site location follows ADR 0002 (repository root). `src/content/copy/**` (untracked, issue #10 drafts from another session) and `.worktrees/11` (issue #11) belong to other work and are not touched or committed here.
+- L3 (2026-12-13, owner): "Elimina el worktree y trabaja sobre el worktree principal. Empieza de cero". `.worktrees/6` and the old branch removed; `feat/6-astro-scaffold` recut from origin/develop in the main worktree (clean before the switch; #10 copy now committed on `docs/10-site-copy`).
+- L4 (2026-12-13, owner): "Para este proyecto quiero que uses nubjs en vez de npm para ejecutar scripts y manejar paquetes" → S6; sent to the running T1 writer. Nub v0.11.3 installed locally. Out of #6: CI workflows (`.github/workflows/checks.yml`, `release.yml` use `npm install`; issue #21) and AGENTS.md commands (hot-start-gh managed file) still say npm; release.yml's `npm publish` is not a script/package-management concern.
+- L5 (2026-12-13, owner): "Vale" to the proposal "actualizo los dos en un cambio aparte cuando termine #6" (CI workflows + AGENTS.md to nub). Separate change after #6, not part of this branch.
+- L6 (2026-12-13): T1 writer done; parent spot check `nub run test` 7/7, `nub run lint` exit 0. gentle-ai-verify: S1-S5 met, S6 partial (README lacks `nub add`, `nubx`); deps ok (5 direct, lockfile frozen-check ok, all registry.npmjs.org). Fix round sent to the writer: S6 docs, colour rule allowing inherit/currentColor/transparent, override-scoping test, `engines` (CI pins node 20, deps need >=22; CI is the separate nub/#21 change). Kept as advisories: font tokens re-declared in base.css with "Variable" families; kit A has no spacing/type scale; tsconfig strict without a typecheck script.
+- L7 (2026-12-13, owner): "Cuándo puedas mergea devlop en esta rama, para actualizar y resolver conflictos" → after T2 commit, merge origin/develop (brings #10 mock copy, #11 photos, docs) and rerun checks.
