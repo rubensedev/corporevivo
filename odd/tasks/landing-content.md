@@ -16,11 +16,17 @@ Read this file until `## Log`. Run gh with `GH_CONFIG_DIR="C:/Users/ruben/AppDat
 
 | ID | Specs | Route | Branch | Commit |
 | --- | --- | --- | --- | --- |
-| T1 | S1-S4, S6 | gentle-ai-worker | `docs/10-site-copy` | — |
-| T2 | S5, S6 | gentle-ai-worker | `chore/11-provisional-photos` (worktree `.worktrees/11`) | — |
+| T1 | S1-S4, S6 | gentle-ai-worker | `docs/10-site-copy` | cddd636 |
+| T2 | S5, S6 | gentle-ai-worker | `chore/11-provisional-photos` (worktree `.worktrees/11`) | f3b2294 |
+| T3 | S3 (phone confirmed, L6) | gentle-ai-worker | `docs/10-site-copy` | 20eb37a |
+| T4 | S5 (clubbell placeholder, L6) | gentle-ai-worker | `chore/11-provisional-photos` (worktree `.worktrees/11`) | 9b7c155 |
 
 ## Log
 
 - L1 — User, 2026-12-13: "El #5 y el #18, lo vamos a dejar para más adelante. El #10 mockea el texto todo lo posible, puedes sacar toda la información que necesites (y mejorarla) de https://euskadiactual.com/corporevivo/. El euskera se revisará cuándo sea necesario. #11, lo dejo a tu criterio, ya lo sustituiremos después. Aprueba #10 y #11, comprueba de nuevo porque si está iniciada la sesión"
 - L2 — #10 and #11 approved via `tools/approve-issue.mjs` with instruction "Aprueba #10 y #11". gh works once `GH_CONFIG_DIR` points at the user's config (the shell overrides APPDATA/HOME).
 - L3 — #5 and #18 deferred by the owner. Business facts known now: address "Zarautz Kalea, 33, 20018 Donostia / San Sebastián, Gipuzkoa" (Antiguo-Benta Berri), Instagram https://www.instagram.com/corporevivo/, Maps https://maps.app.goo.gl/bv62j5JbMxi23bSL8, YouTube https://www.youtube.com/@CORPOREVIVO-j6d/shorts. Owner's name is not in the article: placeholder.
+- L4 — T1 done in cddd636: 33 copy files (11 sections × es/en/eu), 72 [[PLACEHOLDER]] markers, eu `review: pending-native`, docs/knowledge/site-copy.md. Phone 611 13 06 57 seen on the source page stays a placeholder until the owner confirms it. Another session (#6, worktree .worktrees/6) switched the main checkout mid-task; the commit landed on local develop and was moved here; develop reset to origin/develop.
+- L5 — T2 done in f3b2294 on chore/11-provisional-photos: 12 Pexels photos (Pexels License; Unsplash blocked automated access) in src/assets/photos/provisional/, credits and es/en/eu alt text in docs/knowledge/photography.md. Gap: no on-brand clubbell photo under a free licence; the owner shoot must cover it.
+- L6 — User, 2026-12-13: "Teléfono confirmado y para la foto de clubbels, añade un placeholder, para que no quede el hueco vacío. Abre ambos prs". Phone 611 13 06 57 is real (T3); the clubbell slot gets a visible placeholder image (T4); both branches go to pull requests against develop.
+- L7 — T3 done in 20eb37a (phone 611 13 06 57, tel:+34611130657, es/en/eu). T4 done in 9b7c155 (generated clubbell placeholder, 1600x1067, no third-party content). Both branches pushed and opened as pull requests against develop.
