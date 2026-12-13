@@ -8,7 +8,15 @@ Start at [docs/index.md](docs/index.md). It maps every question to the one docum
 
 ## Working on this project
 
-- Install dependencies with `npm install`.
+This project uses [nub](https://nubjs.com) to run scripts and manage packages (not npm). Install it once with `npm install -g @nubjs/nub`. Node >= 22.23.4 is required (`engines` in package.json).
+
+- Install dependencies with `nub install`.
+- Add a dependency with `nub add <package>`; dev dependencies with `nub add -D <package>`.
+- Run project scripts with `nub run <script>` (`nub run build`, `nub run lint`, `nub run test`).
+- Run local CLIs with `nubx <tool>` (for example `nubx vitest`), never `npx`.
+- Build the site with `nub run build` — Astro static output into `dist/`.
+- Lint the CSS with `nub run lint` — stylelint forbids raw colour and spacing values outside `src/styles/tokens.css`, the brand tokens (see [ADR 0003](docs/adr/0003-styling-approach.md)).
+- Run the tests with `nub run test` — Vitest checks the built output in `dist/`.
 - Check the documentation with `node tools/check-docs.mjs`.
 - Install the git hooks with `node tools/setup-hooks.mjs`.
 - Apply the label taxonomy with `node tools/apply-labels.mjs`.

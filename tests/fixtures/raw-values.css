@@ -1,0 +1,6 @@
+/* Fixture for the stylelint test: raw colour and raw spacing outside the
+   tokens file must be rejected (ADR 0003). Never imported by the site. */
+.raw {
+  color: #ff0000;
+  margin: 10px 20px;
+}

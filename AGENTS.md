@@ -53,7 +53,12 @@ This package does not ship a work-tracking convention. When Gentle AI is install
 
 ## Commands
 
-- `npm install` — install dependencies
+This project uses [nub](https://nubjs.com) to run scripts and manage packages (not npm).
+
+- `nub install` — install dependencies (frozen in CI: `nub install --frozen-lockfile`)
+- `nub run build` — build the site
+- `nub run lint` — lint the CSS
+- `nub run test` — run the tests
 - `node tools/check-docs.mjs` — check the documentation
 - `node tools/setup.mjs` — run the GitHub-layer setup (hooks → labels → project → branches)
 - `node tools/setup.mjs --check` — report pending GitHub-layer setup; exit 2 when anything is pending
