@@ -10,9 +10,39 @@ Owner list, verbatim:
 
 Note the positioning inside it: "no encajo en el gimnasio" — the site says who it is *not* for.
 
+## Site structure
+
+The site is multi-page with dedicated navigation, not a single page. Owner, verbatim:
+
+> "Está pensado para ser one single page o página con navegación dedicada? Me gustaría que fuera con navegación dedicada"
+
+The owner picked "Inicio + 5 páginas". The minimum sections above are distributed across the pages:
+
+| Page (navigation item) | Sections from the minimum list |
+| --- | --- |
+| Inicio | Hero + CTA reservar valoración, Para quién es, Testimonios, CTA |
+| Método | Enfoque / método |
+| Sesiones y precios | Sesiones / servicios, Precios |
+| Horarios | Horarios |
+| Sobre nosotros | Sobre nosotros / equipo |
+| Contacto | FAQ, Ubicación + mapa, Contacto / reserva |
+
+The navigation has exactly these six items. The primary CTA «Reserva tu valoración inicial» is reachable from every page, not only from Inicio and Contacto.
+
+Proposed routes per language, following [ADR 0002](../adr/0002-landing-architecture.md)'s `/es/`, `/eu/`, `/en/` routing — **proposed, pending owner approval**:
+
+| Page | es | eu | en |
+| --- | --- | --- | --- |
+| Inicio | `/es/` | `/eu/` | `/en/` |
+| Método | `/es/metodo/` | `/eu/metodoa/` | `/en/method/` |
+| Sesiones y precios | `/es/sesiones-y-precios/` | `/eu/saioak-eta-prezioak/` | `/en/sessions-and-prices/` |
+| Horarios | `/es/horarios/` | `/eu/ordutegiak/` | `/en/schedule/` |
+| Sobre nosotros | `/es/sobre-nosotros/` | `/eu/guri-buruz/` | `/en/about/` |
+| Contacto | `/es/contacto/` | `/eu/kontaktua/` | `/en/contact/` |
+
 ## Primary CTA
 
-**"Book your initial assessment" / «Reserva tu valoración inicial»**, linked to TidyCal. The hero carries it; the contact/reservation section repeats it.
+**"Book your initial assessment" / «Reserva tu valoración inicial»**, linked to TidyCal. The hero carries it; the contact/reservation section repeats it; the header carries it on every page.
 
 ## Inspiration sites
 
