@@ -28,7 +28,7 @@ Spanish, Euskera and English "Todos desde el día 1", default Spanish. Device de
 
 ## Copy
 
-Drafted by the agent and reviewed by the owner: "Borrador del agente que yo reviso". Produced in Spanish, Basque and English (#10). The drafts live under `src/content/copy/`; where they live, their frontmatter contract, the placeholder rule and the Basque review status are owned by [site-copy.md](site-copy.md).
+Drafted by the agent and reviewed by the owner: "Borrador del agente que yo reviso". Produced in Spanish, Basque and English (#10). The drafts live under `src/content/copy/`; where they live, their frontmatter contract, the mock data rule and the Basque review status are owned by [site-copy.md](site-copy.md).
 
 ## Photography
 

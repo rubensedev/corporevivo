@@ -7,8 +7,8 @@ neighborhood: "Antiguo–Benta Berri, Donostia"
 maps_url: "https://maps.app.goo.gl/bv62j5JbMxi23bSL8"
 instagram: "https://www.instagram.com/corporevivo/"
 youtube: "https://www.youtube.com/@CORPOREVIVO-j6d/shorts"
-map_embed: "[[PLACEHOLDER: mapa interactivo sin cookies para la web]]"
-placeholders: [map_embed]
+map_embed: "https://maps.app.goo.gl/bv62j5JbMxi23bSL8"
+mocks: [map_embed]
 ---
 
 El estudio está en el barrio del Antiguo–Benta Berri, en Donostia: **Zarautz Kalea, 33, 20018 Donostia / San Sebastián**.

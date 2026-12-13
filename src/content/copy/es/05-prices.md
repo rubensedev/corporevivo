@@ -5,19 +5,19 @@ title: "Precios"
 intro: "La valoración inicial es la puerta de entrada a cualquier formato; después elegimos juntos el que mejor encaje con tu momento."
 prices:
   - name: "Valoración inicial"
-    price: "[[PLACEHOLDER: precio de la valoración inicial, o indicar si es gratuita]]"
+    price: "Gratis"
     unit: "sesión"
-    note: "Primer paso antes de empezar cualquier proceso."
+    note: "45 minutos, gratuita y sin compromiso: el primer paso antes de empezar cualquier proceso."
   - name: "Sesión individual"
-    price: "[[PLACEHOLDER: precio en euros]]"
+    price: "45 €"
     unit: "sesión"
   - name: "Bono de sesiones"
-    price: "[[PLACEHOLDER: precio del bono y número de sesiones que incluye]]"
+    price: "380 €"
     unit: "bono"
+    note: "10 sesiones"
   - name: "Grupo reducido"
-    price: "[[PLACEHOLDER: cuota mensual en euros]]"
+    price: "110–140 €"
     unit: "mes"
-placeholders: [prices]
+    note: "Según la frecuencia: 2 sesiones por semana (110 €) o 3 por semana (140 €)."
+mocks: [prices]
 ---
-
-Los precios que ves aquí son provisionales: los definitivos los confirma el propietario antes del lanzamiento. Ninguna cifra de esta página es real todavía.

@@ -6,19 +6,19 @@ title: "Prezioak"
 intro: "Hasierako ebaluazioa da formatu guztietarako sarrera; gero elkarrekin aukeratuko dugu zure momentura hobekien egokitzen dena."
 prices:
   - name: "Hasierako ebaluazioa"
-    price: "[[PLACEHOLDER: hasierako ebaluazioaren prezioa, edo doakoa den adierazi]]"
+    price: "Doakoa"
     unit: "saioa"
-    note: "Prozesu bat hasi aurretiko lehen urratsa."
+    note: "45 minutu, doakoa eta konpromiziorik gabe: prozesu bat hasi aurretiko lehen urratsa."
   - name: "Saio bakarra"
-    price: "[[PLACEHOLDER: prezioa eurotan]]"
+    price: "45 €"
     unit: "saioa"
   - name: "Saio-bonoa"
-    price: "[[PLACEHOLDER: bonoaren prezioa eta dakartzan saio kopurua]]"
+    price: "380 €"
     unit: "bonoa"
+    note: "10 saio"
   - name: "Talde txikia"
-    price: "[[PLACEHOLDER: hilabeteko kuota eurotan]]"
+    price: "110–140 €"
     unit: "hilabete"
-placeholders: [prices]
+    note: "Maiztasunaren arabera: astean 2 saio (110 €) edo astean 3 (140 €)."
+mocks: [prices]
 ---
-
-Hemen ikusten dituzun prezioak behin-behinekoak dira: jabeak baieztatuko ditu azken prezioak estreinatu aurretik. Oraindik ez dago orri honetan zenbaki errealik.

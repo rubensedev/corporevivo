@@ -5,11 +5,11 @@ title: "Discover what your body is capable of"
 subtitle: "Movement and integral health in the Antiguo neighbourhood, Donostia / San Sebastián. No previous experience needed, and no comparing yourself with anyone: we start from where you are."
 cta:
   label: "Book your initial assessment"
-  href: "[[PLACEHOLDER: TidyCal URL for booking the initial assessment]]"
+  href: "https://tidycal.com/corporevivo/valoracion-inicial"
 secondary_cta:
   label: "How we work"
   href: "#approach"
-placeholders: [cta.href]
+mocks: [cta.href]
 ---
 
 At CorporeVivo we don't train to fit into a mould: we move to get to know ourselves. We build strength, mobility, balance, coordination and breathing in a conscious way, in small groups and with close, personal guidance.
