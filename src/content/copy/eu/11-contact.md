@@ -6,11 +6,12 @@ title: "Eman lehen urratsa"
 cta:
   label: "Erreserbatu zure hasierako ebaluazioa"
   href: "[[PLACEHOLDER: hasierako ebaluazioa erreserbatzeko TidyCal URL]]"
-phone: "[[PLACEHOLDER: telefonoa]]"
+phone: "611 13 06 57"
+phone_href: "tel:+34611130657"
 email: "[[PLACEHOLDER: posta elektronikoa]]"
 instagram: "https://www.instagram.com/corporevivo/"
 address: "Zarautz Kalea, 33, 20018 Donostia / San Sebastián, Gipuzkoa"
-placeholders: [cta.href, phone, email]
+placeholders: [cta.href, email]
 ---
 
 Ez dago zain egon beharrik gaitasunak galtzen hasi arte haiek zaintzen hasteko. Mugimendua ariketa baino gehiago izan daiteke: ezagutzeko, aukerak zabaltzeko eta gure bizitzari zentzua ematen dionaz gozatzeko tresna.

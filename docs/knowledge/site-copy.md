@@ -68,13 +68,12 @@ These are confirmed, not placeholders:
 - Instagram: https://www.instagram.com/corporevivo/
 - Google Maps: https://maps.app.goo.gl/bv62j5JbMxi23bSL8
 - YouTube: https://www.youtube.com/@CORPOREVIVO-j6d/shorts
-
-The source article's page also shows a phone number (611 13 06 57, from the business's Google listing). It is not confirmed with the owner, so the phone stays a placeholder until the owner confirms it.
+- Phone: 611 13 06 57 (confirmed by the owner, 2026-12-13; dialable form `tel:+34611130657` in `11-contact`).
 
 ## Source of facts
 
 - Interview with the founder, https://euskadiactual.com/corporevivo/ (2026-12-11): story, training background, methods (Ground, Functional+/PNM, restorative/postural work, K-Stretch), philosophy, audience, address. It was used and improved into copy; nothing is quoted verbatim.
-- Everything else is a placeholder until the owner supplies it: prices, schedules, testimonials, phone, email, owner's name, TidyCal URL.
+- Everything else is a placeholder until the owner supplies it: prices, schedules, testimonials, email, owner's name, TidyCal URL.
 
 ## Tone
 
