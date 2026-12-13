@@ -142,8 +142,8 @@ workflow triggered by `release: published` would never run after release-please
 cuts a release.
 
 The scaffold writes a minimal `package.json` (`name`, `version`, `private`,
-`type`) when a package manager is chosen, because `npm install` in CI and
-release-please's `node` release type both need one. It is marked
+`type`) when a package manager is chosen, because installing dependencies in CI
+and release-please's `node` release type both need one. It is marked
 `"private": true`, so `npm publish` refuses it on purpose: remove that line
 when the package is ready to be published.
 

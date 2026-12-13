@@ -81,5 +81,10 @@ Pinning matters: a CLI older than `baseVersion` refuses to run, and an unpinned 
 
 ## Commands
 
-- Install: `npm install`
+This project uses [nub](https://nubjs.com) to run scripts and manage packages (not npm).
+
+- Install: `nub install` (frozen in CI: `nub install --frozen-lockfile`)
+- Build: `nub run build`
+- Lint: `nub run lint`
+- Test: `nub run test`
 - Documentation: `node tools/check-docs.mjs`
