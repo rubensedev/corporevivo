@@ -23,7 +23,7 @@ Builds the first part of the home from the chosen artboard `design/landing/02-bl
 | T2 | S5 | gentle-ai-worker: remove the automatic dark token switch, test, docs | a09c85c |
 | T3 | S3, S6, S7, S8 | gentle-ai-worker: artboard header over the full-bleed hero, nav to home, switcher to menu + minimal footer, new subtitle | 0e0479d |
 | T4 | S9 | gentle-ai-worker: who-it-is-for section from the artboard, closing line replaced by not_for | b4739fe |
-| T5 | S10 | gentle-ai-worker: approach section and timeline from the artboard, artboard copy | pending |
+| T5 | S10 | gentle-ai-worker: approach section and timeline from the artboard, artboard copy | 309b787 |
 
 ## Log
 
@@ -37,3 +37,4 @@ Builds the first part of the home from the chosen artboard `design/landing/02-bl
 - L8 — T3 done in 0e0479d. Parent observed: `nub run test` 79/79; desktop 1440 headless screenshot matches the artboard header (transparent, centred white logo, Método·Servicios / Sobre mí·Contacto) over the darkened photo; 546px dev-server check: menu with four links + switcher, opaque header after the hero. Taste checker 13 FAIL (pre-existing page-level + minimal footer), not waived.
 - L9 — Owner (2026-12-14), verbatim: "For the next section, the same, apply the artboard design to ui, with the same copy, except for one change: [screenshot of the closing line] remove this copy, place --> Si buscas un plan idéntico para todo el mundo y resultados que solo se midan en pesos y repeticiones, este no es tu sitio." S9 and T4 added; work continues on the PR #34 branch.
 - L10 — Owner (2026-12-14), verbatim: "Do the same for the next section" and "Also bullets are not properly developed in the ui" (screenshots: artboard approach section; site timeline dots misaligned). Parent reading, flagged to the owner: adopt the artboard copy for this section. S10 and T5 added; T5 runs after T4 (both touch site.css).
+- L11 — T4 in b4739fe, T5 in 309b787. Parent observed: `nub run test` 86/86; 1440 screenshots of both sections match the artboard (timeline dots centred on the line, five titled steps). Differences kept: who-it-is-for keeps «Aquí cada persona…» paragraph; approach ends with the booking CTA instead of «Conoce el método →» (S4).
