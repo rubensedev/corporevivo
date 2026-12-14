@@ -141,6 +141,7 @@ function detectRedirect() {
 }
 
 export {
+  LANGUAGE_PATHS,
   MANUAL_CHOICE_KEY,
   choiceEntry,
   detectRedirect,

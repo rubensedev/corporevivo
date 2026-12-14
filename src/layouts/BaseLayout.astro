@@ -19,6 +19,9 @@ const { title, lang = 'es' } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Announces the build-time sitemap (issue #8 spec S6); a link element
+         adds no script, so the zero-client-JS rule (D1) still holds. -->
+    <link rel="sitemap" href="/sitemap.xml" />
     <title>{title}</title>
     <slot name="head" />
   </head>
