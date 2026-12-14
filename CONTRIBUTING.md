@@ -87,4 +87,6 @@ This project uses [nub](https://nubjs.com) to run scripts and manage packages (n
 - Build: `nub run build`
 - Lint: `nub run lint`
 - Test: `nub run test`
+- Dev: `nub run dev` (Astro dev server on http://localhost:4321)
+- Preview: `nub run preview` (serves the built output on the same port)
 - Documentation: `node tools/check-docs.mjs`

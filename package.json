@@ -8,7 +8,9 @@
   },
   "scripts": {
     "build": "astro build",
+    "dev": "astro dev",
     "lint": "stylelint \"src/**/*.css\"",
+    "preview": "astro preview",
     "test": "vitest run"
   },
   "dependencies": {
