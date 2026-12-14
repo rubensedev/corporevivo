@@ -247,6 +247,19 @@
       "resolvedAt": "2026-12-14T07:23:34.110Z",
       "screenshot": ".screenshots/6n6lmzpo.png",
       "resolution": "Applied in 02-bloques-limpios.html: ONE-style hero with mock photo and address link, nav logo + método/servicios/sobre mí/contacto, 03's sections, pinned service cards and success stories, closing reveal and cut footer. 01 and 03 removed."
+    },
+    {
+      "id": "p9phxc99",
+      "file": "02-bloques-limpios.html",
+      "selector": "body > header",
+      "excerpt": "Saltar al contenido Método Servicios Sobre mí Contacto",
+      "comment": "Quiero que cambies el header. Debe parecerse al de one. El logo queda en el centro, dos secciones a la izquierda y dos secciones a la derecha. Fondo transparente y fijo hasta que el scroll salga de la sección del hero, entonces queda con un fondo opaco blanco",
+      "createdAt": "2026-12-14T07:37:37.186Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T07:38:12.685Z",
+      "resolvedAt": "2026-12-14T08:08:46.493Z",
+      "screenshot": ".screenshots/p9phxc99.png",
+      "resolution": "ONE-style fixed header: logo centred, Método+Servicios left, Sobre mí+Contacto right; transparent with dark-ground logo over the hero, opaque white with the colour logo after it; links centred and full strength."
     }
   ]
 }

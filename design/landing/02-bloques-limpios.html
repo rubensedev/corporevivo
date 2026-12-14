@@ -88,15 +88,43 @@
   .btn-secondary:hover{border-color:var(--bi-text);transform:translateY(-2px);text-decoration:none}
   .btn-secondary:active{transform:translateY(0)}
 
-  /* Nav: logo (= Inicio) + cuatro enlaces, sin CTA (S10) */
-  .nav{position:fixed;inset:0 0 auto 0;height:var(--nav);background:var(--bi-background);
-    border-bottom:1px solid var(--bi-border);z-index:50;display:flex;align-items:center}
-  .nav .wrap{display:flex;align-items:center;gap:var(--space-6)}
-  .nav-logo{height:34px;width:auto;display:block}
-  .nav-group{display:flex;gap:var(--space-5);list-style:none;white-space:nowrap;margin-left:auto;align-items:center}
+  /* Nav: nav-split al modo de ONE (S10): el logo centrado es Inicio, método
+     y servicios a la izquierda, sobre mí y contacto a la derecha, sin CTA.
+     Contenido centrado en una misma línea vertical (72px, padding igual
+     arriba y abajo). Barra fija: blanca opaca por defecto (sin script,
+     movimiento reducido y en cualquier punto de la página) y transparente
+     sobre el hero con el script (.nav--hero vía IntersectionObserver):
+     fondo transparente, enlaces blancos a plena tinta y el logo de una
+     tinta clara del kit (G05: donde el logo no da 3:1 contra su fondo, una
+     tinta), con un velo superior tras el contenido que garantiza el
+     contraste AA sobre la foto. En el estado blanco, el logo principal a
+     color y enlaces a plena tinta. Transición suave entre estados. */
+  .nav{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:50;
+    display:flex;align-items:center;
+    background:var(--bi-background);border-bottom:1px solid var(--bi-border);
+    transition:background var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out)}
+  /* Velo tras el contenido del nav (z-index -1 dentro del propio nav, que
+     crea el contexto de apilado): oscurece la foto bajo la barra sin atenuar
+     nunca los enlaces ni el logo. */
+  .nav::before{content:"";position:absolute;left:0;right:0;top:0;height:200px;
+    background:linear-gradient(180deg,rgba(22,13,8,.66),rgba(22,13,8,.66) 72px,rgba(22,13,8,0) 200px);
+    opacity:0;transition:opacity var(--dur) var(--ease-out);pointer-events:none;z-index:-1}
+  .nav--hero{background:transparent;border-bottom-color:transparent}
+  .nav--hero::before{opacity:1}
+  .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--space-6)}
+  .nav-logo{display:block;justify-self:center}
+  .nav-logo img{height:30px;width:auto;display:block}
+  .nav-logo .nav-logo-light{display:none}
+  .nav--hero .nav-logo-light{display:block}
+  .nav--hero .nav-logo-dark{display:none}
+  .nav-group{display:flex;gap:var(--space-5);list-style:none;white-space:nowrap;margin:0;align-items:center}
+  .nav-left{justify-self:start}
+  .nav-right{justify-self:end}
   .nav-group a{color:var(--bi-text);font-size:15px;font-weight:500;text-decoration:none;
     background:linear-gradient(currentColor,currentColor) left bottom / 0 1.5px no-repeat;
     transition:background-size var(--dur) var(--ease-out)}
+  .nav--hero .nav-group a{color:#ffffff}
+  .nav--hero .nav-group a:focus-visible{outline-color:#ffffff}
   .nav-group a:hover{background-size:100% 1.5px;text-decoration:none}
 
   /* Foto provisional — etiqueta visible (S7) */
@@ -294,7 +322,7 @@
   @media (max-width:1240px){
     .nav{--gut:32px}
     .nav .wrap{gap:var(--space-4)}
-    .nav-logo{height:26px}
+    .nav-logo img{height:26px}
     .nav-group{gap:var(--space-3)}
     .nav-group a{font-size:13px}
   }
@@ -328,12 +356,15 @@
 <header class="nav">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <div class="wrap">
-    <a href="inicio.html" aria-label="CorporeVivo, inicio" aria-current="page">
-      <img class="nav-logo" src="./assets/master-lockup-horizontal.svg" alt="CorporeVivo" width="220" height="34">
-    </a>
-    <ul class="nav-group">
+    <ul class="nav-group nav-left">
       <li><a href="metodo.html">Método</a></li>
       <li><a href="servicios.html">Servicios</a></li>
+    </ul>
+    <a class="nav-logo" href="inicio.html" aria-label="CorporeVivo, inicio" aria-current="page">
+      <img class="nav-logo-light" src="./assets/one-color-light.svg" alt="">
+      <img class="nav-logo-dark" src="./assets/master-lockup-horizontal.svg" alt="" aria-hidden="true">
+    </a>
+    <ul class="nav-group nav-right">
       <li><a href="sobre-mi.html">Sobre mí</a></li>
       <li><a href="contacto.html">Contacto</a></li>
     </ul>
@@ -585,7 +616,11 @@
       <p class="footer-legal credits">Fotos provisionales: Pexels · se sustituyen por la sesión de fotos propia (issue #11). Foto del hero: referencia de onepersonaltraining.co.uk, solo mock.</p>
       <aside class="design-note" role="note" aria-label="Anotación de diseño">
         <strong>Anotación de diseño · Dirección 02, Bloques limpios, solo Inicio (elegida por el propietario).</strong>
-        Navegación: el logo es Inicio; método, servicios, sobre mí, contacto, sin CTA. Préstamos:
+        Navegación al modo de ONE (comentario p9phxc99): el logo centrado es Inicio; método y servicios a la
+        izquierda, sobre mí y contacto a la derecha, sin CTA; barra fija con el contenido centrado en una línea,
+        transparente sobre el hero con enlaces blancos y logo de una tinta clara (G05) y blanco opaco con el
+        logo principal a color en cuanto el scroll sale del hero (IntersectionObserver; sin script queda
+        blanca). Préstamos:
         <em>onepersonaltraining.co.uk</em>: el hero a sangre, minimal y a la acción, con la dirección abajo a la izquierda
         (foto de referencia de terceros, solo mock) · <em>thirdspace.com</em>: las tarjetas de servicios como grandes
         fotos fijadas con recorrido horizontal y hover con enlace · <em>tasteskill.dev</em>: el cierre con el suelo
@@ -601,6 +636,25 @@
 </footer>
 
 <script>
+  // Nav transparente sobre el hero (S10, comentario p9phxc99). Estado por
+  // defecto en el HTML: blanco opaco, legible sin script y en cualquier
+  // punto. Con IntersectionObserver el nav se vuelve transparente mientras
+  // el hero cruza la línea del nav (rootMargin negativo = la parte del hero
+  // bajo la barra) y vuelve a blanco al salir del hero. El estado se fija
+  // una vez de forma sincrónica para no destellar en blanco sobre el hero;
+  // con movimiento reducido la regla global ya anula las transiciones y el
+  // cambio es instantáneo.
+  (function () {
+    var nav = document.querySelector('.nav');
+    var hero = document.getElementById('hero');
+    if (!nav || !hero || !('IntersectionObserver' in window)) return;
+    var heroIo = new IntersectionObserver(function (entries) {
+      nav.classList.toggle('nav--hero', entries[0].isIntersecting);
+    }, { rootMargin: -nav.offsetHeight + 'px 0px 0px 0px', threshold: 0 });
+    nav.classList.toggle('nav--hero', hero.getBoundingClientRect().bottom > nav.offsetHeight);
+    heroIo.observe(hero);
+  })();
+
   // Vídeos 9:16 — carga diferida desde youtube-nocookie (S6), un reproductor por ranura
   document.querySelectorAll('[data-video]').forEach(function (slot) {
     var btn = slot.querySelector('.video-play');
