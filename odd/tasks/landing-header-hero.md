@@ -16,7 +16,7 @@ Builds the first part of the home from the chosen artboard `design/landing/02-bl
 | ID | Specs | Route | Commit |
 |---|---|---|---|
 | T1 | S1-S6 | gentle-ai-worker: header + hero + who-it-is-for + approach in Astro from the artboard, tests, docs | ec4fe35 |
-| T2 | S5 | gentle-ai-worker: remove the automatic dark token switch, test, docs | pending |
+| T2 | S5 | gentle-ai-worker: remove the automatic dark token switch, test, docs | a09c85c |
 
 ## Log
 
