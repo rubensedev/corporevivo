@@ -19,7 +19,7 @@ Builds the first part of the home from the chosen artboard `design/landing/02-bl
 |---|---|---|---|
 | T1 | S1-S6 | gentle-ai-worker: header + hero + who-it-is-for + approach in Astro from the artboard, tests, docs | ec4fe35 |
 | T2 | S5 | gentle-ai-worker: remove the automatic dark token switch, test, docs | a09c85c |
-| T3 | S3, S6, S7, S8 | gentle-ai-worker: artboard header over the full-bleed hero, nav to home, switcher to menu + minimal footer, new subtitle | pending |
+| T3 | S3, S6, S7, S8 | gentle-ai-worker: artboard header over the full-bleed hero, nav to home, switcher to menu + minimal footer, new subtitle | 0e0479d |
 
 ## Log
 
@@ -30,3 +30,4 @@ Builds the first part of the home from the chosen artboard `design/landing/02-bl
 - L5 — Unrelated dev fix committed as edea407 `[no-issue]`: Vite `server.fs.allow` for fonts in nub's global store (dev 403s).
 - L6 — Owner (2026-12-14), verbatim: "Apply header artboard design to the ui header of the web", "Use hero image bg of the artboard", "Improve this copy and give me a shorter version of it to use as a 'subtitle': …". Answers: subtitle "It should talk about the space something like: Un espacio donde el movimiento, la fuerza y la conciencia se integran...but I do not like to repeat cuerpo"; photo "Keep the licensed stock photo, artboard styling"; nav "Show all links, but they should redirect to the home page, not an internal link"; language "Inside the mobile menu and the footer". S3 and S6 rewritten, S7–S8 added, T3 opened.
 - L7 — Owner (2026-12-14), verbatim: "Do not forget to add the bg image from the artwork". Supersedes "Keep the licensed stock photo": S7 now uses `mock-hero-reference.jpg` (third-party, unlicensed; test build only). Writer steered mid-task.
+- L8 — T3 done in 0e0479d. Parent observed: `nub run test` 79/79; desktop 1440 headless screenshot matches the artboard header (transparent, centred white logo, Método·Servicios / Sobre mí·Contacto) over the darkened photo; 546px dev-server check: menu with four links + switcher, opaque header after the hero. Taste checker 13 FAIL (pre-existing page-level + minimal footer), not waived.
