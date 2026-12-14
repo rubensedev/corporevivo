@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -123,6 +123,21 @@ describe('light theme only (spec S5)', () => {
     for (const lang of LANGS) {
       expect(pages[lang]).not.toMatch(/name="tema|cv-theme|data-theme="dark"/);
       expect(pages[lang]).not.toMatch(/theme-switch/);
+    }
+  });
+
+  // Automatic dark mode is deferred to #9: until then the site renders light
+  // even on dark-preference devices, so no built CSS may swap the tokens.
+  it('the built CSS contains no automatic dark-mode rule', () => {
+    const cssFiles = readdirSync(DIST, { recursive: true }).filter((f) =>
+      f.endsWith('.css'),
+    );
+    expect(cssFiles.length, 'the build emits CSS files').toBeGreaterThan(0);
+    for (const file of cssFiles) {
+      expect(
+        readFileSync(join(DIST, file), 'utf8'),
+        `${file} must not switch tokens on prefers-color-scheme: dark`,
+      ).not.toMatch(/prefers-color-scheme\s*:\s*dark/);
     }
   });
 });
