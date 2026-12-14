@@ -284,6 +284,30 @@
       "sentAt": "2026-12-14T09:04:18.407Z",
       "resolvedAt": "2026-12-14T09:08:10.733Z",
       "resolution": "Hero is exactly one screen: photo, headline, CTA and address visible at load, next section starts at the photo's edge; address on the page margin; provisional chip removed (credit kept in the footer legend)."
+    },
+    {
+      "id": "3ahkb3b2",
+      "file": "02-bloques-limpios.html",
+      "selector": "#para-quien > div > div:nth-of-type(1) > ul",
+      "excerpt": "Para ti si Empiezas de cero, o vuelves después de una etapa sin ejercicio, y quieres hacerlo con calma y sin juicios. Para ti si Tienes rigidez, molestias o miedo a lesionarte y buscas recuperar la confianza en tu cuerpo. Para ti si Ya entrenas, pero quieres entender mejor cómo te mueves y seguir de",
+      "comment": "Resalta con ticks lo bien y bueno que son las afirmaciones del 'para ti si'",
+      "createdAt": "2026-12-14T09:09:50.190Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T09:10:43.763Z",
+      "resolvedAt": "2026-12-14T09:18:51.946Z",
+      "resolution": "Tick badges on the four «Para ti si» items with one «Para ti si» label above the list; «Y si no» replaced by a quiet positive line: «En CorporeVivo cada proceso se construye desde tu punto de partida y a tu ritmo…»."
+    },
+    {
+      "id": "fa9j7c8j",
+      "file": "02-bloques-limpios.html",
+      "selector": "#para-quien > div > div:nth-of-type(1) > div:nth-of-type(2) > p",
+      "excerpt": "Y si no: si buscas un plan idéntico para todo el mundo y resultados que solo se midan en pesos y repeticiones, este no es tu sitio.",
+      "comment": "Mejora este apartado, quita el y si no. Plantéalo de otra forma",
+      "createdAt": "2026-12-14T09:10:39.993Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T09:10:43.763Z",
+      "resolvedAt": "2026-12-14T09:18:51.946Z",
+      "resolution": "Tick badges on the four «Para ti si» items with one «Para ti si» label above the list; «Y si no» replaced by a quiet positive line: «En CorporeVivo cada proceso se construye desde tu punto de partida y a tu ritmo…»."
     }
   ]
 }

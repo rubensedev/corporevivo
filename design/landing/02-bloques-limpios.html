@@ -196,11 +196,14 @@
 
   /* Para quién es: manifiesto (sección prestada del artboard 03, sin cejilla) */
   .statement{font-size:24px;line-height:1.35;margin-bottom:var(--space-4)}
-  .fits{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-top:var(--space-5)}
-  .fits li{border-top:1px solid var(--bi-border);padding-top:var(--space-3);font-size:16px}
-  .fits .tick{font-size:var(--t-label);font-weight:600;color:var(--bi-primary-700);display:block;margin-bottom:var(--space-2)}
-  .not-for{margin-top:var(--space-5);border-left:2px solid var(--bi-primary)}
-  .not-for p{color:var(--bi-neutral-700)}
+  .fits-kicker{font-size:var(--t-label);font-weight:600;color:var(--bi-primary-700);margin-top:var(--space-5);margin-bottom:var(--space-3)}
+  .fits{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-top:0}
+  .fits li{border-top:1px solid var(--bi-border);padding-top:var(--space-3);font-size:16px;display:flex;gap:var(--space-3);align-items:flex-start}
+  .fits .tick{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--bi-primary);
+    color:var(--bi-on-primary);display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+  .fits .tick svg{display:block}
+  .not-for{margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--bi-border)}
+  .not-for p{color:var(--bi-text-muted)}
 
   /* El enfoque: foto fija a la izquierda (sticky), solo los numerados de la
      derecha se desplazan con el scroll (prestado del artboard 03) */
@@ -416,14 +419,15 @@
           <h2 id="para-quien-titulo">¿Sientes que no encajas en el gimnasio?</h2>
         </div>
         <p class="statement">Muchas personas nos cuentan lo mismo: el gimnasio les resulta un sitio ruidoso, de espejos y comparaciones. Si alguna vez pensaste «esto no va conmigo», no es que no encajes en el ejercicio: no encajas en ese formato.</p>
+        <p class="fits-kicker">Para ti si</p>
         <ul class="fits">
-          <li><span class="tick">Para ti si</span>Empiezas de cero, o vuelves después de una etapa sin ejercicio, y quieres hacerlo con calma y sin juicios.</li>
-          <li><span class="tick">Para ti si</span>Tienes rigidez, molestias o miedo a lesionarte y buscas recuperar la confianza en tu cuerpo.</li>
-          <li><span class="tick">Para ti si</span>Ya entrenas, pero quieres entender mejor cómo te mueves y seguir desarrollando capacidades.</li>
-          <li><span class="tick">Para ti si</span>Quieres cuidarte para seguir haciendo lo que te importa: caminar por la montaña, entrar al mar, viajar, jugar con tus hijos o nietos.</li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Empiezas de cero, o vuelves después de una etapa sin ejercicio, y quieres hacerlo con calma y sin juicios.</li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Tienes rigidez, molestias o miedo a lesionarte y buscas recuperar la confianza en tu cuerpo.</li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ya entrenas, pero quieres entender mejor cómo te mueves y seguir desarrollando capacidades.</li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quieres cuidarte para seguir haciendo lo que te importa: caminar por la montaña, entrar al mar, viajar, jugar con tus hijos o nietos.</li>
         </ul>
         <div class="not-for">
-          <p class="small"><strong>Y si no:</strong> si buscas un plan idéntico para todo el mundo y resultados que solo se midan en pesos y repeticiones, este no es tu sitio.</p>
+          <p class="small">En CorporeVivo cada proceso se construye desde tu punto de partida y a tu ritmo: el progreso no se mide solo en pesos y repeticiones, sino en lo que tu cuerpo puede hacer cada día.</p>
         </div>
       </div>
       <div class="photo col-b">
