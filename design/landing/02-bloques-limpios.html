@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CorporeVivo — Dirección 02 · Bloques limpios (Inicio)</title>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<meta name="description" content="Dirección elegida por el propietario: inicio de bloques limpios con hero a sangre al modo de onepersonaltraining.co.uk, tarjetas de servicios con scroll horizontal fijado, casos de éxito y cierre con suelo naranja. Boceto de diseño, no página de producción.">
+<meta name="description" content="Dirección elegida por el propietario: inicio de bloques limpios con hero a sangre al modo de onepersonaltraining.co.uk, tarjetas de servicios con scroll horizontal fijado, casos de éxito y cierre con la burbuja naranja. Boceto de diseño, no página de producción.">
 <meta property="og:title" content="CorporeVivo · Dirección 02 · Bloques limpios (Inicio)">
-<meta property="og:description" content="Inicio de bloques limpios: hero a sangre, servicios como grandes fotos fijadas, casos de éxito y cierre con suelo naranja. Boceto de diseño.">
+<meta property="og:description" content="Inicio de bloques limpios: hero a sangre, servicios como grandes fotos fijadas, casos de éxito y cierre con la burbuja naranja. Boceto de diseño.">
 <meta property="og:type" content="website">
 <link rel="icon" href="./assets/master-symbol.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ef7c13">
@@ -102,7 +102,8 @@
   .nav{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:50;
     display:flex;align-items:center;
     background:var(--bi-background);border-bottom:1px solid var(--bi-border);
-    transition:background var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out)}
+    transition:background var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out),opacity var(--dur) var(--ease-out)}
   /* Velo tras el contenido del nav (z-index -1 dentro del propio nav, que
      crea el contexto de apilado): oscurece la foto bajo la barra sin atenuar
      nunca los enlaces ni el logo. */
@@ -111,6 +112,14 @@
     opacity:0;transition:opacity var(--dur) var(--ease-out);pointer-events:none;z-index:-1}
   .nav--hero{background:transparent;border-bottom-color:transparent}
   .nav--hero::before{opacity:1}
+  /* Desde que el alto de «Da el primer paso» alcanza el borde superior
+     (r0viv83p, 73x5n5hy, ld1d7v4t) el header desaparece y no vuelve a
+     aparecer en el pie: solo regata cuando el viewport vuelve a quedar
+     por encima del cierre. Si un enlace del header tiene el foco no se
+     oculta (:focus-within, sin depender de eventos de foco). Sin script
+     el header no se oculta nunca. */
+  .nav--hidden{transform:translateY(-100%);opacity:0}
+  .nav:focus-within{transform:none;opacity:1}
   .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--space-6)}
   .nav-logo{display:block;justify-self:center}
   .nav-logo img{height:30px;width:auto;display:block}
@@ -265,11 +274,13 @@
   /* Casos de éxito: sección fijada; a la izquierda las citas escritas aparecen
      como un mosaico con el scroll, a la derecha los vídeos 9:16 recorren una
      fila horizontal. Estado base: todo visible, fila de vídeos desplazable. */
-  .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);align-items:start}
+  /* Mosaico compacto (petición del propietario): columnas CSS con una sola
+     separación constante — las tarjetas fluyen empaquetadas, sin filas
+     alineadas ni huecos, y no se parten (break-inside). */
+  .mosaic{columns:2;column-gap:var(--space-5)}
   .quote{background:var(--bi-surface);border:1px solid var(--bi-border);border-radius:var(--r-lg);
-    padding:var(--space-5)}
+    padding:var(--space-5);margin-bottom:var(--space-5);break-inside:avoid}
   .quote blockquote{font-size:16px}
-  .quote.wide{grid-column:1/-1}
   .quote.wide blockquote{font-size:var(--t-lead);line-height:1.45}
   .quote cite{display:block;margin-top:var(--space-4);font-style:normal;font-size:var(--t-small);color:var(--bi-text-muted)}
   .fx .m-rev{transform:translateY(12px)}
@@ -288,48 +299,85 @@
   .video-note{margin-top:var(--space-4);color:var(--bi-text-muted);font-size:var(--t-small);max-width:40ch}
   .channel-cta{margin-top:var(--space-3)}
 
-  /* Cierre: una sola meta, reservar la valoración inicial (tasteskill.dev).
-     Estado base (sin script): revelado completo — suelo naranja subido,
-     titular y CTA visibles. Con .fx el scroll sube primero «Da el primer paso»
-     sobre el fondo oscuro, luego el suelo naranja, después el CTA, y al
-     seguir bajando el texto se desvanece y queda el negro del pie. */
+  /* Cierre: una sola meta, reservar la valoración inicial (comentario
+     kszu3nil, referencia tasteskill.dev). Estado base (sin script, canvas,
+     movimiento reducido): el pico — suelo naranja con «Da el primer paso»
+     y el CTA visibles, y el pie negro debajo. Con .fx la sección se fija:
+     «Da el primer paso» entra con el scroll sobre el fondo de la sección
+     anterior y queda centrado cuando el fijo arranca; desde abajo, en
+     difuminado, crece una burbuja naranja y a la vez aparece «Reserva tu
+     valoración inicial»; en el pico el naranja llena la pantalla. Siguiendo
+     el scroll el efecto se invierte: el titular se disuelve en difuminado
+     hacia el fondo, la burbuja baja y destapa el negro del pie, y el CTA
+     se va con ella. El pie sigue sin costura ni destello de otro suelo. */
   #cierre{position:relative;background:var(--bi-primary);color:var(--bi-on-primary)}
-  .cierre-inner{position:relative;z-index:2;display:grid;justify-items:center;text-align:center;
-    gap:var(--space-7);width:min(100% - 2 * var(--gut), 1280px);margin-inline:auto;padding-block:var(--padt)}
-  .cierre-inner h2{font-size:clamp(40px,4.4vw,62px);line-height:1.1;color:var(--bi-on-primary)}
-  .cierre-cta{height:auto;padding:0;border-radius:0;background:transparent;border:none;
+  /* El titular siempre en el centro vertical exacto (comentario kszu3nil:
+     la burbuja arranca «cuándo va a quedar en el centro de la pantalla»):
+     tres filas 1fr/auto/1fr con el h2 en la central; el CTA vive en la
+     fila inferior y aparece sin mover el titular. */
+  .cierre-inner{position:relative;z-index:2;display:grid;grid-template-rows:1fr auto 1fr;
+    justify-items:center;text-align:center;
+    width:min(100% - 2 * var(--gut), 1280px);margin-inline:auto;padding-block:var(--padt)}
+  /* Color (decisión del propietario): el CTA resalta en tinta pincel
+     (--bi-on-primary, 6.9:1 sobre el naranja) y el titular queda como una
+     capa más callada en marrón tostado --bi-primary-900 (3.4:1 sobre el
+     naranja, texto grande; 8.5:1 sobre el suelo de la sección previa). */
+  .cierre-inner h2{grid-area:2/1;font-size:clamp(40px,4.4vw,62px);line-height:1.1;color:var(--bi-primary-900,#703603)}
+  .cierre-cta{grid-area:3/1;margin-top:var(--space-7);height:auto;padding:0;border-radius:0;background:transparent;border:none;
     font-family:var(--font-display);font-weight:600;font-variation-settings:"opsz" 48,"wdth" 100;
     font-size:clamp(64px,7.5vw,112px);line-height:1.02;color:var(--bi-on-primary);text-align:center;
     text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:10px;
     transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
   .cierre-cta:hover{background:transparent;transform:translateY(0);text-decoration-thickness:6px}
   .cierre-cta:hover{text-decoration-thickness:6px}
-  .cierre-ground,.cierre-night{display:none}
+  .cierre-bubble,.cierre-night{display:none}
 
-  /* Pie: fondo negro continuo (la resolución del cierre), la palabra
-     CorporeVivo enorme como fondo (solo texto, sin pictograma), cortada casi
-     por la mitad; sus letras aparecen con suavidad desde el centro (con .fx). */
+  /* Pie: fondo negro continuo (la resolución del cierre). Sin notas
+     técnicas visibles (comentario vv13n7u7): solo la línea de ©, la
+     navegación y las redes; la procedencia queda en un comentario HTML.
+     Sin logo pequeño (bdad29zh) y sin brillo naranja (kq48ltim). El logo
+     grande (pictograma + CorporeVivo, todo en blanco) queda cortado por el
+     borde inferior de la página, como si no hubiera llegado a salir del
+     todo: el recorte es el borde del propio pie (overflow oculto y margen
+     inferior negativo, sin clip-path); sus piezas aparecen una a una desde
+     el centro, en escalera hacia los lados, con el pictograma como el paso
+     más externo de su lado (con .fx). */
+  /* Sin min-height: el pie termina exactamente en el corte del logo
+     (kq48ltim: «cortado con el fondo de la página»); el negro de encima
+     lo aporta el cierre. */
   .footer{background:var(--bi-neutral-950,#160d08);color:var(--bi-on-ext-1);
-    padding-top:var(--padt);padding-bottom:var(--space-7);overflow:hidden;min-height:900px}
-  .footer-call{display:grid;grid-template-columns:auto 1fr;gap:var(--space-8);align-items:start;
+    padding-top:var(--padt);padding-bottom:0;overflow:hidden}
+  .footer-call{display:grid;grid-template-columns:1fr;align-items:start;
     padding-bottom:var(--space-6)}
-  .footer-call img{height:34px;width:auto}
   .footer-cols{display:flex;gap:var(--space-8);justify-content:flex-end}
   .footer-cols ul{list-style:none;display:grid;gap:var(--space-2);font-size:15px}
   .footer-cols a{color:rgba(255,255,255,.8)}
   .footer-cols a:hover{color:var(--bi-on-ext-1)}
   .footer-legal{color:rgba(255,255,255,.75);font-size:var(--t-small);max-width:62ch;display:grid;gap:var(--space-2)}
-  .footer-legal.credits{max-width:none}
-  .design-note{border-top:1px dashed var(--bi-accent);padding-top:var(--space-4);
-    font-size:var(--t-small);line-height:1.5;color:var(--bi-on-ext-1);margin-top:var(--space-5)}
-  .design-note strong{font-weight:600}
-  .footer-name-row{position:relative;margin-top:var(--space-8)}
-  .footer-glow{position:absolute;inset:auto 0 -20% 0;height:70%;pointer-events:none;
-    background:radial-gradient(55% 80% at 50% 100%, rgba(239,124,19,.4), rgba(239,124,19,0) 72%)}
+  /* Fila a sangre completa (la referencia kq48ltim lleva el letrero de
+     borde a borde); el pie con overflow oculto la recorta al ancho de la
+     página, sin desplazar el scroll horizontal. */
+  .footer-name-row{position:relative;margin-top:var(--space-8);display:grid;justify-items:center;
+    width:100vw;margin-inline:calc(50% - 50vw)}
+  /* Pictograma del kit (master-symbol, sin retrace): una tinta blanca por
+     CSS (brightness 0 + invert), alineado a la caja tipográfica: la tinta
+     del símbolo mide 0.69 del viewBox y deja un margen del 14.5 % abajo,
+     así que la imagen mide 1.02em y baja 0.148em para que su tinta repose
+     en la línea base de las letras (el corte del pie la sesga como a las
+     letras). */
+  .footer-mark-w{display:inline-block;height:1.02em;vertical-align:-0.148em;margin-right:.14em}
+  /* Tinta blanca pura: brightness(0)+invert pinta de blanco conservando
+     la transparencia de la acuarela (gris sobre el negro); el filtro
+     discreto de alfa satura cualquier trazo con tinta a opacidad plena,
+     sin tocar la forma. */
+  .footer-mark{display:block;height:100%;width:auto;
+    filter:brightness(0) invert(1) url(#tinta-opaca)}
   .footer-name{position:relative;font-family:var(--font-display);font-weight:600;
     font-variation-settings:"opsz" 48,"wdth" 100;
-    font-size:clamp(120px,14.5vw,212px);line-height:1;white-space:nowrap;color:var(--bi-on-ext-1);
-    clip-path:inset(-8% -2% 52% -2%);letter-spacing:-0.01em;user-select:none}
+    /* 6.79em de ancho total (pictograma + texto): 14.2vw entra de borde a
+       borde con margen a cada lado a 1440. */
+    font-size:clamp(120px,14.2vw,204px);line-height:1;white-space:nowrap;color:var(--bi-on-ext-1);
+    letter-spacing:-0.01em;user-select:none;margin-bottom:-0.52em}
   .footer-name span{display:inline-block;opacity:1}
 
   /* Con .fx: secciones fijadas y sus recorridos (solo escritorio, sin
@@ -356,15 +404,23 @@
     height:calc(100vh - var(--nav) - var(--space-8));overflow:hidden}
   .fx .testi-reel{flex:1;min-height:0;overflow:hidden}
   .fx .mosaic{will-change:transform}
-  .fx .cierre-ground{display:block;position:absolute;inset:0;background:var(--bi-primary);
-    transform:translateY(101%);will-change:transform}
+  /* La burbuja: un círculo enorme de radio difuminado (degradado radial,
+     borde nítido al 62 % y desvanecido hasta el 100 %) cuyo centro el
+     script sube desde debajo del borde inferior hasta el centro de la
+     pantalla y, en el repliegue, vuelve a bajar. Con el centro en pantalla
+     el núcleo nítido cubre el marco completo: pico = suelo naranja. */
+  .fx .cierre-bubble{display:block;position:absolute;left:50%;top:0;
+    width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;border-radius:50%;
+    background:radial-gradient(circle closest-side, var(--bi-primary) 0 62%, rgba(239,124,19,0) 100%);
+    transform:translateY(calc(100vh + 110vmax));will-change:transform;pointer-events:none}
+  /* El negro del pie, asentado bajo la burbuja en el pico (invisible tras
+     el naranja); al bajar la burbuja lo destapa desde arriba. */
   .fx .cierre-night{display:block;position:absolute;inset:0;
-    background:radial-gradient(55% 50% at 50% 100%, rgba(239,124,19,.5), rgba(239,124,19,0) 72%),
-      var(--bi-neutral-950,#160d08);
+    background:var(--bi-neutral-950,#160d08);
     opacity:0;pointer-events:none}
-  .fx #cierre{height:calc(100vh + 900px);min-height:0;padding:0;background:var(--bi-neutral-950,#160d08)}
+  .fx #cierre{height:calc(100vh + 900px);min-height:0;padding:0;background:var(--bi-surface-alt)}
   .fx .cierre-pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
-  .fx .cierre-inner{padding-block:0}
+  .fx .cierre-inner{padding-block:0;height:100vh}
 
   /* Pantallas de escritorio más estrechas: la barra se compacta */
   @media (max-width:1240px){
@@ -584,7 +640,7 @@
         <div class="testi-left col-a">
           <div class="h-block" style="margin-bottom:var(--space-6)">
             <h2 id="testimonios-titulo">Casos de éxito</h2>
-            <p class="lead" style="margin-top:var(--space-4)">Historias reales, con el permiso de quien las cuenta. Los vídeos 9:16 se cargan solo al pulsar, sin peticiones a YouTube antes del clic.</p>
+            <p class="lead" style="margin-top:var(--space-4)">Historias reales, con el permiso de quien las cuenta.</p>
           </div>
           <div class="testi-reel">
           <div class="mosaic">
@@ -662,11 +718,12 @@
   </section>
 
   <!-- Inicio · Cierre: una sola meta, reservar la valoración inicial
-       (tasteskill.dev; el suelo naranja sube al hacer scroll) -->
+       (comentario kszu3nil; la burbuja naranja crece desde abajo, en
+       difuminado, y se retira con el scroll dejando el negro del pie) -->
   <section id="cierre" aria-labelledby="cierre-titulo">
     <div class="cierre-pin">
-      <div class="cierre-ground" aria-hidden="true"></div>
       <div class="cierre-night" aria-hidden="true"></div>
+      <div class="cierre-bubble" aria-hidden="true"></div>
       <div class="cierre-inner">
         <h2 id="cierre-titulo">Da el primer paso</h2>
         <a class="btn cierre-cta" href="https://tidycal.com/corporevivo/valoracion-inicial">Reserva tu valoración inicial</a>
@@ -679,7 +736,6 @@
 <footer class="footer" id="pie">
   <div class="wrap">
     <div class="footer-call">
-      <img src="./assets/master-lockup-horizontal.svg" alt="CorporeVivo" width="220" height="34">
       <nav aria-label="Navegación del pie">
         <div class="footer-cols">
           <ul>
@@ -699,32 +755,62 @@
       </nav>
     </div>
     <div class="footer-legal-row">
-      <p class="footer-legal">© CorporeVivo · Estudio de movimiento en Donostia. Aviso legal, privacidad y cookies: pendientes de redactar (issue #19). Los valores marcados con línea punteada naranja son datos provisionales (mocks) del borrador de textos, pendientes de confirmar.</p>
-      <p class="footer-legal credits">Fotos provisionales: Pexels · se sustituyen por la sesión de fotos propia (issue #11). Foto del hero: referencia de onepersonaltraining.co.uk, solo mock.</p>
-      <aside class="design-note" role="note" aria-label="Anotación de diseño">
-        <strong>Anotación de diseño · Dirección 02, Bloques limpios, solo Inicio (elegida por el propietario).</strong>
-        Navegación al modo de ONE (comentario p9phxc99): el logo centrado es Inicio; método y servicios a la
-        izquierda, sobre mí y contacto a la derecha, sin CTA; barra fija con el contenido centrado en una línea,
-        transparente sobre el hero con enlaces blancos y logo de una tinta clara (G05) y blanco opaco con el
-        logo principal a color en cuanto el scroll sale del hero (IntersectionObserver; sin script queda
-        blanca). Préstamos:
-        <em>onepersonaltraining.co.uk</em>: el hero a sangre, minimal y a la acción, con la dirección abajo a la izquierda
-        (foto de referencia de terceros, solo mock) · <em>thirdspace.com</em>: las tarjetas de servicios como grandes
-        fotos fijadas con recorrido horizontal y hover con enlace · <em>tasteskill.dev</em>: el cierre con el suelo
-        naranja que sube y el pie negro con la palabra cortada. Sección «¿Sientes que no encajas…?» prestada del artboard 03
-        (descartado); «El enfoque» es un path guiado de 5 pasos al modo de gentle-shell
-        (comentario csiz4uji): título, copy y foto fijos a la izquierda y los pasos con
-        línea y puntos activos al scroll. Los testimonios del mosaico marcados con línea
-        punteada son mocks para probar el layout (comentario xtxe3ubl). Las páginas
-        interiores se diseñan a partir de aquí.
-      </aside>
+      <p class="footer-legal">© CorporeVivo · Estudio de movimiento en Donostia.</p>
+      <!-- Procedencia y notas de diseño, retiradas del pie visible (comentario
+           vv13n7u7). Aviso legal, privacidad y cookies: pendientes de redactar
+           (issue #19). Los valores marcados con línea punteada naranja son datos
+           provisionales (mocks) del borrador de textos, pendientes de confirmar.
+           Fotos provisionales: Pexels · se sustituyen por la sesión de fotos
+           propia (issue #11). Foto del hero: referencia de
+           onepersonaltraining.co.uk, solo mock.
+           Anotación de diseño · Dirección 02, Bloques limpios, solo Inicio
+           (elegida por el propietario). Navegación al modo de ONE (comentario
+           p9phxc99): el logo centrado es Inicio; método y servicios a la
+           izquierda, sobre mí y contacto a la derecha, sin CTA; barra fija con
+           el contenido centrado en una línea, transparente sobre el hero con
+           enlaces blancos y logo de una tinta clara (G05) y blanco opaco con el
+           logo principal a color en cuanto el scroll sale del hero
+           (IntersectionObserver; sin script queda blanca). El header
+           desaparece desde el cierre (con él y por el pie) y solo vuelve
+           por encima de él (r0viv83p, 73x5n5hy, ld1d7v4t). En
+           el cierre el CTA permanece hasta que aparece el pie (og0ld5gh) y
+           resalta en tinta pincel frente al titular en marrón tostado
+           (decisión del propietario).
+           Préstamos: onepersonaltraining.co.uk: el hero
+           a sangre, minimal y a la acción, con la dirección abajo a la izquierda
+           (foto de referencia de terceros, solo mock) · thirdspace.com: las
+           tarjetas de servicios como grandes fotos fijadas con recorrido
+           horizontal y hover con enlace · tasteskill.dev (comentarios 5xlckrvp,
+           wuqi2zgy, dzaons57, kszu3nil): el cierre con la burbuja naranja que
+           crece desde abajo, en difuminado, y se retira destapando el negro, y
+           el pie negro con el logo cortado por el borde de la página
+           (kq48ltim). Sección «¿Sientes que no encajas…?» prestada del artboard
+           03 (descartado); «El enfoque» es un path guiado de 5 pasos al modo de
+           gentle-shell (comentario csiz4uji): título, copy y foto fijos a la
+           izquierda y los pasos con línea y puntos activos al scroll. Los
+           testimonios del mosaico marcados con línea punteada son mocks para
+           probar el layout (comentario xtxe3ubl); el mosaico es compacto, en
+           columnas empaquetadas. El logo del pie queda cortado por el borde
+           inferior de la página y su revelado termina al llegar al final
+           (e9qqo8r8, mliopds4). Los vídeos 9:16 se cargan solo al pulsar
+           (carga diferida; sin peticiones a YouTube antes del clic). Las
+           páginas interiores se diseñan a partir de aquí. -->
       <div class="footer-name-row">
-        <div class="footer-glow" aria-hidden="true"></div>
-        <p class="footer-name" id="footer-name" aria-hidden="true">CorporeVivo</p>
+        <p class="footer-name" id="footer-name" aria-hidden="true"><span class="footer-mark-w"><img class="footer-mark" src="./assets/symbol-only.svg" alt=""></span>CorporeVivo</p>
       </div>
     </div>
   </div>
 </footer>
+
+<!-- Filtro para la tinta opaca del pictograma del pie (kq48ltim: blanco
+     puro); la acuarela del símbolo lleva transparencias. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="tinta-opaca" color-interpolation-filters="sRGB">
+      <feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
 
 <script>
   // Nav transparente sobre el hero (S10, comentario p9phxc99). Estado por
@@ -744,6 +830,37 @@
     }, { rootMargin: -nav.offsetHeight + 'px 0px 0px 0px', threshold: 0 });
     nav.classList.toggle('nav--hero', hero.getBoundingClientRect().bottom > nav.offsetHeight);
     heroIo.observe(hero);
+  })();
+
+  // El header desaparece en cuanto el alto de «Da el primer paso» llega al
+  // borde superior del viewport y no vuelve a aparecer en el pie
+  // (r0viv83p, 73x5n5hy, ld1d7v4t): la regla es geográfica — oculto si
+  // cierre.getBoundingClientRect().top < 1 — comprobada al scroll con el
+  // mismo recorriendo rAF de los puntos del enfoque (un observador de
+  // intersección no dispara de forma fiable en el cruce exacto del
+  // borde). Vuelve al subir por encima del cierre; si un enlace del
+  // header tiene el foco, el CSS (:focus-within) lo mantiene visible.
+  (function () {
+    var nav = document.querySelector('.nav');
+    var cierre = document.getElementById('cierre');
+    if (!nav || !cierre || !('requestAnimationFrame' in window)) return;
+    var ticking = false;
+    var aplicar = function () {
+      ticking = false;
+      // 1px de tolerancia: el alto de la sección cae en una fracción de
+      // píxel y debe contar como «alcanzado» en el arranque del cierre
+      var pasado = cierre.getBoundingClientRect().top < 1;
+      var enfocado = nav.contains(document.activeElement);
+      nav.classList.toggle('nav--hidden', pasado && !enfocado);
+    };
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(aplicar);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    aplicar();
   })();
 
   // Vídeos 9:16 — carga diferida desde youtube-nocookie (S6), un reproductor por ranura
@@ -812,17 +929,18 @@
   var testiReel = testi.querySelector('.testi-reel');
   var mosaic = testi.querySelector('.mosaic');
   var cierre = document.getElementById('cierre');
-  var ground = cierre.querySelector('.cierre-ground');
+  var bubble = cierre.querySelector('.cierre-bubble');
   var night = cierre.querySelector('.cierre-night');
-  var inner = cierre.querySelector('.cierre-inner');
   var titulo = cierre.querySelector('h2');
   var cta = cierre.querySelector('.cierre-cta');
   var pie = document.getElementById('pie');
   var nombre = document.getElementById('footer-name');
   var letras = [];
+  var mark = nombre.querySelector('.footer-mark-w');
   (function () {
     var txt = nombre.textContent;
     nombre.textContent = '';
+    if (mark) nombre.appendChild(mark);
     for (var i = 0; i < txt.length; i++) {
       var s = document.createElement('span');
       s.textContent = txt[i];
@@ -859,33 +977,76 @@
       el.classList.toggle('in', settled || pt > 0.06 + i * revStep);
     });
 
-    // Cierre: titular → suelo naranja → CTA → desvanecido hacia el negro del pie
+    // Cierre (comentario kszu3nil): «Da el primer paso» llega centrado con
+    // el scroll sobre el fondo de la sección anterior (pc 0 es el momento
+    // en que el fijo arranca con el titular en el centro); desde abajo, en
+    // difuminado, crece la burbuja naranja y a la vez aparece «Reserva tu
+    // valoración inicial»; en el pico el naranja llena la pantalla; al
+    // seguir haciendo scroll el efecto se invierte: el titular se disuelve
+    // en difuminado hacia el fondo y la burbuja baja destapando el negro
+    // del pie. El CTA no se va con la burbuja: permanece en pantalla hasta
+    // que aparezca el pie (og0ld5gh), y cuando el negro llega tras él su
+    // tinta pasa de la oscura (6.9:1 sobre naranja) al token claro
+    // --bi-surface (18.4:1 sobre el negro) ligada al scroll. Mapa de fases
+    // sobre el recorrido del bloque: 0–0.4 crece · 0.4–0.55 pico ·
+    // 0.55–0.95 repliegue · el pie negro sigue sin costura.
     var pc = progress(cierre);
-    var rise = clamp01((pc - 0.15) / 0.4);
-    ground.style.transform = 'translateY(' + ((1 - rise) * 101).toFixed(2) + '%)';
-    var mezcla = clamp01((pc - 0.18) / 0.35); // color de ambos textos: crema → tinta
-    var color = 'rgb(' +
-      Math.round(252 + (22 - 252) * mezcla) + ',' +
-      Math.round(250 + (13 - 250) * mezcla) + ',' +
-      Math.round(248 + (8 - 248) * mezcla) + ')';
-    titulo.style.color = color;
-    cta.style.color = color;
-    // el CTA entra subiendo, siempre visible (nada queda oculto a reposo)
-    var ca = clamp01((pc - 0.3) / 0.3);
-    cta.style.transform = 'translateY(' + ((1 - ca) * 14).toFixed(1) + 'px)';
-    var nf = clamp01((pc - 0.86) / 0.14);
-    night.style.opacity = nf;
-    inner.style.opacity = 1 - nf;
-    inner.style.visibility = nf >= 1 ? 'hidden' : 'visible';
+    var rb = 110 * Math.max(window.innerWidth, window.innerHeight) / 100; // radio difuminado
+    var yLejos = window.innerHeight + rb;  // centro bajo el borde inferior: sin naranja
+    var yCentro = window.innerHeight / 2;  // centro en pantalla: pico
+    var crece = clamp01(pc / 0.4);
+    var baja = clamp01((pc - 0.55) / 0.4);
+    var yRecorre = yLejos - yCentro;
+    bubble.style.transform = 'translateY(' + (yCentro + yRecorre * ((1 - crece) + baja)).toFixed(1) + 'px)';
+    // el negro del pie se asienta bajo la burbuja, aún cubierta por el naranja
+    night.style.opacity = clamp01((pc - 0.45) / 0.1).toFixed(3);
+    // el titular se disuelve en difuminado hacia el fondo en el repliegue
+    var disuelve = clamp01((pc - 0.6) / 0.3);
+    titulo.style.opacity = (1 - disuelve).toFixed(3);
+    titulo.style.filter = 'blur(' + (disuelve * 12).toFixed(2) + 'px)';
+    // Color del titular (gv51xxgy): negro pincel mientras va solo; cuando
+    // el CTA aparece y ambos textos confluyen en pantalla pasa con el
+    // scroll a marrón tostado --bi-primary-900 (3.4:1 sobre el naranja),
+    // que es su color en el estado estático de pico.
+    var mezclaTitulo = clamp01((pc - 0.2) / 0.25);
+    titulo.style.color = 'rgb(' +
+      Math.round(22 + (112 - 22) * mezclaTitulo) + ',' +
+      Math.round(13 + (54 - 13) * mezclaTitulo) + ',' +
+      Math.round(8 + (3 - 8) * mezclaTitulo) + ')';
+    // el CTA entra con la burbuja y permanece hasta que aparezca el pie
+    var ca = clamp01(pc / 0.35);
+    cta.style.opacity = ca.toFixed(3);
+    cta.style.transform = 'translateY(' + ((1 - ca) * 24).toFixed(1) + 'px)';
+    var mezcla = clamp01((pc - 0.78) / 0.12); // tinta oscura → crema cuando el negro la cubre
+    cta.style.color = 'rgb(' +
+      Math.round(22 + (252 - 22) * mezcla) + ',' +
+      Math.round(13 + (250 - 13) * mezcla) + ',' +
+      Math.round(8 + (248 - 8) * mezcla) + ')';
 
-    // Pie: las letras de CorporeVivo aparecen con suavidad desde el centro
-    var rp = pie.getBoundingClientRect();
-    var pf = clamp01((window.innerHeight - rp.top) / (window.innerHeight * 0.9));
-    letras.forEach(function (s, i) {
-      var d = Math.abs(i - centro) / centro;
-      var lp = clamp01(pf * 1.9 - d * 0.9);
+    // Pie: el logo (pictograma + CorporeVivo, todo en blanco) aparece por
+    // el centro y en escalera hacia los lados (comentario kq48ltim): cada
+    // pieza sube y se desenfoca individualmente, con un retraso que crece
+    // con su distancia al centro; el pictograma es el paso más externo de
+    // su lado. El logo queda cortado por el borde inferior de la página.
+    // el revelado termina justo al final de la página (mliopds4): allí el
+    // logo se ve completo, sin difuminado ni grises. La escalera corre
+    // mientras la propia fila del logo sube hasta su sitio final — es el
+    // último tramo de scroll, porque la página termina en el corte del
+    // logo (e9qqo8r8) — y cada pieza completa según su distancia al centro
+    // (el pictograma, el paso más externo de su lado).
+    var fila = pie.querySelector('.footer-name-row');
+    var rf = fila.getBoundingClientRect();
+    var filaAbs = rf.top + window.pageYOffset;
+    var pfTotal = Math.max(document.documentElement.scrollHeight - filaAbs, 1);
+    var pf = clamp01((window.innerHeight - rf.top) / pfTotal);
+    var piezas = letras.slice();
+    if (mark) piezas.push(mark);
+    piezas.forEach(function (s, i) {
+      var d = i < letras.length ? Math.abs(i - centro) / centro : (centro + 1) / centro;
+      var lp = clamp01(pf * (1.9 + 0.15 * d) - d * 0.9);
       s.style.opacity = (0.25 + 0.75 * lp).toFixed(3);
       s.style.filter = 'blur(' + ((1 - lp) * 6).toFixed(2) + 'px)';
+      s.style.transform = 'translateY(' + ((1 - lp) * 14).toFixed(1) + 'px)';
     });
   };
 
