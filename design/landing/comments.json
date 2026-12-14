@@ -260,6 +260,30 @@
       "resolvedAt": "2026-12-14T08:08:46.493Z",
       "screenshot": ".screenshots/p9phxc99.png",
       "resolution": "ONE-style fixed header: logo centred, Método+Servicios left, Sobre mí+Contacto right; transparent with dark-ground logo over the hero, opaque white with the colour logo after it; links centred and full strength."
+    },
+    {
+      "id": "q6ba337z",
+      "file": "02-bloques-limpios.html",
+      "selector": "#hero > div",
+      "excerpt": "Foto provisional (referencia) Descubre lo que tu cuerpo es capaz de hacer Reserva tu valoración inicial Zarautz Kalea, 33, Antiguo–Benta Berri, Donostia",
+      "comment": "El hero se debe ver al completo al inicio, el límite lo pone la imagen, ahí se produce el cambio de sección",
+      "createdAt": "2026-12-14T08:52:47.046Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T08:52:50.150Z",
+      "resolvedAt": "2026-12-14T09:08:10.733Z",
+      "resolution": "Hero is exactly one screen: photo, headline, CTA and address visible at load, next section starts at the photo's edge; address on the page margin; provisional chip removed (credit kept in the footer legend)."
+    },
+    {
+      "id": "clg1vlb1",
+      "file": "02-bloques-limpios.html",
+      "selector": "#hero > div > span",
+      "excerpt": "Foto provisional (referencia)",
+      "comment": "Elimina esto",
+      "createdAt": "2026-12-14T09:04:15.760Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T09:04:18.407Z",
+      "resolvedAt": "2026-12-14T09:08:10.733Z",
+      "resolution": "Hero is exactly one screen: photo, headline, CTA and address visible at load, next section starts at the photo's edge; address on the page margin; provisional chip removed (credit kept in the footer legend)."
     }
   ]
 }

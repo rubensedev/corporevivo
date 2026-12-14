@@ -154,15 +154,35 @@
      solo el titular, el CTA principal y la dirección abajo a la izquierda con
      enlace a Google Maps. La foto es la referencia que dio el propietario
      (mock de terceros, solo para este boceto); se oscurece con filter para
-     que el texto blanco lea sobre ella. */
-  .hero{position:relative;display:flex;padding-top:var(--hpadb);overflow:hidden}
+     que el texto blanco lea sobre ella.
+
+     Altura (comentario q6ba337z): el hero se ve entero en la primera
+     pantalla y su borde inferior es el de la foto: height:
+     min(100svh, 900px). El límite de 900 px es la altura de diseño del
+     artboard y recorta el hero cuando el marco del lienzo es más alto que
+     una pantalla real; 100svh mantiene el hero dentro de una pantalla real
+     más baja (p. ej. 1440×800) y evita el salto de la barra del móvil
+     (svh, no vh). min-height:0 anula el min-height de 900px de section,
+     que obligaría al hero a medir 900px aunque la pantalla sea más baja.
+     padding-top: var(--nav) mantiene el contenido bajo la barra fija que
+     lo cubre; column + flex:1 hace que .wrap recupere su ancho de
+     contenedor (la línea de margen de todas las secciones) en vez de
+     sangrarse a todo lo ancho. */
+  .hero{position:relative;display:flex;flex-direction:column;overflow:hidden;
+    min-height:0;height:100vh;height:min(100svh,900px);
+    padding-top:var(--nav);padding-bottom:0}
   .hero .wrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;
     justify-content:center;align-items:center}
   .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(.62)}
   .hero-text{display:grid;justify-items:center;text-align:center;gap:var(--space-6);padding-block:var(--hgap)}
   .hero-text h1{color:#fff;max-width:18ch}
-  .hero .provisional{position:absolute;top:calc(var(--nav) + var(--space-3));left:0;
-    border-left:none;border-radius:0 var(--r-sm) var(--r-sm) 0;padding-left:0}
+  /* Dirección sobre la línea izquierda del contenedor (comentario
+     q6ba337z), no pegada al borde de la pantalla: left:0 es el borde del
+     .wrap, que vuelve a medir min(100% - 2*gut, 1280px), a 32px del borde
+     inferior del hero (padding-bottom: 0): dentro del hero, sobre la foto.
+     Sin chip: el propietario pidió eliminar «Foto provisional (referencia)»
+     (comentario clg1vlb1); la procedencia de la foto de terceros queda
+     documentada en la leyenda del pie. */
   .hero-address{position:absolute;left:0;bottom:var(--space-6)}
   .hero-address a{color:#fff;font-size:15px;font-weight:500;line-height:1.5;display:inline-block;
     text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;
@@ -378,7 +398,6 @@
     <img class="hero-bg" src="./assets/mock-hero-reference.jpg"
       alt="Mock del fondo del inicio: sala de entrenamiento luminosa con espejos y una persona corriendo en la cinta">
     <div class="wrap">
-      <span class="provisional">Foto provisional (referencia)</span>
       <div class="hero-text">
         <h1 id="hero-titulo">Descubre lo que tu cuerpo es capaz de hacer</h1>
         <a class="btn btn-primary" href="https://tidycal.com/corporevivo/valoracion-inicial">Reserva tu valoración inicial</a>
