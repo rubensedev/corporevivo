@@ -15,9 +15,10 @@ Builds the first part of the home from the chosen artboard `design/landing/02-bl
 
 | ID | Specs | Route | Commit |
 |---|---|---|---|
-| T1 | S1-S6 | gentle-ai-worker: header + hero + who-it-is-for + approach in Astro from the artboard, tests, docs | pending |
+| T1 | S1-S6 | gentle-ai-worker: header + hero + who-it-is-for + approach in Astro from the artboard, tests, docs | ec4fe35 |
 
 ## Log
 
 - L1 — Owner request: "Puedes empezar por el #12, qué necesitas de mi?" Recorded as approval via `tools/approve-issue.mjs`.
 - L2 — Owner answers (2026-12-14): navigation "Anclas a secciones de la home (Recomendado)"; booking "Todavía no, poon un enlace a home que abra otra pestaña. Con algún comentario e código o doc que lo indique"; theme "Dejarlo para el #9". Context: goal is a first test build without a domain.
+- L3 — T1 done in ec4fe35 (1,669 changed lines, one unit; native assess: medium, review not due). Checks observed by the parent: `nub run test` 8 files / 67 tests passed. Writer reported build, lint and check-docs ok, taste gate open with 5 waivers (kept untracked in `.taste-skill/waivers.json`), focus and contrast checks pass. Not observed: a live keyboard Tab walk and the open mobile menu in a browser. eu UI strings (nav, menu, alt texts) are drafts pending native review.
