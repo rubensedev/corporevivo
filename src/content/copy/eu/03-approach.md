@@ -1,5 +1,6 @@
 ---
 section: approach
+anchor: ikuspuntua
 lang: eu
 review: pending-native
 title: "Ikuspuntua: mugimendu kontzientea"

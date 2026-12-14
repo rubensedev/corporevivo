@@ -22,7 +22,11 @@ The navigation was reworked on 2026-12-14. Owner, verbatim:
 
 > "Por ahora vamos a dividir las secciones en: (inicio, que será el logo), método, servicios, sobre mi, contacto. El cta no irá aquí"
 
-So the navigation carries four items — Método, Servicios, Sobre mí, Contacto — and Inicio is reached through the logo; the navigation carries no CTA item. The minimum sections above are distributed across the pages:
+So the navigation carries four items — Método, Servicios, Sobre mí, Contacto — and Inicio is reached through the logo; the navigation carries no CTA item.
+
+**Interim navigation — home anchors until the pages exist** (owner decision on #12, 2026-12-14, odd/tasks/landing-header-hero.md S3: "Anclas a secciones de la home (Recomendado)"): while the dedicated pages are not built, every nav entry links to its section's anchor on the current language's home, and a menu entry exists only for a section that is built. The sections of #13–#15 (Servicios, Sobre mí, Contacto) gain their entries as they are built. Section anchor ids live in the copy drafts (`anchor` frontmatter key, per language: es `#enfoque`, eu `#ikuspuntua`, en `#approach` for Método).
+
+The minimum sections above are distributed across the pages:
 
 | Page | Sections from the minimum list |
 | --- | --- |

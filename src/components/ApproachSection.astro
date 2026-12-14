@@ -1,0 +1,109 @@
+---
+// The approach / method section, from the chosen artboard (enfoque path):
+// title, lead, copy and provisional photo fixed on the left (sticky,
+// offset by the header height); the copy principles as numbered steps along
+// a vertical line with one dot each on the right. All text comes from the
+// 03-approach copy drafts. Without script or with reduced motion everything
+// reads in its resting state (the dots simply stay off), as in the artboard.
+import approachPhoto from '../assets/photos/provisional/provisional-approach-breathing-outdoors.jpg?url';
+
+const { approach, hero, lang } = Astro.props;
+
+// The booking CTA data comes from the hero copy (the page's one action);
+// the placeholder semantics are the owner decision recorded on the hero.
+const bookingHref = hero.data.cta.href;
+const bookingLabel = hero.data.cta.label;
+
+// Alt text from the photography draft table (docs/knowledge/photography.md);
+// the Basque draft keeps its pending-native-review status like the rest of
+// the eu copy.
+const APPROACH_ALT = {
+  es: 'Dos personas adultas respirando con calma, sentadas sobre colchonetas al aire libre',
+  eu: 'Bi heldu lasai arnasten, kanpoan matetan eserita',
+  en: 'Two adults breathing calmly, seated on mats outdoors',
+};
+
+// The body prose is plain sentences (site-copy.md); the first paragraph is
+// the lead beside the sticky title, the rest elaborate below it.
+const paragraphs = approach.body.trim().split(/\n\s*\n/).map((p) => p.trim());
+const lead = paragraphs[0];
+const copy = paragraphs.slice(1);
+---
+
+<section id={approach.data.anchor} data-approach aria-labelledby="approach-title">
+  <div class="wrap approach-path">
+    <div class="approach-aside">
+      <div class="approach-left">
+        <h2 id="approach-title">{approach.data.title}</h2>
+        <p class="lead approach-lead">{lead}</p>
+        <div class="approach-copy">
+          {copy.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div class="photo approach-photo">
+          <img src={approachPhoto} alt={APPROACH_ALT[lang]} width="1600" height="2400" loading="lazy" />
+        </div>
+      </div>
+    </div>
+    <div class="approach-steps">
+      <ol class="steps" data-approach-steps>
+        {
+          approach.data.principles.map((principle, i) => (
+            <li class="step">
+              <span class="idx">{String(i + 1).padStart(2, '0')} /</span>
+              <p>{principle}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <!-- Closing action until the cierre section arrives with #15: the
+           booking CTA placeholder (owner decision S4 on #12 — the real
+           TidyCal URL does not exist yet, issue #16; links to the current
+           language's home in a new tab, href from the copy draft). -->
+      <p class="approach-cta">
+        <a class="btn btn-primary" href={bookingHref} target="_blank" rel="noopener">{bookingLabel}</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // The approach step markers (artboard): the dot of the step on screen
+  // lights up with the scroll, quietly. Without script or with reduced
+  // motion the dots rest and the content reads complete without JS.
+  function enhanceApproachSteps() {
+    var container = document.querySelector('[data-approach-steps]');
+    if (!container) return;
+    var steps = Array.prototype.slice.call(container.querySelectorAll('.step'));
+    if (!steps.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('requestAnimationFrame' in window)) return;
+    var section = document.querySelector('[data-approach]');
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var mid = window.innerHeight * 0.45;
+      var current = 0;
+      for (var i = 0; i < steps.length; i++) {
+        if (steps[i].getBoundingClientRect().top <= mid) current = i;
+      }
+      // When the section has fully entered the screen, the step being read
+      // is the last one even if its start never reaches the read line.
+      if (section && section.getBoundingClientRect().bottom <= window.innerHeight + 1) {
+        current = steps.length - 1;
+      }
+      steps.forEach(function (step, i) {
+        step.classList.toggle('active', i === current);
+      });
+    };
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+
+  enhanceApproachSteps();
+</script>

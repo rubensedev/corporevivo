@@ -1,5 +1,6 @@
 ---
 section: approach
+anchor: approach
 lang: en
 title: "The approach: conscious movement"
 principles:

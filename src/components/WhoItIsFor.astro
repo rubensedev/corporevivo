@@ -1,0 +1,53 @@
+---
+// "Who it is for" (the no-encajo-en-el-gimnasio manifest), from the chosen
+// artboard: statement, a "for you if" checklist with tick marks, the
+// not-for lines behind a rule, and the provisional photo in the right
+// column. All text comes from the 02-who-it-is-for copy drafts.
+import whoPhoto from '../assets/photos/provisional/provisional-who-its-for-senior-woman-mat.jpg?url';
+
+const { who, lang } = Astro.props;
+
+// Alt text from the photography draft table (docs/knowledge/photography.md);
+// the Basque draft keeps its pending-native-review status like the rest of
+// the eu copy.
+const WHO_ALT = {
+  es: 'Mujer mayor de cabello gris realizando un ejercicio de suelo sobre una colchoneta en un estudio con luz natural',
+  eu: 'Eremu grisadun emakume nagusi bat mat batean ariketa egiten, argi naturala duen estudio batean',
+  en: 'An older woman with grey hair doing a floor exercise on a mat in a natural-light studio',
+};
+
+// Checklist labels in the page language. The Basque label is a draft and
+// stays under the same pending-native review as the eu copy.
+const KICKERS = { es: 'Para ti si', eu: 'Norentzat', en: 'For you if' };
+
+// The body prose is plain sentences (site-copy.md); the first paragraph is
+// the statement, the closing one ends the section behind the not-for rule,
+// as the artboard lays it out.
+const paragraphs = who.body.trim().split(/\n\s*\n/).map((p) => p.trim());
+const statement = paragraphs[0];
+const prose = paragraphs.slice(1, -1);
+const closing = paragraphs[paragraphs.length - 1];
+---
+
+<section class="alt" id={who.data.anchor} aria-labelledby="who-title">
+  <div class="wrap split">
+    <div class="col-a">
+      <div class="h-block">
+        <h2 id="who-title">{who.data.title}</h2>
+      </div>
+      <p class="statement">{statement}</p>
+      {prose.map((paragraph) => <p>{paragraph}</p>)}
+      <p class="fits-kicker">{KICKERS[lang]}</p>
+      <ul class="fits">
+        {who.data.fits.map((fit) => <li><span class="tick" aria-hidden="true"></span>{fit}</li>)}
+      </ul>
+      <div class="not-for">
+        {who.data.not_for.map((line) => <p class="small">{line}</p>)}
+        <p class="small">{closing}</p>
+      </div>
+    </div>
+    <div class="photo col-b">
+      <img src={whoPhoto} alt={WHO_ALT[lang]} width="1500" height="2250" loading="lazy" />
+    </div>
+  </div>
+</section>

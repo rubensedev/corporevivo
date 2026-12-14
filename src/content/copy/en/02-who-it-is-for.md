@@ -1,5 +1,6 @@
 ---
 section: who-it-is-for
+anchor: who-its-for
 lang: en
 title: "Feel like you never fit in at the gym?"
 fits:

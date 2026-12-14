@@ -1,0 +1,985 @@
+/* Site layout styles (ADR 0003: own CSS on the brand tokens).
+   Built from the chosen artboard design/landing/02-bloques-limpios.html
+   (issue #12, light theme only per owner decision S5 of
+   odd/tasks/landing-header-hero.md — no theme switch, no dark styles).
+   Tokens are imported from src/styles/tokens.css; this file adds the
+   spacing, type and motion tokens of the kit's rhythm (design/system.md,
+   as dealt in the artboard) and consumes them everywhere: stylelint
+   forbids raw colour and raw spacing values in site CSS. */
+
+:root {
+  /* Type scale (design/system.md, kit A). Font-size is not restricted by
+     stylelint yet; the scale stays in tokens so the sections share it. */
+  --t-display: 64px;
+  --lh-display: 1.05;
+  --t-h2: 40px;
+  --lh-h2: 1.1;
+  --t-h3: 28px;
+  --lh-h3: 1.2;
+  --t-lead: 20px;
+  --lh-lead: 1.5;
+  --t-body: 18px;
+  --lh-body: 1.5;
+  --t-small: 14px;
+  --lh-small: 1.45;
+  --t-label: 13px;
+
+  /* Spacing scale (design/system.md rhythm). */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* Layout and motion tokens from the artboard. */
+  --nav: 72px;
+  --padt: 120px;
+  --padb: 72px;
+  --gut: 80px;
+  --hgap: 48px;
+  --wrap-max: 1280px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-btn: 999px;
+
+  /* One-off drawing dimensions of the artboard details (the step markers,
+     the tick nudge); tokens so stylelint keeps spacing on tokens. */
+  --tick-nudge: 1px;
+  --tick-clear: 36px;
+  --tick-check-inset: 5px;
+  --step-line-x: 7px;
+  --step-line-start: 26px;
+  --step-dot-top: 18px;
+  --step-dot-x: 22px;
+
+  /* Drawing values that mix colours without new colours: the gradients and
+     the nav link's underline draw are token mixes, so stylelint sees a
+     var() and no raw colour enters the site CSS. */
+  --link-draw: linear-gradient(currentColor, currentColor);
+  --nav-veil: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bi-neutral-950) 66%, transparent),
+    color-mix(in srgb, var(--bi-neutral-950) 66%, transparent) 72px,
+    color-mix(in srgb, var(--bi-neutral-950) 0%, transparent) 200px
+  );
+  --hero-veil: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bi-neutral-950) 0%, transparent),
+    color-mix(in srgb, var(--bi-neutral-950) 55%, transparent)
+  );
+  --dur-fast: 150ms;
+  --dur: 250ms;
+  --dur-slow: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-padding-top: calc(var(--nav) + var(--space-2));
+  font-size: var(--t-body);
+}
+
+body {
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gut), var(--wrap-max));
+  margin-inline: auto;
+}
+
+h1 {
+  font-size: var(--t-display);
+  line-height: var(--lh-display);
+}
+
+h2 {
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+}
+
+h3 {
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3);
+}
+
+.lead {
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
+  color: var(--bi-text-muted);
+}
+
+.alt .lead {
+  color: var(--bi-text);
+}
+
+.small {
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--bi-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Skip link: invisible until keyboard focus, above the fixed header. */
+.skip {
+  position: absolute;
+  z-index: 100;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  background-color: var(--bi-background);
+  color: var(--bi-text);
+}
+
+.skip:focus {
+  clip-path: none;
+  width: auto;
+  height: auto;
+  top: var(--space-4);
+  left: var(--gut);
+  padding: var(--space-3) var(--space-4);
+  outline-offset: -2px;
+}
+
+/* One button pair (artboard): filled primary and outlined secondary. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 48px;
+  padding-inline: var(--space-5);
+  border: none;
+  border-radius: var(--r-btn);
+  font-family: var(--font-text);
+  font-size: var(--t-body);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.btn-primary {
+  background-color: var(--bi-primary);
+  color: var(--bi-on-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--bi-primary-700);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--bi-text);
+  border: 1px solid var(--bi-border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--bi-text);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* Sections sit under the fixed header and each is at least one screen on
+   desktop (artboard rhythm). The last section of the page grows with its
+   content only; the closing and footer sections arrive with #15. */
+main > section {
+  min-height: 900px;
+  padding-top: var(--padt);
+  padding-bottom: var(--padb);
+}
+
+main > section.alt {
+  background-color: var(--bi-surface-alt);
+}
+
+.h-block {
+  max-width: 760px;
+  margin-bottom: var(--space-7);
+}
+
+/* Two-column split on the 12-column grid; every split shares the one cut
+   after column 6 (the place-page split line, artboard 12-col rhythm). */
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.split > .col-a {
+  grid-column: 1 / 7;
+}
+
+.split > .col-b {
+  grid-column: 7 / 13;
+}
+
+.split > .photo {
+  aspect-ratio: 3 / 4;
+  height: auto;
+}
+
+/* Provisional photo frame: rounded, object-fit cover, never empty. */
+.photo {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bi-surface-alt);
+  border-radius: var(--r-lg);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------------------------------------------------------------------------
+   Header (artboard nav-split): the centred logo is Inicio; the navigation
+   carries one entry per built section (owner decision S3: in-page anchors —
+   the approach section now; Servicios, Sobre mí and Contacto arrive with
+   #13–#15); the language switcher (S6) sits in the right group. No CTA
+   (landing-product.md).
+--------------------------------------------------------------------------- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: var(--nav);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  background-color: var(--bi-background);
+  border-bottom: 1px solid var(--bi-border);
+  transition: background var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+/* Veil behind the header content (inside the header's own stacking
+   context): darkens the hero photo under the bar without ever muting the
+   links or the logo. Visible only in the over-hero state. */
+.nav::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 200px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+  background: var(--nav-veil);
+}
+
+/* Over the hero the bar goes transparent with light-ink links and logo;
+   the veil guarantees AA contrast on the photo. Without script the bar
+   stays opaque (the default state of the markup). */
+.nav.nav--hero {
+  background-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.nav.nav--hero::before {
+  opacity: 1;
+}
+
+.nav .wrap {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.site-logo {
+  display: block;
+  justify-self: center;
+}
+
+.site-logo img {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+/* Colour logo on the opaque bar; one-ink light logo over the hero. */
+.site-logo .logo-light {
+  display: none;
+}
+
+.nav--hero .site-logo .logo-light {
+  display: block;
+}
+
+.nav--hero .site-logo .logo-colour {
+  display: none;
+}
+
+.site-nav-group {
+  display: flex;
+  gap: var(--space-5);
+  list-style: none;
+  white-space: nowrap;
+  align-items: center;
+  justify-self: start;
+}
+
+.site-nav-group.site-nav-group--end {
+  justify-self: end;
+}
+
+.site-nav-group a {
+  color: var(--bi-text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  background: var(--link-draw) left bottom / 0 1.5px no-repeat;
+  transition: background-size var(--dur) var(--ease-out);
+}
+
+.site-nav-group a:hover {
+  background-size: 100% 1.5px;
+  text-decoration: none;
+}
+
+.nav--hero .site-nav-group a,
+.nav--hero .language-switcher a {
+  color: var(--bi-on-ext-1);
+}
+
+.nav--hero a:focus-visible {
+  outline-color: var(--bi-on-ext-1);
+}
+
+/* Language switcher inside the header (S6). The component keeps its own
+   stylesheet; the header context restyles and positions it. */
+.nav .language-switcher {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.nav .language-switcher ul {
+  gap: var(--space-2);
+}
+
+.nav .language-switcher a[aria-current='page'] {
+  font-weight: 600;
+}
+
+.nav--hero .language-switcher li + li::before {
+  color: var(--bi-on-ext-1);
+}
+
+/* Mobile menu button and panel (artboard S11/T5): the panel is display:none
+   on desktop — it paints nothing and creates no layer there. */
+.menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--bi-border);
+  border-radius: var(--r-sm);
+  background-color: transparent;
+  color: var(--bi-text);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.menu-btn:hover {
+  border-color: var(--bi-text);
+}
+
+.menu-btn svg {
+  display: block;
+}
+
+.menu-btn .i-close {
+  display: none;
+}
+
+.nav.menu-open .menu-btn .i-close {
+  display: block;
+}
+
+.nav.menu-open .menu-btn .i-open {
+  display: none;
+}
+
+.nav--hero .menu-btn {
+  color: var(--bi-on-ext-1);
+  border-color: color-mix(in srgb, var(--bi-on-ext-1) 55%, transparent);
+}
+
+/* Open menu: the header goes solid even over the hero — the theme logo and
+   the theme-ink button, so nothing reads white on white. */
+.nav.menu-open {
+  background-color: var(--bi-background);
+  border-bottom-color: var(--bi-border);
+}
+
+.nav.menu-open::before {
+  opacity: 0;
+}
+
+.nav.menu-open .site-logo .logo-light {
+  display: none;
+}
+
+.nav.menu-open .site-logo .logo-colour {
+  display: block;
+}
+
+.nav.menu-open .menu-btn {
+  color: var(--bi-text);
+  border-color: var(--bi-border);
+}
+
+.nav.menu-open .menu-btn:focus-visible,
+.nav.menu-open a:focus-visible {
+  outline-color: var(--bi-focus);
+}
+
+.mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  background-color: var(--bi-background);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out), visibility 0s var(--dur);
+}
+
+.nav.menu-open .mobile-menu {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+html.menu-open-scroll {
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+   Hero (artboard): full-bleed provisional photo, darkened for the white
+   text; one action (the booking CTA) and the address linked to Google Maps.
+--------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+  height: min(100svh, 900px);
+  padding-top: var(--nav);
+  padding-bottom: 0;
+}
+
+.hero .wrap {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: brightness(0.62);
+}
+
+.hero-text {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--space-5);
+  padding-block: var(--hgap);
+}
+
+.hero-text h1 {
+  color: var(--bi-on-ext-1);
+  max-width: 18ch;
+}
+
+.hero-text .lead {
+  color: var(--bi-on-ext-1);
+  max-width: 44ch;
+}
+
+/* Hero entrance, once on load (artboard). */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-text > * {
+  animation: enter var(--dur-slow) var(--ease-out) backwards;
+}
+
+.hero-text > *:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.hero-address {
+  position: absolute;
+  left: 0;
+  bottom: var(--space-6);
+}
+
+.hero-address a {
+  color: var(--bi-on-ext-1);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  display: inline-block;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.hero-address a:hover {
+  opacity: 0.85;
+}
+
+/* ---------------------------------------------------------------------------
+   Who it is for (artboard manifest): statement, "para ti si" checklist with
+   tick marks and the not-for block behind a rule.
+--------------------------------------------------------------------------- */
+.statement {
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
+  margin-bottom: var(--space-4);
+}
+
+.fits-kicker {
+  font-size: var(--t-label);
+  font-weight: 600;
+  color: var(--bi-primary-700);
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-3);
+}
+
+.fits {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.fits li {
+  border-top: 1px solid var(--bi-border);
+  padding-top: var(--space-3);
+  padding-left: var(--tick-clear);
+  font-size: var(--t-body);
+  position: relative;
+}
+
+/* The tick is drawn with pseudo elements, not an inline icon: the circle
+   stands on the container's left line and the check sits inside it. */
+.fits .tick {
+  position: absolute;
+  top: var(--space-3);
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--bi-primary);
+  margin-top: var(--tick-nudge);
+}
+
+.fits .tick::after {
+  content: "";
+  position: absolute;
+  inset: var(--tick-check-inset);
+  background-color: var(--bi-on-primary);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.5 5.5 10.5 11.5 3.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.not-for {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--bi-border);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.not-for p {
+  color: var(--bi-neutral-700);
+}
+
+/* ---------------------------------------------------------------------------
+   Approach (artboard enfoque path): title, lead, copy and photo fixed on the
+   left (sticky, offset by the header height); the copy principles as steps
+   along a vertical line with one dot each on the right. Without script or
+   with reduced motion everything reads in its resting state.
+--------------------------------------------------------------------------- */
+.approach-path {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.approach-path .approach-aside {
+  grid-column: 1 / 7;
+}
+
+.approach-path .approach-steps {
+  grid-column: 7 / 13;
+  margin-top: calc(var(--space-4) * -1);
+}
+
+.approach-left {
+  position: sticky;
+  top: calc(var(--nav) + var(--space-5));
+}
+
+.approach-lead {
+  margin-top: var(--space-3);
+}
+
+.approach-copy {
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.approach-photo {
+  margin-top: var(--space-6);
+  aspect-ratio: 4 / 3;
+}
+
+.steps {
+  list-style: none;
+}
+
+/* Desktop: the step text starts on the split line the page shares, and the
+   step's dot line hangs in the gutter left of it. */
+.step {
+  position: relative;
+  padding: var(--space-4) 0 var(--space-6) 0;
+}
+
+.step::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--step-line-x));
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--bi-border);
+}
+
+.step:first-child::before {
+  top: var(--step-line-start);
+}
+
+.step:last-of-type::before {
+  bottom: auto;
+  height: var(--step-line-start);
+}
+
+.step::after {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--step-dot-x));
+  top: var(--step-dot-top);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--bi-border);
+  box-shadow: 0 0 0 4px var(--bi-background);
+  transition: background var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+/* The active dot is not colour alone: primary-700 ink plus an inner mark;
+   the halo stays. */
+.step.active::after {
+  background-color: var(--bi-primary-700);
+  box-shadow: inset 0 0 0 3px var(--bi-background), 0 0 0 4px var(--bi-background),
+    0 0 0 6px color-mix(in srgb, var(--bi-primary) 22%, transparent);
+}
+
+.step .idx {
+  font-size: var(--t-label);
+  font-weight: 500;
+  color: var(--bi-primary-700);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+/* Without per-step headings in the copy, the principle sentence is the
+   step's own text: full ink at body size. */
+.step p {
+  color: var(--bi-text);
+  max-width: 48ch;
+}
+
+.approach-cta {
+  margin-top: var(--space-4);
+}
+
+/* ---------------------------------------------------------------------------
+   Narrower desktop: the bar compacts (artboard).
+--------------------------------------------------------------------------- */
+@media (max-width: 1240px) {
+  .nav .wrap {
+    gap: var(--space-4);
+  }
+
+  .site-logo img {
+    height: 26px;
+  }
+
+  .site-nav-group {
+    gap: var(--space-3);
+  }
+
+  .site-nav-group a,
+  .nav .language-switcher {
+    font-size: 13px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   ≤1024px: the header becomes logo + menu button; the menu panel opens under
+   the bar and holds the built nav entries plus the language switcher.
+--------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  :root {
+    --gut: 24px;
+  }
+
+  .nav .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    position: relative;
+    z-index: 2;
+  }
+
+  .site-nav-group {
+    display: none;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+  }
+
+  .mobile-menu {
+    display: block;
+    height: calc(100vh - var(--nav));
+    padding: var(--space-4) var(--gut) var(--space-9);
+    overflow: auto;
+  }
+
+  .menu-list {
+    list-style: none;
+  }
+
+  .menu-list a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--bi-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--bi-border);
+  }
+
+  .menu-list a:hover {
+    color: var(--bi-link);
+    text-decoration: none;
+  }
+
+  .menu-list a:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .mobile-menu .language-switcher {
+    margin-top: var(--space-6);
+  }
+
+  main > section {
+    min-height: 0;
+  }
+
+  .hero {
+    min-height: 100vh;
+    padding-top: calc(var(--nav) + var(--space-5));
+  }
+
+  .split,
+  .fits {
+    display: block;
+  }
+
+  .split > .col-a,
+  .split > .col-b {
+    height: auto;
+  }
+
+  .split > .photo {
+    margin-top: var(--space-5);
+  }
+
+  .approach-path {
+    display: block;
+  }
+
+  .approach-steps {
+    margin-top: var(--space-6);
+  }
+
+  /* Phone/tablet: the dot line comes back inside the column, left of an
+     indented step text (artboard mobile). */
+  .step {
+    padding-left: var(--space-8);
+  }
+
+  .step::before {
+    left: var(--step-line-x);
+  }
+
+  .step::after {
+    left: 0;
+  }
+
+  .approach-cta {
+    padding-left: var(--space-8);
+  }
+
+  .approach-left {
+    position: static;
+  }
+
+  .approach-photo {
+    max-width: 480px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Phone (artboard, 390 reference): mobile type scale, one full-screen hero
+   with a bottom veil for the address, full-width button.
+--------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  :root {
+    --nav: 56px;
+    --padt: 96px;
+    --padb: 48px;
+    --hgap: 24px;
+    --t-display: 38px;
+    --t-h2: 30px;
+    --t-h3: 22px;
+    --t-lead: 18px;
+    --t-body: 16px;
+  }
+
+  .hero {
+    min-height: 0;
+    height: 100svh;
+  }
+
+  .hero .btn {
+    width: 100%;
+  }
+
+  /* Bottom veil guarantees the address contrast on the lower photo. */
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 38%;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--hero-veil);
+  }
+
+  .hero-address {
+    bottom: var(--space-5);
+  }
+
+  /* Touch targets of 44px on standalone links outside running text. */
+  .hero-address a {
+    display: inline-block;
+    padding: var(--space-3) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

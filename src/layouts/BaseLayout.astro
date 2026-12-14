@@ -7,14 +7,15 @@ import '../styles/switcher.css';
 
 interface Props {
   title: string;
+  description?: string;
   lang?: string;
 }
 
-const { title, lang = 'es' } = Astro.props;
+const { title, description, lang = 'es' } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-type="place">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,6 +24,15 @@ const { title, lang = 'es' } = Astro.props;
          adds no script, so the zero-client-JS rule (D1) still holds. -->
     <link rel="sitemap" href="/sitemap.xml" />
     <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <!-- Page kind of a local movement studio (design-taste-frontend: a
+         place). The site ships light styles only (#9 owns the theme). -->
+    <meta name="site-kind" content="other" />
+    <meta name="page-type" content="place" />
+    <meta name="page-kind" content="place" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content="website" />
     <slot name="head" />
   </head>
   <body>

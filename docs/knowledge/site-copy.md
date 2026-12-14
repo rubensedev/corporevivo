@@ -62,7 +62,9 @@ The mock values are identical across `es`, `en` and `eu` — same prices, hours,
 
 | Field (file) | Mock value | The owner must confirm |
 | --- | --- | --- |
-| Booking URL (01-hero `cta.href`, 09-faq, 11-contact `cta.href`) | https://tidycal.com/corporevivo/valoracion-inicial | the real TidyCal booking link |
+| Booking URL (09-faq, 11-contact `cta.href`) | https://tidycal.com/corporevivo/valoracion-inicial | the real TidyCal booking link |
+
+The booking CTAs built so far (the hero of #12; `01-hero.md` `cta.href`) do not link to the TidyCal URL yet: per the owner (2026-12-14, decision S4 of odd/tasks/landing-header-hero.md) every booking CTA links to the current language's home in a new tab (`target="_blank" rel="noopener"`) as a placeholder, with the final tab behaviour already in place, until the real TidyCal URL exists (#16). Each language's `01-hero.md` carries that placeholder in its `cta.href` (still listed in its `mocks:` key) and the components ship it with a code comment. The not-yet-built sections (09-faq, 11-contact) still carry the TidyCal mock in their drafts; when #14/#15 render them, the same placeholder rule applies until #16 lands. |
 | Initial assessment (05 `prices`) | free, 45-minute session | whether it is free, and its length |
 | Individual session (05 `prices`) | 45 € per session | the real price |
 | Session bundle (05 `prices`) | 380 €, 10 sessions | the real price and number of sessions |

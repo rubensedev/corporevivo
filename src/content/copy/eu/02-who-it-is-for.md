@@ -1,5 +1,6 @@
 ---
 section: who-it-is-for
+anchor: norentzat
 lang: eu
 review: pending-native
 title: "Gimnasioan ez duzu zure lekurik aurkitzen?"

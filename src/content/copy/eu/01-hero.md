@@ -6,7 +6,7 @@ title: "Aurkitu zure gorputza egin dezakeen guztia"
 subtitle: "Mugimendua eta osasun integrala Donostiako Antiguo auzoan. Aurretiazko esperientziarik gabe eta inorekin konparatu gabe: zure abiapuntutik hasiko gara."
 cta:
   label: "Erreserbatu zure hasierako ebaluazioa"
-  href: "https://tidycal.com/corporevivo/valoracion-inicial"
+  href: "/eu/"
 secondary_cta:
   label: "Nola lantzen dugun"
   href: "#ikuspuntua"

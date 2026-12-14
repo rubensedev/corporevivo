@@ -1,5 +1,6 @@
 ---
 section: who-it-is-for
+anchor: para-quien
 lang: es
 title: "¿Sientes que no encajas en el gimnasio?"
 fits:

@@ -1,5 +1,6 @@
 ---
 section: approach
+anchor: enfoque
 lang: es
 title: "El enfoque: movimiento consciente"
 principles:
