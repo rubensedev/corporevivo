@@ -18,6 +18,7 @@ Read this file until `## Log`. Branch `feat/7-landing-directions` from origin/de
 - S7 — Photos: "Provisional licensed stock photos, labelled provisional" (issue #7), from #11.
 - S9 — Site structure, verbatim: "Está pensado para ser one single page o página con navegación dedicada? Me gustaría que fuera con navegación dedicada". Owner picked: "Inicio + 5 páginas" — Inicio (hero, para quién es, testimonios, CTA), Método, Sesiones y precios, Horarios, Sobre nosotros, Contacto (con FAQ y mapa). Artboards this round: "Solo el inicio" (3 artboards, one home page per direction, with the full navigation to the five pages); inner pages are designed after the pick. The S4 sections are distributed across these pages.
 - S10 — Owner pick and rework, verbatim source: the 19 canvas comments in `design/landing/comments.json` (ids agadujee, n2fisax5, rmte2zcq, 7xgnvt31, mvsklhn0, zmbugcbw, zy32ha6f, qufhbuxd, 3rqvulae, px2s8cx1, yogtyxy6, 8kk5vwwe, q1wz7ixv, arezy6mt, l3xurft6, 5xlckrvp, wuqi2zgy, dzaons57, 6n6lmzpo) and their screenshots in `design/landing/.screenshots/`. Pick: "Quiero mantener solo el diseño de bloques limpios, los otros dos descártalos". Navigation: "Por ahora vamos a dividir las secciones en: (inicio, que será el logo), método, servicios, sobre mi, contacto. El cta no irá aquí" — supersedes the S9 nav items for now.
+- S11 — Dark theme and mobile, verbatim: "Si, pasa a modo oscuro y móvil. El switch de modo oscuro quiero que esté de manera discreta en el footer de la web. En smarphones deberá aparecer en el footer y en el menú de navegación". Earlier theme requirement (landing-planning S13): "me gustaría tener en cuenta un modo oscuro, y una opción para que detecte el tema del dispositivo".
 - S8 — Acceptance (issue #7): "Three artboards open on the gentle-design canvas." and "Owner pick recorded."
 
 ## Tasks
@@ -26,7 +27,9 @@ Read this file until `## Log`. Branch `feat/7-landing-directions` from origin/de
 |---|---|---|---|
 | T1 | S1, S2 | gentle-ai-worker: gentle-design "Design system sync" → `design/system.md` (+ system board) from set A | done (uncommitted) |
 | T2 | S1-S8 | gentle-ai-worker: three directions, desktop light, under `design/<slug>/`; open on canvas | pending |
-| T3 | S8 | parent: owner pick recorded on #7 and here | pending |
+| T3 | S8 | parent: owner pick recorded on #7 and here | done (#7 comment) |
+| T4 | S11 | gentle-ai-worker: dark theme + discreet footer switch on 02 | pending |
+| T5 | S11 | gentle-ai-worker: mobile (390) + navigation menu with the switch on 02 | pending |
 
 ## Log
 
@@ -63,3 +66,4 @@ Read this file until `## Log`. Branch `feat/7-landing-directions` from origin/de
 - L31 (2026-12-14, owner): selected in the quality table the rows to fix: B4, B5, B6, B7, B8, B11, B12, B13, B14, B15, G1, G2, G3. Left unselected: B1 (CTA ink through grey), B2 (hover-only service text), B9 (<nav> landmark), B10 (mock marker), S6 (same video playlist); B3 and the owner-directed effects stay. One writer fixes the 13 (allowed: the artboard and design/system.md).
 - L32 (2026-12-14, owner) on B14: "Intentar que se usen los colores del sistema" → reuse existing system tokens; new tokens only when none reaches the needed contrast, each listed with its reason. Sent to the writer.
 - L33 (2026-12-14): 13 fixes applied, commit 763ed74; parent checked the cierre peak, process and footer-end screenshots (closing title now 40px vs CTA 92px). Taste gate round 3 (last): GATE OPEN 64, rounds used up (58 consistency FAILs, list in C:/Users/ruben/AppData/Local/Temp/cv-gate-r3.txt). New: 13 `links` FAILs from the B15 placeholder anchors (#pendiente-*). Still open at 1440: G3 not accepted by the checker (pinned sections still read as without an in-flow .wrap; .wrap z-index beside a layer); section-height/one-section/section-air/pinned/card-layout/empty-area from the owner-directed pinned scenes and the 1.4-screen process path; the clipped 4th service card mid-pin; the full-bleed footer wordmark; the copy waivers. At 390: the mobile list.
+- L34 (2026-12-14, owner): effects "Ya los veo bien"; annotate effects on the Astro issues "Sí, anótalos" → comments on #12, #13, #14, #15 (and the switch decision on #9); closing title "Así, en 40 px"; desktop light approved: S11. T4 then T5 (same file, sequential).

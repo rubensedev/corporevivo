@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CorporeVivo — Dirección 02 · Bloques limpios (Inicio, modo oscuro)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Envoltorio fino para el lienzo (S11): la misma página, nunca una copia.
+     El lienzo sirve cada artboard bajo `Content-Security-Policy: sandbox
+     allow-scripts; default-src 'self' http://<host> ...` (origen opaco);
+     ese default-src admite explícitamente el propio host del lienzo, así
+     que un iframe al mismo servidor carga, y el parámetro ?theme=dark fija
+     data-theme="dark" en la página real antes del primer pintado. La
+     página sigue reaccionando también a prefers-color-scheme y a la
+     elección guardada; aquí el oscuro va forzado para que el tablero del
+     lienzo muestre siempre la variante oscura. */
+  html,body{height:100%;margin:0;background:#160d08}
+  iframe{display:block;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<iframe src="./02-bloques-limpios.html?theme=dark" title="CorporeVivo · Bloques limpios (Inicio) en modo oscuro"></iframe>
+</body>
+</html>

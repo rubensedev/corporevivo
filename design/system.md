@@ -1,8 +1,10 @@
 # CorporeVivo design system (board for the three landing directions)
 
-Light theme only this round (ODD `odd/tasks/landing-directions.md` S3). This file was
-produced by gentle-design's "Design system sync" from the project's design sources and
-is the token reference every artboard under `design/<slug>/` must follow.
+Light theme first (ODD `odd/tasks/landing-directions.md` S3); the chosen artboard
+(02 «Bloques limpios») now also carries the dark theme and the footer switch (S11,
+T4) — see «Dark theme» below. This file was produced by gentle-design's "Design
+system sync" from the project's design sources and is the token reference every
+artboard under `design/<slug>/` must follow.
 
 **Sources read (never edited):**
 
@@ -135,6 +137,82 @@ decoration. Source: K.
 - Tints (`-50`…`-300`) are backgrounds and charts only, never text.
 - Never violet or lavender; the brand warm accent is Ember orange / Ochre gold only.
 - **Proposed (artboard overlays):** veils and scrims over photographs mix `--bi-neutral-950` with transparency (`color-mix(in srgb, var(--bi-neutral-950) N%, transparent)`); light ink over a photo or a dark ground is `--bi-on-ext-1`; text on an Ember ground or veil is `--bi-on-primary`. No new colour tokens were needed for these roles.
+
+### Dark theme roles (Found — the kit already ships them)
+
+The kit's `tokens.css` carries a `[data-theme="dark"]` block and a
+`prefers-color-scheme: dark` block with the same selectors. These are the dark
+core roles, copied token for token into the artboard (source **K**, block
+`[data-theme="dark"]`):
+
+| Token | Dark value | Light value (for comparison) |
+|---|---|---|
+| `--bi-background` | `#160d08` | `#ffffff` |
+| `--bi-surface` | `#241912` | `#fcfaf8` |
+| `--bi-surface-alt` | `#342922` | `#f5f2f1` |
+| `--bi-border` | `#4b3e36` | `#e9e5e3` |
+| `--bi-text` | `#f5f2f1` | `#241912` |
+| `--bi-text-muted` | `#a89f9a` | `#5e534b` |
+| `--bi-primary` | `#ef7c13` (unchanged) | `#ef7c13` |
+| `--bi-on-primary` | `#160d08` (unchanged) | `#160d08` |
+| `--bi-accent` / `--bi-on-accent` | `#f9b217` / `#160d08` (unchanged) | — |
+| `--bi-link` | `#ef7c13` | `#a25107` |
+| `--bi-focus` | `#ef7c13` | `#c4640a` |
+| `--bi-ext-1` / `--bi-on-ext-1` | `#777777` / `#ffffff` | `#1e1e1e` / `#ffffff` |
+
+The 50–950 scales (primary, neutral, accent, status, ext) do **not** change in
+dark — the closing scene and the footer are built on them and work identically in
+both themes (orange bubble `--bi-primary`, night `--bi-neutral-950`, brush-ink
+CTA `--bi-neutral-950`, cream-over-night `--bi-neutral-50`).
+
+**Proposed dark overlay roles (artboard, no new colours).** A few pieces used
+fixed light-scale inks that do not read on the dark grounds (measured against
+the kit values below); each becomes a derived role pointing at an existing
+token, redefined in the dark token blocks:
+
+| Role | Light | Dark | Why (measured) |
+|---|---|---|---|
+| `--accent-ink` (fits-kicker, step index, active dot, mock marker) | `--bi-primary-700` | `--bi-primary` | `#a25107` = 3.39:1 on `#160d08`, 2.50:1 on `#342922`; `#ef7c13` = 6.91:1 / 5.09:1 |
+| `--note-ink` («para quién es» closing note) | `--bi-neutral-700` | `--bi-text-muted` | `#4b3e36` unreadable on `#342922`; `#a89f9a` = 5.44:1 |
+| `--slot-ground` (video slot placeholder ground) | `--bi-ext-1` | `--bi-neutral-950` | the kit's dark `--bi-ext-1` is `#777777` grey — a video slot's poster ground must stay dark like a screen |
+| `--photo-btn-ink` (service-card hover button ink) | `--bi-on-primary` | `--bi-text` | `#160d08` on the `#160d08` chip = 1.36:1; `#f5f2f1` = 17.21:1 |
+| `--cierre-tinta` (closing title ink before the bubble rises) | `--bi-neutral-950` | `--bi-text-muted` | `#160d08` on the dark alt ground = 1.36:1; `#a89f9a` = 5.44:1 (40px, needs 3:1) |
+| `--logo-light-ink` / `--logo-colour` (nav logo display) | `none` / `block` | `block` / `none` | on a dark header ground the kit's one-ink light logo replaces the full-colour lockup (G05 one-ink rule) |
+
+Key dark contrast pairs (measured, WCAG): text `#f5f2f1` on `#160d08` 17.21:1;
+muted `#a89f9a` on `#160d08` 7.39:1, on `#241912` 6.62:1, on `#342922` 5.44:1;
+link `#ef7c13` on `#160d08` 6.91:1, on `#342922` 5.09:1; on-primary `#160d08` on
+`#ef7c13` 6.91:1; primary-900 on primary 3.41:1 (large); footer links 80% white
+12.33:1, legal 75% white 10.91:1; border `#4b3e36` vs `#160d08` 1.86:1 (hairline,
+same subtlety as light 1.20:1).
+
+### Theme behaviour (S11 — proposed, applied on the chosen artboard)
+
+- **Default = follow the device.** The page ships no `data-theme` attribute; the
+  kit's `prefers-color-scheme: dark` block applies dark when the device asks for
+  it. Explicit choice wins over the device.
+- **The switch** (owner: "de manera discreta en el footer… En smarphones deberá
+  aparecer en el footer y en el menú de navegación") is a quiet radio group —
+  **Automático / Claro / Oscuro** — in the footer's legal row, 13px muted text
+  with the native radio dot in `--bi-primary`; it never competes with the
+  wordmark. Three named options, not light/dark-with-implicit-initial: the owner
+  asked for device detection as a first-class option ("una opción para que
+  detecte el tema del dispositivo"), so it has its own name. The radio ids
+  (`#tema-claro`, `#tema-oscuro`) are chosen so the mobile menu (T5) can repeat
+  the same group.
+- **Choice remembered** in `localStorage` key `cv-theme`; **applied before first
+  paint** by a synchronous inline `<head>` script that sets `data-theme` on
+  `<html>` (no flash). Priority: `?theme=` query parameter (canvas dark board) >
+  stored choice > device.
+- **Degrades without script:** the switch still works for the session — the
+  checked radios apply the same roles through CSS `:has()`
+  (`html:has(#tema-oscuro:checked)`; `#tema-claro:checked` is excluded from the
+  `prefers-color-scheme` block). Only the persistence needs script.
+- **Footer vs dark page ground:** the kit's dark page ground and the footer's
+  Brush black are the same `#160d08`. The footer reveal still reads because the
+  closing scene holds the lighter `#342922` alt ground while the bubble recedes
+  into the `#160d08` night, and the footer continues that night without a seam —
+  the dark theme is the subtler version of the same reveal, never a new colour.
 
 ## Typography
 

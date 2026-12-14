@@ -1,10 +1,22 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CorporeVivo — Dirección 02 · Bloques limpios (Inicio)</title>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>
+  /* Tema antes del primer pintado (S11): gana el parámetro ?theme (el
+     tablero oscuro del lienzo), luego la elección guardada
+     (localStorage «cv-theme»); sin ninguno, sin atributo: el CSS
+     (prefers-color-scheme) sigue al dispositivo. Sincrónico en <head>:
+     el atributo queda antes de que se aplique la hoja, sin destello. */
+  (function () {
+    var t = null;
+    try { var q = new URLSearchParams(location.search).get('theme'); if (q === 'dark' || q === 'light') t = q; } catch (e) {}
+    if (!t) { try { var s = localStorage.getItem('cv-theme'); if (s === 'dark' || s === 'light') t = s; } catch (e) {} }
+    if (t) document.documentElement.setAttribute('data-theme', t);
+  })();
+  document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <meta name="description" content="Dirección elegida por el propietario: inicio de bloques limpios con hero a sangre al modo de onepersonaltraining.co.uk, tarjetas de servicios con scroll horizontal fijado, casos de éxito y cierre con la burbuja naranja. Boceto de diseño, no página de producción.">
 <meta property="og:title" content="CorporeVivo · Dirección 02 · Bloques limpios (Inicio)">
 <meta property="og:description" content="Inicio de bloques limpios: hero a sangre, servicios como grandes fotos fijadas, casos de éxito y cierre con la burbuja naranja. Boceto de diseño.">
@@ -52,6 +64,69 @@
     --r-sm:8px; --r-md:12px; --r-lg:20px; --r-btn:999px;
     --dur-fast:150ms; --dur:250ms; --dur-slow:400ms;
     --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
+    /* Roles derivados del tema (propuestos, design/system.md «Dark theme»):
+       piezas que en claro usan una tinta de la escala clara y en oscuro no
+       leen sobre los fondos oscuros; cada alias apunta a un token
+       existente, sin colores nuevos. */
+    --accent-ink:var(--bi-primary-700);      /* kicker, índice de paso, punto activo, marcador mock */
+    --note-ink:var(--bi-neutral-700);        /* párrafo de cierre de «para quién es» */
+    --slot-ground:var(--bi-ext-1);           /* fondo de las ranuras de vídeo */
+    --photo-btn-ink:var(--bi-on-primary);    /* tinta del botón de tarjeta sobre foto */
+    --cierre-tinta:var(--bi-neutral-950);    /* tinta inicial del titular del cierre, fase previa a la burbuja */
+    --logo-light-ink:none; --logo-colour:block; /* logo de una tinta clara (fondos oscuros) / logo a color (fondo blanco) */
+  }
+  /* Tema oscuro — roles del kit (brand-identity/corporevivo/kit/A/tokens/
+     tokens.css, bloque [data-theme="dark"]): valores copiados token por
+     token. Sin atributo data-theme el tema sigue al dispositivo
+     (prefers-color-scheme sobre :root sin data-theme="light"); el
+     conmutador del pie y la elección guardada fijan el atributo en <head>,
+     antes del primer pintado. Los tintes de escala (primary/neutral/
+     accent-*) no cambian: los fondos y tintas del cierre y del pie se
+     apoyan en ellos y funcionan igual en los dos temas. */
+  [data-theme="dark"]{
+    color-scheme:dark;
+    --bi-background:#160d08; --bi-surface:#241912; --bi-surface-alt:#342922; --bi-border:#4b3e36;
+    --bi-text:#f5f2f1; --bi-text-muted:#a89f9a;
+    --bi-link:#ef7c13; --bi-focus:#ef7c13;
+    --bi-ext-1:#777777; --bi-on-ext-1:#ffffff;
+    --accent-ink:var(--bi-primary);
+    --note-ink:var(--bi-text-muted);
+    --slot-ground:var(--bi-neutral-950);
+    --photo-btn-ink:var(--bi-text);
+    --cierre-tinta:var(--bi-text-muted);
+    --logo-light-ink:block; --logo-colour:none;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]):not(:has(#tema-claro:checked)){
+      color-scheme:dark;
+      --bi-background:#160d08; --bi-surface:#241912; --bi-surface-alt:#342922; --bi-border:#4b3e36;
+      --bi-text:#f5f2f1; --bi-text-muted:#a89f9a;
+      --bi-link:#ef7c13; --bi-focus:#ef7c13;
+      --bi-ext-1:#777777; --bi-on-ext-1:#ffffff;
+      --accent-ink:var(--bi-primary);
+      --note-ink:var(--bi-text-muted);
+      --slot-ground:var(--bi-neutral-950);
+      --photo-btn-ink:var(--bi-text);
+      --cierre-tinta:var(--bi-text-muted);
+      --logo-light-ink:block; --logo-colour:none;
+    }
+  }
+  /* Sin script el conmutador del pie sigue funcionando para la sesión: los
+     radios marcados aplican los mismos roles por :has (la :has de Claro
+     saca del bloque de medios oscuro; la de Oscuro aplica el oscuro). La
+     elección no se recuerda entre recargas: para eso hace falta script. */
+  html:has(#tema-oscuro:checked){
+    color-scheme:dark;
+    --bi-background:#160d08; --bi-surface:#241912; --bi-surface-alt:#342922; --bi-border:#4b3e36;
+    --bi-text:#f5f2f1; --bi-text-muted:#a89f9a;
+    --bi-link:#ef7c13; --bi-focus:#ef7c13;
+    --bi-ext-1:#777777; --bi-on-ext-1:#ffffff;
+    --accent-ink:var(--bi-primary);
+    --note-ink:var(--bi-text-muted);
+    --slot-ground:var(--bi-neutral-950);
+    --photo-btn-ink:var(--bi-text);
+    --cierre-tinta:var(--bi-text-muted);
+    --logo-light-ink:block; --logo-colour:none;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-padding-top:calc(var(--nav) + var(--space-2))}
@@ -124,7 +199,10 @@
   .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--space-6)}
   .nav-logo{display:block;justify-self:center}
   .nav-logo img{height:30px;width:auto;display:block}
-  .nav-logo .nav-logo-light{display:none}
+  /* Logo: en claro, a color sobre la barra blanca; sobre suelo oscuro
+     (estado del héroe y tema oscuro) el de una tinta clara del kit. */
+  .nav-logo .nav-logo-light{display:var(--logo-light-ink)}
+  .nav-logo .nav-logo-dark{display:var(--logo-colour)}
   .nav--hero .nav-logo-light{display:block}
   .nav--hero .nav-logo-dark{display:none}
   .nav-group{display:flex;gap:var(--space-5);list-style:none;white-space:nowrap;margin:0;align-items:center}
@@ -145,7 +223,7 @@
     border-radius:var(--r-sm);padding:2px var(--space-2);font-size:var(--t-label);font-weight:500;z-index:2}
 
   /* Valor provisional (mock) — marcador visible */
-  .mock{border-bottom:2px dotted var(--bi-primary-700);cursor:help}
+  .mock{border-bottom:2px dotted var(--accent-ink);cursor:help}
 
   /* Rejilla de 12 columnas: las parejas comparten la línea k=7 */
   .split{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-5);align-items:stretch}
@@ -210,7 +288,7 @@
 
   /* Para quién es: manifiesto (sección prestada del artboard 03, sin cejilla) */
   .statement{font-size:var(--t-lead);line-height:var(--lh-lead);margin-bottom:var(--space-4)}
-  .fits-kicker{font-size:var(--t-label);font-weight:600;color:var(--bi-primary-700);margin-top:var(--space-5);margin-bottom:var(--space-3)}
+  .fits-kicker{font-size:var(--t-label);font-weight:600;color:var(--accent-ink);margin-top:var(--space-5);margin-bottom:var(--space-3)}
   .fits{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-top:0}
   .fits li{border-top:1px solid var(--bi-border);padding-top:var(--space-3);font-size:16px;display:flex;gap:var(--space-3);align-items:flex-start}
   .fits .tick{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--bi-primary);
@@ -220,7 +298,7 @@
   /* G2: la línea de cierre pequeña pide ≥7:1 sobre el suelo alterno:
      --bi-text-muted queda en 6.7:1, --bi-neutral-700 (9.2:1) es el paso
      siguiente de la escala. */
-  .not-for p{color:var(--bi-neutral-700)}
+  .not-for p{color:var(--note-ink)}
 
   /* El enfoque (comentario csiz4uji): path guiado de 5 pasos al modo de
      gentle-shell. Título, lead, copy y una foto provisional fijos a la
@@ -251,10 +329,10 @@
     transition:background var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
   /* El punto activo no es solo color: tinta --bi-primary-700 (≈5.6:1 sobre
      blanco) y una marca interior blanca; el halo se mantiene. */
-  .step.active::after{background:var(--bi-primary-700);
+  .step.active::after{background:var(--accent-ink);
     box-shadow:inset 0 0 0 3px var(--bi-background),0 0 0 4px var(--bi-background),
       0 0 0 6px color-mix(in srgb,var(--bi-primary) 22%,transparent)}
-  .step .idx{font-size:var(--t-label);font-weight:500;color:var(--bi-primary-700);
+  .step .idx{font-size:var(--t-label);font-weight:500;color:var(--accent-ink);
     font-variant-numeric:var(--tnum);letter-spacing:.04em;display:block;margin-bottom:var(--space-2)}
   .step h3{margin-bottom:var(--space-2)}
   .step p{color:var(--bi-text-muted);max-width:48ch}
@@ -286,10 +364,10 @@
     transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-out)}
   .svc-panel p{max-width:34ch;text-shadow:0 1px 8px color-mix(in srgb,var(--bi-neutral-950) 60%,transparent)}
   .svc-btn{display:inline-flex;align-items:center;height:48px;padding-inline:var(--space-5);
-    border-radius:var(--r-btn);border:1px solid color-mix(in srgb,var(--bi-on-ext-1) 75%,transparent);color:var(--bi-on-ext-1);
+    border-radius:var(--r-btn);border:1px solid color-mix(in srgb,var(--bi-on-ext-1) 75%,transparent);color:var(--bi-on-ext-1); /* mantenido: etiqueta sobre foto en ambos temas */
     font-family:var(--font-text);font-size:16px;font-weight:600;cursor:pointer;
     background:transparent;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
-  .svc-card:hover .svc-btn,.svc-card:focus-visible .svc-btn{background:var(--bi-background);color:var(--bi-on-primary)}
+  .svc-card:hover .svc-btn,.svc-card:focus-visible .svc-btn{background:var(--bi-background);color:var(--photo-btn-ink)}
   .svc-card:hover img,.svc-card:focus-visible img{filter:blur(5px) brightness(.6)}
   .svc-card:hover .svc-panel,.svc-card:focus-visible .svc-panel{opacity:1;transform:none}
 
@@ -309,7 +387,7 @@
   .fx .m-rev.in{transform:none;transition:transform var(--dur-slow) var(--ease-out)}
   .videos-rail{display:flex;gap:var(--space-5);overflow-x:auto;padding-bottom:var(--space-3)}
   .video-slot{flex:none;width:220px;aspect-ratio:9/16;border-radius:var(--r-md);overflow:hidden;position:relative;
-    background:var(--bi-ext-1)}
+    background:var(--slot-ground)}
   .video-slot img{width:100%;height:100%;object-fit:cover;opacity:.8}
   .video-slot iframe{width:100%;height:100%;border:0;display:block}
   .video-play{position:absolute;inset:0;width:100%;background:transparent;border:none;cursor:pointer;
@@ -381,6 +459,24 @@
   .footer-cols a{color:color-mix(in srgb,var(--bi-on-ext-1) 80%,transparent)}
   .footer-cols a:hover{color:var(--bi-on-ext-1)}
   .footer-legal{color:color-mix(in srgb,var(--bi-on-ext-1) 75%,transparent);font-size:var(--t-small);max-width:62ch;display:grid;gap:var(--space-2)}
+  /* Conmutador de tema (S11): discreto en la línea legal del pie, al modo
+     del texto pequeño del pie (nunca compite con el letrero). Radios
+     nativos: llevan el estado checked y el foco visible (--bi-focus);
+     «Automático» = seguir al dispositivo (el estado inicial). Los ids
+     (#tema-claro, #tema-oscuro) alimentan también el :has sin script y se
+     reutilizan en el menú de navegación móvil (T5). */
+  /* La línea legal: solo © + conmutador en fila (la fila superior
+     conserva su flujo de bloques: el letrero del pie vive debajo y su
+     corte no se toca). */
+  .footer-legal-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-6)}
+  .theme-switch{display:flex;align-items:center;gap:var(--space-3)}
+  .theme-switch-label{font-size:var(--t-label);letter-spacing:var(--ls-small);color:color-mix(in srgb,var(--bi-on-ext-1) 75%,transparent)}
+  .theme-opts{display:flex;gap:var(--space-4)}
+  .theme-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+    font-size:var(--t-label);color:color-mix(in srgb,var(--bi-on-ext-1) 80%,transparent)}
+  .theme-opts label:hover{color:var(--bi-on-ext-1)}
+  .theme-opts input{accent-color:var(--bi-primary);width:13px;height:13px;margin:0;cursor:pointer}
+  .theme-opts input:focus-visible{outline:2px solid var(--bi-focus);outline-offset:2px}
   /* Fila a sangre completa (la referencia kq48ltim lleva el letrero de
      borde a borde); el pie con overflow oculto la recorta al ancho de la
      página, sin desplazar el scroll horizontal. */
@@ -792,7 +888,17 @@
       </nav>
     </div>
     <div class="footer-legal-row">
-      <p class="footer-legal">© CorporeVivo · Estudio de movimiento en Donostia.</p>
+      <div class="footer-legal-line">
+        <p class="footer-legal">© CorporeVivo · Estudio de movimiento en Donostia.</p>
+        <div class="theme-switch">
+          <span class="theme-switch-label" id="tema-label">Tema</span>
+          <div class="theme-opts" role="radiogroup" aria-labelledby="tema-label">
+            <label><input type="radio" name="tema" value="device" checked><span>Automático</span></label>
+            <label><input type="radio" name="tema" id="tema-claro" value="light"><span>Claro</span></label>
+            <label><input type="radio" name="tema" id="tema-oscuro" value="dark"><span>Oscuro</span></label>
+          </div>
+        </div>
+      </div>
       <!-- Procedencia y notas de diseño, retiradas del pie visible (comentario
            vv13n7u7). Aviso legal, privacidad y cookies: pendientes de redactar
            (issue #19). Los valores marcados con línea punteada naranja son datos
@@ -831,7 +937,13 @@
            inferior de la página y su revelado termina al llegar al final
            (e9qqo8r8, mliopds4). Los vídeos 9:16 se cargan solo al pulsar
            (carga diferida; sin peticiones a YouTube antes del clic). Las
-           páginas interiores se diseñan a partir de aquí. -->
+           páginas interiores se diseñan a partir de aquí.
+           Tema (S11): por defecto sigue al dispositivo (prefers-color-scheme;
+           roles oscuros del kit A). El conmutador del pie ofrece automático /
+           claro / oscuro en radios; la elección se recuerda en localStorage
+           «cv-theme» y se aplica en <head>, antes del primer pintado. Sin
+           script sigue funcionando para la sesión por CSS (:has). El conmutador
+           reutilizará sus ids en el menú de navegación móvil (T5). -->
       <div class="footer-name-row">
         <p class="footer-name" id="footer-name" aria-hidden="true"><span class="footer-mark-w"><img class="footer-mark" src="./assets/symbol-only.svg" alt=""></span>CorporeVivo</p>
       </div>
@@ -898,6 +1010,43 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     aplicar();
+  })();
+
+  // Conmutador de tema (S11). Refleja el estado ya fijado antes del primer
+  // pintado (?theme o elección guardada) y aplica la elección: claro/oscuro
+  // fijan data-theme en <html> y se recuerdan en localStorage «cv-theme»;
+  // automático quita el atributo y borra la elección, y el CSS
+  // (prefers-color-scheme) vuelve a seguir al dispositivo. Actualiza también
+  // el theme-color del navegador. Sin script los radios solo marcan y el CSS
+  // (:has) aplica el tema para la sesión; con script se recuerda. Los radios
+  // se buscan por name, no por el pie: T5 repetirá el grupo en el menú móvil.
+  (function () {
+    var KEY = 'cv-theme';
+    var radios = document.querySelectorAll('input[name="tema"]');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (!radios.length) return;
+    var aplicarMeta = function () {
+      if (!meta) return;
+      var oscuro = document.documentElement.getAttribute('data-theme') === 'dark' ||
+        (!document.documentElement.hasAttribute('data-theme') &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches);
+      meta.setAttribute('content', oscuro ? '#160d08' : '#ef7c13');
+    };
+    radios.forEach(function (r) {
+      r.checked = r.value === (document.documentElement.getAttribute('data-theme') || 'device');
+      r.addEventListener('change', function () {
+        if (!r.checked) return;
+        if (r.value === 'device') {
+          document.documentElement.removeAttribute('data-theme');
+          try { localStorage.removeItem(KEY); } catch (e) {}
+        } else {
+          document.documentElement.setAttribute('data-theme', r.value);
+          try { localStorage.setItem(KEY, r.value); } catch (e) {}
+        }
+        aplicarMeta();
+      });
+    });
+    aplicarMeta();
   })();
 
   // Vídeos 9:16 — carga diferida desde youtube-nocookie (S6), un reproductor por ranura
@@ -987,16 +1136,22 @@
   })();
   var centro = (letras.length - 1) / 2;
 
-  // Las mezclas de color leen los tokens del sistema (--bi-on-primary,
-  // --bi-primary-900, --bi-surface), no números sueltos.
+  // Las mezclas de color leen los tokens del sistema, no números sueltos.
+  // El suelo de la escena (burbuja naranja, noche del pie) no cambia con el
+  // tema, así que sus tintas se toman de la escala (tema-independiente):
+  // tinta pincel --bi-neutral-950 y crema --bi-neutral-50 (los mismos
+  // valores que --bi-on-primary y --bi-surface en claro). La tinta inicial
+  // del titular sí se adapta al tema (--cierre-tinta: pincel en claro;
+  // muted claro en oscuro, 5.44:1 sobre el suelo alterno oscuro #342922).
   var token = function (name) {
     var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     var m = /^#([0-9a-f]{6})$/i.exec(v);
     return m ? [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4, 6), 16)] : [0, 0, 0];
   };
-  var tinta = token('--bi-on-primary');    // #160d08
+  var tinta = token('--bi-neutral-950');     // #160d08, tinta pincel del CTA sobre naranja (no cambia con el tema)
+  var tintaTitulo = token('--cierre-tinta'); // tinta inicial del titular, antes de que llegue la burbuja
   var tostado = token('--bi-primary-900'); // #703603
-  var crema = token('--bi-surface');       // #fcfaf8
+  var crema = token('--bi-neutral-50');    // #fcfaf8 sobre la noche del pie
   var lerpColor = function (a, b, t) {
     return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' +
       Math.round(a[1] + (b[1] - a[1]) * t) + ',' +
@@ -1067,7 +1222,7 @@
     // scroll a marrón tostado --bi-primary-900 (3.4:1 sobre el naranja),
     // que es su color en el estado estático de pico.
     var mezclaTitulo = clamp01((pc - 0.2) / 0.25);
-    titulo.style.color = lerpColor(tinta, tostado, mezclaTitulo);
+    titulo.style.color = lerpColor(tintaTitulo, tostado, mezclaTitulo);
     // el CTA entra con la burbuja y permanece hasta que aparezca el pie
     // (og0ld5gh): en cuanto el borde superior del pie entra en pantalla el
     // CTA se va — se apaga y baja un poco en un tramo corto — de modo que
