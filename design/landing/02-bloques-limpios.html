@@ -205,18 +205,34 @@
   .not-for{margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--bi-border)}
   .not-for p{color:var(--bi-text-muted)}
 
-  /* El enfoque: foto fija a la izquierda (sticky), solo los numerados de la
-     derecha se desplazan con el scroll (prestado del artboard 03) */
-  .chapters-figure{position:sticky;top:calc(var(--nav) + var(--space-5));height:480px}
-  .chapters-figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-    opacity:0;transition:opacity var(--dur-slow) var(--ease-out)}
-  .chapters-figure img.active{opacity:1}
-  .chapter{padding-block:var(--space-3);border-bottom:1px solid var(--bi-border)}
-  .chapter .idx{font-size:var(--t-label);font-weight:500;color:var(--bi-primary-700);
-    font-variant-numeric:var(--tnum);display:block;margin-bottom:var(--space-2)}
-  .chapter h3{font-size:24px;margin-bottom:var(--space-2)}
-  .chapter p{color:var(--bi-text-muted);max-width:48ch}
-  .chapters-cta{margin-top:var(--space-3)}
+  /* El enfoque (comentario csiz4uji): path guiado de 5 pasos al modo de
+     gentle-shell. Título, lead, copy y una foto provisional fijos a la
+     izquierda (sticky, desplazado el alto de la barra para que el header
+     no lo cubra); a la derecha los pasos junto a una línea vertical con
+     un punto por paso: el punto del paso en pantalla se enciende con el
+     scroll (sutil). Sin script o con movimiento reducido todo se lee en
+     su estado final y la sección mide lo que sus pasos necesitan. */
+  .enfoque-path{display:grid;grid-template-columns:5fr 7fr;gap:var(--hgap)}
+  .enfoque-aside{position:relative}
+  .enfoque-left{position:sticky;top:calc(var(--nav) + var(--space-5))}
+  .enfoque-lead{margin-top:var(--space-3)}
+  .enfoque-copy{margin-top:var(--space-4)}
+  .enfoque-photo{margin-top:var(--space-6);aspect-ratio:4/3}
+  .steps{list-style:none}
+  .step{position:relative;padding:var(--space-4) 0 var(--space-6) var(--space-8)}
+  .step::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--bi-border)}
+  .step:first-child::before{top:26px}
+  .step:last-of-type::before{bottom:auto;height:26px}
+  .step::after{content:"";position:absolute;left:0;top:18px;width:16px;height:16px;border-radius:50%;
+    background:var(--bi-border);box-shadow:0 0 0 4px var(--bi-background);
+    transition:background var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+  .step.active::after{background:var(--bi-primary);
+    box-shadow:0 0 0 4px var(--bi-background),0 0 0 6px rgba(239,124,19,.22)}
+  .step .idx{font-size:var(--t-label);font-weight:500;color:var(--bi-primary-700);
+    font-variant-numeric:var(--tnum);letter-spacing:.04em;display:block;margin-bottom:var(--space-2)}
+  .step h3{margin-bottom:var(--space-2)}
+  .step p{color:var(--bi-text-muted);max-width:48ch}
+  .steps-cta{margin-top:var(--space-4);padding-left:var(--space-8)}
 
   /* Servicios: tarjetas-foto grandes. Estado base (sin script, canvas o
      movimiento reducido): rejilla estática legible de dos filas. Con .fx el
@@ -331,6 +347,15 @@
     display:flex;flex-direction:column;justify-content:center;padding-top:var(--nav)}
   .fx .testi-right{overflow:hidden} /* la fila de vídeos sale por su columna, nunca sobre las citas */
   .fx .videos-rail{overflow:visible;padding-bottom:0;will-change:transform}
+  /* Con 10 citas el mosaico ya no cabe en la pantalla fijada: la columna
+     izquierda se vuelve una ventana (el titular queda arriba, fijo) y el
+     mosaico recorre en vertical con el scroll, igual que la fila de
+     vídeos recorre en horizontal. Sin recorrido (lienzo, marco alto) el
+     mosaico se ve entero en estático. */
+  .fx .testi-left{display:flex;flex-direction:column;
+    height:calc(100vh - var(--nav) - var(--space-8));overflow:hidden}
+  .fx .testi-reel{flex:1;min-height:0;overflow:hidden}
+  .fx .mosaic{will-change:transform}
   .fx .cierre-ground{display:block;position:absolute;inset:0;background:var(--bi-primary);
     transform:translateY(101%);will-change:transform}
   .fx .cierre-night{display:block;position:absolute;inset:0;
@@ -355,7 +380,9 @@
     .hero{min-height:100vh}
     .split,.testi-grid,.mosaic,.fits{display:block}
     .split > .col-a,.split > .col-b{height:auto}
-    .chapters-figure{position:static;height:320px}
+    .enfoque-path{display:block}
+    .enfoque-left{position:static}
+    .enfoque-photo{max-width:480px}
     .services-track{grid-template-columns:1fr}
     .svc-card{aspect-ratio:4/3}
     .quote + .quote{margin-top:var(--space-4)}
@@ -368,9 +395,6 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
     .fx .m-rev{opacity:1;transform:none}
-    .chapters-figure img{opacity:0}
-    .chapters-figure img.active{opacity:1}
-    .chapters-figure img:first-child{opacity:1}
   }
 </style>
 </head>
@@ -437,43 +461,53 @@
     </div>
   </section>
 
-  <!-- Inicio · El enfoque: movimiento consciente (sección del artboard 03,
-       foto fija a la izquierda y solo los numerados se desplazan) -->
+  <!-- Inicio · El enfoque (comentario csiz4uji): path guiado de 5 pasos al
+       modo de gentle-shell. Título + lead + copy + foto fijos a la izquierda
+       (sticky, desplazado el alto del header); a la derecha los pasos con
+       línea vertical, un punto por paso (el del paso en pantalla se enciende
+       con el scroll) y el enlace al método al final. -->
   <section id="enfoque" aria-labelledby="enfoque-titulo">
-    <div class="wrap">
-      <div class="h-block">
-        <h2 id="enfoque-titulo">El enfoque: movimiento consciente</h2>
-        <p class="lead" style="margin-top:var(--space-4)">Movimiento consciente significa aprender a escuchar el cuerpo: comprender cómo nos movemos y descubrir qué capacidades podemos desarrollar.</p>
-      </div>
-      <div class="split">
-        <div class="col-a">
-          <div class="photo chapters-figure" id="figuras-enfoque" aria-hidden="true">
+    <div class="wrap enfoque-path">
+      <div class="enfoque-aside">
+        <div class="enfoque-left">
+          <h2 id="enfoque-titulo">Tu proceso empieza por conocerte</h2>
+          <p class="lead enfoque-lead">No hay dos cuerpos iguales. Tampoco debería haber dos procesos iguales.</p>
+          <p class="enfoque-copy">En CorporeVivo no empezamos con una rutina estándar. Primero escucho, observo y comprendo tu punto de partida para proponerte un trabajo adaptado a tus necesidades y objetivos.</p>
+          <div class="photo enfoque-photo">
             <span class="provisional">Foto provisional</span>
-            <img class="active" src="./assets/provisional-approach-breathing-outdoors.jpg" alt="">
-            <img src="./assets/provisional-session-ground-movement.jpg" alt="">
-            <img src="./assets/provisional-location-la-concha.jpg" alt="">
+            <img src="./assets/provisional-approach-breathing-outdoors.jpg" alt="Dos personas mayores sentadas en colchonetas al aire libre practicando la respiración">
           </div>
         </div>
-        <div class="col-b">
-          <article class="chapter" data-chapter="0">
-            <span class="idx">01</span>
-            <h3>Escuchar el cuerpo antes que exigirle</h3>
-            <p>Movimiento consciente significa aprender a escuchar el cuerpo: comprender cómo nos movemos y descubrir qué capacidades podemos desarrollar.</p>
-          </article>
-          <article class="chapter" data-chapter="1">
-            <span class="idx">02</span>
-            <h3>Entender lo que hacemos</h3>
-            <p>No se trata de ejecutar ejercicios porque sí, sino de experimentar y entender lo que hacemos: movilidad, coordinación, fuerza, equilibrio, respiración y percepción corporal.</p>
-          </article>
-          <article class="chapter" data-chapter="2">
-            <span class="idx">03</span>
-            <h3>Que sirva en la vida cotidiana</h3>
-            <p>Cada persona adquiere recursos para cuidarse por sí misma: subir escaleras, cargar con la compra, bajar al mar, caminar por la montaña.</p>
-          </article>
-          <div class="chapters-cta">
-            <a class="btn btn-secondary" href="metodo.html">Conoce el método</a>
-          </div>
-        </div>
+      </div>
+      <div class="enfoque-steps">
+        <ol class="steps">
+          <li class="step">
+            <span class="idx num">01 /</span>
+            <h3>Escucho tu historia</h3>
+            <p>Una entrevista personal para conocer tu situación actual, tus necesidades, tus antecedentes y aquello que quieres conseguir.</p>
+          </li>
+          <li class="step">
+            <span class="idx num">02 /</span>
+            <h3>Comprendo tu cuerpo</h3>
+            <p>Realizamos una exploración individual de tu movilidad, postura y capacidades de movimiento. Utilizamos herramientas específicas, como K-Stretch cuando está indicado.</p>
+          </li>
+          <li class="step">
+            <span class="idx num">03 /</span>
+            <h3>Diseño tu propuesta</h3>
+            <p>Identifico tus prioridades y selecciono las herramientas de trabajo más adecuadas para ti. Te explico cómo podemos avanzar y por qué.</p>
+          </li>
+          <li class="step">
+            <span class="idx num">04 /</span>
+            <h3>Trabajamos progresivamente</h3>
+            <p>Comienzas un proceso adaptado a tu punto de partida, mediante sesiones individuales o grupos reducidos, con acompañamiento cercano.</p>
+          </li>
+          <li class="step">
+            <span class="idx num">05 /</span>
+            <h3>Evaluamos tu evolución</h3>
+            <p>Revisamos tus avances, ajustamos el trabajo y desarrollamos progresivamente tu capacidad, confianza y autonomía.</p>
+          </li>
+        </ol>
+        <p class="steps-cta"><a href="metodo.html">Conoce el método →</a></p>
       </div>
     </div>
   </section>
@@ -552,6 +586,7 @@
             <h2 id="testimonios-titulo">Casos de éxito</h2>
             <p class="lead" style="margin-top:var(--space-4)">Historias reales, con el permiso de quien las cuenta. Los vídeos 9:16 se cargan solo al pulsar, sin peticiones a YouTube antes del clic.</p>
           </div>
+          <div class="testi-reel">
           <div class="mosaic">
             <article class="quote m-rev">
               <blockquote>«Después de muchos años sin hacer nada pensaba que ya era tarde para empezar. En la valoración me sentí escuchada y sin ningún juicio.»</blockquote>
@@ -565,6 +600,35 @@
               <blockquote>«Jubilada, con ganas de cuidarme y de seguir activa. Me encanta el grupo pequeño y la calma con la que se trabaja. Sigo subiendo escaleras sin pensar y bailando en las bodas, pero mejor acompañada.»</blockquote>
               <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Ainhoa L., 68 años, jubilada activa</span></cite>
             </article>
+            <article class="quote m-rev">
+              <blockquote>«Ya no me levanto rígido cada mañana.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Iker B., 39 años, rigidez matinal</span></cite>
+            </article>
+            <article class="quote m-rev">
+              <blockquote>«En el gimnasio me sentía un número. Aquí voy a mi ritmo y noto los avances semana a semana.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Maialen F., 44 años, dejaba el gimnasio cada mes</span></cite>
+            </article>
+            <article class="quote m-rev">
+              <blockquote>«Entiendo por fin por qué me dolía la espalda: trabajo sentado y nunca había aprendido a moverme.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Pello A., 58 años, trabajo de oficina</span></cite>
+            </article>
+            <article class="quote m-rev">
+              <blockquote>«Entreno fuerza desde hace años, pero aquí entendí mi cadera y mi respiración; mis sesiones han mejorado.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Nerea T., 31 años, ya entrenaba en el gimnasio</span></cite>
+            </article>
+            <article class="quote m-rev">
+              <blockquote>«Con miedo a lesionarme llevaba dos años sin hacer apenas ejercicio. La valoración inicial me dio un punto de partida realista y, por primera vez, un plan que puedo sostener.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Unai S., 35 años, vuelta tras una lesión</span></cite>
+            </article>
+            <article class="quote m-rev">
+              <blockquote>«Con 71 años he recuperado el movimiento del hombro y la confianza para volver a nadar. Nadie me apura y cada sesión se adapta a cómo amanezco.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">José Mari R., 71 años, jubilado</span></cite>
+            </article>
+            <article class="quote wide m-rev">
+              <blockquote>«Me costaba bajar al suelo y levantarme, y había dejado de intentarlo. Ahora trabajo en el suelo cada semana, con calma y sin prisa, y he vuelto a jugar con mi nieta en el parque sin miedo a quedarme atrapada en el suelo. Nunca me he sentido un caso raro ni un número: cada ejercicio se explica, se entiende para qué sirve y se adapta a cómo amanezco ese día.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Carmen M., 66 años, rigidez generalizada</span></cite>
+            </article>
+          </div>
           </div>
         </div>
         <div class="testi-right col-b">
@@ -647,8 +711,12 @@
         <em>onepersonaltraining.co.uk</em>: el hero a sangre, minimal y a la acción, con la dirección abajo a la izquierda
         (foto de referencia de terceros, solo mock) · <em>thirdspace.com</em>: las tarjetas de servicios como grandes
         fotos fijadas con recorrido horizontal y hover con enlace · <em>tasteskill.dev</em>: el cierre con el suelo
-        naranja que sube y el pie negro con la palabra cortada. Secciones «¿Sientes que no encajas…?» y «El enfoque»
-        prestadas del artboard 03 (descartado). Las páginas interiores se diseñan a partir de aquí.
+        naranja que sube y el pie negro con la palabra cortada. Sección «¿Sientes que no encajas…?» prestada del artboard 03
+        (descartado); «El enfoque» es un path guiado de 5 pasos al modo de gentle-shell
+        (comentario csiz4uji): título, copy y foto fijos a la izquierda y los pasos con
+        línea y puntos activos al scroll. Los testimonios del mosaico marcados con línea
+        punteada son mocks para probar el layout (comentario xtxe3ubl). Las páginas
+        interiores se diseñan a partir de aquí.
       </aside>
       <div class="footer-name-row">
         <div class="footer-glow" aria-hidden="true"></div>
@@ -695,20 +763,35 @@
   // corre, la primera foto queda activa; con movimiento reducido, ninguna
   // cambia y manda el CSS)
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var figuras = document.querySelectorAll('#figuras-enfoque img');
-  var capitulos = document.querySelectorAll('#enfoque [data-chapter]');
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    var ioCap = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          var i = en.target.getAttribute('data-chapter');
-          figuras.forEach(function (f) { f.classList.remove('active'); });
-          figuras[i].classList.add('active');
-        }
-      });
-    }, { rootMargin: '-40% 0px -40% 0px' });
-    capitulos.forEach(function (c) { ioCap.observe(c); });
-  }
+  // El enfoque (comentario csiz4uji): el punto del paso en pantalla se
+  // enciende con el scroll. Sin script o con movimiento reducido los puntos
+  // quedan en reposo: el contenido ya se lee entero sin JS.
+  (function () {
+    var steps = document.querySelectorAll('#enfoque .step');
+    if (!steps.length || reduceMotion || !('requestAnimationFrame' in window)) return;
+    var ticking = false;
+    var enf = document.getElementById('enfoque');
+    var updateDots = function () {
+      ticking = false;
+      var mid = window.innerHeight * 0.45;
+      var current = 0;
+      for (var i = 0; i < steps.length; i++) {
+        if (steps[i].getBoundingClientRect().top <= mid) current = i;
+      }
+      // Al final del recorrido la sección cierra en pantalla: el paso que se
+      // lee es el último, aunque su inicio no llegue a la línea de lectura
+      if (enf.getBoundingClientRect().bottom <= window.innerHeight + 1) current = steps.length - 1;
+      steps.forEach(function (s, i) { s.classList.toggle('active', i === current); });
+    };
+    var onScrollDots = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateDots);
+    };
+    window.addEventListener('scroll', onScrollDots, { passive: true });
+    window.addEventListener('resize', onScrollDots);
+    updateDots();
+  })();
 
   // Momentos de scroll (servicios, casos de éxito, cierre, pie). Solo en
   // escritorio y sin movimiento reducido: el HTML/CSS por defecto es siempre
@@ -726,6 +809,8 @@
   var testi = document.getElementById('testimonios');
   var rail = document.getElementById('videos-rail');
   var mosaico = document.querySelectorAll('#testimonios .m-rev');
+  var testiReel = testi.querySelector('.testi-reel');
+  var mosaic = testi.querySelector('.mosaic');
   var cierre = document.getElementById('cierre');
   var ground = cierre.querySelector('.cierre-ground');
   var night = cierre.querySelector('.cierre-night');
@@ -759,12 +844,19 @@
     var maxS = Math.max(svcTrack.scrollWidth - svcTrack.clientWidth, 0);
     svcTrack.style.transform = 'translateX(' + (-ps * maxS) + 'px)';
 
-    // Casos de éxito: mosaico que aparece por partes + fila de vídeos en horizontal
-    var pt = progress(testi);
+    // Casos de éxito: el mosaico aparece por partes y recorre la columna
+    // fija en vertical (la fila de vídeos, en horizontal). Sin recorrido
+    // (lienzo, marco alto) todo queda en su estado final estático.
+    var ptTotal = testi.offsetHeight - window.innerHeight;
+    var settled = ptTotal <= 0;
+    var pt = settled ? 0 : clamp01(-testi.getBoundingClientRect().top / ptTotal);
     var maxV = Math.max(rail.scrollWidth - rail.clientWidth, 0);
     rail.style.transform = 'translateX(' + (-pt * maxV) + 'px)';
+    var maxM = Math.max(mosaic.offsetHeight - testiReel.clientHeight, 0);
+    mosaic.style.transform = settled ? '' : 'translateY(' + (-pt * maxM).toFixed(2) + 'px)';
+    var revStep = 0.7 / mosaico.length;
     mosaico.forEach(function (el, i) {
-      el.classList.toggle('in', pt > 0.1 + i * 0.22);
+      el.classList.toggle('in', settled || pt > 0.06 + i * revStep);
     });
 
     // Cierre: titular → suelo naranja → CTA → desvanecido hacia el negro del pie

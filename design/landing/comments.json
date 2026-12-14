@@ -308,6 +308,42 @@
       "sentAt": "2026-12-14T09:10:43.763Z",
       "resolvedAt": "2026-12-14T09:18:51.946Z",
       "resolution": "Tick badges on the four «Para ti si» items with one «Para ti si» label above the list; «Y si no» replaced by a quiet positive line: «En CorporeVivo cada proceso se construye desde tu punto de partida y a tu ritmo…»."
+    },
+    {
+      "id": "csiz4uji",
+      "file": "02-bloques-limpios.html",
+      "selector": "#enfoque > div",
+      "excerpt": "El enfoque: movimiento consciente Movimiento consciente significa aprender a escuchar el cuerpo: comprender cómo nos movemos y descubrir qué capacidades podemos desarrollar. Foto provisional 01 Escuchar el cuerpo antes que exigirle Movimiento consciente significa aprender a escuchar el cuerpo: compr",
+      "comment": "https://sites.google.com/corporevivo.com/corporevivo-donostia/inicio?authuser=0\nEn esta web hay una sección, Tu proceso empieza por conocerte, ahí están los pasos del método. Debe parecerse a esta sección de gentle-shell de la web de gentleman programming. Debe ser como un path guiado para la persona, con nuestros 5 pasos. Es el título de la sección junto con el copy y la imagen lo que queda fijo a la izquierda mientras el contenido de la derecha (los pasos) es el que va haciendo scroll y al final el link hacia método",
+      "createdAt": "2026-12-14T09:32:40.923Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T09:32:43.186Z",
+      "resolvedAt": "2026-12-14T09:58:58.662Z",
+      "screenshot": ".screenshots/csiz4uji.png",
+      "resolution": "#enfoque is now «Tu proceso empieza por conocerte»: sticky title, copy and photo on the left, a dotted 5-step path on the right ending in «Conoce el método →». Mosaic has 10 testimonials (7 new, marked as mock) scrolling inside the pinned section."
+    },
+    {
+      "id": "xtxe3ubl",
+      "file": "02-bloques-limpios.html",
+      "selector": "#testimonios > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+      "excerpt": "«Después de muchos años sin hacer nada pensaba que ya era tarde para empezar. En la valoración me sentí escuchada y sin ningún juicio.» Miren G., 52 años, vuelve al ejercicio después de años «Llegué con miedo a la rodilla y a estropear algo. Aquí cada ejercicio tiene su explicación y se adapta a cóm",
+      "comment": "Añade al menos 10 mensajes, para probar que realmente se ve bien el mosaico",
+      "createdAt": "2026-12-14T09:33:37.569Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T09:33:41.759Z",
+      "resolvedAt": "2026-12-14T09:58:58.662Z",
+      "resolution": "#enfoque is now «Tu proceso empieza por conocerte»: sticky title, copy and photo on the left, a dotted 5-step path on the right ending in «Conoce el método →». Mosaic has 10 testimonials (7 new, marked as mock) scrolling inside the pinned section."
+    },
+    {
+      "id": "kszu3nil",
+      "file": "02-bloques-limpios.html",
+      "selector": "#cierre > div",
+      "excerpt": "Da el primer paso Reserva tu valoración inicial",
+      "comment": "Para la sección de cta, de dar el primer paso la secuencia es de la siguiente manera. Aparece 'Da el primer paso' sobre fondo de la sección anterior y cuándo va a quedar en el centro de la pantalla, desde abajo en difuminado va creciendo una burbuja de color naranja y a la vez el va apareciendo el texto de reserva tu valoración inicial. Si seguimos haciendo scroll, se produce el efecto al revés, el primer copy va desapareciendo en difuminado hacia el fondo y la 'burbuja' naranja va desapareciendo hacia abajo y destapando el fondo negro del footer. Si no has entendido algo házmelo saber",
+      "createdAt": "2026-12-14T09:58:11.132Z",
+      "status": "open",
+      "sentAt": "2026-12-14T09:58:16.404Z",
+      "resolvedAt": null
     }
   ]
 }
