@@ -97,7 +97,7 @@
     --logo-light-ink:block; --logo-colour:none;
   }
   @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]):not(:has(#tema-claro:checked)){
+    :root:not([data-theme="light"]):not(:has(input[name="tema"][value="light"]:checked)){
       color-scheme:dark;
       --bi-background:#160d08; --bi-surface:#241912; --bi-surface-alt:#342922; --bi-border:#4b3e36;
       --bi-text:#f5f2f1; --bi-text-muted:#a89f9a;
@@ -111,11 +111,14 @@
       --logo-light-ink:block; --logo-colour:none;
     }
   }
-  /* Sin script el conmutador del pie sigue funcionando para la sesión: los
-     radios marcados aplican los mismos roles por :has (la :has de Claro
-     saca del bloque de medios oscuro; la de Oscuro aplica el oscuro). La
-     elección no se recuerda entre recargas: para eso hace falta script. */
-  html:has(#tema-oscuro:checked){
+  /* Sin script los conmutadores (pie y menú móvil, T5) siguen funcionando
+     para la sesión: los radios marcados aplican los mismos roles por :has
+     (la :has de Claro saca del bloque de medios oscuro; la de Oscuro aplica
+     el oscuro). El selector va por name/value del grupo, no por id: las dos
+     copias del grupo («tema», una en el pie y otra en el menú) comparten
+     así la misma regla sin ids duplicados. La elección no se recuerda entre
+     recargas: para eso hace falta script. */
+  html:has(input[name="tema"][value="dark"]:checked){
     color-scheme:dark;
     --bi-background:#160d08; --bi-surface:#241912; --bi-surface-alt:#342922; --bi-border:#4b3e36;
     --bi-text:#f5f2f1; --bi-text-muted:#a89f9a;
@@ -214,6 +217,43 @@
   .nav--hero .nav-group a{color:var(--bi-on-ext-1)}
   .nav--hero .nav-group a:focus-visible{outline-color:var(--bi-on-ext-1)}
   .nav-group a:hover{background-size:100% 1.5px;text-decoration:none}
+
+  /* Menú móvil (S11/T5): panel de revelado bajo la barra. Base: oculto
+     (visibility lo saca del árbol de accesibilidad y del foco); tamaño y
+     contenido en el bloque ≤1024px. El botón (aria-expanded/controls)
+     vive en el .wrap, por encima del panel. El botón hereda los estados
+     del header: trazo claro sobre el héroe y tinta del tema después. */
+  .menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;flex:none;
+    border:1px solid var(--bi-border);border-radius:var(--r-sm);background:transparent;color:var(--bi-text);cursor:pointer;
+    transition:border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+  .menu-btn:hover{border-color:var(--bi-text)}
+  .menu-btn svg{display:block}
+  .menu-btn .i-close{display:none}
+  .nav.menu-open .menu-btn .i-close{display:block}
+  .nav.menu-open .menu-btn .i-open{display:none}
+  .nav--hero .menu-btn{color:var(--bi-on-ext-1);border-color:color-mix(in srgb,var(--bi-on-ext-1) 55%,transparent)}
+  .nav--hero .menu-btn:focus-visible{outline-color:var(--bi-on-ext-1)}
+  /* Menú abierto: el header pasa a estado sólido aunque siga sobre el
+     héroe — logo del tema (a color en claro, de una tinta clara en
+     oscuro) y botón en tinta del tema: la X nunca queda blanca sobre
+     blanco ni el logo claro sobre el panel blanco. */
+  .nav.menu-open .nav-logo-light{display:var(--logo-light-ink)}
+  .nav.menu-open .nav-logo-dark{display:var(--logo-colour)}
+  .nav.menu-open .menu-btn{color:var(--bi-text);border-color:var(--bi-border)}
+  .nav.menu-open .menu-btn:focus-visible{outline-color:var(--bi-focus)}
+  /* Anillo de foco solo con teclado: abierto con puntero, el foco entra
+     al panel sin anillo (la clase se retira al primer keydown dentro del
+     panel); abierto con teclado (Enter sobre el botón), el anillo sale. */
+  .menu-foco-pointer :focus{outline:none}
+  /* display:none en escritorio: el panel no pinta ni crea capa — la
+     página escritorio queda bit a bit idéntica (verificada con diff de
+     píxeles a 1440). En ≤1024px display:block con la coreografía de
+     visibility. */
+  .menu-movil{display:none;position:absolute;top:100%;left:0;right:0;z-index:1;background:var(--bi-background);
+    visibility:hidden;opacity:0;transform:translateY(-8px);
+    transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-out),visibility 0s var(--dur)}
+  .nav.menu-open .menu-movil{visibility:visible;opacity:1;transform:none;
+    transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-out)}
 
   /* Foto provisional — etiqueta visible (S7) */
   .photo{position:relative;overflow:hidden;background:var(--bi-surface-alt);border-radius:var(--r-lg)}
@@ -462,9 +502,10 @@
   /* Conmutador de tema (S11): discreto en la línea legal del pie, al modo
      del texto pequeño del pie (nunca compite con el letrero). Radios
      nativos: llevan el estado checked y el foco visible (--bi-focus);
-     «Automático» = seguir al dispositivo (el estado inicial). Los ids
-     (#tema-claro, #tema-oscuro) alimentan también el :has sin script y se
-     reutilizan en el menú de navegación móvil (T5). */
+     «Automático» = seguir al dispositivo (el estado inicial). El :has sin
+     script va por name/value del grupo, así que la copia del menú móvil
+     (T5, mismos radios name="tema", sin ids duplicados) queda cubierta
+     por la misma regla. */
   /* La línea legal: solo © + conmutador en fila (la fila superior
      conserva su flujo de bloques: el letrero del pie vive debajo y su
      corte no se toca). */
@@ -560,6 +601,29 @@
   }
   @media (max-width:1024px){
     :root{--gut:24px}
+    /* Cabecera móvil (S11/T5): los cuatro enlaces no caben en la barra
+       (2+logo+2), así que la barra pasa a logo + botón de menú. El panel
+       abre bajo la barra y ocupa el resto de la pantalla; guarda el foco
+       (Escape cierra y devuelve el foco) y no deja scroll detrás. El
+       header mantiene sus estados: transparente sobre el héroe, sólido
+       después, y oculto desde el cierre — salvo con el menú abierto. */
+    .nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);position:relative;z-index:2}
+    .nav-group{display:none}
+    .menu-btn{display:inline-flex}
+    .menu-movil{display:block;height:calc(100vh - var(--nav));padding:var(--space-4) var(--gut) var(--space-9);overflow:auto}
+    .menu-list{list-style:none}
+    .menu-list a{display:flex;align-items:center;min-height:56px;font-size:17px;font-weight:600;
+      color:var(--bi-text);text-decoration:none;border-bottom:1px solid var(--bi-border)}
+    .menu-list a:hover{color:var(--bi-link);text-decoration:none}
+    .menu-list a:focus-visible{outline-offset:-2px}
+    .menu-theme{margin-top:var(--space-6);display:block}
+    .menu-theme .theme-switch-label{display:block;margin-bottom:var(--space-2);color:var(--bi-text-muted)}
+    .menu-theme .theme-opts{display:grid;gap:var(--space-1)}
+    .menu-theme .theme-opts label{min-height:44px;justify-content:flex-start;font-size:15px;color:var(--bi-text)}
+    .menu-theme .theme-opts input{width:18px;height:18px}
+    .nav.menu-open{background:var(--bi-background);border-bottom-color:var(--bi-border);transform:none;opacity:1}
+    .nav.menu-open::before{opacity:0}
+    html.menu-abierto{overflow:hidden}
     section{min-height:0}
     .hero{min-height:100vh}
     .split,.testi-grid,.mosaic,.fits{display:block}
@@ -575,6 +639,67 @@
     .footer-call{grid-template-columns:1fr}
     .footer-cols{justify-content:flex-start;flex-wrap:wrap}
     .footer-name{margin-top:var(--space-7)}
+  }
+  /* Teléfono (S11/T5): 390×844 de referencia, revisado a 360 y 430. La
+     tipografía y el ritmo bajan a la escala móvil de design/system.md;
+     los servicios pasan a tarjeta plana con descripción y enlace siempre
+     visibles (en táctil no hay hover); el cierre muestra titular + CTA a
+     pantalla completa y el letrero del pie se ajusta al ancho de la
+     pantalla (el corte solo por abajo, nunca por los lados). */
+  @media (max-width:640px){
+    :root{
+      --nav:56px; --padt:96px; --padb:48px; --hgap:24px;
+      --t-display:38px; --t-h2:30px; --t-h3:22px; --t-lead:18px; --t-body:16px;
+      --t-closing-cta:clamp(34px, 9.5vw, 44px);
+    }
+    /* Hero: una pantalla exacta (100svh, sin el tope de 900px del
+       escritorio): foto, titular, CTA a todo lo ancho y dirección. Un velo
+       inferior garantiza el contraste de la dirección sobre la parte baja
+       de la foto (solo teléfono; el escritorio no cambia). */
+    .hero{min-height:0;height:100svh}
+    .hero .btn{width:100%}
+    .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;z-index:1;pointer-events:none;
+      background:linear-gradient(180deg,color-mix(in srgb,var(--bi-neutral-950) 0%,transparent),color-mix(in srgb,var(--bi-neutral-950) 55%,transparent))}
+    .hero-address{bottom:var(--space-5)}
+    /* Servicios: tarjeta plana — foto arriba, nombre, descripción y enlace
+       siempre visibles (sin hover en táctil). El bloque respeta el margen
+       del contenedor (el track no está dentro de un .wrap). */
+    .services-track{width:min(100% - 2 * var(--gut), 1280px);margin-inline:auto;grid-template-columns:1fr;gap:var(--space-4)}
+    .svc-card{aspect-ratio:auto;background:var(--bi-surface);border:1px solid var(--bi-border)}
+    .svc-card img{position:static;height:auto;aspect-ratio:4/3;filter:none}
+    .svc-veil{display:none}
+    .svc-name{position:static;padding:var(--space-4) var(--space-4) 0;color:var(--bi-text);font-size:var(--t-h3)}
+    .svc-panel{position:static;opacity:1;transform:none;padding:0 var(--space-4) var(--space-5);gap:var(--space-3)}
+    .svc-panel span:first-child{max-width:none;font-size:16px;color:var(--bi-text-muted);text-shadow:none}
+    .svc-btn{height:44px;padding-inline:var(--space-4);font-size:15px}
+    /* Cierre: titular + CTA a pantalla completa; el CTA pasa a dos líneas
+       (el nowrap del escritorio se sale de la pantalla de 390px y era la
+       causa del desbordamiento lateral, del texto cortado y del eje
+       central desplazado del gate). */
+    #cierre{min-height:0;padding:0}
+    .cierre-inner{min-height:100svh;padding-block:var(--padt)}
+    .cierre-cta{white-space:normal;text-decoration-thickness:3px;text-underline-offset:8px}
+    /* Casos de éxito: la fila de vídeos conserva el barrido horizontal
+       táctil; el mosaico pasa a una columna (las columnas del escritorio
+       dejarían citas de 160px). */
+    .videos-rail{gap:var(--space-4)}
+    .video-slot{width:240px}
+    .mosaic{columns:1}
+    /* Objetos de toque de 44px en los enlaces sueltos fuera de párrafo. */
+    .channel-cta a,.steps-cta a,.hero-address a{display:inline-block;padding:var(--space-3) 0}
+    /* Pie: letrero dentro de la pantalla (corte solo por abajo), columnas
+       apiladas y conmutador visible con objetivos de 44px. */
+    .footer-cols{flex-direction:column;gap:var(--space-6)}
+    .footer-cols a{display:inline-block;padding:var(--space-3) 0}
+    .footer-legal-line{flex-direction:column;align-items:flex-start;gap:var(--space-3)}
+    .theme-opts{flex-wrap:wrap;gap:var(--space-2) var(--space-5)}
+    .theme-opts label{min-height:44px}
+    .theme-opts input{width:18px;height:18px}
+    /* El letrero entra de borde a borde con margen a cada lado (6.79em de
+       ancho total): a 390px, 13.4vw deja ~17px por lado; el corte del
+       fondo de la página no lo toca nunca por los lados. */
+    .footer-name{font-size:clamp(40px, 13.4vw, 120px)}
+    .footer-name-row{height:calc(clamp(40px, 13.4vw, 120px) * 0.63);margin-top:var(--space-7)}
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -600,7 +725,34 @@
       <li><a href="#pendiente-sobre-mi" title="Página «Sobre mí» pendiente de diseño">Sobre mí</a></li>
       <li><a href="#pendiente-contacto" title="Página «Contacto» pendiente de diseño">Contacto</a></li>
     </ul>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Menú">
+      <svg class="i-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
   </div>
+  <!-- Menú móvil (S11/T5): los cuatro enlaces y un segundo conmutador de
+       tema, copia del del pie. Dos grupos de radios separados
+       (name="tema" el pie, name="tema-menu" el menú): un mismo name no
+       puede enseñar la opción marcada en las dos copias a la vez, así que
+       el script las mantiene sincronizadas (marcar en una marca la misma
+       opción en la otra). El :has sin script cubre la copia del pie
+       (name/value); el menú ya necesita script para abrirse. -->
+  <nav id="menu-movil" class="menu-movil" aria-label="Menú de navegación">
+    <ul class="menu-list">
+      <li><a href="#pendiente-metodo" title="Página «Método» pendiente de diseño">Método</a></li>
+      <li><a href="#pendiente-servicios" title="Página «Servicios» pendiente de diseño">Servicios</a></li>
+      <li><a href="#pendiente-sobre-mi" title="Página «Sobre mí» pendiente de diseño">Sobre mí</a></li>
+      <li><a href="#pendiente-contacto" title="Página «Contacto» pendiente de diseño">Contacto</a></li>
+    </ul>
+    <div class="theme-switch menu-theme">
+      <span class="theme-switch-label" id="tema-label-menu">Tema</span>
+      <div class="theme-opts" role="radiogroup" aria-labelledby="tema-label-menu">
+        <label><input type="radio" name="tema-menu" value="device" checked><span>Automático</span></label>
+        <label><input type="radio" name="tema-menu" value="light"><span>Claro</span></label>
+        <label><input type="radio" name="tema-menu" value="dark"><span>Oscuro</span></label>
+      </div>
+    </div>
+  </nav>
 </header>
 
 <main id="contenido">
@@ -894,8 +1046,8 @@
           <span class="theme-switch-label" id="tema-label">Tema</span>
           <div class="theme-opts" role="radiogroup" aria-labelledby="tema-label">
             <label><input type="radio" name="tema" value="device" checked><span>Automático</span></label>
-            <label><input type="radio" name="tema" id="tema-claro" value="light"><span>Claro</span></label>
-            <label><input type="radio" name="tema" id="tema-oscuro" value="dark"><span>Oscuro</span></label>
+            <label><input type="radio" name="tema" value="light"><span>Claro</span></label>
+            <label><input type="radio" name="tema" value="dark"><span>Oscuro</span></label>
           </div>
         </div>
       </div>
@@ -942,8 +1094,29 @@
            roles oscuros del kit A). El conmutador del pie ofrece automático /
            claro / oscuro en radios; la elección se recuerda en localStorage
            «cv-theme» y se aplica en <head>, antes del primer pintado. Sin
-           script sigue funcionando para la sesión por CSS (:has). El conmutador
-           reutilizará sus ids en el menú de navegación móvil (T5). -->
+           script sigue funcionando para la sesión por CSS (:has, por
+           name/value del grupo).
+           Móvil y menú (S11/T5): en ≤1024px la barra pasa a logo + botón de
+           menú (aria-expanded/controls, 44px); el panel guarda los cuatro
+           enlaces y un segundo conmutador de tema — dos grupos de radios
+           separados (name="tema" el pie, name="tema-menu" el menú) que el
+           script mantiene sincronizados, aplicando la elección igual que en
+           el pie. El foco entra al panel y
+           vuelve con Escape; sin scroll detrás (html.menu-abierto). El
+           header mantiene sus estados: transparente sobre el héroe, sólido
+           después, oculto desde el cierre salvo con el menú abierto. Sin
+           script el menú no abre; el pie sigue cambiando el tema por :has.
+           Teléfono (390 de referencia): hero a 100svh con velo inferior para
+           la dirección, tarjetas de servicio planas con descripción y enlace
+           siempre visibles (sin hover en táctil), mosaico a una columna,
+           cierre a pantalla completa con el CTA en dos líneas y letrero del
+           pie ajustado al ancho (corte solo por abajo, nunca por los lados).
+           El tablero móvil del lienzo es este mismo archivo registrado a
+           390×844 en design.json (un archivo, dos viewports: un iframe
+           dentro de un artboard no carga en el lienzo real). El modo oscuro
+           no tiene tablero propio: se revisa en el tablero con el
+           conmutador de la página (pie, y menú en el móvil), como pidió el
+           propietario. -->
       <div class="footer-name-row">
         <p class="footer-name" id="footer-name" aria-hidden="true"><span class="footer-mark-w"><img class="footer-mark" src="./assets/symbol-only.svg" alt=""></span>CorporeVivo</p>
       </div>
@@ -1017,12 +1190,14 @@
   // fijan data-theme en <html> y se recuerdan en localStorage «cv-theme»;
   // automático quita el atributo y borra la elección, y el CSS
   // (prefers-color-scheme) vuelve a seguir al dispositivo. Actualiza también
-  // el theme-color del navegador. Sin script los radios solo marcan y el CSS
-  // (:has) aplica el tema para la sesión; con script se recuerda. Los radios
-  // se buscan por name, no por el pie: T5 repetirá el grupo en el menú móvil.
+  // el theme-color del navegador. Sin script los radios del pie solo marcan
+  // y el CSS (:has, por name/value) aplica el tema para la sesión; con
+  // script se recuerda. Hay dos copias del grupo (pie name="tema", menú
+  // móvil name="tema-menu", S11/T5): una sola elección, así que al marcar
+  // en una copia el script marca la misma opción en la otra.
   (function () {
     var KEY = 'cv-theme';
-    var radios = document.querySelectorAll('input[name="tema"]');
+    var radios = document.querySelectorAll('input[name="tema"], input[name="tema-menu"]');
     var meta = document.querySelector('meta[name="theme-color"]');
     if (!radios.length) return;
     var aplicarMeta = function () {
@@ -1036,6 +1211,9 @@
       r.checked = r.value === (document.documentElement.getAttribute('data-theme') || 'device');
       r.addEventListener('change', function () {
         if (!r.checked) return;
+        // sincroniza la otra copia del conmutador (asignar checked no
+        // dispara change: sin recursión)
+        radios.forEach(function (o) { if (o !== r) o.checked = o.value === r.value; });
         if (r.value === 'device') {
           document.documentElement.removeAttribute('data-theme');
           try { localStorage.removeItem(KEY); } catch (e) {}
@@ -1275,6 +1453,77 @@
   // cuando la página termina de cargar; el primer scroll ya las corrige.
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(onScroll);
   update();
+  })();
+
+  // Menú móvil (S11/T5): revelado con aria-expanded; el foco entra al
+  // panel al abrir y vuelve al botón al cerrar (Escape o botón); Tab
+  // queda entre el botón y el panel; sin scroll detrás
+  // (html.menu-abierto). El anillo de foco del primer enlace sale solo
+  // cuando el menú se abrió con teclado (detail 0); con puntero el foco
+  // entra sin anillo hasta la primera tecla. Al pulsar un enlace el panel
+  // se cierra; también al pasar a escritorio. Sin script el menú no abre:
+  // el requisito sin script de S11 es el conmutador del pie, que sigue
+  // funcionando por :has (name/value) con la copia del menú incluida.
+  (function () {
+    var nav = document.querySelector('.nav');
+    var btn = document.getElementById('menu-btn');
+    var panel = document.getElementById('menu-movil');
+    if (!nav || !btn || !panel) return;
+    var abierto = false;
+    var focoPrevio = null;
+    var focusables = function () {
+      return Array.prototype.slice.call(panel.querySelectorAll('a, input'));
+    };
+    var set = function (abrir, teclado) {
+      if (abrir === abierto) return;
+      abierto = abrir;
+      btn.setAttribute('aria-expanded', String(abrir));
+      nav.classList.toggle('menu-open', abrir);
+      document.documentElement.classList.toggle('menu-abierto', abrir);
+      panel.classList.remove('menu-foco-pointer');
+      if (abrir) {
+        focoPrevio = document.activeElement;
+        var primero = panel.querySelector('a, input');
+        if (primero) {
+          if (!teclado) {
+            // abierto con puntero: el foco entra sin anillo hasta la
+            // primera tecla dentro del panel (el anillo es de teclado)
+            panel.classList.add('menu-foco-pointer');
+            var quitarAnillo = function () {
+              panel.classList.remove('menu-foco-pointer');
+              panel.removeEventListener('keydown', quitarAnillo);
+            };
+            panel.addEventListener('keydown', quitarAnillo);
+          }
+          primero.focus();
+        }
+      } else {
+        if (focoPrevio && focoPrevio.isConnected) focoPrevio.focus({ preventScroll: true });
+        focoPrevio = null;
+      }
+    };
+    // click con detail 0 = activación por teclado (Enter/espacio); un
+    // toque o clic de puntero trae detail ≥ 1
+    btn.addEventListener('click', function (e) { set(!abierto, e.detail === 0); });
+    panel.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (a) { focoPrevio = btn; set(false); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!abierto) return;
+      if (e.key === 'Escape') { e.preventDefault(); set(false); return; }
+      if (e.key !== 'Tab') return;
+      var grupo = [btn].concat(focusables());
+      var i = grupo.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { grupo[grupo.length - 1].focus(); e.preventDefault(); }
+      else if (!e.shiftKey && (i === grupo.length - 1 || i === -1)) { grupo[0].focus(); e.preventDefault(); }
+    });
+    var mq = window.matchMedia('(min-width: 1025px)');
+    var alCambiar = function () {
+      if (mq.matches && abierto) { focoPrevio = null; set(false); }
+    };
+    if (mq.addEventListener) mq.addEventListener('change', alCambiar);
+    else if (mq.addListener) mq.addListener(alCambiar);
   })();
 </script>
 </body>

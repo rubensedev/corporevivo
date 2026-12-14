@@ -197,9 +197,7 @@ same subtlety as light 1.20:1).
   with the native radio dot in `--bi-primary`; it never competes with the
   wordmark. Three named options, not light/dark-with-implicit-initial: the owner
   asked for device detection as a first-class option ("una opción para que
-  detecte el tema del dispositivo"), so it has its own name. The radio ids
-  (`#tema-claro`, `#tema-oscuro`) are chosen so the mobile menu (T5) can repeat
-  the same group.
+  detecte el tema del dispositivo"), so it has its own name.
 - **Choice remembered** in `localStorage` key `cv-theme`; **applied before first
   paint** by a synchronous inline `<head>` script that sets `data-theme` on
   `<html>` (no flash). Priority: `?theme=` query parameter (canvas dark board) >
@@ -213,6 +211,13 @@ same subtlety as light 1.20:1).
   closing scene holds the lighter `#342922` alt ground while the bubble recedes
   into the `#160d08` night, and the footer continues that night without a seam —
   the dark theme is the subtler version of the same reveal, never a new colour.
+- **Mobile (T5):** on phones the switch appears in the footer **and** in the
+  navigation menu, as the owner asked in S11. Two copies of the group, two
+  names (`name="tema"` footer, `name="tema-menu"` menu) because one radio group
+  can only show a selection in one place: script marks the same option in the
+  other copy on every change, so they always read in sync. The no-script
+  `:has()` fallback matches the footer group by `name`/`value`; the menu needs
+  script to open anyway. See «Mobile behaviour» below.
 
 ## Typography
 
@@ -405,6 +410,47 @@ No motion tokens exist in the sources. Proposed from tasteskill's motion layer:
 - **Sections:** one section per screen (or two), h2 first and top-aligned, separated only
   by full-width ground change or space; minimum sections per S4 in
   `odd/tasks/landing-directions.md`.
+
+## Mobile behaviour (S11, T5 — proposed, applied on the chosen artboard)
+
+Reference phone **390×844**, spot-checked at 360 and 430; desktop ≥1025px keeps
+the scroll scenes and is pixel-identical at 1440 in both themes. Below 1025px
+the page renders its static final states (no pinned scroll scenes), restyled
+for the phone:
+
+- **Header:** below 1025px the four links do not fit the 2+logo+2 bar, so the
+  bar becomes logo + menu button (44×44 tap target). The panel opens under the
+  bar, holds Método / Servicios / Sobre mí / Contacto (56px rows) and a second
+  theme switch. Header states carry over: transparent over the hero (light-ink
+  logo and button), solid afterwards, hidden from the closing section on —
+  except while the menu is open.
+- **Menu accessibility:** `aria-expanded`/`aria-controls` on the button; focus
+  moves into the panel on open and returns to the button on Escape/close; Tab
+  stays between button and panel; `html` scroll is locked while open. The
+  focus ring on the first item appears only when the menu was opened with the
+  keyboard (pointer taps move focus in silently); the header switches to its
+  solid state while the menu is open — theme logo, ink button — even over the
+  hero. Without script the menu does not open (the owner's no-script
+  requirement is the footer switch, which keeps working through `:has()`).
+- **Phone type/spacing** (the mobile column of the tables above): display 38,
+  h2 30, h3 22, lead 18, body 16; nav 56, padt 96, padb 48, gut 24.
+- **Sections on the phone:** hero exactly one screen (`100svh`, photo,
+  headline, full-width CTA, address over a bottom veil for contrast);
+  para-quién-es and the 5-step path stacked (the vertical line and active dots
+  stay meaningful); service cards become flat cards — photo, name, description
+  and link always visible, since touch has no hover; the testimonial mosaic is
+  one column with a swipeable 9:16 video rail; the closing section fills the
+  screen with title + CTA (the CTA wraps to two lines at 390); the footer
+  wordmark is sized to the screen width (13.4vw of its 6.79em total) so the
+  page-bottom cut never clips it at the sides.
+- **Touch targets:** menu links 56px, theme options and footer links ≥44px
+  tall, play buttons 64px.
+- **Canvas board:** the mobile board is this same file registered at 390×844
+  in `design.json` — one file, two viewports, no wrapper (a nested iframe
+  inside an artboard does not load in the real canvas). **No dark board:** the
+  page's own switch (footer, and in the menu on phones) shows dark on the same
+  board, as the owner asked — a full dark artwork beside a working switch is
+  redundant.
 
 ## Verification note
 
