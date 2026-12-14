@@ -1,5 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
+import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
+import languageSource from '../../i18n/language.mjs?raw';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 // One full static page per language at /es/, /eu/ and /en/ (spec S2). The
@@ -15,6 +17,17 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang;
 const languagePaths = { es: '/es/', eu: '/eu/', en: '/en/' };
+
+// Language switcher script (T2, decision D1): same single-source approach as
+// the root detection script — the tested module is inlined at build time by
+// stripping its trailing export statement, here with the switcher entry call.
+// It carries the current section anchor on the switcher links and remembers
+// the manual choice on click (spec S5); the plain links above keep the page
+// fully working without JS.
+const moduleBody = languageSource
+  .replace(/^export \{[\s\S]*?\};\s*$/m, '')
+  .trim();
+const switcherScript = `${moduleBody}\nenhanceSwitcher();`;
 
 // hreflang alternates need absolute URLs, hence the provisional site origin
 // (decision D2). x-default points to the root `/`, which detects the device
@@ -41,5 +54,8 @@ const { Content } = await render(hero);
     <p>{hero.data.subtitle}</p>
     <p><a href={hero.data.cta.href}>{hero.data.cta.label}</a></p>
     <Content />
+    <!-- Placement is provisional; the #7 design decides the final position. -->
+    <LanguageSwitcher lang={lang} />
   </main>
+  <script is:inline set:html={switcherScript}></script>
 </BaseLayout>

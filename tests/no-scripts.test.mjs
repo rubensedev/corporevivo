@@ -13,11 +13,15 @@ function walk(dir) {
 }
 
 // Client-JS allowlist, decision D1 of odd/tasks/i18n.md (issue #8): the only
-// script shipped is the root `/` language-detection script (inlined at build
-// time from src/i18n/language.mjs). T2 will add the language switcher's
-// remember-the-choice script here, still inline and still per page.
+// scripts shipped are the root `/` language-detection script and the language
+// switcher script on every language page (T2), both inlined at build time from
+// src/i18n/language.mjs — the same tested module body, a different entry call.
+// The markers identify the entry call of each script.
 const ALLOWED_SCRIPTS = [
   { file: 'index.html', description: 'root language detection', marker: 'detectRedirect' },
+  { file: join('es', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher' },
+  { file: join('eu', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher' },
+  { file: join('en', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher' },
 ];
 
 let htmlFiles;

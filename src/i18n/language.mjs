@@ -1,10 +1,17 @@
-// Language resolver for CorporeVivo — issue #8, ADR 0002 fallback table.
+// Language resolver and switcher logic for CorporeVivo — issue #8, ADR 0002
+// fallback table.
 //
-// Pure ESM module: no DOM, Node or import-time side effects. The same source
-// is imported by the unit tests and, at build time, inlined verbatim into the
-// root page (src/pages/index.astro) by stripping its single trailing export
-// statement, so the browser runs byte-for-byte the logic the tests cover —
-// the table is never duplicated.
+// Pure ESM module: no Node or import-time side effects. The unit tests import
+// it directly; at build time the same source is inlined verbatim (by stripping
+// its single trailing export statement) into the root page and, for the T2
+// switcher, into every language page — each with a different entry call
+// (`detectRedirect()` / `enhanceSwitcher()`) appended after the body. The
+// browser therefore runs byte-for-byte the logic the tests cover, with no
+// duplicate copy of the table or of the switcher mapping.
+//
+// The `detect*` / `enhance*` / `remember*` entry points touch `window` and
+// `document` but are never called at import time; the pure functions they wrap
+// are what the tests cover.
 
 // Rule for an ordered list of device language tags (navigator.languages /
 // Accept-Language order, most preferred first): walk the list and decide on
@@ -54,6 +61,69 @@ function pickRedirectPath({ manualChoice = null, languages = [] } = {}) {
   return LANGUAGE_PATHS[resolveLanguage(languages)];
 }
 
+// The switcher's path mapping (spec S5): the equivalent page of `path` in
+// `targetLang`. The language is the first path segment (`/es/…`), and inner
+// pages keep the same slug in every language, so only that segment changes —
+// future inner pages keep working without changes here. Returns null for a
+// path outside the language routes or an unsupported target language.
+function switchPath({ path, targetLang }) {
+  if (!LANGUAGE_PATHS[targetLang]) return null;
+  const segments = String(path).split('/');
+  if (!LANGUAGE_PATHS[segments[1]]) return null;
+  segments[1] = targetLang;
+  return segments.join('/');
+}
+
+// The switcher link for a target language: the equivalent path plus the
+// current section anchor, so switching keeps the same section (spec S5).
+// `hash` is the anchor name without the leading '#'; without one the plain
+// equivalent link is returned — the no-JS behaviour.
+function switchHref({ path, targetLang, hash = '' }) {
+  const target = switchPath({ path, targetLang });
+  if (!target) return null;
+  return hash ? `${target}#${hash}` : target;
+}
+
+// The storage entry the switcher writes when the visitor picks a language
+// (spec S5): the shared MANUAL_CHOICE_KEY and the chosen language code, the
+// same shape the root redirect reads. The pure shape is what the tests cover.
+function choiceEntry(lang) {
+  if (!LANGUAGE_PATHS[lang]) return null;
+  return { key: MANUAL_CHOICE_KEY, value: lang };
+}
+
+// Runs only in the browser, from the inline script on the language pages.
+function rememberChoice(lang) {
+  const entry = choiceEntry(lang);
+  if (!entry) return;
+  try {
+    window.localStorage.setItem(entry.key, entry.value);
+  } catch {
+    // Storage can be unavailable (private mode, blocked); the link still
+    // navigates and detection simply keeps deciding next time.
+  }
+}
+
+// Runs only in the browser, from the inline script on the language pages:
+// rewrites each switcher link to carry the current section anchor (when
+// present) and stores the manual choice on click, so it wins over detection
+// on the next root visit (spec S5).
+function enhanceSwitcher() {
+  const hash = window.location.hash.slice(1);
+  for (const link of document.querySelectorAll('[data-switch-language]')) {
+    const targetLang = link.getAttribute('data-switch-language');
+    if (hash) {
+      const withHash = switchHref({
+        path: link.getAttribute('href'),
+        targetLang,
+        hash,
+      });
+      if (withHash) link.setAttribute('href', withHash);
+    }
+    link.addEventListener('click', () => rememberChoice(targetLang));
+  }
+}
+
 // Runs only in the browser, from the inlined script on the root page.
 function detectRedirect() {
   let manualChoice = null;
@@ -72,7 +142,12 @@ function detectRedirect() {
 
 export {
   MANUAL_CHOICE_KEY,
+  choiceEntry,
   detectRedirect,
+  enhanceSwitcher,
   pickRedirectPath,
+  rememberChoice,
   resolveLanguage,
+  switchHref,
+  switchPath,
 };
