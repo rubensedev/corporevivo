@@ -66,6 +66,12 @@ The `subtitle` frontmatter key of `01-hero.md` now carries the short "space" lin
 
 The subtitle is copy, not a mock value: no `01-hero.md` lists it in its `mocks:` key. The eu string is a draft pending native review (its file keeps `review: pending-native`).
 
+### Who it is for closing line (spec S9 of odd/tasks/landing-header-hero.md)
+
+Owner request, verbatim (2026-12-14): "For the next section, the same, apply the artboard design to ui, with the same copy, except for one change: remove this copy, place --> Si buscas un plan idéntico para todo el mundo y resultados que solo se midan en pesos y repeticiones, este no es tu sitio."
+
+The closing body paragraph — «En CorporeVivo cada proceso se construye desde tu punto de partida y a tu ritmo: …» and its eu/en equivalents — is retired from the `02-who-it-is-for.md` drafts. The small closing line under the not-for rule (the artboard's `.not-for` slot) shows the `not_for` frontmatter text instead, and that text appears exactly once in the section, in es, eu and en. The `not_for` field stays a list in the frontmatter contract.
+
 ### Hero background photo (spec S7 of odd/tasks/landing-header-hero.md)
 
 Owner decision, verbatim (2026-12-14, superseding "Keep the licensed stock photo"): "Do not forget to add the bg image from the artwork". The hero background is the artboard's own reference photo, `design/landing/assets/mock-hero-reference.jpg` — borrowed from onepersonaltraining.co.uk and **third-party, unlicensed**. It ships as `src/assets/photos/provisional/mock-hero-reference.jpg` for the **test build only** and must be replaced before any public launch; the licensed provisional stock photo `provisional-hero-adults-studio-stretch.jpg` stays in the same folder as the replacement (issue #11 owns the photo integration).

@@ -21,12 +21,13 @@ const WHO_ALT = {
 const KICKERS = { es: 'Para ti si', eu: 'Norentzat', en: 'For you if' };
 
 // The body prose is plain sentences (site-copy.md); the first paragraph is
-// the statement, the closing one ends the section behind the not-for rule,
-// as the artboard lays it out.
+// the statement, the rest are prose paragraphs. The closing line behind the
+// not-for rule is the frontmatter not_for text (spec S9 of
+// odd/tasks/landing-header-hero.md, 2026-12-14 owner request): the former
+// closing paragraph was retired from the copy drafts.
 const paragraphs = who.body.trim().split(/\n\s*\n/).map((p) => p.trim());
 const statement = paragraphs[0];
-const prose = paragraphs.slice(1, -1);
-const closing = paragraphs[paragraphs.length - 1];
+const prose = paragraphs.slice(1);
 ---
 
 <section class="alt" id={who.data.anchor} aria-labelledby="who-title">
@@ -43,7 +44,6 @@ const closing = paragraphs[paragraphs.length - 1];
       </ul>
       <div class="not-for">
         {who.data.not_for.map((line) => <p class="small">{line}</p>)}
-        <p class="small">{closing}</p>
       </div>
     </div>
     <div class="photo col-b">
