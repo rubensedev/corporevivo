@@ -377,7 +377,12 @@
     /* 6.79em de ancho total (pictograma + texto): 14.2vw entra de borde a
        borde con margen a cada lado a 1440. */
     font-size:clamp(120px,14.2vw,204px);line-height:1;white-space:nowrap;color:var(--bi-on-ext-1);
-    letter-spacing:-0.01em;user-select:none;margin-bottom:-0.52em}
+    letter-spacing:-0.01em;user-select:none;
+    /* margen inferior negativo: el pie termina dentro de la caja del logo
+       y corta sus trazos por el borde de la página dejando visibles ~73 %
+       de la altura de las mayúsculas y del pictograma (decisión del
+       propietario: «algo más de dos tercios», nunca completo). */
+    margin-bottom:-0.37em}
   .footer-name span{display:inline-block;opacity:1}
 
   /* Con .fx: secciones fijadas y sus recorridos (solo escritorio, sin
@@ -1014,9 +1019,15 @@
       Math.round(13 + (54 - 13) * mezclaTitulo) + ',' +
       Math.round(8 + (3 - 8) * mezclaTitulo) + ')';
     // el CTA entra con la burbuja y permanece hasta que aparezca el pie
+    // (og0ld5gh): en cuanto el borde superior del pie entra en pantalla el
+    // CTA se va — se apaga y baja un poco en un tramo corto — de modo que
+    // al final de la página ya no está (decisión del propietario)
     var ca = clamp01(pc / 0.35);
-    cta.style.opacity = ca.toFixed(3);
-    cta.style.transform = 'translateY(' + ((1 - ca) * 24).toFixed(1) + 'px)';
+    var pieSale = clamp01((window.innerHeight - pie.getBoundingClientRect().top) / 200);
+    var ctaOp = ca * (1 - pieSale);
+    cta.style.opacity = ctaOp.toFixed(3);
+    cta.style.transform = 'translateY(' + ((1 - ca) * 24 + pieSale * 14).toFixed(1) + 'px)';
+    cta.style.visibility = ctaOp <= 0 ? 'hidden' : 'visible';
     var mezcla = clamp01((pc - 0.78) / 0.12); // tinta oscura → crema cuando el negro la cubre
     cta.style.color = 'rgb(' +
       Math.round(22 + (252 - 22) * mezcla) + ',' +
