@@ -200,8 +200,8 @@ same subtlety as light 1.20:1).
   detecte el tema del dispositivo"), so it has its own name.
 - **Choice remembered** in `localStorage` key `cv-theme`; **applied before first
   paint** by a synchronous inline `<head>` script that sets `data-theme` on
-  `<html>` (no flash). Priority: `?theme=` query parameter (canvas dark board) >
-  stored choice > device.
+  `<html>` (no flash). Priority: `?theme=` query parameter > stored
+  choice > device.
 - **Degrades without script:** the switch still works for the session — the
   checked radios apply the same roles through CSS `:has()`
   (`html:has(#tema-oscuro:checked)`; `#tema-claro:checked` is excluded from the
@@ -445,12 +445,12 @@ for the phone:
   page-bottom cut never clips it at the sides.
 - **Touch targets:** menu links 56px, theme options and footer links ≥44px
   tall, play buttons 64px.
-- **Canvas board:** the mobile board is this same file registered at 390×844
-  in `design.json` — one file, two viewports, no wrapper (a nested iframe
-  inside an artboard does not load in the real canvas). **No dark board:** the
-  page's own switch (footer, and in the menu on phones) shows dark on the same
-  board, as the owner asked — a full dark artwork beside a working switch is
-  redundant.
+- **Canvas board:** no mobile board and no dark board (owner, 2026-12-14:
+  «Quita también el artboard de móvil»). Mobile and dark are both reviewed on
+  the main board: mobile with the canvas responsive tool (reference 390×844,
+  spot-checked at 360 and 430) and dark with the page's own switch (footer, and
+  in the menu on phones), as the owner asked — a full dark artwork beside a
+  working switch is redundant.
 
 ## Verification note
 
