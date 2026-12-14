@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CorporeVivo — Dirección 02 · Bloques limpios (Inicio)</title>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<meta name="description" content="Dirección 02, página de inicio: bloques limpios con la distribución de secciones de bloklondon.com y navegación dividida. Boceto de diseño, no página de producción.">
+<meta name="description" content="Dirección elegida por el propietario: inicio de bloques limpios con hero a sangre al modo de onepersonaltraining.co.uk, tarjetas de servicios con scroll horizontal fijado, casos de éxito y cierre con suelo naranja. Boceto de diseño, no página de producción.">
+<meta property="og:title" content="CorporeVivo · Dirección 02 · Bloques limpios (Inicio)">
+<meta property="og:description" content="Inicio de bloques limpios: hero a sangre, servicios como grandes fotos fijadas, casos de éxito y cierre con suelo naranja. Boceto de diseño.">
+<meta property="og:type" content="website">
+<link rel="icon" href="./assets/master-symbol.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ef7c13">
 <style>
   /* Vendored variable fonts (design/system/fonts, copiadas en design/landing/fonts) */
   @font-face{
@@ -61,12 +66,11 @@
   .lead{font-size:var(--t-lead);line-height:var(--lh-lead);color:var(--bi-text-muted)}
   .alt .lead{color:var(--bi-text)}
   .small{font-size:var(--t-small);line-height:var(--lh-small);letter-spacing:var(--ls-small)}
-  .label{font-size:var(--t-label);font-weight:500}
   .num{font-variant-numeric:var(--tnum)}
   a{color:var(--bi-link);text-decoration:none}
   a:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
   :focus-visible{outline:2px solid var(--bi-focus);outline-offset:2px;border-radius:2px}
-  .teaser:focus-visible,.video-play:focus-visible{outline-offset:-3px}
+  .video-play:focus-visible{outline-offset:-3px}
   .skip{position:absolute;left:var(--gut);top:var(--space-4);width:1px;height:1px;overflow:hidden;
     clip-path:inset(50%);white-space:nowrap;background:var(--bi-background);color:var(--bi-text);z-index:100}
   .skip:focus{clip-path:none;width:auto;height:auto;padding:var(--space-3) var(--space-4);outline-offset:-2px}
@@ -83,181 +87,239 @@
   .btn-secondary{background:transparent;color:var(--bi-text);border:1px solid var(--bi-border)}
   .btn-secondary:hover{border-color:var(--bi-text);transform:translateY(-2px);text-decoration:none}
   .btn-secondary:active{transform:translateY(0)}
-  .btn-inverse{background:transparent;color:var(--bi-on-ext-1);border:1px solid rgba(255,255,255,.45)}
-  .btn-inverse:hover{border-color:var(--bi-on-ext-1);transform:translateY(-2px);text-decoration:none}
 
-  /* Nav dividida: enlaces · logo · enlaces + CTA (préstamo bloklondon, contraste alto) */
+  /* Nav: logo (= Inicio) + cuatro enlaces, sin CTA (S10) */
   .nav{position:fixed;inset:0 0 auto 0;height:var(--nav);background:var(--bi-background);
     border-bottom:1px solid var(--bi-border);z-index:50;display:flex;align-items:center}
-  .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--space-5)}
-  .nav-logo{height:34px;width:auto;display:block;justify-self:center}
-  .nav-group{display:flex;gap:var(--space-4);list-style:none;white-space:nowrap;align-items:center}
-  .nav-group.left{justify-self:start}
-  .nav-group.right{justify-self:end}
+  .nav .wrap{display:flex;align-items:center;gap:var(--space-6)}
+  .nav-logo{height:34px;width:auto;display:block}
+  .nav-group{display:flex;gap:var(--space-5);list-style:none;white-space:nowrap;margin-left:auto;align-items:center}
   .nav-group a{color:var(--bi-text);font-size:15px;font-weight:500;text-decoration:none;
     background:linear-gradient(currentColor,currentColor) left bottom / 0 1.5px no-repeat;
     transition:background-size var(--dur) var(--ease-out)}
   .nav-group a:hover{background-size:100% 1.5px;text-decoration:none}
-  .nav-group a[aria-current="page"]{background-size:100% 1.5px}
-  .nav-group .btn{height:44px;padding-inline:var(--space-4);font-size:15px}
-  .nav-group .btn:hover{background:var(--bi-primary-700);transform:translateY(-2px);text-decoration:none}
 
-  /* Foto provisional — etiqueta visible (S7), nacida del borde izquierdo de la foto:
-     su texto arranca en la línea del contenedor, nunca dentro */
+  /* Foto provisional — etiqueta visible (S7) */
   .photo{position:relative;overflow:hidden;background:var(--bi-surface-alt);border-radius:var(--r-lg)}
-  .photo img{width:100%;height:100%;object-fit:cover;transition:transform var(--dur-slow) var(--ease-out)}
-  .photo:hover img{transform:scale(1.025)}
-  .provisional{position:absolute;top:var(--space-3);left:0;
-    background:var(--bi-background);color:var(--bi-text);border:1px solid var(--bi-border);border-left:none;
-    border-radius:0 var(--r-sm) var(--r-sm) 0;padding:2px var(--space-2);padding-left:0;
-    font-size:var(--t-label);font-weight:500;z-index:2}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .provisional{position:absolute;top:var(--space-3);left:var(--space-3);
+    background:var(--bi-background);color:var(--bi-text);border:1px solid var(--bi-border);
+    border-radius:var(--r-sm);padding:2px var(--space-2);font-size:var(--t-label);font-weight:500;z-index:2}
 
   /* Valor provisional (mock) — marcador visible */
   .mock{border-bottom:2px dotted var(--bi-primary-700);cursor:help}
 
-  /* Rejilla de 12 columnas: las parejas comparten la línea k=7; los pares iguales, k=6 */
+  /* Rejilla de 12 columnas: las parejas comparten la línea k=7 */
   .split{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-5);align-items:stretch}
   .split > .col-a{grid-column:1/8}
   .split > .col-b{grid-column:8/13}
+  .split > .photo{aspect-ratio:3/4;height:auto}
 
-  /* Secciones — bloques de al menos una pantalla (900px = una pantalla 1440x900;
-     min-height, nunca height: el contenido siempre puede crecer la sección) */
+  /* Secciones — bloques de al menos una pantalla (min-height, nunca height:
+     el contenido siempre puede crecer la sección; las secciones fijadas por
+     el scroll ganan su recorrido con .fx, nunca recortan contenido) */
   section{min-height:900px;padding-top:var(--padt);padding-bottom:var(--padb)}
   .alt{background:var(--bi-surface-alt)}
-  .kicker{display:block;font-size:var(--t-label);font-weight:500;color:var(--bi-text-muted);margin-bottom:var(--space-4)}
   .h-block{max-width:760px;margin-bottom:var(--space-7)}
 
-  /* Hero centrado + banda de foto contenida (el préstamo de onepersonaltraining, recompuesto) */
-  /* Hero: texto centrado y banda de foto a sangre, nacida en el pliegue (el préstamo
-     de onepersonaltraining, recompuesto). La foto es un hijo de la sección, fuera del
-     .wrap: ocupa todo el ancho hasta el borde inferior. */
-  .hero{position:relative;display:flex;flex-direction:column;min-height:900px;padding-top:calc(var(--nav) + var(--hgap));padding-bottom:0}
-  .hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;margin-bottom:var(--space-4)}
-  .hero-text{display:grid;justify-items:center;text-align:center;gap:var(--space-4)}
-  .hero-text h1{max-width:16ch}
-  .hero-text .lead{max-width:48ch}
-  .hero-actions{display:flex;gap:var(--space-4);flex-wrap:wrap;justify-content:center;margin-top:var(--space-2)}
-  .hero-facts{color:var(--bi-text-muted);font-size:var(--t-small)}
-  /* La foto del hero es la capa de fondo de la sección: img absoluta, a sangre,
-     z-index 0, nacida en el pliegue; el .wrap lleva z-index 1 sobre ella */
-  .hero-band{position:absolute;left:0;bottom:0;width:100%;height:268px;object-fit:cover;z-index:0;border-radius:0}
-  .hero .provisional{top:calc(100% + 42px);left:0}
+  /* Hero: foto a sangre completa, minimal y a la acción (onepersonaltraining):
+     solo el titular, el CTA principal y la dirección abajo a la izquierda con
+     enlace a Google Maps. La foto es la referencia que dio el propietario
+     (mock de terceros, solo para este boceto); se oscurece con filter para
+     que el texto blanco lea sobre ella. */
+  .hero{position:relative;display:flex;padding-top:var(--hpadb);overflow:hidden}
+  .hero .wrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;
+    justify-content:center;align-items:center}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(.62)}
+  .hero-text{display:grid;justify-items:center;text-align:center;gap:var(--space-6);padding-block:var(--hgap)}
+  .hero-text h1{color:#fff;max-width:18ch}
+  .hero .provisional{position:absolute;top:calc(var(--nav) + var(--space-3));left:0;
+    border-left:none;border-radius:0 var(--r-sm) var(--r-sm) 0;padding-left:0}
+  .hero-address{position:absolute;left:0;bottom:var(--space-6)}
+  .hero-address a{color:#fff;font-size:15px;font-weight:500;line-height:1.5;display:inline-block;
+    text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;
+    transition:opacity var(--dur-fast) var(--ease-out)}
+  .hero-address a:hover{opacity:.85}
 
   /* Entrada del hero, una vez al cargar */
   @keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
   .hero-text > *{animation:enter var(--dur-slow) var(--ease-out) backwards}
   .hero-text > *:nth-child(2){animation-delay:80ms}
-  .hero-text > *:nth-child(3){animation-delay:160ms}
-  .hero-text > *:nth-child(4){animation-delay:240ms}
-  .hero-band{animation:enter var(--dur-slow) var(--ease-out) 160ms backwards}
 
-  /* Para quién es: dos bloques enfrentados + banda de foto */
-  .who-bloks{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);align-items:stretch}
-  .blok{border-radius:var(--r-lg);padding:var(--space-5) var(--space-6);transition:transform var(--dur-fast) var(--ease-out)}
-  .blok:hover{transform:translateY(-2px)}
-  .blok-si{background:var(--bi-surface);border:1px solid var(--bi-border)}
-  .blok-no{background:var(--bi-surface-alt);border:1px solid var(--bi-border)}
-  .blok h3{font-size:22px;margin-bottom:var(--space-3)}
-  .who-list{list-style:none;display:grid;gap:var(--space-2)}
-  .who-list li{display:flex;gap:var(--space-3);align-items:flex-start;font-size:16px;line-height:1.4}
-  .who-list .tick{flex:none;width:24px;height:24px;border-radius:50%;background:var(--bi-primary-50);
-    color:var(--bi-primary-700);display:grid;place-items:center;font-size:13px;font-weight:600;margin-top:3px}
-  .blok-no p{color:var(--bi-neutral-700)}
-  .blok-no p + p{margin-top:var(--space-4)}
-  .who-band{margin-top:var(--space-5);height:160px}
+  /* Para quién es: manifiesto (sección prestada del artboard 03, sin cejilla) */
+  .statement{font-size:24px;line-height:1.35;margin-bottom:var(--space-4)}
+  .fits{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-top:var(--space-5)}
+  .fits li{border-top:1px solid var(--bi-border);padding-top:var(--space-3);font-size:16px}
+  .fits .tick{font-size:var(--t-label);font-weight:600;color:var(--bi-primary-700);display:block;margin-bottom:var(--space-2)}
+  .not-for{margin-top:var(--space-5);border-left:2px solid var(--bi-primary)}
+  .not-for p{color:var(--bi-neutral-700)}
 
-  /* Avances: bloques numerados con foto */
-  .teaser-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
-  .teaser{display:block;background:var(--bi-background);border:1px solid var(--bi-border);border-radius:var(--r-lg);
-    overflow:hidden;text-decoration:none;color:var(--bi-text);
-    transition:transform var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
-  .teaser:hover{transform:translateY(-2px);border-color:var(--bi-text);text-decoration:none}
-  .teaser .photo{border-radius:0;aspect-ratio:1/1}
-  .teaser-body{padding:var(--space-5) var(--space-6)}
-  .teaser-num{font-size:var(--t-label);font-weight:500;color:var(--bi-primary-700);
+  /* El enfoque: foto fija a la izquierda (sticky), solo los numerados de la
+     derecha se desplazan con el scroll (prestado del artboard 03) */
+  .chapters-figure{position:sticky;top:calc(var(--nav) + var(--space-5));height:480px}
+  .chapters-figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;transition:opacity var(--dur-slow) var(--ease-out)}
+  .chapters-figure img.active{opacity:1}
+  .chapter{padding-block:var(--space-3);border-bottom:1px solid var(--bi-border)}
+  .chapter .idx{font-size:var(--t-label);font-weight:500;color:var(--bi-primary-700);
     font-variant-numeric:var(--tnum);display:block;margin-bottom:var(--space-2)}
-  .teaser-body h3{font-size:22px;display:flex;justify-content:space-between;align-items:center}
-  .teaser-body h3 .arrow{font-family:var(--font-text);font-weight:400;font-size:22px;color:var(--bi-primary-700);
-    transition:transform var(--dur-fast) var(--ease-out)}
-  .teaser:hover .arrow{transform:translateX(4px)}
-  .teaser-body p{color:var(--bi-text-muted);font-size:16px;margin-top:var(--space-2)}
+  .chapter h3{font-size:24px;margin-bottom:var(--space-2)}
+  .chapter p{color:var(--bi-text-muted);max-width:48ch}
+  .chapters-cta{margin-top:var(--space-3)}
 
-  /* Testimonios: citas a la izquierda, vídeo 9:16 a la derecha */
-  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
+  /* Servicios: tarjetas-foto grandes. Estado base (sin script, canvas o
+     movimiento reducido): rejilla estática legible de dos filas. Con .fx el
+     bloque se fija y el scroll vertical recorre las tarjetas en horizontal
+     (referencia thirdspace); en hover la foto se desenfoca y oscurece y
+     aparece el texto corto con el enlace a ese servicio. */
+  .services-track{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
+  .svc-card{position:relative;display:block;aspect-ratio:3/4;border-radius:var(--r-lg);overflow:hidden;
+    background:var(--bi-surface-alt);text-decoration:none;color:#fff;
+    transition:transform var(--dur-fast) var(--ease-out)}
+  .svc-card:hover{transform:translateY(-2px)}
+  .svc-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:filter var(--dur-slow) var(--ease-out)}
+  .svc-veil{position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(22,13,8,0) 45%,rgba(22,13,8,.55))}
+  .svc-name{position:absolute;left:var(--space-5);bottom:var(--space-5);z-index:2;color:#fff;font-size:26px}
+  .svc-panel{position:absolute;inset:0;z-index:2;padding:var(--space-6);
+    display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4);
+    opacity:0;transform:translateY(8px);
+    transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-out)}
+  .svc-panel p{max-width:34ch;text-shadow:0 1px 8px rgba(22,13,8,.6)}
+  .svc-btn{display:inline-flex;align-items:center;height:48px;padding-inline:var(--space-5);
+    border-radius:var(--r-btn);border:1px solid rgba(255,255,255,.75);color:#fff;
+    font-family:var(--font-text);font-size:16px;font-weight:600;cursor:pointer;
+    background:transparent;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+  .svc-card:hover .svc-btn,.svc-card:focus-visible .svc-btn{background:#fff;color:var(--bi-on-primary)}
+  .svc-card:hover img,.svc-card:focus-visible img{filter:blur(5px) brightness(.6)}
+  .svc-card:hover .svc-panel,.svc-card:focus-visible .svc-panel{opacity:1;transform:none}
+
+  /* Casos de éxito: sección fijada; a la izquierda las citas escritas aparecen
+     como un mosaico con el scroll, a la derecha los vídeos 9:16 recorren una
+     fila horizontal. Estado base: todo visible, fila de vídeos desplazable. */
+  .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);align-items:start}
   .quote{background:var(--bi-surface);border:1px solid var(--bi-border);border-radius:var(--r-lg);
-    padding:var(--space-5);transition:transform var(--dur-fast) var(--ease-out)}
-  .quote:hover{transform:translateY(-2px)}
+    padding:var(--space-5)}
   .quote blockquote{font-size:16px}
+  .quote.wide{grid-column:1/-1}
+  .quote.wide blockquote{font-size:var(--t-lead);line-height:1.45}
   .quote cite{display:block;margin-top:var(--space-4);font-style:normal;font-size:var(--t-small);color:var(--bi-text-muted)}
-  .video-slot{width:240px;aspect-ratio:9/16;border-radius:var(--r-md);overflow:hidden;position:relative;
+  .fx .m-rev{transform:translateY(12px)}
+  .fx .m-rev.in{transform:none;transition:transform var(--dur-slow) var(--ease-out)}
+  .videos-rail{display:flex;gap:var(--space-5);overflow-x:auto;padding-bottom:var(--space-3)}
+  .video-slot{flex:none;width:220px;aspect-ratio:9/16;border-radius:var(--r-md);overflow:hidden;position:relative;
     background:var(--bi-ext-1)}
   .video-slot img{width:100%;height:100%;object-fit:cover;opacity:.8}
   .video-slot iframe{width:100%;height:100%;border:0;display:block}
   .video-play{position:absolute;inset:0;width:100%;background:transparent;border:none;cursor:pointer;
     display:grid;place-items:center}
-  .video-play .ring{width:72px;height:72px;border-radius:50%;background:var(--bi-primary);
+  .video-play .ring{width:64px;height:64px;border-radius:50%;background:var(--bi-primary);
     display:grid;place-items:center;transition:transform var(--dur-fast) var(--ease-out)}
   .video-play:hover .ring{transform:scale(1.08)}
-  .video-play svg{display:block;margin-left:4px}
-  .video-tag{position:absolute;top:var(--space-3);left:var(--space-3)}
-  .transcript{margin-top:var(--space-4);color:var(--bi-text-muted);font-size:var(--t-small);max-width:44ch}
-  .channel-cta{margin-top:var(--space-4)}
+  .video-play svg{display:block;margin-left:3px}
+  .video-note{margin-top:var(--space-4);color:var(--bi-text-muted);font-size:var(--t-small);max-width:40ch}
+  .channel-cta{margin-top:var(--space-3)}
 
-  /* Cierre: banda de tinta pincel (la única banda de marca de la página) */
-  .closing-band{background:var(--bi-ext-1);color:var(--bi-on-ext-1)}
-  .closing-band .kicker{color:rgba(255,255,255,.75)}
-  .closing-band .lead{color:rgba(255,255,255,.8);max-width:44ch}
-  .closing-actions{display:flex;gap:var(--space-4);flex-wrap:wrap;margin:var(--space-6) 0 var(--space-5)}
-  .closing-note{color:rgba(255,255,255,.8);font-size:var(--t-small)}
-  .closing-note a{color:var(--bi-on-ext-1);text-decoration:underline;text-underline-offset:3px}
-  .closing-photo{align-self:start;aspect-ratio:3/4}
+  /* Cierre: una sola meta, reservar la valoración inicial (tasteskill.dev).
+     Estado base (sin script): revelado completo — suelo naranja subido,
+     titular y CTA visibles. Con .fx el scroll sube primero «Da el primer paso»
+     sobre el fondo oscuro, luego el suelo naranja, después el CTA, y al
+     seguir bajando el texto se desvanece y queda el negro del pie. */
+  #cierre{position:relative;background:var(--bi-primary);color:var(--bi-on-primary)}
+  .cierre-inner{position:relative;z-index:2;display:grid;justify-items:center;text-align:center;
+    gap:var(--space-7);width:min(100% - 2 * var(--gut), 1280px);margin-inline:auto;padding-block:var(--padt)}
+  .cierre-inner h2{font-size:clamp(40px,4.4vw,62px);line-height:1.1;color:var(--bi-on-primary)}
+  .cierre-cta{height:auto;padding:0;border-radius:0;background:transparent;border:none;
+    font-family:var(--font-display);font-weight:600;font-variation-settings:"opsz" 48,"wdth" 100;
+    font-size:clamp(64px,7.5vw,112px);line-height:1.02;color:var(--bi-on-primary);text-align:center;
+    text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:10px;
+    transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
+  .cierre-cta:hover{background:transparent;transform:translateY(0);text-decoration-thickness:6px}
+  .cierre-cta:hover{text-decoration-thickness:6px}
+  .cierre-ground,.cierre-night{display:none}
 
-  /* Pie */
-  .footer{background:var(--bi-surface-alt);padding-top:var(--padt);padding-bottom:var(--padb);overflow:hidden;min-height:900px;display:flex;flex-direction:column}
-  .footer .wrap{display:flex;flex-direction:column;flex:1}
+  /* Pie: fondo negro continuo (la resolución del cierre), la palabra
+     CorporeVivo enorme como fondo (solo texto, sin pictograma), cortada casi
+     por la mitad; sus letras aparecen con suavidad desde el centro (con .fx). */
+  .footer{background:var(--bi-neutral-950,#160d08);color:var(--bi-on-ext-1);
+    padding-top:var(--padt);padding-bottom:var(--space-7);overflow:hidden;min-height:900px}
   .footer-call{display:grid;grid-template-columns:auto 1fr;gap:var(--space-8);align-items:start;
     padding-bottom:var(--space-6)}
   .footer-call img{height:34px;width:auto}
   .footer-cols{display:flex;gap:var(--space-8);justify-content:flex-end}
   .footer-cols ul{list-style:none;display:grid;gap:var(--space-2);font-size:15px}
-  .footer-cols a{color:var(--bi-text-muted)}
-  .footer-legal-row{display:flex;flex-direction:column;flex:1;min-height:0}
-  .footer-legal{color:var(--bi-text-muted);font-size:var(--t-small);max-width:62ch;display:grid;gap:var(--space-2)}
+  .footer-cols a{color:rgba(255,255,255,.8)}
+  .footer-cols a:hover{color:var(--bi-on-ext-1)}
+  .footer-legal{color:rgba(255,255,255,.75);font-size:var(--t-small);max-width:62ch;display:grid;gap:var(--space-2)}
   .footer-legal.credits{max-width:none}
-  .design-note{border-top:1px dashed var(--bi-primary-700);padding-top:var(--space-4);
-    font-size:var(--t-small);line-height:1.5;color:var(--bi-text);margin-top:var(--space-5);max-width:none}
+  .design-note{border-top:1px dashed var(--bi-accent);padding-top:var(--space-4);
+    font-size:var(--t-small);line-height:1.5;color:var(--bi-on-ext-1);margin-top:var(--space-5)}
   .design-note strong{font-weight:600}
-  /* El nombre cortado por la mitad: máscara clip-path sobre la mitad superior de
-     las versales; la caja del texto no sale del pie y el recorte no depende de
-     contenedores con overflow */
-  .footer-name{font-family:var(--font-display);font-weight:600;font-variation-settings:"opsz" 48,"wdth" 100;
-    font-size:clamp(96px,11.5vw,168px);line-height:1;white-space:nowrap;color:var(--bi-text);
-    clip-path:inset(-5% -2% 58% -2%);letter-spacing:-0.01em;user-select:none;margin-top:auto}
+  .footer-name-row{position:relative;margin-top:var(--space-8)}
+  .footer-glow{position:absolute;inset:auto 0 -20% 0;height:70%;pointer-events:none;
+    background:radial-gradient(55% 80% at 50% 100%, rgba(239,124,19,.4), rgba(239,124,19,0) 72%)}
+  .footer-name{position:relative;font-family:var(--font-display);font-weight:600;
+    font-variation-settings:"opsz" 48,"wdth" 100;
+    font-size:clamp(120px,14.5vw,212px);line-height:1;white-space:nowrap;color:var(--bi-on-ext-1);
+    clip-path:inset(-8% -2% 52% -2%);letter-spacing:-0.01em;user-select:none}
+  .footer-name span{display:inline-block;opacity:1}
+
+  /* Con .fx: secciones fijadas y sus recorridos (solo escritorio, sin
+     movimiento reducido; el script decide, el CSS por defecto es el estado
+     estático completo). */
+  .fx #servicios{height:calc(100vh + 900px);min-height:0;padding:0}
+  .fx .services-pin{position:sticky;top:0;height:100vh;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:center;gap:var(--space-6);padding-top:var(--nav)}
+  .fx .services-track{display:flex;gap:var(--space-5);grid-template-columns:none;
+    padding-left:max(var(--gut), calc((100vw - 1280px) / 2));will-change:transform}
+  .fx .svc-card{flex:none;width:400px;height:520px;aspect-ratio:auto}
+  .fx .services-head{margin-bottom:0}
+  .fx #testimonios{height:calc(100vh + 900px);min-height:0;padding:0}
+  .fx .testi-pin{position:sticky;top:0;height:100vh;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:center;padding-top:var(--nav)}
+  .fx .testi-right{overflow:hidden} /* la fila de vídeos sale por su columna, nunca sobre las citas */
+  .fx .videos-rail{overflow:visible;padding-bottom:0;will-change:transform}
+  .fx .cierre-ground{display:block;position:absolute;inset:0;background:var(--bi-primary);
+    transform:translateY(101%);will-change:transform}
+  .fx .cierre-night{display:block;position:absolute;inset:0;
+    background:radial-gradient(55% 50% at 50% 100%, rgba(239,124,19,.5), rgba(239,124,19,0) 72%),
+      var(--bi-neutral-950,#160d08);
+    opacity:0;pointer-events:none}
+  .fx #cierre{height:calc(100vh + 900px);min-height:0;padding:0;background:var(--bi-neutral-950,#160d08)}
+  .fx .cierre-pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+  .fx .cierre-inner{padding-block:0}
 
   /* Pantallas de escritorio más estrechas: la barra se compacta */
   @media (max-width:1240px){
     .nav{--gut:32px}
-    .nav .wrap{gap:var(--space-3)}
+    .nav .wrap{gap:var(--space-4)}
     .nav-logo{height:26px}
-    .nav-group{gap:var(--space-2)}
+    .nav-group{gap:var(--space-3)}
     .nav-group a{font-size:13px}
-    .nav-group .btn{font-size:13px;padding-inline:var(--space-3)}
   }
   @media (max-width:1024px){
     :root{--gut:24px}
-    section,.hero,.footer{min-height:0}
-    .split,.who-bloks{display:block}
+    section{min-height:0}
+    .hero{min-height:100vh}
+    .split,.testi-grid,.mosaic,.fits{display:block}
     .split > .col-a,.split > .col-b{height:auto}
+    .chapters-figure{position:static;height:320px}
+    .services-track{grid-template-columns:1fr}
+    .svc-card{aspect-ratio:4/3}
+    .quote + .quote{margin-top:var(--space-4)}
     .hero{padding-top:calc(var(--nav) + var(--space-5))}
-    .hero-band,.who-band{min-height:220px}
-    .closing-photo{height:auto;min-height:320px}
-    .footer-name{margin-top:var(--space-8)}
     .footer-call{grid-template-columns:1fr}
-    .footer-cols{justify-content:flex-start}
+    .footer-cols{justify-content:flex-start;flex-wrap:wrap}
+    .footer-name{margin-top:var(--space-7)}
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
+    .fx .m-rev{opacity:1;transform:none}
+    .chapters-figure img{opacity:0}
+    .chapters-figure img.active{opacity:1}
+    .chapters-figure img:first-child{opacity:1}
   }
 </style>
 </head>
@@ -266,180 +328,237 @@
 <header class="nav">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <div class="wrap">
-    <ul class="nav-group left">
-      <li><a href="inicio.html" aria-current="page">Inicio</a></li>
-      <li><a href="metodo.html">Método</a></li>
-      <li><a href="sesiones-precios.html">Sesiones y precios</a></li>
-    </ul>
-    <a href="inicio.html" aria-label="CorporeVivo, inicio">
+    <a href="inicio.html" aria-label="CorporeVivo, inicio" aria-current="page">
       <img class="nav-logo" src="./assets/master-lockup-horizontal.svg" alt="CorporeVivo" width="220" height="34">
     </a>
-    <ul class="nav-group right">
-      <li><a href="horarios.html">Horarios</a></li>
-      <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+    <ul class="nav-group">
+      <li><a href="metodo.html">Método</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
       <li><a href="contacto.html">Contacto</a></li>
-      <li><a class="btn btn-primary" href="https://tidycal.com/corporevivo/valoracion-inicial">Reserva tu valoración inicial</a></li>
     </ul>
   </div>
 </header>
 
 <main id="contenido">
 
-  <!-- Inicio · Hero + CTA -->
+  <!-- Inicio · Hero: foto a sangre, titular + CTA + dirección (onepersonaltraining) -->
   <section class="hero" id="hero" data-enter aria-labelledby="hero-titulo">
+    <img class="hero-bg" src="./assets/mock-hero-reference.jpg"
+      alt="Mock del fondo del inicio: sala de entrenamiento luminosa con espejos y una persona corriendo en la cinta">
     <div class="wrap">
+      <span class="provisional">Foto provisional (referencia)</span>
       <div class="hero-text">
-        <p class="kicker">Estudio de movimiento · Antiguo–Benta Berri, Donostia</p>
         <h1 id="hero-titulo">Descubre lo que tu cuerpo es capaz de hacer</h1>
-        <p class="lead">Movimiento y salud integral en el Antiguo, Donostia. Sin experiencia previa y sin compararte con nadie: empezamos desde tu punto de partida.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://tidycal.com/corporevivo/valoracion-inicial">Reserva tu valoración inicial</a>
-          <a class="btn btn-secondary" href="metodo.html">Cómo trabajamos</a>
-        </div>
-        <p class="hero-facts num">Valoración inicial gratuita y sin compromiso · Grupos de máximo <span class="mock" title="Dato provisional (mock) — pendiente de confirmar">6</span> personas</p>
+        <a class="btn btn-primary" href="https://tidycal.com/corporevivo/valoracion-inicial">Reserva tu valoración inicial</a>
       </div>
-      <span class="provisional">Foto provisional</span>
+      <p class="hero-address">
+        <a class="num" href="https://maps.app.goo.gl/bv62j5JbMxi23bSL8" target="_blank" rel="noopener">Zarautz Kalea, 33,<br>Antiguo–Benta Berri, Donostia</a>
+      </p>
     </div>
-    <img class="hero-band" src="./assets/provisional-hero-adults-studio-stretch.jpg" alt="Dos personas de mediana edad estirando en colchonetas en un estudio luminoso con grandes ventanas">
   </section>
 
-  <!-- Inicio · Para quién es: dos bloques + banda -->
+  <!-- Inicio · Para quién es: manifiesto (sección del artboard 03, sin cejilla) -->
   <section class="alt" id="para-quien" aria-labelledby="para-quien-titulo">
-    <div class="wrap">
-      <div class="h-block" style="margin-bottom:var(--space-5)">
-        <span class="kicker">Para quién es</span>
-        <h2 id="para-quien-titulo">¿Sientes que no encajas en el gimnasio?</h2>
-        <p class="lead" style="margin-top:var(--space-4)">Muchas personas nos cuentan lo mismo: el gimnasio les resulta un sitio ruidoso, de espejos y comparaciones, donde nadie explica por qué se hace cada cosa. Si alguna vez pensaste «esto no va conmigo», no es que no encajes en el ejercicio: no encajas en ese formato.</p>
-      </div>
-      <div class="who-bloks">
-        <div class="blok blok-si">
-          <h3>Esto es para ti si…</h3>
-          <ul class="who-list">
-            <li><span class="tick" aria-hidden="true">✓</span><span>Empiezas de cero, o vuelves después de una etapa sin ejercicio, y quieres hacerlo con calma y sin juicios.</span></li>
-            <li><span class="tick" aria-hidden="true">✓</span><span>Tienes rigidez, molestias o miedo a lesionarte y buscas recuperar la confianza en tu cuerpo.</span></li>
-            <li><span class="tick" aria-hidden="true">✓</span><span>Ya entrenas, pero quieres entender mejor cómo te mueves y seguir desarrollando capacidades.</span></li>
-            <li><span class="tick" aria-hidden="true">✓</span><span>Quieres cuidarte para seguir haciendo lo que te importa: caminar por la montaña, entrar al mar, viajar, jugar con tus hijos o nietos.</span></li>
-          </ul>
+    <div class="wrap split">
+      <div class="col-a">
+        <div class="h-block">
+          <h2 id="para-quien-titulo">¿Sientes que no encajas en el gimnasio?</h2>
         </div>
-        <div class="blok blok-no">
-          <h3>Y si no…</h3>
-          <p>Si buscas un plan idéntico para todo el mundo y resultados que solo se midan en pesos y repeticiones, este no es tu sitio.</p>
-          <p>Cada persona tiene una historia y unas necesidades distintas. No existe el entrenamiento universal: existe tu punto de partida, y desde ahí construimos.</p>
+        <p class="statement">Muchas personas nos cuentan lo mismo: el gimnasio les resulta un sitio ruidoso, de espejos y comparaciones. Si alguna vez pensaste «esto no va conmigo», no es que no encajes en el ejercicio: no encajas en ese formato.</p>
+        <ul class="fits">
+          <li><span class="tick">Para ti si</span>Empiezas de cero, o vuelves después de una etapa sin ejercicio, y quieres hacerlo con calma y sin juicios.</li>
+          <li><span class="tick">Para ti si</span>Tienes rigidez, molestias o miedo a lesionarte y buscas recuperar la confianza en tu cuerpo.</li>
+          <li><span class="tick">Para ti si</span>Ya entrenas, pero quieres entender mejor cómo te mueves y seguir desarrollando capacidades.</li>
+          <li><span class="tick">Para ti si</span>Quieres cuidarte para seguir haciendo lo que te importa: caminar por la montaña, entrar al mar, viajar, jugar con tus hijos o nietos.</li>
+        </ul>
+        <div class="not-for">
+          <p class="small"><strong>Y si no:</strong> si buscas un plan idéntico para todo el mundo y resultados que solo se midan en pesos y repeticiones, este no es tu sitio.</p>
         </div>
       </div>
-      <div class="photo who-band">
+      <div class="photo col-b">
         <span class="provisional">Foto provisional</span>
         <img src="./assets/provisional-who-its-for-senior-woman-mat.jpg" alt="Mujer mayor de cabello gris realizando un ejercicio de suelo sobre una colchoneta en un estudio con luz natural">
       </div>
     </div>
   </section>
 
-  <!-- Inicio · Avances a Método / Sesiones y precios / Horarios -->
-  <section id="avances" aria-labelledby="avances-titulo">
+  <!-- Inicio · El enfoque: movimiento consciente (sección del artboard 03,
+       foto fija a la izquierda y solo los numerados se desplazan) -->
+  <section id="enfoque" aria-labelledby="enfoque-titulo">
     <div class="wrap">
       <div class="h-block">
-        <span class="kicker">Sigue leyendo</span>
-        <h2 id="avances-titulo">Por dónde empezar</h2>
+        <h2 id="enfoque-titulo">El enfoque: movimiento consciente</h2>
+        <p class="lead" style="margin-top:var(--space-4)">Movimiento consciente significa aprender a escuchar el cuerpo: comprender cómo nos movemos y descubrir qué capacidades podemos desarrollar.</p>
       </div>
-      <div class="teaser-grid">
-        <a class="teaser" href="metodo.html">
-          <div class="photo">
+      <div class="split">
+        <div class="col-a">
+          <div class="photo chapters-figure" id="figuras-enfoque" aria-hidden="true">
             <span class="provisional">Foto provisional</span>
-            <img src="./assets/provisional-approach-breathing-outdoors.jpg" alt="Dos personas adultas respirando con calma, sentadas sobre colchonetas al aire libre">
+            <img class="active" src="./assets/provisional-approach-breathing-outdoors.jpg" alt="">
+            <img src="./assets/provisional-session-ground-movement.jpg" alt="">
+            <img src="./assets/provisional-location-la-concha.jpg" alt="">
           </div>
-          <div class="teaser-body">
-            <span class="teaser-num">01</span>
-            <h3>El método <span class="arrow" aria-hidden="true">→</span></h3>
-            <p>Movimiento consciente: escuchar el cuerpo, entender lo que hacemos y ganar autonomía.</p>
+        </div>
+        <div class="col-b">
+          <article class="chapter" data-chapter="0">
+            <span class="idx">01</span>
+            <h3>Escuchar el cuerpo antes que exigirle</h3>
+            <p>Movimiento consciente significa aprender a escuchar el cuerpo: comprender cómo nos movemos y descubrir qué capacidades podemos desarrollar.</p>
+          </article>
+          <article class="chapter" data-chapter="1">
+            <span class="idx">02</span>
+            <h3>Entender lo que hacemos</h3>
+            <p>No se trata de ejecutar ejercicios porque sí, sino de experimentar y entender lo que hacemos: movilidad, coordinación, fuerza, equilibrio, respiración y percepción corporal.</p>
+          </article>
+          <article class="chapter" data-chapter="2">
+            <span class="idx">03</span>
+            <h3>Que sirva en la vida cotidiana</h3>
+            <p>Cada persona adquiere recursos para cuidarse por sí misma: subir escaleras, cargar con la compra, bajar al mar, caminar por la montaña.</p>
+          </article>
+          <div class="chapters-cta">
+            <a class="btn btn-secondary" href="metodo.html">Conoce el método</a>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inicio · Servicios: tarjetas-foto grandes, sección fijada con recorrido
+       horizontal al hacer scroll (referencia thirdspace) -->
+  <section id="servicios" aria-labelledby="servicios-titulo">
+    <div class="services-pin">
+      <div class="wrap">
+        <div class="h-block services-head">
+          <h2 id="servicios-titulo">Un enfoque diferente del movimiento</h2>
+          <p class="lead" style="margin-top:var(--space-4)">Propuestas distintas que se complementan y comparten una misma filosofía: el movimiento como herramienta de conocimiento, desarrollo y cuidado personal.</p>
+        </div>
+      </div>
+      <div class="services-track" id="services-track">
+        <a class="svc-card" href="servicios.html#ground">
+          <img src="./assets/provisional-hero-adults-studio-stretch.jpg" alt="Dos personas de mediana edad estirando en colchonetas en un estudio luminoso con grandes ventanas">
+          <span class="provisional">Foto provisional</span>
+          <span class="svc-veil" aria-hidden="true"></span>
+          <span class="svc-name">Ground</span>
+          <span class="svc-panel">
+            <span>Suelo y peso corporal para explorar patrones básicos de movimiento: movilidad, coordinación, estabilidad y fuerza.</span>
+            <span class="svc-btn">Ver Ground</span>
+          </span>
         </a>
-        <a class="teaser" href="sesiones-precios.html">
-          <div class="photo">
-            <span class="provisional">Foto provisional</span>
-            <img src="./assets/provisional-session-kettlebells-pair.jpg" alt="Dos adultos entrenando con kettlebells al aire libre">
-          </div>
-          <div class="teaser-body">
-            <span class="teaser-num">02</span>
-            <h3>Sesiones y precios <span class="arrow" aria-hidden="true">→</span></h3>
-            <p>Ground, Functional+, trabajo restaurativo y K-Stretch, con formatos y tarifas claras.</p>
-          </div>
+        <a class="svc-card" href="servicios.html#functional-mas">
+          <img src="./assets/provisional-session-kettlebells-pair.jpg" alt="Dos adultos entrenando con kettlebells al aire libre">
+          <span class="provisional">Foto provisional</span>
+          <span class="svc-veil" aria-hidden="true"></span>
+          <span class="svc-name">Functional+ (PNM)</span>
+          <span class="svc-panel">
+            <span>Fuerza y capacidades físicas desde la Programación Neuromotriz, con kettlebells, clubbells y el propio peso corporal.</span>
+            <span class="svc-btn">Ver Functional+</span>
+          </span>
         </a>
-        <a class="teaser" href="horarios.html">
-          <div class="photo">
-            <span class="provisional">Foto provisional</span>
-            <img src="./assets/provisional-session-small-group.jpg" alt="Grupo pequeño estirando en el suelo en un estudio de madera con luz natural">
-          </div>
-          <div class="teaser-body">
-            <span class="teaser-num">03</span>
-            <h3>Horarios <span class="arrow" aria-hidden="true">→</span></h3>
-            <p>Grupos reducidos con horario fijo; en la valoración inicial vemos el que mejor encaja.</p>
-          </div>
+        <a class="svc-card" href="servicios.html#restaurativo">
+          <img src="./assets/provisional-contact-breathing.jpg" alt="Persona adulta con las manos sobre el pecho y el abdomen, respirando con calma al aire libre">
+          <span class="provisional">Foto provisional</span>
+          <span class="svc-veil" aria-hidden="true"></span>
+          <span class="svc-name">Trabajo restaurativo y postural</span>
+          <span class="svc-panel">
+            <span>Un espacio para bajar el ritmo, atender la respiración y reorganizar el cuerpo con calma.</span>
+            <span class="svc-btn">Ver trabajo restaurativo</span>
+          </span>
+        </a>
+        <a class="svc-card" href="servicios.html#k-stretch">
+          <img src="./assets/provisional-session-stretching-mat.jpg" alt="Persona realizando un estiramiento guiado sobre una colchoneta">
+          <span class="provisional">Foto provisional</span>
+          <span class="svc-veil" aria-hidden="true"></span>
+          <span class="svc-name">K-Stretch</span>
+          <span class="svc-panel">
+            <span>Trabajo de las cadenas musculares en posiciones específicas, para una mayor conciencia corporal y un trabajo postural adaptado.</span>
+            <span class="svc-btn">Ver K-Stretch</span>
+          </span>
+        </a>
+        <a class="svc-card" href="https://tidycal.com/corporevivo/valoracion-inicial">
+          <img src="./assets/provisional-session-one-to-one-assessment.jpg" alt="Entrenadora conversando con un hombre mayor sentado en una colchoneta">
+          <span class="provisional">Foto provisional</span>
+          <span class="svc-veil" aria-hidden="true"></span>
+          <span class="svc-name">Valoración inicial</span>
+          <span class="svc-panel">
+            <span>El primer paso: conversar, conocer tu historia y explorar tu punto de partida.</span>
+            <span class="svc-btn">Reserva tu valoración inicial</span>
+          </span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Inicio · Testimonios -->
-  <section id="testimonios" aria-labelledby="testimonios-titulo">
-    <div class="wrap split">
-      <div class="col-a">
-        <div class="h-block" style="margin-bottom:var(--space-6)">
-          <span class="kicker">Testimonios</span>
-          <h2 id="testimonios-titulo">Lo que dicen las personas que entrenan aquí</h2>
-          <p class="lead" style="margin-top:var(--space-4)">Historias reales, con el permiso de quien las cuenta. Próximamente también en vídeo, desde el canal de YouTube del estudio: el reproductor se carga solo al pulsar, sin peticiones a YouTube antes del clic.</p>
+  <!-- Inicio · Casos de éxito: mosaico de citas + fila de vídeos 9:16 -->
+  <section class="alt" id="testimonios" aria-labelledby="testimonios-titulo">
+    <div class="testi-pin">
+      <div class="wrap split">
+        <div class="testi-left col-a">
+          <div class="h-block" style="margin-bottom:var(--space-6)">
+            <h2 id="testimonios-titulo">Casos de éxito</h2>
+            <p class="lead" style="margin-top:var(--space-4)">Historias reales, con el permiso de quien las cuenta. Los vídeos 9:16 se cargan solo al pulsar, sin peticiones a YouTube antes del clic.</p>
+          </div>
+          <div class="mosaic">
+            <article class="quote m-rev">
+              <blockquote>«Después de muchos años sin hacer nada pensaba que ya era tarde para empezar. En la valoración me sentí escuchada y sin ningún juicio.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Miren G., 52 años, vuelve al ejercicio después de años</span></cite>
+            </article>
+            <article class="quote m-rev">
+              <blockquote>«Llegué con miedo a la rodilla y a estropear algo. Aquí cada ejercicio tiene su explicación y se adapta a cómo estoy cada día.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Jon A., 46 años, molestias de rodilla</span></cite>
+            </article>
+            <article class="quote wide m-rev">
+              <blockquote>«Jubilada, con ganas de cuidarme y de seguir activa. Me encanta el grupo pequeño y la calma con la que se trabaja. Sigo subiendo escaleras sin pensar y bailando en las bodas, pero mejor acompañada.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Ainhoa L., 68 años, jubilada activa</span></cite>
+            </article>
+          </div>
         </div>
-        <div class="quotes">
-          <article class="quote">
-            <blockquote>«Después de muchos años sin hacer nada pensaba que ya era tarde para empezar. En la valoración me sentí escuchada y sin ningún juicio.»</blockquote>
-            <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Miren G., 52 años, vuelve al ejercicio después de años</span></cite>
-          </article>
-          <article class="quote">
-            <blockquote>«Llegué con miedo a la rodilla y a estropear algo. Aquí cada ejercicio tiene su explicación y se adapta a cómo estoy cada día.»</blockquote>
-            <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Jon A., 46 años, molestias de rodilla</span></cite>
-          </article>
-          <article class="quote">
-            <blockquote>«Jubilada, con ganas de cuidarme y de seguir activa. Me encanta el grupo pequeño y la calma con la que se trabaja. Sigo subiendo escaleras sin pensar y bailando en las bodas, pero mejor acompañada.»</blockquote>
-            <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Ainhoa L., 68 años, jubilada activa</span></cite>
-          </article>
+        <div class="testi-right col-b">
+          <div class="videos-rail" id="videos-rail">
+            <div class="video-slot" data-video>
+              <span class="provisional video-tag">Vídeo provisional</span>
+              <img src="./assets/provisional-testimonials-background.jpg" alt="Personas de distintas edades estirando juntas en un estudio">
+              <button class="video-play" type="button" aria-label="Reproducir el primer testimonio en vídeo del canal de YouTube de CorporeVivo">
+                <span class="ring"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M1 1.5v23L21 13z" fill="#160d08"/></svg></span>
+              </button>
+            </div>
+            <div class="video-slot" data-video>
+              <span class="provisional video-tag">Vídeo provisional</span>
+              <img src="./assets/provisional-session-small-group.jpg" alt="Grupo pequeño estirando en el suelo en un estudio de madera con luz natural">
+              <button class="video-play" type="button" aria-label="Reproducir el segundo testimonio en vídeo del canal de YouTube de CorporeVivo">
+                <span class="ring"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M1 1.5v23L21 13z" fill="#160d08"/></svg></span>
+              </button>
+            </div>
+            <div class="video-slot" data-video>
+              <span class="provisional video-tag">Vídeo provisional</span>
+              <img src="./assets/provisional-about-studio-placeholder.jpg" alt="Sala del estudio de madera con colchonetas preparadas y luz natural">
+              <button class="video-play" type="button" aria-label="Reproducir el tercer testimonio en vídeo del canal de YouTube de CorporeVivo">
+                <span class="ring"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M1 1.5v23L21 13z" fill="#160d08"/></svg></span>
+              </button>
+            </div>
+          </div>
+          <p class="channel-cta"><a href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts">Ver más testimonios en el canal →</a></p>
         </div>
-      </div>
-      <div class="col-b">
-        <div class="video-slot" data-video>
-          <span class="provisional video-tag">Vídeo provisional</span>
-          <img src="./assets/provisional-testimonials-background.jpg" alt="Personas de distintas edades estirando juntas en un estudio">
-          <button class="video-play" type="button" aria-label="Reproducir los testimonios en vídeo del canal de YouTube de CorporeVivo">
-            <span class="ring"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M1 1.5v23L21 13z" fill="#160d08"/></svg></span>
-          </button>
-        </div>
-        <p class="transcript">Extracto del testimonio de <span class="mock" title="Testimonio provisional (mock)">Miren G.</span> (vídeo 9:16): «En la valoración me sentí escuchada y sin ningún juicio».</p>
-        <p class="channel-cta"><a href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts">Ver más testimonios en el canal →</a></p>
       </div>
     </div>
   </section>
 
-  <!-- Inicio · Cierre: banda de tinta pincel -->
-  <section class="closing-band" id="cierre" aria-labelledby="cierre-titulo">
-    <div class="wrap split">
-      <div class="col-a">
-        <span class="kicker">Empieza hoy</span>
+  <!-- Inicio · Cierre: una sola meta, reservar la valoración inicial
+       (tasteskill.dev; el suelo naranja sube al hacer scroll) -->
+  <section id="cierre" aria-labelledby="cierre-titulo">
+    <div class="cierre-pin">
+      <div class="cierre-ground" aria-hidden="true"></div>
+      <div class="cierre-night" aria-hidden="true"></div>
+      <div class="cierre-inner">
         <h2 id="cierre-titulo">Da el primer paso</h2>
-        <p class="lead" style="margin-top:var(--space-4)">No hace falta esperar a perder capacidades para empezar a cuidarse. Reserva tu valoración inicial: una conversación tranquila para conocer tu historia y construir, desde tu punto de partida, un proceso con sentido.</p>
-        <div class="closing-actions">
-          <a class="btn btn-primary" href="https://tidycal.com/corporevivo/valoracion-inicial">Reserva tu valoración inicial</a>
-          <a class="btn btn-inverse" href="contacto.html">Contacto</a>
-        </div>
-        <p class="closing-note">¿Prefieres escribir antes? Llama al <a class="num" href="tel:+34611130657">611 13 06 57</a> o escríbenos desde la <a href="contacto.html">página de contacto</a>.</p>
-      </div>
-      <div class="photo col-b closing-photo">
-        <span class="provisional">Foto provisional</span>
-        <img src="./assets/provisional-contact-breathing.jpg" alt="Persona adulta con las manos sobre el pecho y el abdomen, respirando con calma al aire libre">
+        <a class="btn cierre-cta" href="https://tidycal.com/corporevivo/valoracion-inicial">Reserva tu valoración inicial</a>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="footer closing">
+<footer class="footer" id="pie">
   <div class="wrap">
     <div class="footer-call">
       <img src="./assets/master-lockup-horizontal.svg" alt="CorporeVivo" width="220" height="34">
@@ -447,11 +566,10 @@
         <div class="footer-cols">
           <ul>
             <li><a href="metodo.html">Método</a></li>
-            <li><a href="sesiones-precios.html">Sesiones y precios</a></li>
-            <li><a href="horarios.html">Horarios</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
           </ul>
           <ul>
-            <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+            <li><a href="sobre-mi.html">Sobre mí</a></li>
             <li><a href="contacto.html">Contacto</a></li>
             <li><a href="https://tidycal.com/corporevivo/valoracion-inicial">Reservar</a></li>
           </ul>
@@ -464,22 +582,26 @@
     </div>
     <div class="footer-legal-row">
       <p class="footer-legal">© CorporeVivo · Estudio de movimiento en Donostia. Aviso legal, privacidad y cookies: pendientes de redactar (issue #19). Los valores marcados con línea punteada naranja son datos provisionales (mocks) del borrador de textos, pendientes de confirmar.</p>
-      <p class="footer-legal credits">Fotos provisionales: Pexels, licencia Pexels (Mikhail Nilov, Yan Krukau, Vlada Karpovich, Anastasia Shuraeva, Pavel Danilyuk) · se sustituyen por la sesión de fotos propia (issue #11).</p>
+      <p class="footer-legal credits">Fotos provisionales: Pexels · se sustituyen por la sesión de fotos propia (issue #11). Foto del hero: referencia de onepersonaltraining.co.uk, solo mock.</p>
       <aside class="design-note" role="note" aria-label="Anotación de diseño">
-        <strong>Anotación de diseño — Dirección 02 · Bloques limpios, solo Inicio.</strong>
-        Sitio con navegación dedicada: Inicio + Método, Sesiones y precios, Horarios, Sobre nosotros, Contacto (S9);
-        navegación dividida con el logo al centro. Préstamos: <em>bloklondon.com</em> — la distribución de secciones
-        como bloques nítidos (préstamo principal) · <em>onepersonaltraining.co.uk</em> — el hero profesional,
-        recompuesto centrado y con navegación de alto contraste · <em>equinox.com / tasteskill.dev</em> — el pie con la
-        marca cortada por la mitad. Las páginas interiores se diseñan tras la elección.
+        <strong>Anotación de diseño · Dirección 02, Bloques limpios, solo Inicio (elegida por el propietario).</strong>
+        Navegación: el logo es Inicio; método, servicios, sobre mí, contacto, sin CTA. Préstamos:
+        <em>onepersonaltraining.co.uk</em>: el hero a sangre, minimal y a la acción, con la dirección abajo a la izquierda
+        (foto de referencia de terceros, solo mock) · <em>thirdspace.com</em>: las tarjetas de servicios como grandes
+        fotos fijadas con recorrido horizontal y hover con enlace · <em>tasteskill.dev</em>: el cierre con el suelo
+        naranja que sube y el pie negro con la palabra cortada. Secciones «¿Sientes que no encajas…?» y «El enfoque»
+        prestadas del artboard 03 (descartado). Las páginas interiores se diseñan a partir de aquí.
       </aside>
-      <p class="footer-name" aria-hidden="true">CorporeVivo</p>
+      <div class="footer-name-row">
+        <div class="footer-glow" aria-hidden="true"></div>
+        <p class="footer-name" id="footer-name" aria-hidden="true">CorporeVivo</p>
+      </div>
     </div>
   </div>
 </footer>
 
 <script>
-  // Testimonio en vídeo 9:16 — carga diferida desde youtube-nocookie (S6)
+  // Vídeos 9:16 — carga diferida desde youtube-nocookie (S6), un reproductor por ranura
   document.querySelectorAll('[data-video]').forEach(function (slot) {
     var btn = slot.querySelector('.video-play');
     btn.addEventListener('click', function () {
@@ -491,6 +613,123 @@
       slot.replaceChildren(frame);
     });
   });
+
+  // El enfoque: la foto fija cambia con el capítulo visible (si el script no
+  // corre, la primera foto queda activa; con movimiento reducido, ninguna
+  // cambia y manda el CSS)
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var figuras = document.querySelectorAll('#figuras-enfoque img');
+  var capitulos = document.querySelectorAll('#enfoque [data-chapter]');
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var ioCap = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var i = en.target.getAttribute('data-chapter');
+          figuras.forEach(function (f) { f.classList.remove('active'); });
+          figuras[i].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -40% 0px' });
+    capitulos.forEach(function (c) { ioCap.observe(c); });
+  }
+
+  // Momentos de scroll (servicios, casos de éxito, cierre, pie). Solo en
+  // escritorio y sin movimiento reducido: el HTML/CSS por defecto es siempre
+  // el estado estático completo, así el canvas y el sin-script no pierden
+  // contenido.
+  (function () {
+  var mqDesktop = window.matchMedia('(min-width: 1025px)');
+  if (reduceMotion || !mqDesktop.matches || !('requestAnimationFrame' in window)) return;
+
+  document.documentElement.classList.add('fx');
+
+  var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var servicios = document.getElementById('servicios');
+  var svcTrack = document.getElementById('services-track');
+  var testi = document.getElementById('testimonios');
+  var rail = document.getElementById('videos-rail');
+  var mosaico = document.querySelectorAll('#testimonios .m-rev');
+  var cierre = document.getElementById('cierre');
+  var ground = cierre.querySelector('.cierre-ground');
+  var night = cierre.querySelector('.cierre-night');
+  var inner = cierre.querySelector('.cierre-inner');
+  var titulo = cierre.querySelector('h2');
+  var cta = cierre.querySelector('.cierre-cta');
+  var pie = document.getElementById('pie');
+  var nombre = document.getElementById('footer-name');
+  var letras = [];
+  (function () {
+    var txt = nombre.textContent;
+    nombre.textContent = '';
+    for (var i = 0; i < txt.length; i++) {
+      var s = document.createElement('span');
+      s.textContent = txt[i];
+      nombre.appendChild(s);
+      letras.push(s);
+    }
+  })();
+  var centro = (letras.length - 1) / 2;
+
+  var progress = function (sec) {
+    var total = sec.offsetHeight - window.innerHeight;
+    if (total <= 0) return 0;
+    return clamp01(-sec.getBoundingClientRect().top / total);
+  };
+
+  var update = function () {
+    // Servicios: el recorrido vertical recorre las tarjetas en horizontal
+    var ps = progress(servicios);
+    var maxS = Math.max(svcTrack.scrollWidth - svcTrack.clientWidth, 0);
+    svcTrack.style.transform = 'translateX(' + (-ps * maxS) + 'px)';
+
+    // Casos de éxito: mosaico que aparece por partes + fila de vídeos en horizontal
+    var pt = progress(testi);
+    var maxV = Math.max(rail.scrollWidth - rail.clientWidth, 0);
+    rail.style.transform = 'translateX(' + (-pt * maxV) + 'px)';
+    mosaico.forEach(function (el, i) {
+      el.classList.toggle('in', pt > 0.1 + i * 0.22);
+    });
+
+    // Cierre: titular → suelo naranja → CTA → desvanecido hacia el negro del pie
+    var pc = progress(cierre);
+    var rise = clamp01((pc - 0.15) / 0.4);
+    ground.style.transform = 'translateY(' + ((1 - rise) * 101).toFixed(2) + '%)';
+    var mezcla = clamp01((pc - 0.18) / 0.35); // color de ambos textos: crema → tinta
+    var color = 'rgb(' +
+      Math.round(252 + (22 - 252) * mezcla) + ',' +
+      Math.round(250 + (13 - 250) * mezcla) + ',' +
+      Math.round(248 + (8 - 248) * mezcla) + ')';
+    titulo.style.color = color;
+    cta.style.color = color;
+    // el CTA entra subiendo, siempre visible (nada queda oculto a reposo)
+    var ca = clamp01((pc - 0.3) / 0.3);
+    cta.style.transform = 'translateY(' + ((1 - ca) * 14).toFixed(1) + 'px)';
+    var nf = clamp01((pc - 0.86) / 0.14);
+    night.style.opacity = nf;
+    inner.style.opacity = 1 - nf;
+    inner.style.visibility = nf >= 1 ? 'hidden' : 'visible';
+
+    // Pie: las letras de CorporeVivo aparecen con suavidad desde el centro
+    var rp = pie.getBoundingClientRect();
+    var pf = clamp01((window.innerHeight - rp.top) / (window.innerHeight * 0.9));
+    letras.forEach(function (s, i) {
+      var d = Math.abs(i - centro) / centro;
+      var lp = clamp01(pf * 1.9 - d * 0.9);
+      s.style.opacity = (0.25 + 0.75 * lp).toFixed(3);
+      s.style.filter = 'blur(' + ((1 - lp) * 6).toFixed(2) + 'px)';
+    });
+  };
+
+  var ticking = false;
+  var onScroll = function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; update(); });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+  })();
 </script>
 </body>
 </html>
