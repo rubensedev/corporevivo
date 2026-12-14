@@ -32,8 +32,8 @@
     --bi-primary:#ef7c13; --bi-on-primary:#160d08; --bi-accent:#f9b217; --bi-on-accent:#160d08;
     --bi-link:#a25107; --bi-focus:#c4640a;
     --bi-ext-1:#1e1e1e; --bi-on-ext-1:#ffffff;
-    --bi-neutral-700:#4b3e36;
-    --bi-primary-50:#fff5f0; --bi-primary-700:#a25107;
+    --bi-neutral-700:#4b3e36; --bi-neutral-950:#160d08;
+    --bi-primary-50:#fff5f0; --bi-primary-700:#a25107; --bi-primary-900:#703603;
     --font-display:"Bricolage Grotesque Variable","Bricolage Grotesque",sans-serif;
     --font-text:"Source Sans 3 Variable","Source Sans 3",sans-serif;
     --t-display:64px; --lh-display:1.05;
@@ -44,6 +44,7 @@
     --t-small:14px; --lh-small:1.45; --ls-small:0.010em;
     --t-label:13px;
     --t-stat:40px; --lh-stat:1.1;
+    --t-closing-cta:clamp(48px, 6.4vw, 92px); --lh-closing-cta:1.1;
     --tnum:tabular-nums lining-nums;
     --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px;
     --space-7:48px; --space-8:64px; --space-9:96px; --space-10:128px;
@@ -108,7 +109,7 @@
      crea el contexto de apilado): oscurece la foto bajo la barra sin atenuar
      nunca los enlaces ni el logo. */
   .nav::before{content:"";position:absolute;left:0;right:0;top:0;height:200px;
-    background:linear-gradient(180deg,rgba(22,13,8,.66),rgba(22,13,8,.66) 72px,rgba(22,13,8,0) 200px);
+    background:linear-gradient(180deg,color-mix(in srgb,var(--bi-neutral-950) 66%,transparent),color-mix(in srgb,var(--bi-neutral-950) 66%,transparent) 72px,color-mix(in srgb,var(--bi-neutral-950) 0%,transparent) 200px);
     opacity:0;transition:opacity var(--dur) var(--ease-out);pointer-events:none;z-index:-1}
   .nav--hero{background:transparent;border-bottom-color:transparent}
   .nav--hero::before{opacity:1}
@@ -132,8 +133,8 @@
   .nav-group a{color:var(--bi-text);font-size:15px;font-weight:500;text-decoration:none;
     background:linear-gradient(currentColor,currentColor) left bottom / 0 1.5px no-repeat;
     transition:background-size var(--dur) var(--ease-out)}
-  .nav--hero .nav-group a{color:#ffffff}
-  .nav--hero .nav-group a:focus-visible{outline-color:#ffffff}
+  .nav--hero .nav-group a{color:var(--bi-on-ext-1)}
+  .nav--hero .nav-group a:focus-visible{outline-color:var(--bi-on-ext-1)}
   .nav-group a:hover{background-size:100% 1.5px;text-decoration:none}
 
   /* Foto provisional — etiqueta visible (S7) */
@@ -157,6 +158,10 @@
      el scroll ganan su recorrido con .fx, nunca recortan contenido) */
   section{min-height:900px;padding-top:var(--padt);padding-bottom:var(--padb)}
   .alt{background:var(--bi-surface-alt)}
+  /* Secciones fijadas (S10): el ancla sticky de cada recorrido es también el
+     .wrap único de su sección (SR-6), a todo lo ancho; el contenido lleva
+     su propio .wrap interior. */
+  .services-pin,.testi-pin,.cierre-pin{width:100%;margin-inline:0}
   .h-block{max-width:760px;margin-bottom:var(--space-7)}
 
   /* Hero: foto a sangre completa, minimal y a la acción (onepersonaltraining):
@@ -184,7 +189,7 @@
     justify-content:center;align-items:center}
   .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(.62)}
   .hero-text{display:grid;justify-items:center;text-align:center;gap:var(--space-6);padding-block:var(--hgap)}
-  .hero-text h1{color:#fff;max-width:18ch}
+  .hero-text h1{color:var(--bi-on-ext-1);max-width:18ch}
   /* Dirección sobre la línea izquierda del contenedor (comentario
      q6ba337z), no pegada al borde de la pantalla: left:0 es el borde del
      .wrap, que vuelve a medir min(100% - 2*gut, 1280px), a 32px del borde
@@ -193,7 +198,7 @@
      (comentario clg1vlb1); la procedencia de la foto de terceros queda
      documentada en la leyenda del pie. */
   .hero-address{position:absolute;left:0;bottom:var(--space-6)}
-  .hero-address a{color:#fff;font-size:15px;font-weight:500;line-height:1.5;display:inline-block;
+  .hero-address a{color:var(--bi-on-ext-1);font-size:15px;font-weight:500;line-height:1.5;display:inline-block;
     text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;
     transition:opacity var(--dur-fast) var(--ease-out)}
   .hero-address a:hover{opacity:.85}
@@ -204,7 +209,7 @@
   .hero-text > *:nth-child(2){animation-delay:80ms}
 
   /* Para quién es: manifiesto (sección prestada del artboard 03, sin cejilla) */
-  .statement{font-size:24px;line-height:1.35;margin-bottom:var(--space-4)}
+  .statement{font-size:var(--t-lead);line-height:var(--lh-lead);margin-bottom:var(--space-4)}
   .fits-kicker{font-size:var(--t-label);font-weight:600;color:var(--bi-primary-700);margin-top:var(--space-5);margin-bottom:var(--space-3)}
   .fits{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-top:0}
   .fits li{border-top:1px solid var(--bi-border);padding-top:var(--space-3);font-size:16px;display:flex;gap:var(--space-3);align-items:flex-start}
@@ -212,7 +217,10 @@
     color:var(--bi-on-primary);display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
   .fits .tick svg{display:block}
   .not-for{margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--bi-border)}
-  .not-for p{color:var(--bi-text-muted)}
+  /* G2: la línea de cierre pequeña pide ≥7:1 sobre el suelo alterno:
+     --bi-text-muted queda en 6.7:1, --bi-neutral-700 (9.2:1) es el paso
+     siguiente de la escala. */
+  .not-for p{color:var(--bi-neutral-700)}
 
   /* El enfoque (comentario csiz4uji): path guiado de 5 pasos al modo de
      gentle-shell. Título, lead, copy y una foto provisional fijos a la
@@ -221,7 +229,13 @@
      un punto por paso: el punto del paso en pantalla se enciende con el
      scroll (sutil). Sin script o con movimiento reducido todo se lee en
      su estado final y la sección mide lo que sus pasos necesitan. */
-  .enfoque-path{display:grid;grid-template-columns:5fr 7fr;gap:var(--hgap)}
+  /* La pareja usa la misma línea de corte que todas las secciones de dos
+     columnas (rejilla de 12, separación 24px, corte tras la columna 7) y
+     las dos columnas arrancan en la misma línea superior: el primer paso
+     compensa su propio padding superior con un margen igual. */
+  .enfoque-path{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-5)}
+  .enfoque-path .enfoque-aside{grid-column:1/8}
+  .enfoque-path .enfoque-steps{grid-column:8/13;margin-top:calc(var(--space-4) * -1)}
   .enfoque-aside{position:relative}
   .enfoque-left{position:sticky;top:calc(var(--nav) + var(--space-5))}
   .enfoque-lead{margin-top:var(--space-3)}
@@ -235,8 +249,11 @@
   .step::after{content:"";position:absolute;left:0;top:18px;width:16px;height:16px;border-radius:50%;
     background:var(--bi-border);box-shadow:0 0 0 4px var(--bi-background);
     transition:background var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
-  .step.active::after{background:var(--bi-primary);
-    box-shadow:0 0 0 4px var(--bi-background),0 0 0 6px rgba(239,124,19,.22)}
+  /* El punto activo no es solo color: tinta --bi-primary-700 (≈5.6:1 sobre
+     blanco) y una marca interior blanca; el halo se mantiene. */
+  .step.active::after{background:var(--bi-primary-700);
+    box-shadow:inset 0 0 0 3px var(--bi-background),0 0 0 4px var(--bi-background),
+      0 0 0 6px color-mix(in srgb,var(--bi-primary) 22%,transparent)}
   .step .idx{font-size:var(--t-label);font-weight:500;color:var(--bi-primary-700);
     font-variant-numeric:var(--tnum);letter-spacing:.04em;display:block;margin-bottom:var(--space-2)}
   .step h3{margin-bottom:var(--space-2)}
@@ -250,24 +267,29 @@
      aparece el texto corto con el enlace a ese servicio. */
   .services-track{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
   .svc-card{position:relative;display:block;aspect-ratio:3/4;border-radius:var(--r-lg);overflow:hidden;
-    background:var(--bi-surface-alt);text-decoration:none;color:#fff;
+    background:var(--bi-surface-alt);text-decoration:none;color:var(--bi-on-ext-1);
     transition:transform var(--dur-fast) var(--ease-out)}
   .svc-card:hover{transform:translateY(-2px)}
   .svc-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
     transition:filter var(--dur-slow) var(--ease-out)}
   .svc-veil{position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(22,13,8,0) 45%,rgba(22,13,8,.55))}
-  .svc-name{position:absolute;left:var(--space-5);bottom:var(--space-5);z-index:2;color:#fff;font-size:26px}
+    background:linear-gradient(180deg,color-mix(in srgb,var(--bi-neutral-950) 0%,transparent) 45%,color-mix(in srgb,var(--bi-neutral-950) 55%,transparent))}
+  /* Con el panel abierto el velo pasa a uniforme para garantizar el texto
+     de 18px a ≥4.5:1 en el peor píxel de la foto (blanco bajo brightness
+     .6 bajo un velo del 72 % lee ≈10:1). */
+  .svc-card:hover .svc-veil,.svc-card:focus-visible .svc-veil{
+    background:color-mix(in srgb,var(--bi-neutral-950) 72%,transparent)}
+  .svc-name{position:absolute;left:var(--space-5);bottom:var(--space-5);z-index:2;color:var(--bi-on-ext-1);font-size:var(--t-h3)}
   .svc-panel{position:absolute;inset:0;z-index:2;padding:var(--space-6);
     display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4);
     opacity:0;transform:translateY(8px);
     transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-out)}
-  .svc-panel p{max-width:34ch;text-shadow:0 1px 8px rgba(22,13,8,.6)}
+  .svc-panel p{max-width:34ch;text-shadow:0 1px 8px color-mix(in srgb,var(--bi-neutral-950) 60%,transparent)}
   .svc-btn{display:inline-flex;align-items:center;height:48px;padding-inline:var(--space-5);
-    border-radius:var(--r-btn);border:1px solid rgba(255,255,255,.75);color:#fff;
+    border-radius:var(--r-btn);border:1px solid color-mix(in srgb,var(--bi-on-ext-1) 75%,transparent);color:var(--bi-on-ext-1);
     font-family:var(--font-text);font-size:16px;font-weight:600;cursor:pointer;
     background:transparent;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
-  .svc-card:hover .svc-btn,.svc-card:focus-visible .svc-btn{background:#fff;color:var(--bi-on-primary)}
+  .svc-card:hover .svc-btn,.svc-card:focus-visible .svc-btn{background:var(--bi-background);color:var(--bi-on-primary)}
   .svc-card:hover img,.svc-card:focus-visible img{filter:blur(5px) brightness(.6)}
   .svc-card:hover .svc-panel,.svc-card:focus-visible .svc-panel{opacity:1;transform:none}
 
@@ -322,10 +344,15 @@
      (--bi-on-primary, 6.9:1 sobre el naranja) y el titular queda como una
      capa más callada en marrón tostado --bi-primary-900 (3.4:1 sobre el
      naranja, texto grande; 8.5:1 sobre el suelo de la sección previa). */
-  .cierre-inner h2{grid-area:2/1;font-size:clamp(40px,4.4vw,62px);line-height:1.1;color:var(--bi-primary-900,#703603)}
+  /* El titular baja a la escala (--t-h2, 40px): queda claramente más callado
+     que el CTA, que es la pieza grande del momento (decisión del
+     propietario). El CTA usa el tamaño de pantalla propio del cierre
+     (--t-closing-cta, design/system.md), medido para caber en una línea
+     dentro del contenedor de 1025 a 1440px. */
+  .cierre-inner h2{grid-area:2/1;font-size:var(--t-h2);line-height:var(--lh-h2);color:var(--bi-primary-900)}
   .cierre-cta{grid-area:3/1;margin-top:var(--space-7);height:auto;padding:0;border-radius:0;background:transparent;border:none;
     font-family:var(--font-display);font-weight:600;font-variation-settings:"opsz" 48,"wdth" 100;
-    font-size:clamp(64px,7.5vw,112px);line-height:1.02;color:var(--bi-on-primary);text-align:center;
+    font-size:var(--t-closing-cta);line-height:var(--lh-closing-cta);white-space:nowrap;color:var(--bi-on-primary);text-align:center;
     text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:10px;
     transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
   .cierre-cta:hover{background:transparent;transform:translateY(0);text-decoration-thickness:6px}
@@ -345,20 +372,26 @@
   /* Sin min-height: el pie termina exactamente en el corte del logo
      (kq48ltim: «cortado con el fondo de la página»); el negro de encima
      lo aporta el cierre. */
-  .footer{background:var(--bi-neutral-950,#160d08);color:var(--bi-on-ext-1);
+  .footer{background:var(--bi-neutral-950);color:var(--bi-on-ext-1);
     padding-top:var(--padt);padding-bottom:0;overflow:hidden}
   .footer-call{display:grid;grid-template-columns:1fr;align-items:start;
     padding-bottom:var(--space-6)}
   .footer-cols{display:flex;gap:var(--space-8);justify-content:flex-end}
-  .footer-cols ul{list-style:none;display:grid;gap:var(--space-2);font-size:15px}
-  .footer-cols a{color:rgba(255,255,255,.8)}
+  .footer-cols ul{list-style:none;display:grid;gap:var(--space-2);font-size:15px;align-content:start}
+  .footer-cols a{color:color-mix(in srgb,var(--bi-on-ext-1) 80%,transparent)}
   .footer-cols a:hover{color:var(--bi-on-ext-1)}
-  .footer-legal{color:rgba(255,255,255,.75);font-size:var(--t-small);max-width:62ch;display:grid;gap:var(--space-2)}
+  .footer-legal{color:color-mix(in srgb,var(--bi-on-ext-1) 75%,transparent);font-size:var(--t-small);max-width:62ch;display:grid;gap:var(--space-2)}
   /* Fila a sangre completa (la referencia kq48ltim lleva el letrero de
      borde a borde); el pie con overflow oculto la recorta al ancho de la
      página, sin desplazar el scroll horizontal. */
   .footer-name-row{position:relative;margin-top:var(--space-8);display:grid;justify-items:center;
-    width:100vw;margin-inline:calc(50% - 50vw)}
+    width:100vw;margin-inline:calc(50% - 50vw);
+    /* La fila mide lo que se ve del logo (0.63em: el mismo corte de antes,
+       ~73 % de las mayúsculas y del pictograma, decisión del propietario:
+       «algo más de dos tercios», nunca completo) y oculta lo que sobre:
+       el pie contiene su contenido y el corte sigue siendo el borde
+       inferior de la página. */
+    height:calc(clamp(120px,14.2vw,204px) * 0.63);overflow:hidden}
   /* Pictograma del kit (master-symbol, sin retrace): una tinta blanca por
      CSS (brightness 0 + invert), alineado a la caja tipográfica: la tinta
      del símbolo mide 0.69 del viewBox y deja un margen del 14.5 % abajo,
@@ -377,12 +410,7 @@
     /* 6.79em de ancho total (pictograma + texto): 14.2vw entra de borde a
        borde con margen a cada lado a 1440. */
     font-size:clamp(120px,14.2vw,204px);line-height:1;white-space:nowrap;color:var(--bi-on-ext-1);
-    letter-spacing:-0.01em;user-select:none;
-    /* margen inferior negativo: el pie termina dentro de la caja del logo
-       y corta sus trazos por el borde de la página dejando visibles ~73 %
-       de la altura de las mayúsculas y del pictograma (decisión del
-       propietario: «algo más de dos tercios», nunca completo). */
-    margin-bottom:-0.37em}
+    letter-spacing:-0.01em;user-select:none}
   .footer-name span{display:inline-block;opacity:1}
 
   /* Con .fx: secciones fijadas y sus recorridos (solo escritorio, sin
@@ -416,12 +444,12 @@
      el núcleo nítido cubre el marco completo: pico = suelo naranja. */
   .fx .cierre-bubble{display:block;position:absolute;left:50%;top:0;
     width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;border-radius:50%;
-    background:radial-gradient(circle closest-side, var(--bi-primary) 0 62%, rgba(239,124,19,0) 100%);
+    background:radial-gradient(circle closest-side, var(--bi-primary) 0 62%, color-mix(in srgb,var(--bi-primary) 0%,transparent) 100%);
     transform:translateY(calc(100vh + 110vmax));will-change:transform;pointer-events:none}
   /* El negro del pie, asentado bajo la burbuja en el pico (invisible tras
      el naranja); al bajar la burbuja lo destapa desde arriba. */
   .fx .cierre-night{display:block;position:absolute;inset:0;
-    background:var(--bi-neutral-950,#160d08);
+    background:var(--bi-neutral-950);
     opacity:0;pointer-events:none}
   .fx #cierre{height:calc(100vh + 900px);min-height:0;padding:0;background:var(--bi-surface-alt)}
   .fx .cierre-pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
@@ -429,7 +457,6 @@
 
   /* Pantallas de escritorio más estrechas: la barra se compacta */
   @media (max-width:1240px){
-    .nav{--gut:32px}
     .nav .wrap{gap:var(--space-4)}
     .nav-logo img{height:26px}
     .nav-group{gap:var(--space-3)}
@@ -442,6 +469,7 @@
     .split,.testi-grid,.mosaic,.fits{display:block}
     .split > .col-a,.split > .col-b{height:auto}
     .enfoque-path{display:block}
+    .enfoque-steps{margin-top:0}
     .enfoque-left{position:static}
     .enfoque-photo{max-width:480px}
     .services-track{grid-template-columns:1fr}
@@ -465,16 +493,16 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <div class="wrap">
     <ul class="nav-group nav-left">
-      <li><a href="metodo.html">Método</a></li>
-      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="#pendiente-metodo" title="Página «Método» pendiente de diseño">Método</a></li>
+      <li><a href="#pendiente-servicios" title="Página «Servicios» pendiente de diseño">Servicios</a></li>
     </ul>
-    <a class="nav-logo" href="inicio.html" aria-label="CorporeVivo, inicio" aria-current="page">
+    <a class="nav-logo" href="#contenido" aria-label="CorporeVivo, inicio" aria-current="page">
       <img class="nav-logo-light" src="./assets/one-color-light.svg" alt="">
       <img class="nav-logo-dark" src="./assets/master-lockup-horizontal.svg" alt="" aria-hidden="true">
     </a>
     <ul class="nav-group nav-right">
-      <li><a href="sobre-mi.html">Sobre mí</a></li>
-      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="#pendiente-sobre-mi" title="Página «Sobre mí» pendiente de diseño">Sobre mí</a></li>
+      <li><a href="#pendiente-contacto" title="Página «Contacto» pendiente de diseño">Contacto</a></li>
     </ul>
   </div>
 </header>
@@ -568,7 +596,7 @@
             <p>Revisamos tus avances, ajustamos el trabajo y desarrollamos progresivamente tu capacidad, confianza y autonomía.</p>
           </li>
         </ol>
-        <p class="steps-cta"><a href="metodo.html">Conoce el método →</a></p>
+        <p class="steps-cta"><a href="#pendiente-metodo" title="Página «Método» pendiente de diseño">Conoce el método →</a></p>
       </div>
     </div>
   </section>
@@ -584,7 +612,7 @@
         </div>
       </div>
       <div class="services-track" id="services-track">
-        <a class="svc-card" href="servicios.html#ground">
+        <a class="svc-card" href="#pendiente-servicios" title="Servicios · Ground — página pendiente de diseño">
           <img src="./assets/provisional-hero-adults-studio-stretch.jpg" alt="Dos personas de mediana edad estirando en colchonetas en un estudio luminoso con grandes ventanas">
           <span class="provisional">Foto provisional</span>
           <span class="svc-veil" aria-hidden="true"></span>
@@ -594,7 +622,7 @@
             <span class="svc-btn">Ver Ground</span>
           </span>
         </a>
-        <a class="svc-card" href="servicios.html#functional-mas">
+        <a class="svc-card" href="#pendiente-servicios" title="Servicios · Functional+ (PNM) — página pendiente de diseño">
           <img src="./assets/provisional-session-kettlebells-pair.jpg" alt="Dos adultos entrenando con kettlebells al aire libre">
           <span class="provisional">Foto provisional</span>
           <span class="svc-veil" aria-hidden="true"></span>
@@ -604,7 +632,7 @@
             <span class="svc-btn">Ver Functional+</span>
           </span>
         </a>
-        <a class="svc-card" href="servicios.html#restaurativo">
+        <a class="svc-card" href="#pendiente-servicios" title="Servicios · Trabajo restaurativo y postural — página pendiente de diseño">
           <img src="./assets/provisional-contact-breathing.jpg" alt="Persona adulta con las manos sobre el pecho y el abdomen, respirando con calma al aire libre">
           <span class="provisional">Foto provisional</span>
           <span class="svc-veil" aria-hidden="true"></span>
@@ -614,7 +642,7 @@
             <span class="svc-btn">Ver trabajo restaurativo</span>
           </span>
         </a>
-        <a class="svc-card" href="servicios.html#k-stretch">
+        <a class="svc-card" href="#pendiente-servicios" title="Servicios · K-Stretch — página pendiente de diseño">
           <img src="./assets/provisional-session-stretching-mat.jpg" alt="Persona realizando un estiramiento guiado sobre una colchoneta">
           <span class="provisional">Foto provisional</span>
           <span class="svc-veil" aria-hidden="true"></span>
@@ -698,21 +726,21 @@
               <span class="provisional video-tag">Vídeo provisional</span>
               <img src="./assets/provisional-testimonials-background.jpg" alt="Personas de distintas edades estirando juntas en un estudio">
               <button class="video-play" type="button" aria-label="Reproducir el primer testimonio en vídeo del canal de YouTube de CorporeVivo">
-                <span class="ring"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M1 1.5v23L21 13z" fill="#160d08"/></svg></span>
+                <span class="ring"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M1 1.5v23L21 13z" style="fill:var(--bi-on-primary)"/></svg></span>
               </button>
             </div>
             <div class="video-slot" data-video>
               <span class="provisional video-tag">Vídeo provisional</span>
               <img src="./assets/provisional-session-small-group.jpg" alt="Grupo pequeño estirando en el suelo en un estudio de madera con luz natural">
               <button class="video-play" type="button" aria-label="Reproducir el segundo testimonio en vídeo del canal de YouTube de CorporeVivo">
-                <span class="ring"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M1 1.5v23L21 13z" fill="#160d08"/></svg></span>
+                <span class="ring"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M1 1.5v23L21 13z" style="fill:var(--bi-on-primary)"/></svg></span>
               </button>
             </div>
             <div class="video-slot" data-video>
               <span class="provisional video-tag">Vídeo provisional</span>
               <img src="./assets/provisional-about-studio-placeholder.jpg" alt="Sala del estudio de madera con colchonetas preparadas y luz natural">
               <button class="video-play" type="button" aria-label="Reproducir el tercer testimonio en vídeo del canal de YouTube de CorporeVivo">
-                <span class="ring"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M1 1.5v23L21 13z" fill="#160d08"/></svg></span>
+                <span class="ring"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M1 1.5v23L21 13z" style="fill:var(--bi-on-primary)"/></svg></span>
               </button>
             </div>
           </div>
@@ -725,6 +753,10 @@
   <!-- Inicio · Cierre: una sola meta, reservar la valoración inicial
        (comentario kszu3nil; la burbuja naranja crece desde abajo, en
        difuminado, y se retira con el scroll dejando el negro del pie) -->
+  <!-- Los enlaces a las páginas interiores son marcadores en la página
+       (#pendiente-metodo, #pendiente-servicios, #pendiente-sobre-mi,
+       #pendiente-contacto, con title): las páginas aún no están diseñadas
+       y el marcador no navega a ningún archivo inexistente. -->
   <section id="cierre" aria-labelledby="cierre-titulo">
     <div class="cierre-pin">
       <div class="cierre-night" aria-hidden="true"></div>
@@ -738,18 +770,18 @@
 
 </main>
 
-<footer class="footer" id="pie">
+<footer class="footer closing" id="pie">
   <div class="wrap">
     <div class="footer-call">
       <nav aria-label="Navegación del pie">
         <div class="footer-cols">
           <ul>
-            <li><a href="metodo.html">Método</a></li>
-            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="#pendiente-metodo" title="Página «Método» pendiente de diseño">Método</a></li>
+            <li><a href="#pendiente-servicios" title="Página «Servicios» pendiente de diseño">Servicios</a></li>
           </ul>
           <ul>
-            <li><a href="sobre-mi.html">Sobre mí</a></li>
-            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="#pendiente-sobre-mi" title="Página «Sobre mí» pendiente de diseño">Sobre mí</a></li>
+            <li><a href="#pendiente-contacto" title="Página «Contacto» pendiente de diseño">Contacto</a></li>
             <li><a href="https://tidycal.com/corporevivo/valoracion-inicial">Reservar</a></li>
           </ul>
           <ul>
@@ -955,6 +987,22 @@
   })();
   var centro = (letras.length - 1) / 2;
 
+  // Las mezclas de color leen los tokens del sistema (--bi-on-primary,
+  // --bi-primary-900, --bi-surface), no números sueltos.
+  var token = function (name) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    var m = /^#([0-9a-f]{6})$/i.exec(v);
+    return m ? [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4, 6), 16)] : [0, 0, 0];
+  };
+  var tinta = token('--bi-on-primary');    // #160d08
+  var tostado = token('--bi-primary-900'); // #703603
+  var crema = token('--bi-surface');       // #fcfaf8
+  var lerpColor = function (a, b, t) {
+    return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' +
+      Math.round(a[1] + (b[1] - a[1]) * t) + ',' +
+      Math.round(a[2] + (b[2] - a[2]) * t) + ')';
+  };
+
   var progress = function (sec) {
     var total = sec.offsetHeight - window.innerHeight;
     if (total <= 0) return 0;
@@ -970,12 +1018,17 @@
     // Casos de éxito: el mosaico aparece por partes y recorre la columna
     // fija en vertical (la fila de vídeos, en horizontal). Sin recorrido
     // (lienzo, marco alto) todo queda en su estado final estático.
+    // El recorrido de la sección fija es el que su contenido pide — el
+    // mayor entre el mosaico y la fila de vídeos —, no un techo fijo: nada
+    // de suelo vacío entre el último contenido quieto y el cierre.
+    var maxV = Math.max(rail.scrollWidth - rail.clientWidth, 0);
+    var maxM = Math.max(mosaic.offsetHeight - testiReel.clientHeight, 0);
+    var wantH = Math.round(window.innerHeight + Math.max(maxV, maxM));
+    if (Math.abs(testi.offsetHeight - wantH) > 1) testi.style.height = wantH + 'px';
     var ptTotal = testi.offsetHeight - window.innerHeight;
     var settled = ptTotal <= 0;
     var pt = settled ? 0 : clamp01(-testi.getBoundingClientRect().top / ptTotal);
-    var maxV = Math.max(rail.scrollWidth - rail.clientWidth, 0);
     rail.style.transform = 'translateX(' + (-pt * maxV) + 'px)';
-    var maxM = Math.max(mosaic.offsetHeight - testiReel.clientHeight, 0);
     mosaic.style.transform = settled ? '' : 'translateY(' + (-pt * maxM).toFixed(2) + 'px)';
     var revStep = 0.7 / mosaico.length;
     mosaico.forEach(function (el, i) {
@@ -1014,10 +1067,7 @@
     // scroll a marrón tostado --bi-primary-900 (3.4:1 sobre el naranja),
     // que es su color en el estado estático de pico.
     var mezclaTitulo = clamp01((pc - 0.2) / 0.25);
-    titulo.style.color = 'rgb(' +
-      Math.round(22 + (112 - 22) * mezclaTitulo) + ',' +
-      Math.round(13 + (54 - 13) * mezclaTitulo) + ',' +
-      Math.round(8 + (3 - 8) * mezclaTitulo) + ')';
+    titulo.style.color = lerpColor(tinta, tostado, mezclaTitulo);
     // el CTA entra con la burbuja y permanece hasta que aparezca el pie
     // (og0ld5gh): en cuanto el borde superior del pie entra en pantalla el
     // CTA se va — se apaga y baja un poco en un tramo corto — de modo que
@@ -1029,10 +1079,7 @@
     cta.style.transform = 'translateY(' + ((1 - ca) * 24 + pieSale * 14).toFixed(1) + 'px)';
     cta.style.visibility = ctaOp <= 0 ? 'hidden' : 'visible';
     var mezcla = clamp01((pc - 0.78) / 0.12); // tinta oscura → crema cuando el negro la cubre
-    cta.style.color = 'rgb(' +
-      Math.round(22 + (252 - 22) * mezcla) + ',' +
-      Math.round(13 + (250 - 13) * mezcla) + ',' +
-      Math.round(8 + (248 - 8) * mezcla) + ')';
+    cta.style.color = lerpColor(tinta, crema, mezcla);
 
     // Pie: el logo (pictograma + CorporeVivo, todo en blanco) aparece por
     // el centro y en escalera hacia los lados (comentario kq48ltim): cada
@@ -1069,6 +1116,9 @@
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
+  // Las alturas del contenido (el mosaico cambia con las fuentes) asientan
+  // cuando la página termina de cargar; el primer scroll ya las corrige.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(onScroll);
   update();
   })();
 </script>

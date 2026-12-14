@@ -134,6 +134,7 @@ decoration. Source: K.
   tint.
 - Tints (`-50`…`-300`) are backgrounds and charts only, never text.
 - Never violet or lavender; the brand warm accent is Ember orange / Ochre gold only.
+- **Proposed (artboard overlays):** veils and scrims over photographs mix `--bi-neutral-950` with transparency (`color-mix(in srgb, var(--bi-neutral-950) N%, transparent)`); light ink over a photo or a dark ground is `--bi-on-ext-1`; text on an Ember ground or veil is `--bi-on-primary`. No new colour tokens were needed for these roles.
 
 ## Typography
 
@@ -183,6 +184,7 @@ Desktop = ≥1024 px, mobile = 390 px reference.
 | `--t-small` | `14px / 1.45, +0.010em` | `14px / 1.45` | Source Sans 3 400 | notes, meta, legal |
 | `--t-label` | `13px / 1.4, weight 500` | `13px / 1.4` | Source Sans 3 500 | labels, buttons' small marks, table heads |
 | `--t-stat` | `40px / 1.1` | `28px / 1.2` | Source Sans 3 500, tabular | prices, big numbers, under the h2 |
+| `--t-closing-cta` | `clamp(48px, 6.4vw, 92px) / 1.1` | — | Bricolage 600, opsz 48 wdth 100 | the closing CTA (the dealt moment's booking line): the page's one intentional display size beyond the scale; measured so «Reserva tu valoración inicial» stays on one line inside the container from 1025 to 1440 px (the title above it stays `--t-h2`, clearly quieter, per the owner's pick) |
 
 Rules: sentence case everywhere; no tracked capitals; nothing under 13px; readable text
 16px or larger at ≥1.5 line height in `--bi-text`; `--bi-text-muted` only for labels,
