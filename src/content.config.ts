@@ -49,4 +49,27 @@ const testimonials = defineCollection({
   }),
 });
 
-export const collections = { sessions, prices, schedule, faq, testimonials };
+// Landing copy drafts per language, src/content/copy/<lang>/<NN-section>.md
+// (docs/knowledge/site-copy.md, issue #10). The language pages of #8 read the
+// hero section from here. The schema keeps only the keys those pages use;
+// zod silently strips the section-specific structured keys until issue #10
+// renders them.
+const copy = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/copy' }),
+  schema: z.object({
+    section: z.string(),
+    lang: z.enum(['es', 'eu', 'en']),
+    title: z.string(),
+    subtitle: z.string().optional(),
+    cta: z.object({ label: z.string(), href: z.string() }).optional(),
+  }),
+});
+
+export const collections = {
+  sessions,
+  prices,
+  schedule,
+  faq,
+  testimonials,
+  copy,
+};

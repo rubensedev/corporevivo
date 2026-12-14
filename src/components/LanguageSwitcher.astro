@@ -1,0 +1,45 @@
+---
+// Language switcher (spec S5 of odd/tasks/i18n.md, issue #8): plain links,
+// one per supported language, to the equivalent page of the current path.
+// It works with JS disabled; the inline script on the page (decision D1)
+// adds the current section anchor and remembers the choice on click. Names
+// are written in their own language; the current language carries
+// aria-current="page". The final look and position come from the #7 design —
+// keep this component self-contained (markup + src/styles/switcher.css) so
+// the design can move and restyle it in one place.
+import { switchPath } from '../i18n/language.mjs';
+
+const LANGUAGES = [
+  { code: 'es', name: 'Español' },
+  { code: 'eu', name: 'Euskara' },
+  { code: 'en', name: 'English' },
+];
+
+// Accessible name of the switcher, in the language of the current page.
+const NAV_LABELS = { es: 'Idioma', eu: 'Hizkuntza', en: 'Language' };
+
+const { lang } = Astro.props;
+
+// The equivalent page of the current path per target language (spec S5).
+const links = LANGUAGES.map((language) => ({
+  ...language,
+  href: switchPath({ path: Astro.url.pathname, targetLang: language.code }),
+}));
+---
+
+<nav class="language-switcher" aria-label={NAV_LABELS[lang]}>
+  <ul>
+    {
+      links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            lang={link.code}
+            hreflang={link.code}
+            aria-current={link.code === lang ? 'page' : undefined}
+            data-switch-language={link.code}>{link.name}</a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
