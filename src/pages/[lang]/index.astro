@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// One full static page per language at /es/, /eu/ and /en/ (spec S2). The
+// hero comes from the per-language copy drafts (src/content/copy/<lang>/);
+// the landing sections (#12–#15) are later issues, so the pages stay minimal.
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'es' } },
+    { params: { lang: 'eu' } },
+    { params: { lang: 'en' } },
+  ];
+}
+
+const lang = Astro.params.lang;
+const languagePaths = { es: '/es/', eu: '/eu/', en: '/en/' };
+
+// hreflang alternates need absolute URLs, hence the provisional site origin
+// (decision D2). x-default points to the root `/`, which detects the device
+// language and shows every crawler and no-JS visitor a real page listing all
+// three languages.
+const href = (path) => new URL(path, Astro.site).href;
+
+const [hero] = await getCollection(
+  'copy',
+  (entry) => entry.data.section === 'hero' && entry.data.lang === lang,
+);
+const { Content } = await render(hero);
+---
+
+<BaseLayout lang={lang} title={hero.data.title}>
+  <Fragment slot="head">
+    <link rel="alternate" hreflang="es" href={href(languagePaths.es)} />
+    <link rel="alternate" hreflang="eu" href={href(languagePaths.eu)} />
+    <link rel="alternate" hreflang="en" href={href(languagePaths.en)} />
+    <link rel="alternate" hreflang="x-default" href={href('/')} />
+  </Fragment>
+  <main class="page-intro">
+    <h1>{hero.data.title}</h1>
+    <p>{hero.data.subtitle}</p>
+    <p><a href={hero.data.cta.href}>{hero.data.cta.label}</a></p>
+    <Content />
+  </main>
+</BaseLayout>
