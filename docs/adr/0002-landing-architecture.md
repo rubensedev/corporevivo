@@ -35,6 +35,8 @@ On top of that base:
 
 - **Site origin.** `https://corporevivo.com` is the provisional origin the build configures as `site`, for the absolute hreflang URLs of the language pages and the `sitemap.xml` listed from the same language source. The domain is still open in #5; a later ADR records the final origin.
 
+- **Structure.** Multi-page with dedicated navigation, not a single page. Owner, verbatim: "Está pensado para ser one single page o página con navegación dedicada? Me gustaría que fuera con navegación dedicada". The owner first picked "Inicio + 5 páginas" (Inicio, Método, Sesiones y precios, Horarios, Sobre nosotros, Contacto), then reworked the navigation on 2026-12-14: "Por ahora vamos a dividir las secciones en: (inicio, que será el logo), método, servicios, sobre mi, contacto. El cta no irá aquí" — the navigation carries Método, Servicios, Sobre mí and Contacto, Inicio is reached through the logo, and the navigation carries no CTA. Every page exists under each language route (`/es/`, `/es/metodo/`, … — proposed per-language slugs in [landing-product.md](../knowledge/landing-product.md)).
+
 - **Booking.** TidyCal ("Quiero usar tidycal") behind the «Reserva tu valoración inicial» CTA. Product detail: [landing-product.md](../knowledge/landing-product.md).
 
 - **Analytics.** Cookieless: "Sin cookies: Plausible / Umami / Cloudflare Web Analytics (sin banner)" — no cookie banner needed. Final choice is made in #20.
@@ -51,6 +53,7 @@ On top of that base:
 
 - No CMS means every copy change is a repository change; simple to review, impossible to do from a phone.
 - A static output makes cookieless analytics and "allow all AI crawlers" trivial: there is no server state to protect.
+- Because the site is multi-page, the sitemap carries one URL per page per language, and each language version of a page is an `hreflang` alternate of the others (see [ai-discoverability.md](../knowledge/ai-discoverability.md)).
 - Astro's static output plus the language table means language pages are pre-rendered; device detection happens only at the root redirect (see #8), and the sitemap is generated at build time from the same language source as the pages.
 - The provisional site origin means every absolute hreflang URL and the sitemap are regenerated against the final domain once #5 decides it.
 - The hosting question is deliberately unresolved: nothing in this ADR may be read as choosing Cloudflare Pages.

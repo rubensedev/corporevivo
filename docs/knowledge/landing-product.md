@@ -10,9 +10,49 @@ Owner list, verbatim:
 
 Note the positioning inside it: "no encajo en el gimnasio" — the site says who it is *not* for.
 
+## Site structure
+
+The site is multi-page with dedicated navigation, not a single page. Owner, verbatim:
+
+> "Está pensado para ser one single page o página con navegación dedicada? Me gustaría que fuera con navegación dedicada"
+
+The owner first picked "Inicio + 5 páginas" (2026-12-13): Inicio (hero, para quién es, testimonios, CTA), Método, Sesiones y precios, Horarios, Sobre nosotros, Contacto (con FAQ y mapa).
+
+The navigation was reworked on 2026-12-14. Owner, verbatim:
+
+> "Por ahora vamos a dividir las secciones en: (inicio, que será el logo), método, servicios, sobre mi, contacto. El cta no irá aquí"
+
+So the navigation carries four items — Método, Servicios, Sobre mí, Contacto — and Inicio is reached through the logo; the navigation carries no CTA item. The minimum sections above are distributed across the pages:
+
+| Page | Sections from the minimum list |
+| --- | --- |
+| Inicio | Hero + CTA reservar valoración, Para quién es, Testimonios |
+| Método | Enfoque / método |
+| Servicios | Sesiones / servicios, Precios, Horarios |
+| Sobre mí | Sobre nosotros / equipo |
+| Contacto | FAQ, Ubicación + mapa, Contacto / reserva |
+
+Prices and schedule live in Servicios. Owner, verbatim (2026-12-14):
+
+> "Horarios y precios irán en servicios correcto, hay un apartado que es un programa online con diferentes paquetes que no se aún dónde colocarlo, si en servicios o una página exclusiva https://app.harbiz.io/l/corporevivo"
+
+**Open decision — online program placement:** inside Servicios or on its own page. Evidence (Harbiz page read 2026-12-14): three online packages are sold on https://app.harbiz.io/l/corporevivo — ORIGEN (curso anual + acompañamiento, 990 € pago único), PNM + GROUND (entrenamiento inteligente, 299 €) and GROUND 9 meses (movimiento natural, 199 €); checkout lives on Harbiz («Empezar»).
+
+**Primary CTA and the navigation:** the navigation carries no CTA ("El cta no irá aquí"). «Reserva tu valoración inicial» stays reachable from every page: it lives in the hero of Inicio and in the closing/reserve section of every other page. The exact placement per page is pending the design.
+
+Proposed routes per language, following [ADR 0002](../adr/0002-landing-architecture.md)'s `/es/`, `/eu/`, `/en/` routing — **proposed, pending owner approval**:
+
+| Page | es | eu | en |
+| --- | --- | --- | --- |
+| Inicio | `/es/` | `/eu/` | `/en/` |
+| Método | `/es/metodo/` | `/eu/metodoa/` | `/en/method/` |
+| Servicios | `/es/servicios/` | `/eu/zerbitzuak/` | `/en/services/` |
+| Sobre mí | `/es/sobre-mi/` | `/eu/niri-buruz/` | `/en/about/` |
+| Contacto | `/es/contacto/` | `/eu/kontaktua/` | `/en/contact/` |
+
 ## Primary CTA
 
-**"Book your initial assessment" / «Reserva tu valoración inicial»**, linked to TidyCal. The hero carries it; the contact/reservation section repeats it.
+**"Book your initial assessment" / «Reserva tu valoración inicial»**, linked to TidyCal. The hero carries it; the closing/reserve section of every page repeats it. The navigation carries no CTA (see [Site structure](#site-structure)); its exact placement per page is pending the design.
 
 ## Inspiration sites
 

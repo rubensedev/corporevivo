@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CorporeVivo — design system (proposed)</title>
+<meta name="description" content="Design-system board: tokens from brand-identity kit A plus the proposed type, spacing, radius, shadow and motion scales for the landing directions.">
+<style>
+  /* Vendored variable fonts (same files the site self-hosts) — see design/system/fonts/README.md */
+  @font-face{
+    font-family:"Bricolage Grotesque Variable";
+    src:url("./fonts/bricolage-grotesque-latin-standard-normal.woff2") format("woff2-variations");
+    font-weight:200 800;font-stretch:75% 125%;font-display:swap;
+  }
+  @font-face{
+    font-family:"Source Sans 3 Variable";
+    src:url("./fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    font-weight:200 900;font-display:swap;
+  }
+
+  /* Found colour tokens — brand-identity/corporevivo/kit/A/tokens/tokens.css (verbatim copy: src/styles/tokens.css) */
+  :root{
+    color-scheme:light;
+    --bi-background:#ffffff; --bi-surface:#fcfaf8; --bi-surface-alt:#f5f2f1; --bi-border:#e9e5e3;
+    --bi-text:#241912; --bi-text-muted:#5e534b;
+    --bi-primary:#ef7c13; --bi-on-primary:#160d08; --bi-accent:#f9b217; --bi-on-accent:#160d08;
+    --bi-link:#a25107; --bi-focus:#c4640a;
+    --bi-success:#08795e; --bi-warning:#895d06; --bi-danger:#b4312b; --bi-info:#196aaf;
+    --bi-ext-1:#1e1e1e; --bi-on-ext-1:#ffffff;
+    --bi-primary-50:#fff5f0; --bi-primary-100:#ffebdf; --bi-primary-200:#fed7bf; --bi-primary-300:#feba8e;
+    --bi-primary-400:#fc9345; --bi-primary-500:#ef7c13; --bi-primary-600:#c4640a; --bi-primary-700:#a25107;
+    --bi-primary-800:#854204; --bi-primary-900:#703603; --bi-primary-950:#421d01;
+    --bi-neutral-50:#fcfaf8; --bi-neutral-100:#f5f2f1; --bi-neutral-200:#e9e5e3; --bi-neutral-300:#d8d3d0;
+    --bi-neutral-400:#a89f9a; --bi-neutral-500:#7c706a; --bi-neutral-600:#5e534b; --bi-neutral-700:#4b3e36;
+    --bi-neutral-800:#342922; --bi-neutral-900:#241912; --bi-neutral-950:#160d08;
+    --bi-accent-50:#fff7e7; --bi-accent-100:#ffebc7; --bi-accent-200:#fed488; --bi-accent-300:#f9b217;
+    --bi-accent-400:#dc9711; --bi-accent-500:#c8850d; --bi-accent-600:#a86a09; --bi-accent-700:#8e5506;
+    --bi-accent-800:#784504; --bi-accent-900:#673803; --bi-accent-950:#401e02;
+
+    /* Found font tokens — kit/A/tokens/fonts.css; family names per src/styles/base.css */
+    --font-display:"Bricolage Grotesque Variable","Bricolage Grotesque",sans-serif;
+    --font-display-weight:600;
+    --font-display-tracking:0.000em;
+    --font-display-variation:"opsz" 48,"wdth" 100;
+    --font-text:"Source Sans 3 Variable","Source Sans 3",sans-serif;
+    --font-text-weight:400;
+    --font-text-tracking:0.000em;
+
+    /* Proposed landing scale — design/system.md */
+    --t-display:64px; --lh-display:1.05;
+    --t-h2:40px; --lh-h2:1.1;
+    --t-h3:28px; --lh-h3:1.2;
+    --t-lead:20px; --lh-lead:1.5;
+    --t-body:18px; --lh-body:1.5;
+    --t-small:14px; --lh-small:1.45; --ls-small:0.010em;
+    --t-label:13px; --lh-label:1.4;
+    --t-stat:40px; --lh-stat:1.1;
+    --tnum:tabular-nums lining-nums;
+
+    /* Proposed spacing — 4px base */
+    --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px;
+    --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px; --space-10:128px;
+    --nav:72px; --padt:120px; --padb:72px; --gut:80px;
+
+    /* Proposed radius / shadow / motion */
+    --r-sm:8px; --r-md:12px; --r-lg:20px; --r-btn:999px;
+    --shadow-float:0 8px 24px rgba(22,13,8,.12);
+    --dur-fast:150ms; --dur:250ms; --dur-slow:400ms;
+    --ease-out:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    width:1440px;background:var(--bi-background);color:var(--bi-text);
+    font-family:var(--font-text);font-weight:var(--font-text-weight);
+    letter-spacing:var(--font-text-tracking);font-size:var(--t-body);line-height:var(--lh-body);
+  }
+  h1,h2,h3{font-family:var(--font-display);font-weight:var(--font-display-weight);
+    letter-spacing:var(--font-display-tracking);font-variation-settings:var(--font-display-variation);margin:0}
+  .wrap{width:min(100% - 2*var(--gut),1280px);margin:0 auto}
+  a{color:var(--bi-link)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--bi-focus);outline-offset:2px}
+  section{padding:var(--padt) 0 var(--padb);border-bottom:1px solid var(--bi-border)}
+  section:last-of-type{border-bottom:0}
+  .kicker{font-size:var(--t-label);line-height:var(--lh-label);font-weight:500;color:var(--bi-text-muted);margin:0 0 var(--space-2)}
+  .note{font-size:var(--t-small);line-height:var(--lh-small);letter-spacing:var(--ls-small);color:var(--bi-text-muted);margin:var(--space-3) 0 0}
+  .sec-h{display:flex;align-items:baseline;gap:var(--space-4);margin-bottom:var(--space-7)}
+  .sec-h h2{font-size:var(--t-h2);line-height:var(--lh-h2)}
+  .tag{font-size:var(--t-label);font-weight:500;padding:2px 10px;border-radius:var(--r-btn);
+    background:var(--bi-accent-100);color:var(--bi-neutral-900)}
+  .tag.proposed{background:var(--bi-accent-200)}
+  .tag.found{background:var(--bi-neutral-100)}
+
+  /* header */
+  header.top{padding:var(--space-9) 0 var(--space-8)}
+  header.top h1{font-size:var(--t-display);line-height:var(--lh-display);max-width:20ch}
+  header.top .lead{font-size:var(--t-lead);line-height:var(--lh-lead);max-width:62ch;margin:var(--space-5) 0 0}
+  .attrs{display:flex;gap:var(--space-2);margin-top:var(--space-5);list-style:none;padding:0}
+  .attrs li{font-size:var(--t-label);font-weight:500;padding:6px 14px;border-radius:var(--r-btn);
+    border:1px solid var(--bi-border);background:var(--bi-surface)}
+
+  /* colour */
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-5)}
+  .swatch{border:1px solid var(--bi-border);border-radius:var(--r-lg);overflow:hidden;background:var(--bi-surface)}
+  .swatch .chip{height:96px}
+  .swatch .meta{padding:var(--space-4)}
+  .swatch .name{font-weight:500;font-size:16px}
+  .swatch .hex{font-size:var(--t-small);letter-spacing:var(--ls-small);color:var(--bi-text-muted);font-variant-numeric:var(--tnum)}
+  .swatch .use{font-size:var(--t-small);color:var(--bi-text-muted);margin-top:2px}
+  .band{display:flex;border-radius:var(--r-lg);overflow:hidden;height:120px;margin-top:var(--space-7)}
+  .band div{display:flex;align-items:center;justify-content:center;font-size:var(--t-small);letter-spacing:var(--ls-small)}
+  .strip{display:flex;border-radius:var(--r-sm);overflow:hidden;height:40px;margin-top:var(--space-3)}
+  .strip span{flex:1;display:flex;align-items:center;justify-content:center;font-size:var(--t-label);font-variant-numeric:var(--tnum)}
+  .scale-name{font-size:var(--t-label);font-weight:500;color:var(--bi-text-muted);margin:var(--space-6) 0 0}
+
+  /* type */
+  .spec{margin-bottom:var(--space-7)}
+  .spec .sample{white-space:nowrap;overflow:hidden}
+  .spec .info{font-size:var(--t-small);letter-spacing:var(--ls-small);color:var(--bi-text-muted);margin-top:var(--space-2);font-variant-numeric:var(--tnum)}
+  .price-demo{display:flex;gap:var(--space-8);margin-top:var(--space-6);align-items:flex-start}
+  .price-demo .stat{font-size:var(--t-stat);line-height:var(--lh-stat);font-weight:500;font-variant-numeric:var(--tnum)}
+  .price-demo .sub{font-size:var(--t-small);color:var(--bi-text-muted);letter-spacing:var(--ls-small);margin-top:var(--space-2)}
+  table.hours{border-collapse:collapse;font-size:16px;font-variant-numeric:var(--tnum)}
+  table.hours td{padding:6px 24px 6px 0;border-bottom:1px solid var(--bi-border)}
+
+  /* spacing */
+  .space-row{display:flex;align-items:center;gap:var(--space-4);margin-bottom:var(--space-3)}
+  .space-row .bar{height:24px;background:var(--bi-primary);border-radius:var(--r-sm)}
+  .space-row .lbl{font-size:var(--t-label);color:var(--bi-text-muted);font-variant-numeric:var(--tnum);min-width:110px}
+  .rhythm{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-3) var(--space-8);margin-top:var(--space-7);
+    font-size:16px;font-variant-numeric:var(--tnum)}
+  .rhythm b{font-weight:500}
+
+  /* radius + shadow */
+  .radius-row{display:flex;gap:var(--space-5);align-items:flex-end}
+  .radius-row .box{width:180px;height:120px;background:var(--bi-primary-100);border:1px solid var(--bi-primary-200);
+    display:flex;align-items:center;justify-content:center;font-size:var(--t-label);color:var(--bi-text-muted)}
+  .shadow-row{display:flex;gap:var(--space-8)}
+  .shadow-row .card{width:320px;padding:var(--space-5);border-radius:var(--r-lg);background:var(--bi-surface);border:1px solid var(--bi-border)}
+  .shadow-row .card.float{border:0;box-shadow:var(--shadow-float)}
+
+  /* motion */
+  .demo-row{display:flex;gap:var(--space-8);align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:var(--space-2);height:48px;padding:0 var(--space-5);
+    border-radius:var(--r-btn);border:0;background:var(--bi-primary);color:var(--bi-on-primary);
+    font-family:var(--font-text);font-size:16px;font-weight:500;cursor:pointer;
+    transition:transform var(--dur-fast) var(--ease-out),filter var(--dur-fast) var(--ease-out)}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  .btn:active{transform:translateY(0)}
+  .btn.secondary{background:transparent;border:1px solid var(--bi-border);color:var(--bi-text)}
+  .link-demo{font-size:16px;color:var(--bi-link);text-decoration:none;position:relative}
+  .link-demo::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:100%;background:var(--bi-link);
+    transform:scaleX(0);transform-origin:left;transition:transform var(--dur) var(--ease-out)}
+  .link-demo:hover::after{transform:scaleX(1)}
+  .loopbar{width:320px;height:8px;border-radius:var(--r-btn);background:var(--bi-neutral-100);overflow:hidden}
+  .loopbar i{display:block;height:100%;width:33%;border-radius:var(--r-btn);background:var(--bi-accent);
+    animation:cycle 3s var(--ease-out) infinite}
+  @keyframes cycle{0%{transform:translateX(-100%)}60%,100%{transform:translateX(320px)}}
+  .pausebtn{border:1px solid var(--bi-border);background:var(--bi-surface);border-radius:var(--r-sm);
+    font-size:var(--t-label);padding:6px 12px;cursor:pointer;color:var(--bi-text)}
+  .paused .loopbar i{animation-play-state:paused}
+  @media (prefers-reduced-motion:reduce){
+    .btn,.link-demo::after{transition:none}
+    .loopbar i{animation:none;transform:translateX(0)}
+  }
+
+  /* components */
+  .navmock{display:flex;align-items:center;justify-content:space-between;height:var(--nav);
+    border:1px solid var(--bi-border);border-radius:var(--r-md);padding:0 var(--space-5);background:var(--bi-background)}
+  .navmock .links{display:flex;gap:var(--space-6);font-size:15px;font-weight:500}
+  .navmock .links a{color:var(--bi-text);text-decoration:none}
+  .navmock .links a[aria-current]{border-bottom:2px solid var(--bi-primary)}
+  .comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5);margin-top:var(--space-6)}
+  .comp{border:1px solid var(--bi-border);border-radius:var(--r-lg);background:var(--bi-surface);padding:var(--space-5)}
+  .comp h3{font-size:var(--t-h3);line-height:var(--lh-h3);margin-bottom:var(--space-3)}
+  .comp .rows{font-size:16px}
+  .comp .rows div{display:flex;justify-content:space-between;border-bottom:1px solid var(--bi-border);padding:var(--space-3) 0;font-variant-numeric:var(--tnum)}
+  .comp .rows div:last-child{border-bottom:0}
+  .comp .rows .p{font-weight:500}
+  .formfield{display:flex;flex-direction:column;gap:var(--space-2);margin-top:var(--space-4)}
+  .formfield label{font-size:var(--t-label);font-weight:500}
+  .formfield input{height:48px;border:1px solid var(--bi-border);border-radius:var(--r-sm);
+    padding:0 var(--space-4);font-size:16px;font-family:var(--font-text);background:var(--bi-background);color:var(--bi-text)}
+  .formfield .err{font-size:var(--t-small);color:var(--bi-danger);letter-spacing:var(--ls-small)}
+  .videoslot{position:relative;width:198px;height:352px;border-radius:var(--r-md);overflow:hidden;
+    background:linear-gradient(160deg,var(--bi-neutral-200),var(--bi-neutral-100))}
+  .videoslot .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;
+    background:rgba(22,13,8,.72);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .videoslot .play svg{margin-left:4px}
+  .videocap{font-size:var(--t-small);color:var(--bi-text-muted);letter-spacing:var(--ls-small);margin-top:var(--space-2);max-width:198px}
+  .logo-demo{display:flex;align-items:center;gap:var(--space-5);margin-top:var(--space-5)}
+  .wordmark{font-family:var(--font-display);font-weight:600;font-variation-settings:var(--font-display-variation);font-size:28px}
+  .symnote{font-size:var(--t-small);color:var(--bi-text-muted);letter-spacing:var(--ls-small);max-width:52ch}
+
+  footer.board{padding:var(--space-7) 0 var(--space-9)}
+  footer.board p{font-size:var(--t-small);letter-spacing:var(--ls-small);color:var(--bi-text-muted);margin:0 0 var(--space-2);max-width:110ch}
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="kicker">CorporeVivo · design system · light theme · 1440</p>
+      <h1>Colours and faces from the brand; scales marked proposed.</h1>
+      <p class="lead">Tokens found in brand-identity kit A and <code>src/styles/tokens.css</code>; the type, spacing,
+      radius, shadow and motion scales below are proposed for the three landing directions
+      (<code>odd/tasks/landing-directions.md</code>, T1). Full reference: <code>design/system.md</code>.</p>
+      <ul class="attrs" aria-label="Brand attributes">
+        <li>cercana</li><li>serena</li><li>viva</li>
+      </ul>
+    </div>
+  </header>
+
+  <section id="colour" aria-labelledby="colour-h">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="colour-h">Colour</h2><span class="tag found">Found — kit A</span></div>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:var(--bi-background);border-bottom:1px solid var(--bi-border)"></div>
+          <div class="meta"><div class="name">background</div><div class="hex">#ffffff</div><div class="use">page ground</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--bi-surface-alt)"></div>
+          <div class="meta"><div class="name">surface-alt</div><div class="hex">#f5f2f1</div><div class="use">alternating sections</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--bi-primary)"></div>
+          <div class="meta"><div class="name">primary</div><div class="hex">#ef7c13</div><div class="use">large areas, filled buttons</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--bi-accent)"></div>
+          <div class="meta"><div class="name">accent</div><div class="hex">#f9b217</div><div class="use">small areas only</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--bi-text)"></div>
+          <div class="meta"><div class="name">text / ink</div><div class="hex">#241912</div><div class="use">body + heading ink</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--bi-text-muted)"></div>
+          <div class="meta"><div class="name">text-muted</div><div class="hex">#5e534b</div><div class="use">labels, meta (7.4:1)</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--bi-ext-1)"></div>
+          <div class="meta"><div class="name">ext-1 / brush black</div><div class="hex">#1e1e1e</div><div class="use">supporting dark bands</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--bi-border)"></div>
+          <div class="meta"><div class="name">border</div><div class="hex">#e9e5e3</div><div class="use">hairlines, card borders</div></div></div>
+      </div>
+
+      <p class="scale-name">Proportions (kit A guidelines p.06): ground + primary large, accent small — demo hero band</p>
+      <div class="band" role="img" aria-label="Proportion demo: large white ground and primary areas, small accent band">
+        <div style="flex:0 0 8%;background:var(--bi-background);color:var(--bi-text-muted)">ground</div>
+        <div style="flex:0 0 52%;background:var(--bi-primary);color:var(--bi-on-primary)">primary · large areas</div>
+        <div style="flex:0 0 32%;background:var(--bi-surface-alt);color:var(--bi-text-muted)">neutral · 90–95% of the interface</div>
+        <div style="flex:0 0 8%;background:var(--bi-accent);color:var(--bi-on-accent)">accent</div>
+      </div>
+
+      <p class="scale-name">Primary · Ember orange</p>
+      <div class="strip" role="img" aria-label="Primary scale from 50 to 950">
+        <span style="background:#fff5f0;color:#421d01">50</span><span style="background:#ffebdf;color:#421d01">100</span>
+        <span style="background:#fed7bf;color:#421d01">200</span><span style="background:#feba8e;color:#421d01">300</span>
+        <span style="background:#fc9345;color:#160d08">400</span><span style="background:#ef7c13;color:#160d08">500</span>
+        <span style="background:#c4640a;color:#160d08">600</span><span style="background:#a25107;color:#fff5f0">700</span>
+        <span style="background:#854204;color:#fff5f0">800</span><span style="background:#703603;color:#fff5f0">900</span>
+        <span style="background:#421d01;color:#fed7bf">950</span>
+      </div>
+      <p class="scale-name">Neutral · warm</p>
+      <div class="strip" role="img" aria-label="Neutral scale from 50 to 950">
+        <span style="background:#fcfaf8;color:#160d08">50</span><span style="background:#f5f2f1;color:#160d08">100</span>
+        <span style="background:#e9e5e3;color:#160d08">200</span><span style="background:#d8d3d0;color:#160d08">300</span>
+        <span style="background:#a89f9a;color:#160d08">400</span><span style="background:#7c706a;color:#fff">500</span>
+        <span style="background:#5e534b;color:#fff">600</span><span style="background:#4b3e36;color:#fff">700</span>
+        <span style="background:#342922;color:#fff">800</span><span style="background:#241912;color:#fff">900</span>
+        <span style="background:#160d08;color:#f5f2f1">950</span>
+      </div>
+      <p class="scale-name">Accent · Ochre gold (small areas; tints are backgrounds only, never text)</p>
+      <div class="strip" role="img" aria-label="Accent scale from 50 to 950">
+        <span style="background:#fff7e7;color:#401e02">50</span><span style="background:#ffebc7;color:#401e02">100</span>
+        <span style="background:#fed488;color:#401e02">200</span><span style="background:#f9b217;color:#160d08">300</span>
+        <span style="background:#dc9711;color:#160d08">400</span><span style="background:#c8850d;color:#160d08">500</span>
+        <span style="background:#a86a09;color:#160d08">600</span><span style="background:#8e5506;color:#fff">700</span>
+        <span style="background:#784504;color:#fff">800</span><span style="background:#673803;color:#fff">900</span>
+        <span style="background:#401e02;color:#fed488">950</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="type" aria-labelledby="type-h">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="type-h">Type</h2><span class="tag found">Found — faces, weights</span><span class="tag proposed">Proposed — scale</span></div>
+
+      <div class="spec"><p class="kicker">Display · hero h1</p>
+        <div class="sample" style="font-family:var(--font-display);font-weight:600;font-variation-settings:var(--font-display-variation);font-size:var(--t-display);line-height:var(--lh-display)">Un estudio en Donostia</div>
+        <p class="info">Bricolage Grotesque 600 · opsz 48 · wdth 100 · 64px / 1.05 · tracking 0</p></div>
+
+      <div class="spec"><p class="kicker">H2 · section heading</p>
+        <div class="sample" style="font-family:var(--font-display);font-weight:600;font-variation-settings:var(--font-display-variation);font-size:var(--t-h2);line-height:var(--lh-h2)">Para quienes no encajan en el gimnasio</div>
+        <p class="info">Bricolage Grotesque 600 · 40px / 1.1</p></div>
+
+      <div class="spec"><p class="kicker">H3 · sub-heading</p>
+        <div class="sample" style="font-family:var(--font-display);font-weight:600;font-variation-settings:var(--font-display-variation);font-size:var(--t-h3);line-height:var(--lh-h3)">Sesiones en grupos reducidos</div>
+        <p class="info">Bricolage Grotesque 600 · 28px / 1.2 · (guidelines p.07 list H3 in the text face; base.css keeps headings in the display face — code wins)</p></div>
+
+      <div class="spec"><p class="kicker">Lead · hero sub-line</p>
+      <div class="sample" style="font-size:var(--t-lead);line-height:var(--lh-lead);max-width:62ch">Movimiento y salud integral para personas que nunca se sintieron a gusto en un gimnasio.</div>
+        <p class="info">Source Sans 3 400 · 20px / 1.5</p></div>
+
+      <div class="spec"><p class="kicker">Body</p>
+        <div class="sample" style="max-width:62ch">Cada sesión se adapta a tu cuerpo y a tu momento: evaluación individual, trabajo en grupos de cuatro y seguimiento real.</div>
+        <p class="info">Source Sans 3 400 · 18px / 1.5 · max 62 characters</p></div>
+
+      <div class="spec"><p class="kicker">Small / label</p>
+        <div class="sample"><span style="font-size:var(--t-small);letter-spacing:var(--ls-small)">Notas, metadatos y aviso legal · 14px / 1.45 · +0.010em</span>
+          &nbsp;&nbsp;<span style="font-size:var(--t-label);font-weight:500">ETIQUETA · 13px / 500</span></div>
+        <p class="info">Nothing under 13px · labels sentence case, no tracked capitals</p></div>
+
+      <div class="spec"><p class="kicker">Numbers · prices and schedules must be legible</p>
+        <div class="price-demo">
+          <div><div class="stat">45 €/mes</div><div class="sub">--t-stat · 40px / 1.1 · tabular lining figures</div></div>
+          <div><div class="stat" style="font-size:28px">07:30 — 20:30</div><div class="sub">schedule times align in columns (tnum)</div></div>
+          <table class="hours" aria-label="Schedule sample with tabular numerals">
+            <tr><td>Lunes</td><td>07:30 · 09:00 · 17:30</td></tr>
+            <tr><td>Martes</td><td>08:00 · 10:00 · 18:00</td></tr>
+            <tr><td>Sábado</td><td>09:30 · 11:00</td></tr>
+          </table>
+        </div></div>
+    </div>
+  </section>
+
+  <section id="spacing" aria-labelledby="spacing-h">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="spacing-h">Spacing</h2><span class="tag proposed">Proposed — 4px base</span></div>
+      <div class="space-row"><span class="lbl">--space-1 · 4</span><span class="bar" style="width:4px"></span></div>
+      <div class="space-row"><span class="lbl">--space-2 · 8</span><span class="bar" style="width:8px"></span></div>
+      <div class="space-row"><span class="lbl">--space-3 · 12</span><span class="bar" style="width:12px"></span></div>
+      <div class="space-row"><span class="lbl">--space-4 · 16</span><span class="bar" style="width:16px"></span></div>
+      <div class="space-row"><span class="lbl">--space-5 · 24</span><span class="bar" style="width:24px"></span></div>
+      <div class="space-row"><span class="lbl">--space-6 · 32</span><span class="bar" style="width:32px"></span></div>
+      <div class="space-row"><span class="lbl">--space-7 · 48</span><span class="bar" style="width:48px"></span></div>
+      <div class="space-row"><span class="lbl">--space-8 · 64</span><span class="bar" style="width:64px"></span></div>
+      <div class="space-row"><span class="lbl">--space-9 · 96</span><span class="bar" style="width:96px"></span></div>
+      <div class="space-row"><span class="lbl">--space-10 · 128</span><span class="bar" style="width:128px"></span></div>
+      <div class="rhythm">
+        <div><b>nav</b> 72px (56 mobile) · fixed header</div>
+        <div><b>padt / padb</b> 120 / 72 (96 / 48) · section padding</div>
+        <div><b>gut</b> 80px (24) · side margins, wrap max 1280</div>
+        <div><b>grid</b> 12 columns · 24px gutter · equal edges</div>
+        <div><b>heading → content</b> 48px (32) · cards 24px apart</div>
+        <div><b>sections</b> one or two screens · h2 top-aligned</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="radius-shadow" aria-labelledby="rs-h">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="rs-h">Radius &amp; shadow</h2><span class="tag proposed">Proposed — soft family</span></div>
+      <div class="radius-row">
+        <div class="box" style="border-radius:var(--r-sm)">--r-sm · 8 · controls</div>
+        <div class="box" style="border-radius:var(--r-md)">--r-md · 12 · panels, video frames</div>
+        <div class="box" style="border-radius:var(--r-lg)">--r-lg · 20 · cards, photos</div>
+        <div class="box" style="border-radius:var(--r-btn);background:var(--bi-primary);color:var(--bi-on-primary);border-color:var(--bi-primary-400)">--r-btn · pill · buttons</div>
+      </div>
+      <p class="scale-name">Shadows: grounds and hairlines carry the depth; one float token for genuinely floating elements</p>
+      <div class="shadow-row">
+        <div class="card"><b style="font-weight:500">Flat card</b><p class="note">1px border, no shadow — the default elevation.</p></div>
+        <div class="card float"><b style="font-weight:500">Floating element</b><p class="note">--shadow-float · 0 8px 24px rgba(22,13,8,.12) · mobile action bar, hero float card.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="motion" aria-labelledby="motion-h">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="motion-h">Motion</h2><span class="tag proposed">Proposed — quiet layer</span></div>
+      <div class="demo-row">
+        <button class="btn" type="button">Reserva tu valoración</button>
+        <button class="btn secondary" type="button">Ver sesiones</button>
+        <a class="link-demo" href="#components">Subrayado que se dibuja</a>
+        <div id="loopdemo">
+          <div class="loopbar" aria-hidden="true"><i></i></div>
+          <p class="note" style="margin-top:8px">Card loop · cycles 2.5–4 s · restarts on hover</p>
+          <button class="pausebtn" type="button" id="pausebtn">Pausar</button>
+        </div>
+      </div>
+      <p class="note">Durations 150 / 250 / 400 ms · ease-out cubic-bezier(.22,1,.36,1) · hero enters once on load ·
+      hover: cards lift 2px, photos zoom 1.02 · one dealt scroll moment per page, inside its own section ·
+      <code>prefers-reduced-motion: reduce</code>: everything rests, nothing hidden.</p>
+    </div>
+  </section>
+
+  <section id="components" aria-labelledby="comp-h">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="comp-h">Components</h2><span class="tag found">Found tokens</span><span class="tag proposed">Rules proposed</span></div>
+
+      <div class="navmock" role="img" aria-label="Navigation bar mock-up">
+        <span class="wordmark" style="font-size:20px">CorporeVivo</span>
+        <nav class="links" aria-label="Sample navigation">
+          <a href="#components" aria-current="page">Sesiones</a><a href="#components">Precios</a>
+          <a href="#components">Horarios</a><a href="#components">Nosotros</a><a href="#components">Contacto</a>
+        </nav>
+        <button class="btn" type="button" style="height:44px">Reservar</button>
+      </div>
+
+      <div class="comp-grid">
+        <div class="comp">
+          <h3>Sesiones</h3>
+          <div class="rows">
+            <div><span>Valoración inicial</span><span class="p">Gratis</span></div>
+            <div><span>Individual</span><span class="p">38 €/sesión</span></div>
+            <div><span>Grupos de 4</span><span class="p">45 €/mes</span></div>
+          </div>
+          <p class="note">Prices in tabular figures; unit never separated from the number.</p>
+        </div>
+        <div class="comp">
+          <h3>Formulario</h3>
+          <div class="formfield">
+            <label for="email">Correo electrónico</label>
+            <input id="email" type="email" autocomplete="email" placeholder="">
+            <span class="err">Escribe un correo con una @.</span>
+          </div>
+          <p class="note">48px fields · visible labels · 16px input text · errors under their field.</p>
+        </div>
+        <div class="comp" style="display:flex;flex-direction:column;align-items:flex-start">
+          <h3>Testimonio en vídeo</h3>
+          <div class="videoslot">
+            <button class="play" type="button" aria-label="Reproducir testimonio (9:16)">
+              <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M6 3.5v15l13-7.5z" fill="#fff"/></svg>
+            </button>
+          </div>
+          <p class="videocap">9:16 · poster + play · click-to-load (youtube-nocookie), captions below.</p>
+        </div>
+      </div>
+
+      <div class="logo-demo">
+        <span class="wordmark">CorporeVivo</span>
+        <p class="symnote">Logo: the kit's masters, never redrawn — <code>kit/A/logo/master-primary.svg</code>,
+        <code>master-lockup-horizontal.svg</code>, <code>master-symbol.svg</code>; full-colour on light,
+        one-ink when needed; the watercolour figure stays untouched. (The board shows the wordmark in the
+        real display face; the 370 KB watercolour paths stay in the kit.)</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="board">
+    <div class="wrap">
+      <p>Sources: <code>brand-identity/corporevivo/kit/A/</code> (tokens.css · fonts.md · fonts.css · pages 02/06/07 · logo/manifest.json)
+      and <code>src/styles/tokens.css</code>, <code>src/styles/base.css</code>. Proposed scales per
+      <code>odd/tasks/landing-directions.md</code> T1, derived with design-taste-frontend. Owner approval pending.</p>
+      <p>Fonts vendored for this board from the project's own <code>@fontsource-variable</code> packages (OFL-1.1) —
+      see <code>design/system/fonts/README.md</code>; system stacks are the fallback. No external URLs.</p>
+    </div>
+  </footer>
+
+<script>
+  // Loop pause control (motion rule: anything moving past 5 s gets a pause control)
+  var demo = document.getElementById('loopdemo');
+  var btn = document.getElementById('pausebtn');
+  btn.addEventListener('click', function () {
+    var paused = demo.classList.toggle('paused');
+    btn.textContent = paused ? 'Reanudar' : 'Pausar';
+    btn.setAttribute('aria-pressed', String(paused));
+  });
+</script>
+</body>
+</html>

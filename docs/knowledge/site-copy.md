@@ -10,11 +10,21 @@ Owner document for the landing copy drafts (issue #10). What the site must conta
 - `en/` — English, a faithful natural adaptation, not a literal translation.
 - `eu/` — Basque, an unreviewed draft (see below).
 
-Sections, in order (11 files per language, same `NN-name` in every language):
+Sections, one file per section (11 files per language, same `NN-name` in every language):
 
 `01-hero`, `02-who-it-is-for`, `03-approach`, `04-sessions`, `05-prices`, `06-schedule`, `07-about`, `08-testimonials`, `09-faq`, `10-location`, `11-contact`
 
-The section list is the owner's minimum list, verbatim in [landing-product.md](landing-product.md). The primary CTA is «Reserva tu valoración inicial» / "Book your initial assessment" and lives in the hero (01) and contact (11) sections.
+The section list is the owner's minimum list, verbatim in [landing-product.md](landing-product.md). The site is multi-page with dedicated navigation (recorded in [landing-product.md](landing-product.md): Inicio is reached through the logo; the navigation carries Método, Servicios, Sobre mí and Contacto, with no CTA item); the section files map to the pages like this:
+
+| Page | Section files |
+| --- | --- |
+| Inicio | `01-hero`, `02-who-it-is-for`, `08-testimonials` |
+| Método | `03-approach` |
+| Servicios | `04-sessions`, `05-prices`, `06-schedule` |
+| Sobre mí | `07-about` |
+| Contacto | `09-faq`, `10-location`, `11-contact` |
+
+The primary CTA is «Reserva tu valoración inicial» / "Book your initial assessment": the navigation carries no CTA, so it lives in the hero (01) and contact (11) sections, and every page keeps it reachable in its closing section (exact placement pending the design).
 
 ## Frontmatter contract
 

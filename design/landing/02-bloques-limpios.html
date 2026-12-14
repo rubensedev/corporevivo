@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CorporeVivo — Dirección 02 · Bloques limpios (Inicio)</title>
+<script>
+  /* Tema antes del primer pintado (S11): gana el parámetro ?theme (el
+     tablero oscuro del lienzo), luego la elección guardada
+     (localStorage «cv-theme»); sin ninguno, sin atributo: el CSS
+     (prefers-color-scheme) sigue al dispositivo. Sincrónico en <head>:
+     el atributo queda antes de que se aplique la hoja, sin destello. */
+  (function () {
+    var t = null;
+    try { var q = new URLSearchParams(location.search).get('theme'); if (q === 'dark' || q === 'light') t = q; } catch (e) {}
+    if (!t) { try { var s = localStorage.getItem('cv-theme'); if (s === 'dark' || s === 'light') t = s; } catch (e) {} }
+    if (t) document.documentElement.setAttribute('data-theme', t);
+  })();
+  document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<meta name="description" content="Dirección elegida por el propietario: inicio de bloques limpios con hero a sangre al modo de onepersonaltraining.co.uk, tarjetas de servicios con scroll horizontal fijado, casos de éxito y cierre con la burbuja naranja. Boceto de diseño, no página de producción.">
+<meta property="og:title" content="CorporeVivo · Dirección 02 · Bloques limpios (Inicio)">
+<meta property="og:description" content="Inicio de bloques limpios: hero a sangre, servicios como grandes fotos fijadas, casos de éxito y cierre con la burbuja naranja. Boceto de diseño.">
+<meta property="og:type" content="website">
+<link rel="icon" href="./assets/master-symbol.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ef7c13">
+<style>
+  /* Vendored variable fonts (design/system/fonts, copiadas en design/landing/fonts) */
+  @font-face{
+    font-family:"Bricolage Grotesque Variable";
+    src:url("./fonts/bricolage-grotesque-latin-standard-normal.woff2") format("woff2-variations");
+    font-weight:200 800;font-stretch:75% 125%;font-display:swap;
+  }
+  @font-face{
+    font-family:"Source Sans 3 Variable";
+    src:url("./fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    font-weight:200 900;font-display:swap;
+  }
+
+  /* Tokens — design/system.md (kit A + propuestas de ritmo) */
+  :root{
+    color-scheme:light;
+    --bi-background:#ffffff; --bi-surface:#fcfaf8; --bi-surface-alt:#f5f2f1; --bi-border:#e9e5e3;
+    --bi-text:#241912; --bi-text-muted:#5e534b;
+    --bi-primary:#ef7c13; --bi-on-primary:#160d08; --bi-accent:#f9b217; --bi-on-accent:#160d08;
+    --bi-link:#a25107; --bi-focus:#c4640a;
+    --bi-ext-1:#1e1e1e; --bi-on-ext-1:#ffffff;
+    --bi-neutral-700:#4b3e36; --bi-neutral-950:#160d08;
+    --bi-primary-50:#fff5f0; --bi-primary-700:#a25107; --bi-primary-900:#703603;
+    --font-display:"Bricolage Grotesque Variable","Bricolage Grotesque",sans-serif;
+    --font-text:"Source Sans 3 Variable","Source Sans 3",sans-serif;
+    --t-display:64px; --lh-display:1.05;
+    --t-h2:40px; --lh-h2:1.1;
+    --t-h3:28px; --lh-h3:1.2;
+    --t-lead:20px; --lh-lead:1.5;
+    --t-body:18px; --lh-body:1.5;
+    --t-small:14px; --lh-small:1.45; --ls-small:0.010em;
+    --t-label:13px;
+    --t-stat:40px; --lh-stat:1.1;
+    --t-closing-cta:clamp(48px, 6.4vw, 92px); --lh-closing-cta:1.1;
+    --tnum:tabular-nums lining-nums;
+    --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px;
+    --space-7:48px; --space-8:64px; --space-9:96px; --space-10:128px;
+    --nav:72px; --padt:120px; --padb:72px; --gut:80px; --hgap:48px; --hpadb:64px;
+    --r-sm:8px; --r-md:12px; --r-lg:20px; --r-btn:999px;
+    --dur-fast:150ms; --dur:250ms; --dur-slow:400ms;
+    --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
+    /* Roles derivados del tema (propuestos, design/system.md «Dark theme»):
+       piezas que en claro usan una tinta de la escala clara y en oscuro no
+       leen sobre los fondos oscuros; cada alias apunta a un token
+       existente, sin colores nuevos. */
+    --accent-ink:var(--bi-primary-700);      /* kicker, índice de paso, punto activo, marcador mock */
+    --note-ink:var(--bi-neutral-700);        /* párrafo de cierre de «para quién es» */
+    --slot-ground:var(--bi-ext-1);           /* fondo de las ranuras de vídeo */
+    --photo-btn-ink:var(--bi-on-primary);    /* tinta del botón de tarjeta sobre foto */
+    --cierre-tinta:var(--bi-neutral-950);    /* tinta inicial del titular del cierre, fase previa a la burbuja */
+    --logo-light-ink:none; --logo-colour:block; /* logo de una tinta clara (fondos oscuros) / logo a color (fondo blanco) */
+  }
+  /* Tema oscuro — roles del kit (brand-identity/corporevivo/kit/A/tokens/
+     tokens.css, bloque [data-theme="dark"]): valores copiados token por
+     token. Sin atributo data-theme el tema sigue al dispositivo
+     (prefers-color-scheme sobre :root sin data-theme="light"); el
+     conmutador del pie y la elección guardada fijan el atributo en <head>,
+     antes del primer pintado. Los tintes de escala (primary/neutral/
+     accent-*) no cambian: los fondos y tintas del cierre y del pie se
+     apoyan en ellos y funcionan igual en los dos temas. */
+  [data-theme="dark"]{
+    color-scheme:dark;
+    --bi-background:#160d08; --bi-surface:#241912; --bi-surface-alt:#342922; --bi-border:#4b3e36;
+    --bi-text:#f5f2f1; --bi-text-muted:#a89f9a;
+    --bi-link:#ef7c13; --bi-focus:#ef7c13;
+    --bi-ext-1:#777777; --bi-on-ext-1:#ffffff;
+    --accent-ink:var(--bi-primary);
+    --note-ink:var(--bi-text-muted);
+    --slot-ground:var(--bi-neutral-950);
+    --photo-btn-ink:var(--bi-text);
+    --cierre-tinta:var(--bi-text-muted);
+    --logo-light-ink:block; --logo-colour:none;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]):not(:has(input[name="tema"][value="light"]:checked)){
+      color-scheme:dark;
+      --bi-background:#160d08; --bi-surface:#241912; --bi-surface-alt:#342922; --bi-border:#4b3e36;
+      --bi-text:#f5f2f1; --bi-text-muted:#a89f9a;
+      --bi-link:#ef7c13; --bi-focus:#ef7c13;
+      --bi-ext-1:#777777; --bi-on-ext-1:#ffffff;
+      --accent-ink:var(--bi-primary);
+      --note-ink:var(--bi-text-muted);
+      --slot-ground:var(--bi-neutral-950);
+      --photo-btn-ink:var(--bi-text);
+      --cierre-tinta:var(--bi-text-muted);
+      --logo-light-ink:block; --logo-colour:none;
+    }
+  }
+  /* Sin script los conmutadores (pie y menú móvil, T5) siguen funcionando
+     para la sesión: los radios marcados aplican los mismos roles por :has
+     (la :has de Claro saca del bloque de medios oscuro; la de Oscuro aplica
+     el oscuro). El selector va por name/value del grupo, no por id: las dos
+     copias del grupo («tema», una en el pie y otra en el menú) comparten
+     así la misma regla sin ids duplicados. La elección no se recuerda entre
+     recargas: para eso hace falta script. */
+  html:has(input[name="tema"][value="dark"]:checked){
+    color-scheme:dark;
+    --bi-background:#160d08; --bi-surface:#241912; --bi-surface-alt:#342922; --bi-border:#4b3e36;
+    --bi-text:#f5f2f1; --bi-text-muted:#a89f9a;
+    --bi-link:#ef7c13; --bi-focus:#ef7c13;
+    --bi-ext-1:#777777; --bi-on-ext-1:#ffffff;
+    --accent-ink:var(--bi-primary);
+    --note-ink:var(--bi-text-muted);
+    --slot-ground:var(--bi-neutral-950);
+    --photo-btn-ink:var(--bi-text);
+    --cierre-tinta:var(--bi-text-muted);
+    --logo-light-ink:block; --logo-colour:none;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-padding-top:calc(var(--nav) + var(--space-2))}
+  body{
+    background:var(--bi-background);color:var(--bi-text);
+    font-family:var(--font-text);font-size:var(--t-body);line-height:var(--lh-body);
+  }
+  .wrap{width:min(100% - 2 * var(--gut), 1280px);margin-inline:auto}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;font-variation-settings:"opsz" 48,"wdth" 100}
+  h1{font-size:var(--t-display);line-height:var(--lh-display);letter-spacing:0}
+  h2{font-size:var(--t-h2);line-height:var(--lh-h2)}
+  h3{font-size:var(--t-h3);line-height:var(--lh-h3)}
+  .lead{font-size:var(--t-lead);line-height:var(--lh-lead);color:var(--bi-text-muted)}
+  .alt .lead{color:var(--bi-text)}
+  .small{font-size:var(--t-small);line-height:var(--lh-small);letter-spacing:var(--ls-small)}
+  .num{font-variant-numeric:var(--tnum)}
+  a{color:var(--bi-link);text-decoration:none}
+  a:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+  :focus-visible{outline:2px solid var(--bi-focus);outline-offset:2px;border-radius:2px}
+  .video-play:focus-visible{outline-offset:-3px}
+  .skip{position:absolute;left:var(--gut);top:var(--space-4);width:1px;height:1px;overflow:hidden;
+    clip-path:inset(50%);white-space:nowrap;background:var(--bi-background);color:var(--bi-text);z-index:100}
+  .skip:focus{clip-path:none;width:auto;height:auto;padding:var(--space-3) var(--space-4);outline-offset:-2px}
+  img{display:block;max-width:100%}
+
+  /* Botones — un solo par */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
+    height:48px;padding-inline:var(--space-5);border-radius:var(--r-btn);
+    font-family:var(--font-text);font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;
+    transition:transform var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+  .btn-primary{background:var(--bi-primary);color:var(--bi-on-primary);border:none}
+  .btn-primary:hover{background:var(--bi-primary-700);transform:translateY(-2px);text-decoration:none}
+  .btn-primary:active{transform:translateY(0)}
+  .btn-secondary{background:transparent;color:var(--bi-text);border:1px solid var(--bi-border)}
+  .btn-secondary:hover{border-color:var(--bi-text);transform:translateY(-2px);text-decoration:none}
+  .btn-secondary:active{transform:translateY(0)}
+
+  /* Nav: nav-split al modo de ONE (S10): el logo centrado es Inicio, método
+     y servicios a la izquierda, sobre mí y contacto a la derecha, sin CTA.
+     Contenido centrado en una misma línea vertical (72px, padding igual
+     arriba y abajo). Barra fija: blanca opaca por defecto (sin script,
+     movimiento reducido y en cualquier punto de la página) y transparente
+     sobre el hero con el script (.nav--hero vía IntersectionObserver):
+     fondo transparente, enlaces blancos a plena tinta y el logo de una
+     tinta clara del kit (G05: donde el logo no da 3:1 contra su fondo, una
+     tinta), con un velo superior tras el contenido que garantiza el
+     contraste AA sobre la foto. En el estado blanco, el logo principal a
+     color y enlaces a plena tinta. Transición suave entre estados. */
+  .nav{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:50;
+    display:flex;align-items:center;
+    background:var(--bi-background);border-bottom:1px solid var(--bi-border);
+    transition:background var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out),opacity var(--dur) var(--ease-out)}
+  /* Velo tras el contenido del nav (z-index -1 dentro del propio nav, que
+     crea el contexto de apilado): oscurece la foto bajo la barra sin atenuar
+     nunca los enlaces ni el logo. */
+  .nav::before{content:"";position:absolute;left:0;right:0;top:0;height:200px;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--bi-neutral-950) 66%,transparent),color-mix(in srgb,var(--bi-neutral-950) 66%,transparent) 72px,color-mix(in srgb,var(--bi-neutral-950) 0%,transparent) 200px);
+    opacity:0;transition:opacity var(--dur) var(--ease-out);pointer-events:none;z-index:-1}
+  .nav--hero{background:transparent;border-bottom-color:transparent}
+  .nav--hero::before{opacity:1}
+  /* Desde que el alto de «Da el primer paso» alcanza el borde superior
+     (r0viv83p, 73x5n5hy, ld1d7v4t) el header desaparece y no vuelve a
+     aparecer en el pie: solo regata cuando el viewport vuelve a quedar
+     por encima del cierre. Si un enlace del header tiene el foco no se
+     oculta (:focus-within, sin depender de eventos de foco). Sin script
+     el header no se oculta nunca. */
+  .nav--hidden{transform:translateY(-100%);opacity:0}
+  .nav:focus-within{transform:none;opacity:1}
+  .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--space-6)}
+  .nav-logo{display:block;justify-self:center}
+  .nav-logo img{height:30px;width:auto;display:block}
+  /* Logo: en claro, a color sobre la barra blanca; sobre suelo oscuro
+     (estado del héroe y tema oscuro) el de una tinta clara del kit. */
+  .nav-logo .nav-logo-light{display:var(--logo-light-ink)}
+  .nav-logo .nav-logo-dark{display:var(--logo-colour)}
+  .nav--hero .nav-logo-light{display:block}
+  .nav--hero .nav-logo-dark{display:none}
+  .nav-group{display:flex;gap:var(--space-5);list-style:none;white-space:nowrap;margin:0;align-items:center}
+  .nav-left{justify-self:start}
+  .nav-right{justify-self:end}
+  .nav-group a{color:var(--bi-text);font-size:15px;font-weight:500;text-decoration:none;
+    background:linear-gradient(currentColor,currentColor) left bottom / 0 1.5px no-repeat;
+    transition:background-size var(--dur) var(--ease-out)}
+  .nav--hero .nav-group a{color:var(--bi-on-ext-1)}
+  .nav--hero .nav-group a:focus-visible{outline-color:var(--bi-on-ext-1)}
+  .nav-group a:hover{background-size:100% 1.5px;text-decoration:none}
+
+  /* Menú móvil (S11/T5): panel de revelado bajo la barra. Base: oculto
+     (visibility lo saca del árbol de accesibilidad y del foco); tamaño y
+     contenido en el bloque ≤1024px. El botón (aria-expanded/controls)
+     vive en el .wrap, por encima del panel. El botón hereda los estados
+     del header: trazo claro sobre el héroe y tinta del tema después. */
+  .menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;flex:none;
+    border:1px solid var(--bi-border);border-radius:var(--r-sm);background:transparent;color:var(--bi-text);cursor:pointer;
+    transition:border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+  .menu-btn:hover{border-color:var(--bi-text)}
+  .menu-btn svg{display:block}
+  .menu-btn .i-close{display:none}
+  .nav.menu-open .menu-btn .i-close{display:block}
+  .nav.menu-open .menu-btn .i-open{display:none}
+  .nav--hero .menu-btn{color:var(--bi-on-ext-1);border-color:color-mix(in srgb,var(--bi-on-ext-1) 55%,transparent)}
+  .nav--hero .menu-btn:focus-visible{outline-color:var(--bi-on-ext-1)}
+  /* Menú abierto: el header pasa a estado sólido aunque siga sobre el
+     héroe — logo del tema (a color en claro, de una tinta clara en
+     oscuro) y botón en tinta del tema: la X nunca queda blanca sobre
+     blanco ni el logo claro sobre el panel blanco. */
+  .nav.menu-open .nav-logo-light{display:var(--logo-light-ink)}
+  .nav.menu-open .nav-logo-dark{display:var(--logo-colour)}
+  .nav.menu-open .menu-btn{color:var(--bi-text);border-color:var(--bi-border)}
+  .nav.menu-open .menu-btn:focus-visible{outline-color:var(--bi-focus)}
+  /* Anillo de foco solo con teclado: abierto con puntero, el foco entra
+     al panel sin anillo (la clase se retira al primer keydown dentro del
+     panel); abierto con teclado (Enter sobre el botón), el anillo sale. */
+  .menu-foco-pointer :focus{outline:none}
+  /* display:none en escritorio: el panel no pinta ni crea capa — la
+     página escritorio queda bit a bit idéntica (verificada con diff de
+     píxeles a 1440). En ≤1024px display:block con la coreografía de
+     visibility. */
+  .menu-movil{display:none;position:absolute;top:100%;left:0;right:0;z-index:1;background:var(--bi-background);
+    visibility:hidden;opacity:0;transform:translateY(-8px);
+    transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-out),visibility 0s var(--dur)}
+  .nav.menu-open .menu-movil{visibility:visible;opacity:1;transform:none;
+    transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-out)}
+
+  /* Foto provisional — etiqueta visible (S7) */
+  .photo{position:relative;overflow:hidden;background:var(--bi-surface-alt);border-radius:var(--r-lg)}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .provisional{position:absolute;top:var(--space-3);left:var(--space-3);
+    background:var(--bi-background);color:var(--bi-text);border:1px solid var(--bi-border);
+    border-radius:var(--r-sm);padding:2px var(--space-2);font-size:var(--t-label);font-weight:500;z-index:2}
+
+  /* Valor provisional (mock) — marcador visible */
+  .mock{border-bottom:2px dotted var(--accent-ink);cursor:help}
+
+  /* Rejilla de 12 columnas: las parejas comparten la línea k=7 */
+  .split{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-5);align-items:stretch}
+  .split > .col-a{grid-column:1/8}
+  .split > .col-b{grid-column:8/13}
+  .split > .photo{aspect-ratio:3/4;height:auto}
+
+  /* Secciones — bloques de al menos una pantalla (min-height, nunca height:
+     el contenido siempre puede crecer la sección; las secciones fijadas por
+     el scroll ganan su recorrido con .fx, nunca recortan contenido) */
+  section{min-height:900px;padding-top:var(--padt);padding-bottom:var(--padb)}
+  .alt{background:var(--bi-surface-alt)}
+  /* Secciones fijadas (S10): el ancla sticky de cada recorrido es también el
+     .wrap único de su sección (SR-6), a todo lo ancho; el contenido lleva
+     su propio .wrap interior. */
+  .services-pin,.testi-pin,.cierre-pin{width:100%;margin-inline:0}
+  .h-block{max-width:760px;margin-bottom:var(--space-7)}
+
+  /* Hero: foto a sangre completa, minimal y a la acción (onepersonaltraining):
+     solo el titular, el CTA principal y la dirección abajo a la izquierda con
+     enlace a Google Maps. La foto es la referencia que dio el propietario
+     (mock de terceros, solo para este boceto); se oscurece con filter para
+     que el texto blanco lea sobre ella.
+
+     Altura (comentario q6ba337z): el hero se ve entero en la primera
+     pantalla y su borde inferior es el de la foto: height:
+     min(100svh, 900px). El límite de 900 px es la altura de diseño del
+     artboard y recorta el hero cuando el marco del lienzo es más alto que
+     una pantalla real; 100svh mantiene el hero dentro de una pantalla real
+     más baja (p. ej. 1440×800) y evita el salto de la barra del móvil
+     (svh, no vh). min-height:0 anula el min-height de 900px de section,
+     que obligaría al hero a medir 900px aunque la pantalla sea más baja.
+     padding-top: var(--nav) mantiene el contenido bajo la barra fija que
+     lo cubre; column + flex:1 hace que .wrap recupere su ancho de
+     contenedor (la línea de margen de todas las secciones) en vez de
+     sangrarse a todo lo ancho. */
+  .hero{position:relative;display:flex;flex-direction:column;overflow:hidden;
+    min-height:0;height:100vh;height:min(100svh,900px);
+    padding-top:var(--nav);padding-bottom:0}
+  .hero .wrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;
+    justify-content:center;align-items:center}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(.62)}
+  .hero-text{display:grid;justify-items:center;text-align:center;gap:var(--space-6);padding-block:var(--hgap)}
+  .hero-text h1{color:var(--bi-on-ext-1);max-width:18ch}
+  /* Dirección sobre la línea izquierda del contenedor (comentario
+     q6ba337z), no pegada al borde de la pantalla: left:0 es el borde del
+     .wrap, que vuelve a medir min(100% - 2*gut, 1280px), a 32px del borde
+     inferior del hero (padding-bottom: 0): dentro del hero, sobre la foto.
+     Sin chip: el propietario pidió eliminar «Foto provisional (referencia)»
+     (comentario clg1vlb1); la procedencia de la foto de terceros queda
+     documentada en la leyenda del pie. */
+  .hero-address{position:absolute;left:0;bottom:var(--space-6)}
+  .hero-address a{color:var(--bi-on-ext-1);font-size:15px;font-weight:500;line-height:1.5;display:inline-block;
+    text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;
+    transition:opacity var(--dur-fast) var(--ease-out)}
+  .hero-address a:hover{opacity:.85}
+
+  /* Entrada del hero, una vez al cargar */
+  @keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  .hero-text > *{animation:enter var(--dur-slow) var(--ease-out) backwards}
+  .hero-text > *:nth-child(2){animation-delay:80ms}
+
+  /* Para quién es: manifiesto (sección prestada del artboard 03, sin cejilla) */
+  .statement{font-size:var(--t-lead);line-height:var(--lh-lead);margin-bottom:var(--space-4)}
+  .fits-kicker{font-size:var(--t-label);font-weight:600;color:var(--accent-ink);margin-top:var(--space-5);margin-bottom:var(--space-3)}
+  .fits{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-top:0}
+  .fits li{border-top:1px solid var(--bi-border);padding-top:var(--space-3);font-size:16px;display:flex;gap:var(--space-3);align-items:flex-start}
+  .fits .tick{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--bi-primary);
+    color:var(--bi-on-primary);display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+  .fits .tick svg{display:block}
+  .not-for{margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--bi-border)}
+  /* G2: la línea de cierre pequeña pide ≥7:1 sobre el suelo alterno:
+     --bi-text-muted queda en 6.7:1, --bi-neutral-700 (9.2:1) es el paso
+     siguiente de la escala. */
+  .not-for p{color:var(--note-ink)}
+
+  /* El enfoque (comentario csiz4uji): path guiado de 5 pasos al modo de
+     gentle-shell. Título, lead, copy y una foto provisional fijos a la
+     izquierda (sticky, desplazado el alto de la barra para que el header
+     no lo cubra); a la derecha los pasos junto a una línea vertical con
+     un punto por paso: el punto del paso en pantalla se enciende con el
+     scroll (sutil). Sin script o con movimiento reducido todo se lee en
+     su estado final y la sección mide lo que sus pasos necesitan. */
+  /* La pareja usa la misma línea de corte que todas las secciones de dos
+     columnas (rejilla de 12, separación 24px, corte tras la columna 7) y
+     las dos columnas arrancan en la misma línea superior: el primer paso
+     compensa su propio padding superior con un margen igual. */
+  .enfoque-path{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-5)}
+  .enfoque-path .enfoque-aside{grid-column:1/8}
+  .enfoque-path .enfoque-steps{grid-column:8/13;margin-top:calc(var(--space-4) * -1)}
+  .enfoque-aside{position:relative}
+  .enfoque-left{position:sticky;top:calc(var(--nav) + var(--space-5))}
+  .enfoque-lead{margin-top:var(--space-3)}
+  .enfoque-copy{margin-top:var(--space-4)}
+  .enfoque-photo{margin-top:var(--space-6);aspect-ratio:4/3}
+  .steps{list-style:none}
+  .step{position:relative;padding:var(--space-4) 0 var(--space-6) var(--space-8)}
+  .step::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--bi-border)}
+  .step:first-child::before{top:26px}
+  .step:last-of-type::before{bottom:auto;height:26px}
+  .step::after{content:"";position:absolute;left:0;top:18px;width:16px;height:16px;border-radius:50%;
+    background:var(--bi-border);box-shadow:0 0 0 4px var(--bi-background);
+    transition:background var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+  /* El punto activo no es solo color: tinta --bi-primary-700 (≈5.6:1 sobre
+     blanco) y una marca interior blanca; el halo se mantiene. */
+  .step.active::after{background:var(--accent-ink);
+    box-shadow:inset 0 0 0 3px var(--bi-background),0 0 0 4px var(--bi-background),
+      0 0 0 6px color-mix(in srgb,var(--bi-primary) 22%,transparent)}
+  .step .idx{font-size:var(--t-label);font-weight:500;color:var(--accent-ink);
+    font-variant-numeric:var(--tnum);letter-spacing:.04em;display:block;margin-bottom:var(--space-2)}
+  .step h3{margin-bottom:var(--space-2)}
+  .step p{color:var(--bi-text-muted);max-width:48ch}
+  .steps-cta{margin-top:var(--space-4);padding-left:var(--space-8)}
+
+  /* Servicios: tarjetas-foto grandes. Estado base (sin script, canvas o
+     movimiento reducido): rejilla estática legible de dos filas. Con .fx el
+     bloque se fija y el scroll vertical recorre las tarjetas en horizontal
+     (referencia thirdspace); en hover la foto se desenfoca y oscurece y
+     aparece el texto corto con el enlace a ese servicio. */
+  .services-track{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
+  .svc-card{position:relative;display:block;aspect-ratio:3/4;border-radius:var(--r-lg);overflow:hidden;
+    background:var(--bi-surface-alt);text-decoration:none;color:var(--bi-on-ext-1);
+    transition:transform var(--dur-fast) var(--ease-out)}
+  .svc-card:hover{transform:translateY(-2px)}
+  .svc-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:filter var(--dur-slow) var(--ease-out)}
+  .svc-veil{position:absolute;inset:0;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--bi-neutral-950) 0%,transparent) 45%,color-mix(in srgb,var(--bi-neutral-950) 55%,transparent))}
+  /* Con el panel abierto el velo pasa a uniforme para garantizar el texto
+     de 18px a ≥4.5:1 en el peor píxel de la foto (blanco bajo brightness
+     .6 bajo un velo del 72 % lee ≈10:1). */
+  .svc-card:hover .svc-veil,.svc-card:focus-visible .svc-veil{
+    background:color-mix(in srgb,var(--bi-neutral-950) 72%,transparent)}
+  .svc-name{position:absolute;left:var(--space-5);bottom:var(--space-5);z-index:2;color:var(--bi-on-ext-1);font-size:var(--t-h3)}
+  .svc-panel{position:absolute;inset:0;z-index:2;padding:var(--space-6);
+    display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4);
+    opacity:0;transform:translateY(8px);
+    transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-out)}
+  .svc-panel p{max-width:34ch;text-shadow:0 1px 8px color-mix(in srgb,var(--bi-neutral-950) 60%,transparent)}
+  .svc-btn{display:inline-flex;align-items:center;height:48px;padding-inline:var(--space-5);
+    border-radius:var(--r-btn);border:1px solid color-mix(in srgb,var(--bi-on-ext-1) 75%,transparent);color:var(--bi-on-ext-1); /* mantenido: etiqueta sobre foto en ambos temas */
+    font-family:var(--font-text);font-size:16px;font-weight:600;cursor:pointer;
+    background:transparent;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+  .svc-card:hover .svc-btn,.svc-card:focus-visible .svc-btn{background:var(--bi-background);color:var(--photo-btn-ink)}
+  .svc-card:hover img,.svc-card:focus-visible img{filter:blur(5px) brightness(.6)}
+  .svc-card:hover .svc-panel,.svc-card:focus-visible .svc-panel{opacity:1;transform:none}
+
+  /* Casos de éxito: sección fijada; a la izquierda las citas escritas aparecen
+     como un mosaico con el scroll, a la derecha los vídeos 9:16 recorren una
+     fila horizontal. Estado base: todo visible, fila de vídeos desplazable. */
+  /* Mosaico compacto (petición del propietario): columnas CSS con una sola
+     separación constante — las tarjetas fluyen empaquetadas, sin filas
+     alineadas ni huecos, y no se parten (break-inside). */
+  .mosaic{columns:2;column-gap:var(--space-5)}
+  .quote{background:var(--bi-surface);border:1px solid var(--bi-border);border-radius:var(--r-lg);
+    padding:var(--space-5);margin-bottom:var(--space-5);break-inside:avoid}
+  .quote blockquote{font-size:16px}
+  .quote.wide blockquote{font-size:var(--t-lead);line-height:1.45}
+  .quote cite{display:block;margin-top:var(--space-4);font-style:normal;font-size:var(--t-small);color:var(--bi-text-muted)}
+  .fx .m-rev{transform:translateY(12px)}
+  .fx .m-rev.in{transform:none;transition:transform var(--dur-slow) var(--ease-out)}
+  .videos-rail{display:flex;gap:var(--space-5);overflow-x:auto;padding-bottom:var(--space-3)}
+  .video-slot{flex:none;width:220px;aspect-ratio:9/16;border-radius:var(--r-md);overflow:hidden;position:relative;
+    background:var(--slot-ground)}
+  .video-slot img{width:100%;height:100%;object-fit:cover;opacity:.8}
+  .video-slot iframe{width:100%;height:100%;border:0;display:block}
+  .video-play{position:absolute;inset:0;width:100%;background:transparent;border:none;cursor:pointer;
+    display:grid;place-items:center}
+  .video-play .ring{width:64px;height:64px;border-radius:50%;background:var(--bi-primary);
+    display:grid;place-items:center;transition:transform var(--dur-fast) var(--ease-out)}
+  .video-play:hover .ring{transform:scale(1.08)}
+  .video-play svg{display:block;margin-left:3px}
+  .video-note{margin-top:var(--space-4);color:var(--bi-text-muted);font-size:var(--t-small);max-width:40ch}
+  .channel-cta{margin-top:var(--space-3)}
+
+  /* Cierre: una sola meta, reservar la valoración inicial (comentario
+     kszu3nil, referencia tasteskill.dev). Estado base (sin script, canvas,
+     movimiento reducido): el pico — suelo naranja con «Da el primer paso»
+     y el CTA visibles, y el pie negro debajo. Con .fx la sección se fija:
+     «Da el primer paso» entra con el scroll sobre el fondo de la sección
+     anterior y queda centrado cuando el fijo arranca; desde abajo, en
+     difuminado, crece una burbuja naranja y a la vez aparece «Reserva tu
+     valoración inicial»; en el pico el naranja llena la pantalla. Siguiendo
+     el scroll el efecto se invierte: el titular se disuelve en difuminado
+     hacia el fondo, la burbuja baja y destapa el negro del pie, y el CTA
+     se va con ella. El pie sigue sin costura ni destello de otro suelo. */
+  #cierre{position:relative;background:var(--bi-primary);color:var(--bi-on-primary)}
+  /* El titular siempre en el centro vertical exacto (comentario kszu3nil:
+     la burbuja arranca «cuándo va a quedar en el centro de la pantalla»):
+     tres filas 1fr/auto/1fr con el h2 en la central; el CTA vive en la
+     fila inferior y aparece sin mover el titular. */
+  .cierre-inner{position:relative;z-index:2;display:grid;grid-template-rows:1fr auto 1fr;
+    justify-items:center;text-align:center;
+    width:min(100% - 2 * var(--gut), 1280px);margin-inline:auto;padding-block:var(--padt)}
+  /* Color (decisión del propietario): el CTA resalta en tinta pincel
+     (--bi-on-primary, 6.9:1 sobre el naranja) y el titular queda como una
+     capa más callada en marrón tostado --bi-primary-900 (3.4:1 sobre el
+     naranja, texto grande; 8.5:1 sobre el suelo de la sección previa). */
+  /* El titular baja a la escala (--t-h2, 40px): queda claramente más callado
+     que el CTA, que es la pieza grande del momento (decisión del
+     propietario). El CTA usa el tamaño de pantalla propio del cierre
+     (--t-closing-cta, design/system.md), medido para caber en una línea
+     dentro del contenedor de 1025 a 1440px. */
+  .cierre-inner h2{grid-area:2/1;font-size:var(--t-h2);line-height:var(--lh-h2);color:var(--bi-primary-900)}
+  .cierre-cta{grid-area:3/1;margin-top:var(--space-7);height:auto;padding:0;border-radius:0;background:transparent;border:none;
+    font-family:var(--font-display);font-weight:600;font-variation-settings:"opsz" 48,"wdth" 100;
+    font-size:var(--t-closing-cta);line-height:var(--lh-closing-cta);white-space:nowrap;color:var(--bi-on-primary);text-align:center;
+    text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:10px;
+    transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
+  .cierre-cta:hover{background:transparent;transform:translateY(0);text-decoration-thickness:6px}
+  .cierre-cta:hover{text-decoration-thickness:6px}
+  .cierre-bubble,.cierre-night{display:none}
+
+  /* Pie: fondo negro continuo (la resolución del cierre). Sin notas
+     técnicas visibles (comentario vv13n7u7): solo la línea de ©, la
+     navegación y las redes; la procedencia queda en un comentario HTML.
+     Sin logo pequeño (bdad29zh) y sin brillo naranja (kq48ltim). El logo
+     grande (pictograma + CorporeVivo, todo en blanco) queda cortado por el
+     borde inferior de la página, como si no hubiera llegado a salir del
+     todo: el recorte es el borde del propio pie (overflow oculto y margen
+     inferior negativo, sin clip-path); sus piezas aparecen una a una desde
+     el centro, en escalera hacia los lados, con el pictograma como el paso
+     más externo de su lado (con .fx). */
+  /* Sin min-height: el pie termina exactamente en el corte del logo
+     (kq48ltim: «cortado con el fondo de la página»); el negro de encima
+     lo aporta el cierre. */
+  .footer{background:var(--bi-neutral-950);color:var(--bi-on-ext-1);
+    padding-top:var(--padt);padding-bottom:0;overflow:hidden}
+  .footer-call{display:grid;grid-template-columns:1fr;align-items:start;
+    padding-bottom:var(--space-6)}
+  .footer-cols{display:flex;gap:var(--space-8);justify-content:flex-end}
+  .footer-cols ul{list-style:none;display:grid;gap:var(--space-2);font-size:15px;align-content:start}
+  .footer-cols a{color:color-mix(in srgb,var(--bi-on-ext-1) 80%,transparent)}
+  .footer-cols a:hover{color:var(--bi-on-ext-1)}
+  .footer-legal{color:color-mix(in srgb,var(--bi-on-ext-1) 75%,transparent);font-size:var(--t-small);max-width:62ch;display:grid;gap:var(--space-2)}
+  /* Conmutador de tema (S11): discreto en la línea legal del pie, al modo
+     del texto pequeño del pie (nunca compite con el letrero). Radios
+     nativos: llevan el estado checked y el foco visible (--bi-focus);
+     «Automático» = seguir al dispositivo (el estado inicial). El :has sin
+     script va por name/value del grupo, así que la copia del menú móvil
+     (T5, mismos radios name="tema", sin ids duplicados) queda cubierta
+     por la misma regla. */
+  /* La línea legal: solo © + conmutador en fila (la fila superior
+     conserva su flujo de bloques: el letrero del pie vive debajo y su
+     corte no se toca). */
+  .footer-legal-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-6)}
+  .theme-switch{display:flex;align-items:center;gap:var(--space-3)}
+  .theme-switch-label{font-size:var(--t-label);letter-spacing:var(--ls-small);color:color-mix(in srgb,var(--bi-on-ext-1) 75%,transparent)}
+  .theme-opts{display:flex;gap:var(--space-4)}
+  .theme-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+    font-size:var(--t-label);color:color-mix(in srgb,var(--bi-on-ext-1) 80%,transparent)}
+  .theme-opts label:hover{color:var(--bi-on-ext-1)}
+  .theme-opts input{accent-color:var(--bi-primary);width:13px;height:13px;margin:0;cursor:pointer}
+  .theme-opts input:focus-visible{outline:2px solid var(--bi-focus);outline-offset:2px}
+  /* Fila a sangre completa (la referencia kq48ltim lleva el letrero de
+     borde a borde); el pie con overflow oculto la recorta al ancho de la
+     página, sin desplazar el scroll horizontal. */
+  .footer-name-row{position:relative;margin-top:var(--space-8);display:grid;justify-items:center;
+    width:100vw;margin-inline:calc(50% - 50vw);
+    /* La fila mide lo que se ve del logo (0.63em: el mismo corte de antes,
+       ~73 % de las mayúsculas y del pictograma, decisión del propietario:
+       «algo más de dos tercios», nunca completo) y oculta lo que sobre:
+       el pie contiene su contenido y el corte sigue siendo el borde
+       inferior de la página. */
+    height:calc(clamp(120px,14.2vw,204px) * 0.63);overflow:hidden}
+  /* Pictograma del kit (master-symbol, sin retrace): una tinta blanca por
+     CSS (brightness 0 + invert), alineado a la caja tipográfica: la tinta
+     del símbolo mide 0.69 del viewBox y deja un margen del 14.5 % abajo,
+     así que la imagen mide 1.02em y baja 0.148em para que su tinta repose
+     en la línea base de las letras (el corte del pie la sesga como a las
+     letras). */
+  .footer-mark-w{display:inline-block;height:1.02em;vertical-align:-0.148em;margin-right:.14em}
+  /* Tinta blanca pura: brightness(0)+invert pinta de blanco conservando
+     la transparencia de la acuarela (gris sobre el negro); el filtro
+     discreto de alfa satura cualquier trazo con tinta a opacidad plena,
+     sin tocar la forma. */
+  .footer-mark{display:block;height:100%;width:auto;
+    filter:brightness(0) invert(1) url(#tinta-opaca)}
+  .footer-name{position:relative;font-family:var(--font-display);font-weight:600;
+    font-variation-settings:"opsz" 48,"wdth" 100;
+    /* 6.79em de ancho total (pictograma + texto): 14.2vw entra de borde a
+       borde con margen a cada lado a 1440. */
+    font-size:clamp(120px,14.2vw,204px);line-height:1;white-space:nowrap;color:var(--bi-on-ext-1);
+    letter-spacing:-0.01em;user-select:none}
+  .footer-name span{display:inline-block;opacity:1}
+
+  /* Con .fx: secciones fijadas y sus recorridos (solo escritorio, sin
+     movimiento reducido; el script decide, el CSS por defecto es el estado
+     estático completo). */
+  .fx #servicios{height:calc(100vh + 900px);min-height:0;padding:0}
+  .fx .services-pin{position:sticky;top:0;height:100vh;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:center;gap:var(--space-6);padding-top:var(--nav)}
+  .fx .services-track{display:flex;gap:var(--space-5);grid-template-columns:none;
+    padding-left:max(var(--gut), calc((100vw - 1280px) / 2));will-change:transform}
+  .fx .svc-card{flex:none;width:400px;height:520px;aspect-ratio:auto}
+  .fx .services-head{margin-bottom:0}
+  .fx #testimonios{height:calc(100vh + 900px);min-height:0;padding:0}
+  .fx .testi-pin{position:sticky;top:0;height:100vh;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:center;padding-top:var(--nav)}
+  .fx .testi-right{overflow:hidden} /* la fila de vídeos sale por su columna, nunca sobre las citas */
+  .fx .videos-rail{overflow:visible;padding-bottom:0;will-change:transform}
+  /* Con 10 citas el mosaico ya no cabe en la pantalla fijada: la columna
+     izquierda se vuelve una ventana (el titular queda arriba, fijo) y el
+     mosaico recorre en vertical con el scroll, igual que la fila de
+     vídeos recorre en horizontal. Sin recorrido (lienzo, marco alto) el
+     mosaico se ve entero en estático. */
+  .fx .testi-left{display:flex;flex-direction:column;
+    height:calc(100vh - var(--nav) - var(--space-8));overflow:hidden}
+  .fx .testi-reel{flex:1;min-height:0;overflow:hidden}
+  .fx .mosaic{will-change:transform}
+  /* La burbuja: un círculo enorme de radio difuminado (degradado radial,
+     borde nítido al 62 % y desvanecido hasta el 100 %) cuyo centro el
+     script sube desde debajo del borde inferior hasta el centro de la
+     pantalla y, en el repliegue, vuelve a bajar. Con el centro en pantalla
+     el núcleo nítido cubre el marco completo: pico = suelo naranja. */
+  .fx .cierre-bubble{display:block;position:absolute;left:50%;top:0;
+    width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;border-radius:50%;
+    background:radial-gradient(circle closest-side, var(--bi-primary) 0 62%, color-mix(in srgb,var(--bi-primary) 0%,transparent) 100%);
+    transform:translateY(calc(100vh + 110vmax));will-change:transform;pointer-events:none}
+  /* El negro del pie, asentado bajo la burbuja en el pico (invisible tras
+     el naranja); al bajar la burbuja lo destapa desde arriba. */
+  .fx .cierre-night{display:block;position:absolute;inset:0;
+    background:var(--bi-neutral-950);
+    opacity:0;pointer-events:none}
+  .fx #cierre{height:calc(100vh + 900px);min-height:0;padding:0;background:var(--bi-surface-alt)}
+  .fx .cierre-pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+  .fx .cierre-inner{padding-block:0;height:100vh}
+
+  /* Pantallas de escritorio más estrechas: la barra se compacta */
+  @media (max-width:1240px){
+    .nav .wrap{gap:var(--space-4)}
+    .nav-logo img{height:26px}
+    .nav-group{gap:var(--space-3)}
+    .nav-group a{font-size:13px}
+  }
+  @media (max-width:1024px){
+    :root{--gut:24px}
+    /* Cabecera móvil (S11/T5): los cuatro enlaces no caben en la barra
+       (2+logo+2), así que la barra pasa a logo + botón de menú. El panel
+       abre bajo la barra y ocupa el resto de la pantalla; guarda el foco
+       (Escape cierra y devuelve el foco) y no deja scroll detrás. El
+       header mantiene sus estados: transparente sobre el héroe, sólido
+       después, y oculto desde el cierre — salvo con el menú abierto. */
+    .nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);position:relative;z-index:2}
+    .nav-group{display:none}
+    .menu-btn{display:inline-flex}
+    .menu-movil{display:block;height:calc(100vh - var(--nav));padding:var(--space-4) var(--gut) var(--space-9);overflow:auto}
+    .menu-list{list-style:none}
+    .menu-list a{display:flex;align-items:center;min-height:56px;font-size:17px;font-weight:600;
+      color:var(--bi-text);text-decoration:none;border-bottom:1px solid var(--bi-border)}
+    .menu-list a:hover{color:var(--bi-link);text-decoration:none}
+    .menu-list a:focus-visible{outline-offset:-2px}
+    .menu-theme{margin-top:var(--space-6);display:block}
+    .menu-theme .theme-switch-label{display:block;margin-bottom:var(--space-2);color:var(--bi-text-muted)}
+    .menu-theme .theme-opts{display:grid;gap:var(--space-1)}
+    .menu-theme .theme-opts label{min-height:44px;justify-content:flex-start;font-size:15px;color:var(--bi-text)}
+    .menu-theme .theme-opts input{width:18px;height:18px}
+    .nav.menu-open{background:var(--bi-background);border-bottom-color:var(--bi-border);transform:none;opacity:1}
+    .nav.menu-open::before{opacity:0}
+    html.menu-abierto{overflow:hidden}
+    section{min-height:0}
+    .hero{min-height:100vh}
+    .split,.testi-grid,.mosaic,.fits{display:block}
+    .split > .col-a,.split > .col-b{height:auto}
+    .enfoque-path{display:block}
+    .enfoque-steps{margin-top:0}
+    .enfoque-left{position:static}
+    .enfoque-photo{max-width:480px}
+    .services-track{grid-template-columns:1fr}
+    .svc-card{aspect-ratio:4/3}
+    .quote + .quote{margin-top:var(--space-4)}
+    .hero{padding-top:calc(var(--nav) + var(--space-5))}
+    .footer-call{grid-template-columns:1fr}
+    .footer-cols{justify-content:flex-start;flex-wrap:wrap}
+    .footer-name{margin-top:var(--space-7)}
+  }
+  /* Teléfono (S11/T5): 390×844 de referencia, revisado a 360 y 430. La
+     tipografía y el ritmo bajan a la escala móvil de design/system.md;
+     los servicios pasan a tarjeta plana con descripción y enlace siempre
+     visibles (en táctil no hay hover); el cierre muestra titular + CTA a
+     pantalla completa y el letrero del pie se ajusta al ancho de la
+     pantalla (el corte solo por abajo, nunca por los lados). */
+  @media (max-width:640px){
+    :root{
+      --nav:56px; --padt:96px; --padb:48px; --hgap:24px;
+      --t-display:38px; --t-h2:30px; --t-h3:22px; --t-lead:18px; --t-body:16px;
+      --t-closing-cta:clamp(34px, 9.5vw, 44px);
+    }
+    /* Hero: una pantalla exacta (100svh, sin el tope de 900px del
+       escritorio): foto, titular, CTA a todo lo ancho y dirección. Un velo
+       inferior garantiza el contraste de la dirección sobre la parte baja
+       de la foto (solo teléfono; el escritorio no cambia). */
+    .hero{min-height:0;height:100svh}
+    .hero .btn{width:100%}
+    .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;z-index:1;pointer-events:none;
+      background:linear-gradient(180deg,color-mix(in srgb,var(--bi-neutral-950) 0%,transparent),color-mix(in srgb,var(--bi-neutral-950) 55%,transparent))}
+    .hero-address{bottom:var(--space-5)}
+    /* Servicios: tarjeta plana — foto arriba, nombre, descripción y enlace
+       siempre visibles (sin hover en táctil). El bloque respeta el margen
+       del contenedor (el track no está dentro de un .wrap). */
+    .services-track{width:min(100% - 2 * var(--gut), 1280px);margin-inline:auto;grid-template-columns:1fr;gap:var(--space-4)}
+    .svc-card{aspect-ratio:auto;background:var(--bi-surface);border:1px solid var(--bi-border)}
+    .svc-card img{position:static;height:auto;aspect-ratio:4/3;filter:none}
+    .svc-veil{display:none}
+    .svc-name{position:static;padding:var(--space-4) var(--space-4) 0;color:var(--bi-text);font-size:var(--t-h3)}
+    .svc-panel{position:static;opacity:1;transform:none;padding:0 var(--space-4) var(--space-5);gap:var(--space-3)}
+    .svc-panel span:first-child{max-width:none;font-size:16px;color:var(--bi-text-muted);text-shadow:none}
+    .svc-btn{height:44px;padding-inline:var(--space-4);font-size:15px}
+    /* Cierre: titular + CTA a pantalla completa; el CTA pasa a dos líneas
+       (el nowrap del escritorio se sale de la pantalla de 390px y era la
+       causa del desbordamiento lateral, del texto cortado y del eje
+       central desplazado del gate). */
+    #cierre{min-height:0;padding:0}
+    .cierre-inner{min-height:100svh;padding-block:var(--padt)}
+    .cierre-cta{white-space:normal;text-decoration-thickness:3px;text-underline-offset:8px}
+    /* Casos de éxito: la fila de vídeos conserva el barrido horizontal
+       táctil; el mosaico pasa a una columna (las columnas del escritorio
+       dejarían citas de 160px). */
+    .videos-rail{gap:var(--space-4)}
+    .video-slot{width:240px}
+    .mosaic{columns:1}
+    /* Objetos de toque de 44px en los enlaces sueltos fuera de párrafo. */
+    .channel-cta a,.steps-cta a,.hero-address a{display:inline-block;padding:var(--space-3) 0}
+    /* Pie: letrero dentro de la pantalla (corte solo por abajo), columnas
+       apiladas y conmutador visible con objetivos de 44px. */
+    .footer-cols{flex-direction:column;gap:var(--space-6)}
+    .footer-cols a{display:inline-block;padding:var(--space-3) 0}
+    .footer-legal-line{flex-direction:column;align-items:flex-start;gap:var(--space-3)}
+    .theme-opts{flex-wrap:wrap;gap:var(--space-2) var(--space-5)}
+    .theme-opts label{min-height:44px}
+    .theme-opts input{width:18px;height:18px}
+    /* El letrero entra de borde a borde con margen a cada lado (6.79em de
+       ancho total): a 390px, 13.4vw deja ~17px por lado; el corte del
+       fondo de la página no lo toca nunca por los lados. */
+    .footer-name{font-size:clamp(40px, 13.4vw, 120px)}
+    .footer-name-row{height:calc(clamp(40px, 13.4vw, 120px) * 0.63);margin-top:var(--space-7)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .fx .m-rev{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="wrap">
+    <ul class="nav-group nav-left">
+      <li><a href="#pendiente-metodo" title="Página «Método» pendiente de diseño">Método</a></li>
+      <li><a href="#pendiente-servicios" title="Página «Servicios» pendiente de diseño">Servicios</a></li>
+    </ul>
+    <a class="nav-logo" href="#contenido" aria-label="CorporeVivo, inicio" aria-current="page">
+      <img class="nav-logo-light" src="./assets/one-color-light.svg" alt="">
+      <img class="nav-logo-dark" src="./assets/master-lockup-horizontal.svg" alt="" aria-hidden="true">
+    </a>
+    <ul class="nav-group nav-right">
+      <li><a href="#pendiente-sobre-mi" title="Página «Sobre mí» pendiente de diseño">Sobre mí</a></li>
+      <li><a href="#pendiente-contacto" title="Página «Contacto» pendiente de diseño">Contacto</a></li>
+    </ul>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Menú">
+      <svg class="i-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <!-- Menú móvil (S11/T5): los cuatro enlaces y un segundo conmutador de
+       tema, copia del del pie. Dos grupos de radios separados
+       (name="tema" el pie, name="tema-menu" el menú): un mismo name no
+       puede enseñar la opción marcada en las dos copias a la vez, así que
+       el script las mantiene sincronizadas (marcar en una marca la misma
+       opción en la otra). El :has sin script cubre la copia del pie
+       (name/value); el menú ya necesita script para abrirse. -->
+  <nav id="menu-movil" class="menu-movil" aria-label="Menú de navegación">
+    <ul class="menu-list">
+      <li><a href="#pendiente-metodo" title="Página «Método» pendiente de diseño">Método</a></li>
+      <li><a href="#pendiente-servicios" title="Página «Servicios» pendiente de diseño">Servicios</a></li>
+      <li><a href="#pendiente-sobre-mi" title="Página «Sobre mí» pendiente de diseño">Sobre mí</a></li>
+      <li><a href="#pendiente-contacto" title="Página «Contacto» pendiente de diseño">Contacto</a></li>
+    </ul>
+    <div class="theme-switch menu-theme">
+      <span class="theme-switch-label" id="tema-label-menu">Tema</span>
+      <div class="theme-opts" role="radiogroup" aria-labelledby="tema-label-menu">
+        <label><input type="radio" name="tema-menu" value="device" checked><span>Automático</span></label>
+        <label><input type="radio" name="tema-menu" value="light"><span>Claro</span></label>
+        <label><input type="radio" name="tema-menu" value="dark"><span>Oscuro</span></label>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="contenido">
+
+  <!-- Inicio · Hero: foto a sangre, titular + CTA + dirección (onepersonaltraining) -->
+  <section class="hero" id="hero" data-enter aria-labelledby="hero-titulo">
+    <img class="hero-bg" src="./assets/mock-hero-reference.jpg"
+      alt="Mock del fondo del inicio: sala de entrenamiento luminosa con espejos y una persona corriendo en la cinta">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 id="hero-titulo">Descubre lo que tu cuerpo es capaz de hacer</h1>
+        <a class="btn btn-primary" href="https://tidycal.com/corporevivo/valoracion-inicial">Reserva tu valoración inicial</a>
+      </div>
+      <p class="hero-address">
+        <a class="num" href="https://maps.app.goo.gl/bv62j5JbMxi23bSL8" target="_blank" rel="noopener">Zarautz Kalea, 33,<br>Antiguo–Benta Berri, Donostia</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Inicio · Para quién es: manifiesto (sección del artboard 03, sin cejilla) -->
+  <section class="alt" id="para-quien" aria-labelledby="para-quien-titulo">
+    <div class="wrap split">
+      <div class="col-a">
+        <div class="h-block">
+          <h2 id="para-quien-titulo">¿Sientes que no encajas en el gimnasio?</h2>
+        </div>
+        <p class="statement">Muchas personas nos cuentan lo mismo: el gimnasio les resulta un sitio ruidoso, de espejos y comparaciones. Si alguna vez pensaste «esto no va conmigo», no es que no encajes en el ejercicio: no encajas en ese formato.</p>
+        <p class="fits-kicker">Para ti si</p>
+        <ul class="fits">
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Empiezas de cero, o vuelves después de una etapa sin ejercicio, y quieres hacerlo con calma y sin juicios.</li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Tienes rigidez, molestias o miedo a lesionarte y buscas recuperar la confianza en tu cuerpo.</li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ya entrenas, pero quieres entender mejor cómo te mueves y seguir desarrollando capacidades.</li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quieres cuidarte para seguir haciendo lo que te importa: caminar por la montaña, entrar al mar, viajar, jugar con tus hijos o nietos.</li>
+        </ul>
+        <div class="not-for">
+          <p class="small">En CorporeVivo cada proceso se construye desde tu punto de partida y a tu ritmo: el progreso no se mide solo en pesos y repeticiones, sino en lo que tu cuerpo puede hacer cada día.</p>
+        </div>
+      </div>
+      <div class="photo col-b">
+        <span class="provisional">Foto provisional</span>
+        <img src="./assets/provisional-who-its-for-senior-woman-mat.jpg" alt="Mujer mayor de cabello gris realizando un ejercicio de suelo sobre una colchoneta en un estudio con luz natural">
+      </div>
+    </div>
+  </section>
+
+  <!-- Inicio · El enfoque (comentario csiz4uji): path guiado de 5 pasos al
+       modo de gentle-shell. Título + lead + copy + foto fijos a la izquierda
+       (sticky, desplazado el alto del header); a la derecha los pasos con
+       línea vertical, un punto por paso (el del paso en pantalla se enciende
+       con el scroll) y el enlace al método al final. -->
+  <section id="enfoque" aria-labelledby="enfoque-titulo">
+    <div class="wrap enfoque-path">
+      <div class="enfoque-aside">
+        <div class="enfoque-left">
+          <h2 id="enfoque-titulo">Tu proceso empieza por conocerte</h2>
+          <p class="lead enfoque-lead">No hay dos cuerpos iguales. Tampoco debería haber dos procesos iguales.</p>
+          <p class="enfoque-copy">En CorporeVivo no empezamos con una rutina estándar. Primero escucho, observo y comprendo tu punto de partida para proponerte un trabajo adaptado a tus necesidades y objetivos.</p>
+          <div class="photo enfoque-photo">
+            <span class="provisional">Foto provisional</span>
+            <img src="./assets/provisional-approach-breathing-outdoors.jpg" alt="Dos personas mayores sentadas en colchonetas al aire libre practicando la respiración">
+          </div>
+        </div>
+      </div>
+      <div class="enfoque-steps">
+        <ol class="steps">
+          <li class="step">
+            <span class="idx num">01 /</span>
+            <h3>Escucho tu historia</h3>
+            <p>Una entrevista personal para conocer tu situación actual, tus necesidades, tus antecedentes y aquello que quieres conseguir.</p>
+          </li>
+          <li class="step">
+            <span class="idx num">02 /</span>
+            <h3>Comprendo tu cuerpo</h3>
+            <p>Realizamos una exploración individual de tu movilidad, postura y capacidades de movimiento. Utilizamos herramientas específicas, como K-Stretch cuando está indicado.</p>
+          </li>
+          <li class="step">
+            <span class="idx num">03 /</span>
+            <h3>Diseño tu propuesta</h3>
+            <p>Identifico tus prioridades y selecciono las herramientas de trabajo más adecuadas para ti. Te explico cómo podemos avanzar y por qué.</p>
+          </li>
+          <li class="step">
+            <span class="idx num">04 /</span>
+            <h3>Trabajamos progresivamente</h3>
+            <p>Comienzas un proceso adaptado a tu punto de partida, mediante sesiones individuales o grupos reducidos, con acompañamiento cercano.</p>
+          </li>
+          <li class="step">
+            <span class="idx num">05 /</span>
+            <h3>Evaluamos tu evolución</h3>
+            <p>Revisamos tus avances, ajustamos el trabajo y desarrollamos progresivamente tu capacidad, confianza y autonomía.</p>
+          </li>
+        </ol>
+        <p class="steps-cta"><a href="#pendiente-metodo" title="Página «Método» pendiente de diseño">Conoce el método →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inicio · Servicios: tarjetas-foto grandes, sección fijada con recorrido
+       horizontal al hacer scroll (referencia thirdspace) -->
+  <section id="servicios" aria-labelledby="servicios-titulo">
+    <div class="services-pin">
+      <div class="wrap">
+        <div class="h-block services-head">
+          <h2 id="servicios-titulo">Un enfoque diferente del movimiento</h2>
+          <p class="lead" style="margin-top:var(--space-4)">Propuestas distintas que se complementan y comparten una misma filosofía: el movimiento como herramienta de conocimiento, desarrollo y cuidado personal.</p>
+        </div>
+      </div>
+      <div class="services-track" id="services-track">
+        <a class="svc-card" href="#pendiente-servicios" title="Servicios · Ground — página pendiente de diseño">
+          <img src="./assets/provisional-hero-adults-studio-stretch.jpg" alt="Dos personas de mediana edad estirando en colchonetas en un estudio luminoso con grandes ventanas">
+          <span class="provisional">Foto provisional</span>
+          <span class="svc-veil" aria-hidden="true"></span>
+          <span class="svc-name">Ground</span>
+          <span class="svc-panel">
+            <span>Suelo y peso corporal para explorar patrones básicos de movimiento: movilidad, coordinación, estabilidad y fuerza.</span>
+            <span class="svc-btn">Ver Ground</span>
+          </span>
+        </a>
+        <a class="svc-card" href="#pendiente-servicios" title="Servicios · Functional+ (PNM) — página pendiente de diseño">
+          <img src="./assets/provisional-session-kettlebells-pair.jpg" alt="Dos adultos entrenando con kettlebells al aire libre">
+          <span class="provisional">Foto provisional</span>
+          <span class="svc-veil" aria-hidden="true"></span>
+          <span class="svc-name">Functional+ (PNM)</span>
+          <span class="svc-panel">
+            <span>Fuerza y capacidades físicas desde la Programación Neuromotriz, con kettlebells, clubbells y el propio peso corporal.</span>
+            <span class="svc-btn">Ver Functional+</span>
+          </span>
+        </a>
+        <a class="svc-card" href="#pendiente-servicios" title="Servicios · Trabajo restaurativo y postural — página pendiente de diseño">
+          <img src="./assets/provisional-contact-breathing.jpg" alt="Persona adulta con las manos sobre el pecho y el abdomen, respirando con calma al aire libre">
+          <span class="provisional">Foto provisional</span>
+          <span class="svc-veil" aria-hidden="true"></span>
+          <span class="svc-name">Trabajo restaurativo y postural</span>
+          <span class="svc-panel">
+            <span>Un espacio para bajar el ritmo, atender la respiración y reorganizar el cuerpo con calma.</span>
+            <span class="svc-btn">Ver trabajo restaurativo</span>
+          </span>
+        </a>
+        <a class="svc-card" href="#pendiente-servicios" title="Servicios · K-Stretch — página pendiente de diseño">
+          <img src="./assets/provisional-session-stretching-mat.jpg" alt="Persona realizando un estiramiento guiado sobre una colchoneta">
+          <span class="provisional">Foto provisional</span>
+          <span class="svc-veil" aria-hidden="true"></span>
+          <span class="svc-name">K-Stretch</span>
+          <span class="svc-panel">
+            <span>Trabajo de las cadenas musculares en posiciones específicas, para una mayor conciencia corporal y un trabajo postural adaptado.</span>
+            <span class="svc-btn">Ver K-Stretch</span>
+          </span>
+        </a>
+        <a class="svc-card" href="https://tidycal.com/corporevivo/valoracion-inicial">
+          <img src="./assets/provisional-session-one-to-one-assessment.jpg" alt="Entrenadora conversando con un hombre mayor sentado en una colchoneta">
+          <span class="provisional">Foto provisional</span>
+          <span class="svc-veil" aria-hidden="true"></span>
+          <span class="svc-name">Valoración inicial</span>
+          <span class="svc-panel">
+            <span>El primer paso: conversar, conocer tu historia y explorar tu punto de partida.</span>
+            <span class="svc-btn">Reserva tu valoración inicial</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inicio · Casos de éxito: mosaico de citas + fila de vídeos 9:16 -->
+  <section class="alt" id="testimonios" aria-labelledby="testimonios-titulo">
+    <div class="testi-pin">
+      <div class="wrap split">
+        <div class="testi-left col-a">
+          <div class="h-block" style="margin-bottom:var(--space-6)">
+            <h2 id="testimonios-titulo">Casos de éxito</h2>
+            <p class="lead" style="margin-top:var(--space-4)">Historias reales, con el permiso de quien las cuenta.</p>
+          </div>
+          <div class="testi-reel">
+          <div class="mosaic">
+            <article class="quote m-rev">
+              <blockquote>«Después de muchos años sin hacer nada pensaba que ya era tarde para empezar. En la valoración me sentí escuchada y sin ningún juicio.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Miren G., 52 años, vuelve al ejercicio después de años</span></cite>
+            </article>
+            <article class="quote m-rev">
+              <blockquote>«Llegué con miedo a la rodilla y a estropear algo. Aquí cada ejercicio tiene su explicación y se adapta a cómo estoy cada día.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Jon A., 46 años, molestias de rodilla</span></cite>
+            </article>
+            <article class="quote wide m-rev">
+              <blockquote>«Jubilada, con ganas de cuidarme y de seguir activa. Me encanta el grupo pequeño y la calma con la que se trabaja. Sigo subiendo escaleras sin pensar y bailando en las bodas, pero mejor acompañada.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Ainhoa L., 68 años, jubilada activa</span></cite>
+            </article>
+            <article class="quote m-rev">
+              <blockquote>«Ya no me levanto rígido cada mañana.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Iker B., 39 años, rigidez matinal</span></cite>
+            </article>
+            <article class="quote m-rev">
+              <blockquote>«En el gimnasio me sentía un número. Aquí voy a mi ritmo y noto los avances semana a semana.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Maialen F., 44 años, dejaba el gimnasio cada mes</span></cite>
+            </article>
+            <article class="quote m-rev">
+              <blockquote>«Entiendo por fin por qué me dolía la espalda: trabajo sentado y nunca había aprendido a moverme.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Pello A., 58 años, trabajo de oficina</span></cite>
+            </article>
+            <article class="quote m-rev">
+              <blockquote>«Entreno fuerza desde hace años, pero aquí entendí mi cadera y mi respiración; mis sesiones han mejorado.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Nerea T., 31 años, ya entrenaba en el gimnasio</span></cite>
+            </article>
+            <article class="quote m-rev">
+              <blockquote>«Con miedo a lesionarme llevaba dos años sin hacer apenas ejercicio. La valoración inicial me dio un punto de partida realista y, por primera vez, un plan que puedo sostener.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Unai S., 35 años, vuelta tras una lesión</span></cite>
+            </article>
+            <article class="quote m-rev">
+              <blockquote>«Con 71 años he recuperado el movimiento del hombro y la confianza para volver a nadar. Nadie me apura y cada sesión se adapta a cómo amanezco.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">José Mari R., 71 años, jubilado</span></cite>
+            </article>
+            <article class="quote wide m-rev">
+              <blockquote>«Me costaba bajar al suelo y levantarme, y había dejado de intentarlo. Ahora trabajo en el suelo cada semana, con calma y sin prisa, y he vuelto a jugar con mi nieta en el parque sin miedo a quedarme atrapada en el suelo. Nunca me he sentido un caso raro ni un número: cada ejercicio se explica, se entiende para qué sirve y se adapta a cómo amanezco ese día.»</blockquote>
+              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Carmen M., 66 años, rigidez generalizada</span></cite>
+            </article>
+          </div>
+          </div>
+        </div>
+        <div class="testi-right col-b">
+          <div class="videos-rail" id="videos-rail">
+            <div class="video-slot" data-video>
+              <span class="provisional video-tag">Vídeo provisional</span>
+              <img src="./assets/provisional-testimonials-background.jpg" alt="Personas de distintas edades estirando juntas en un estudio">
+              <button class="video-play" type="button" aria-label="Reproducir el primer testimonio en vídeo del canal de YouTube de CorporeVivo">
+                <span class="ring"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M1 1.5v23L21 13z" style="fill:var(--bi-on-primary)"/></svg></span>
+              </button>
+            </div>
+            <div class="video-slot" data-video>
+              <span class="provisional video-tag">Vídeo provisional</span>
+              <img src="./assets/provisional-session-small-group.jpg" alt="Grupo pequeño estirando en el suelo en un estudio de madera con luz natural">
+              <button class="video-play" type="button" aria-label="Reproducir el segundo testimonio en vídeo del canal de YouTube de CorporeVivo">
+                <span class="ring"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M1 1.5v23L21 13z" style="fill:var(--bi-on-primary)"/></svg></span>
+              </button>
+            </div>
+            <div class="video-slot" data-video>
+              <span class="provisional video-tag">Vídeo provisional</span>
+              <img src="./assets/provisional-about-studio-placeholder.jpg" alt="Sala del estudio de madera con colchonetas preparadas y luz natural">
+              <button class="video-play" type="button" aria-label="Reproducir el tercer testimonio en vídeo del canal de YouTube de CorporeVivo">
+                <span class="ring"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M1 1.5v23L21 13z" style="fill:var(--bi-on-primary)"/></svg></span>
+              </button>
+            </div>
+          </div>
+          <p class="channel-cta"><a href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts">Ver más testimonios en el canal →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inicio · Cierre: una sola meta, reservar la valoración inicial
+       (comentario kszu3nil; la burbuja naranja crece desde abajo, en
+       difuminado, y se retira con el scroll dejando el negro del pie) -->
+  <!-- Los enlaces a las páginas interiores son marcadores en la página
+       (#pendiente-metodo, #pendiente-servicios, #pendiente-sobre-mi,
+       #pendiente-contacto, con title): las páginas aún no están diseñadas
+       y el marcador no navega a ningún archivo inexistente. -->
+  <section id="cierre" aria-labelledby="cierre-titulo">
+    <div class="cierre-pin">
+      <div class="cierre-night" aria-hidden="true"></div>
+      <div class="cierre-bubble" aria-hidden="true"></div>
+      <div class="cierre-inner">
+        <h2 id="cierre-titulo">Da el primer paso</h2>
+        <a class="btn cierre-cta" href="https://tidycal.com/corporevivo/valoracion-inicial">Reserva tu valoración inicial</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer closing" id="pie">
+  <div class="wrap">
+    <div class="footer-call">
+      <nav aria-label="Navegación del pie">
+        <div class="footer-cols">
+          <ul>
+            <li><a href="#pendiente-metodo" title="Página «Método» pendiente de diseño">Método</a></li>
+            <li><a href="#pendiente-servicios" title="Página «Servicios» pendiente de diseño">Servicios</a></li>
+          </ul>
+          <ul>
+            <li><a href="#pendiente-sobre-mi" title="Página «Sobre mí» pendiente de diseño">Sobre mí</a></li>
+            <li><a href="#pendiente-contacto" title="Página «Contacto» pendiente de diseño">Contacto</a></li>
+            <li><a href="https://tidycal.com/corporevivo/valoracion-inicial">Reservar</a></li>
+          </ul>
+          <ul>
+            <li><a href="https://www.instagram.com/corporevivo/">Instagram</a></li>
+            <li><a href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts">YouTube</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-legal-row">
+      <div class="footer-legal-line">
+        <p class="footer-legal">© CorporeVivo · Estudio de movimiento en Donostia.</p>
+        <div class="theme-switch">
+          <span class="theme-switch-label" id="tema-label">Tema</span>
+          <div class="theme-opts" role="radiogroup" aria-labelledby="tema-label">
+            <label><input type="radio" name="tema" value="device" checked><span>Automático</span></label>
+            <label><input type="radio" name="tema" value="light"><span>Claro</span></label>
+            <label><input type="radio" name="tema" value="dark"><span>Oscuro</span></label>
+          </div>
+        </div>
+      </div>
+      <!-- Procedencia y notas de diseño, retiradas del pie visible (comentario
+           vv13n7u7). Aviso legal, privacidad y cookies: pendientes de redactar
+           (issue #19). Los valores marcados con línea punteada naranja son datos
+           provisionales (mocks) del borrador de textos, pendientes de confirmar.
+           Fotos provisionales: Pexels · se sustituyen por la sesión de fotos
+           propia (issue #11). Foto del hero: referencia de
+           onepersonaltraining.co.uk, solo mock.
+           Anotación de diseño · Dirección 02, Bloques limpios, solo Inicio
+           (elegida por el propietario). Navegación al modo de ONE (comentario
+           p9phxc99): el logo centrado es Inicio; método y servicios a la
+           izquierda, sobre mí y contacto a la derecha, sin CTA; barra fija con
+           el contenido centrado en una línea, transparente sobre el hero con
+           enlaces blancos y logo de una tinta clara (G05) y blanco opaco con el
+           logo principal a color en cuanto el scroll sale del hero
+           (IntersectionObserver; sin script queda blanca). El header
+           desaparece desde el cierre (con él y por el pie) y solo vuelve
+           por encima de él (r0viv83p, 73x5n5hy, ld1d7v4t). En
+           el cierre el CTA permanece hasta que aparece el pie (og0ld5gh) y
+           resalta en tinta pincel frente al titular en marrón tostado
+           (decisión del propietario).
+           Préstamos: onepersonaltraining.co.uk: el hero
+           a sangre, minimal y a la acción, con la dirección abajo a la izquierda
+           (foto de referencia de terceros, solo mock) · thirdspace.com: las
+           tarjetas de servicios como grandes fotos fijadas con recorrido
+           horizontal y hover con enlace · tasteskill.dev (comentarios 5xlckrvp,
+           wuqi2zgy, dzaons57, kszu3nil): el cierre con la burbuja naranja que
+           crece desde abajo, en difuminado, y se retira destapando el negro, y
+           el pie negro con el logo cortado por el borde de la página
+           (kq48ltim). Sección «¿Sientes que no encajas…?» prestada del artboard
+           03 (descartado); «El enfoque» es un path guiado de 5 pasos al modo de
+           gentle-shell (comentario csiz4uji): título, copy y foto fijos a la
+           izquierda y los pasos con línea y puntos activos al scroll. Los
+           testimonios del mosaico marcados con línea punteada son mocks para
+           probar el layout (comentario xtxe3ubl); el mosaico es compacto, en
+           columnas empaquetadas. El logo del pie queda cortado por el borde
+           inferior de la página y su revelado termina al llegar al final
+           (e9qqo8r8, mliopds4). Los vídeos 9:16 se cargan solo al pulsar
+           (carga diferida; sin peticiones a YouTube antes del clic). Las
+           páginas interiores se diseñan a partir de aquí.
+           Tema (S11): por defecto sigue al dispositivo (prefers-color-scheme;
+           roles oscuros del kit A). El conmutador del pie ofrece automático /
+           claro / oscuro en radios; la elección se recuerda en localStorage
+           «cv-theme» y se aplica en <head>, antes del primer pintado. Sin
+           script sigue funcionando para la sesión por CSS (:has, por
+           name/value del grupo).
+           Móvil y menú (S11/T5): en ≤1024px la barra pasa a logo + botón de
+           menú (aria-expanded/controls, 44px); el panel guarda los cuatro
+           enlaces y un segundo conmutador de tema — dos grupos de radios
+           separados (name="tema" el pie, name="tema-menu" el menú) que el
+           script mantiene sincronizados, aplicando la elección igual que en
+           el pie. El foco entra al panel y
+           vuelve con Escape; sin scroll detrás (html.menu-abierto). El
+           header mantiene sus estados: transparente sobre el héroe, sólido
+           después, oculto desde el cierre salvo con el menú abierto. Sin
+           script el menú no abre; el pie sigue cambiando el tema por :has.
+           Teléfono (390 de referencia): hero a 100svh con velo inferior para
+           la dirección, tarjetas de servicio planas con descripción y enlace
+           siempre visibles (sin hover en táctil), mosaico a una columna,
+           cierre a pantalla completa con el CTA en dos líneas y letrero del
+           pie ajustado al ancho (corte solo por abajo, nunca por los lados).
+           No hay tablero propio ni para el móvil ni para el modo oscuro:
+           design.json registra solo el tablero principal de 1440×900. El
+           móvil se revisa cambiando el responsive del tablero con la
+           herramienta del lienzo y el modo oscuro con el conmutador de la
+           página (pie, y menú en el móvil), como pidió el propietario. -->
+      <div class="footer-name-row">
+        <p class="footer-name" id="footer-name" aria-hidden="true"><span class="footer-mark-w"><img class="footer-mark" src="./assets/symbol-only.svg" alt=""></span>CorporeVivo</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Filtro para la tinta opaca del pictograma del pie (kq48ltim: blanco
+     puro); la acuarela del símbolo lleva transparencias. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="tinta-opaca" color-interpolation-filters="sRGB">
+      <feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
+
+<script>
+  // Nav transparente sobre el hero (S10, comentario p9phxc99). Estado por
+  // defecto en el HTML: blanco opaco, legible sin script y en cualquier
+  // punto. Con IntersectionObserver el nav se vuelve transparente mientras
+  // el hero cruza la línea del nav (rootMargin negativo = la parte del hero
+  // bajo la barra) y vuelve a blanco al salir del hero. El estado se fija
+  // una vez de forma sincrónica para no destellar en blanco sobre el hero;
+  // con movimiento reducido la regla global ya anula las transiciones y el
+  // cambio es instantáneo.
+  (function () {
+    var nav = document.querySelector('.nav');
+    var hero = document.getElementById('hero');
+    if (!nav || !hero || !('IntersectionObserver' in window)) return;
+    var heroIo = new IntersectionObserver(function (entries) {
+      nav.classList.toggle('nav--hero', entries[0].isIntersecting);
+    }, { rootMargin: -nav.offsetHeight + 'px 0px 0px 0px', threshold: 0 });
+    nav.classList.toggle('nav--hero', hero.getBoundingClientRect().bottom > nav.offsetHeight);
+    heroIo.observe(hero);
+  })();
+
+  // El header desaparece en cuanto el alto de «Da el primer paso» llega al
+  // borde superior del viewport y no vuelve a aparecer en el pie
+  // (r0viv83p, 73x5n5hy, ld1d7v4t): la regla es geográfica — oculto si
+  // cierre.getBoundingClientRect().top < 1 — comprobada al scroll con el
+  // mismo recorriendo rAF de los puntos del enfoque (un observador de
+  // intersección no dispara de forma fiable en el cruce exacto del
+  // borde). Vuelve al subir por encima del cierre; si un enlace del
+  // header tiene el foco, el CSS (:focus-within) lo mantiene visible.
+  (function () {
+    var nav = document.querySelector('.nav');
+    var cierre = document.getElementById('cierre');
+    if (!nav || !cierre || !('requestAnimationFrame' in window)) return;
+    var ticking = false;
+    var aplicar = function () {
+      ticking = false;
+      // 1px de tolerancia: el alto de la sección cae en una fracción de
+      // píxel y debe contar como «alcanzado» en el arranque del cierre
+      var pasado = cierre.getBoundingClientRect().top < 1;
+      var enfocado = nav.contains(document.activeElement);
+      nav.classList.toggle('nav--hidden', pasado && !enfocado);
+    };
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(aplicar);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    aplicar();
+  })();
+
+  // Conmutador de tema (S11). Refleja el estado ya fijado antes del primer
+  // pintado (?theme o elección guardada) y aplica la elección: claro/oscuro
+  // fijan data-theme en <html> y se recuerdan en localStorage «cv-theme»;
+  // automático quita el atributo y borra la elección, y el CSS
+  // (prefers-color-scheme) vuelve a seguir al dispositivo. Actualiza también
+  // el theme-color del navegador. Sin script los radios del pie solo marcan
+  // y el CSS (:has, por name/value) aplica el tema para la sesión; con
+  // script se recuerda. Hay dos copias del grupo (pie name="tema", menú
+  // móvil name="tema-menu", S11/T5): una sola elección, así que al marcar
+  // en una copia el script marca la misma opción en la otra.
+  (function () {
+    var KEY = 'cv-theme';
+    var radios = document.querySelectorAll('input[name="tema"], input[name="tema-menu"]');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (!radios.length) return;
+    var aplicarMeta = function () {
+      if (!meta) return;
+      var oscuro = document.documentElement.getAttribute('data-theme') === 'dark' ||
+        (!document.documentElement.hasAttribute('data-theme') &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches);
+      meta.setAttribute('content', oscuro ? '#160d08' : '#ef7c13');
+    };
+    radios.forEach(function (r) {
+      r.checked = r.value === (document.documentElement.getAttribute('data-theme') || 'device');
+      r.addEventListener('change', function () {
+        if (!r.checked) return;
+        // sincroniza la otra copia del conmutador (asignar checked no
+        // dispara change: sin recursión)
+        radios.forEach(function (o) { if (o !== r) o.checked = o.value === r.value; });
+        if (r.value === 'device') {
+          document.documentElement.removeAttribute('data-theme');
+          try { localStorage.removeItem(KEY); } catch (e) {}
+        } else {
+          document.documentElement.setAttribute('data-theme', r.value);
+          try { localStorage.setItem(KEY, r.value); } catch (e) {}
+        }
+        aplicarMeta();
+      });
+    });
+    aplicarMeta();
+  })();
+
+  // Vídeos 9:16 — carga diferida desde youtube-nocookie (S6), un reproductor por ranura
+  document.querySelectorAll('[data-video]').forEach(function (slot) {
+    var btn = slot.querySelector('.video-play');
+    btn.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed?listType=user_uploads&list=CORPOREVIVO-j6d&autoplay=1';
+      frame.title = 'Testimonios en vídeo del canal de CorporeVivo (YouTube)';
+      frame.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.allowFullscreen = true;
+      slot.replaceChildren(frame);
+    });
+  });
+
+  // El enfoque: la foto fija cambia con el capítulo visible (si el script no
+  // corre, la primera foto queda activa; con movimiento reducido, ninguna
+  // cambia y manda el CSS)
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // El enfoque (comentario csiz4uji): el punto del paso en pantalla se
+  // enciende con el scroll. Sin script o con movimiento reducido los puntos
+  // quedan en reposo: el contenido ya se lee entero sin JS.
+  (function () {
+    var steps = document.querySelectorAll('#enfoque .step');
+    if (!steps.length || reduceMotion || !('requestAnimationFrame' in window)) return;
+    var ticking = false;
+    var enf = document.getElementById('enfoque');
+    var updateDots = function () {
+      ticking = false;
+      var mid = window.innerHeight * 0.45;
+      var current = 0;
+      for (var i = 0; i < steps.length; i++) {
+        if (steps[i].getBoundingClientRect().top <= mid) current = i;
+      }
+      // Al final del recorrido la sección cierra en pantalla: el paso que se
+      // lee es el último, aunque su inicio no llegue a la línea de lectura
+      if (enf.getBoundingClientRect().bottom <= window.innerHeight + 1) current = steps.length - 1;
+      steps.forEach(function (s, i) { s.classList.toggle('active', i === current); });
+    };
+    var onScrollDots = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateDots);
+    };
+    window.addEventListener('scroll', onScrollDots, { passive: true });
+    window.addEventListener('resize', onScrollDots);
+    updateDots();
+  })();
+
+  // Momentos de scroll (servicios, casos de éxito, cierre, pie). Solo en
+  // escritorio y sin movimiento reducido: el HTML/CSS por defecto es siempre
+  // el estado estático completo, así el canvas y el sin-script no pierden
+  // contenido.
+  (function () {
+  var mqDesktop = window.matchMedia('(min-width: 1025px)');
+  if (reduceMotion || !mqDesktop.matches || !('requestAnimationFrame' in window)) return;
+
+  document.documentElement.classList.add('fx');
+
+  var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var servicios = document.getElementById('servicios');
+  var svcTrack = document.getElementById('services-track');
+  var testi = document.getElementById('testimonios');
+  var rail = document.getElementById('videos-rail');
+  var mosaico = document.querySelectorAll('#testimonios .m-rev');
+  var testiReel = testi.querySelector('.testi-reel');
+  var mosaic = testi.querySelector('.mosaic');
+  var cierre = document.getElementById('cierre');
+  var bubble = cierre.querySelector('.cierre-bubble');
+  var night = cierre.querySelector('.cierre-night');
+  var titulo = cierre.querySelector('h2');
+  var cta = cierre.querySelector('.cierre-cta');
+  var pie = document.getElementById('pie');
+  var nombre = document.getElementById('footer-name');
+  var letras = [];
+  var mark = nombre.querySelector('.footer-mark-w');
+  (function () {
+    var txt = nombre.textContent;
+    nombre.textContent = '';
+    if (mark) nombre.appendChild(mark);
+    for (var i = 0; i < txt.length; i++) {
+      var s = document.createElement('span');
+      s.textContent = txt[i];
+      nombre.appendChild(s);
+      letras.push(s);
+    }
+  })();
+  var centro = (letras.length - 1) / 2;
+
+  // Las mezclas de color leen los tokens del sistema, no números sueltos.
+  // El suelo de la escena (burbuja naranja, noche del pie) no cambia con el
+  // tema, así que sus tintas se toman de la escala (tema-independiente):
+  // tinta pincel --bi-neutral-950 y crema --bi-neutral-50 (los mismos
+  // valores que --bi-on-primary y --bi-surface en claro). La tinta inicial
+  // del titular sí se adapta al tema (--cierre-tinta: pincel en claro;
+  // muted claro en oscuro, 5.44:1 sobre el suelo alterno oscuro #342922).
+  var token = function (name) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    var m = /^#([0-9a-f]{6})$/i.exec(v);
+    return m ? [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4, 6), 16)] : [0, 0, 0];
+  };
+  var tinta = token('--bi-neutral-950');     // #160d08, tinta pincel del CTA sobre naranja (no cambia con el tema)
+  var tintaTitulo = token('--cierre-tinta'); // tinta inicial del titular, antes de que llegue la burbuja
+  var tostado = token('--bi-primary-900'); // #703603
+  var crema = token('--bi-neutral-50');    // #fcfaf8 sobre la noche del pie
+  var lerpColor = function (a, b, t) {
+    return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' +
+      Math.round(a[1] + (b[1] - a[1]) * t) + ',' +
+      Math.round(a[2] + (b[2] - a[2]) * t) + ')';
+  };
+
+  var progress = function (sec) {
+    var total = sec.offsetHeight - window.innerHeight;
+    if (total <= 0) return 0;
+    return clamp01(-sec.getBoundingClientRect().top / total);
+  };
+
+  var update = function () {
+    // Servicios: el recorrido vertical recorre las tarjetas en horizontal
+    var ps = progress(servicios);
+    var maxS = Math.max(svcTrack.scrollWidth - svcTrack.clientWidth, 0);
+    svcTrack.style.transform = 'translateX(' + (-ps * maxS) + 'px)';
+
+    // Casos de éxito: el mosaico aparece por partes y recorre la columna
+    // fija en vertical (la fila de vídeos, en horizontal). Sin recorrido
+    // (lienzo, marco alto) todo queda en su estado final estático.
+    // El recorrido de la sección fija es el que su contenido pide — el
+    // mayor entre el mosaico y la fila de vídeos —, no un techo fijo: nada
+    // de suelo vacío entre el último contenido quieto y el cierre.
+    var maxV = Math.max(rail.scrollWidth - rail.clientWidth, 0);
+    var maxM = Math.max(mosaic.offsetHeight - testiReel.clientHeight, 0);
+    var wantH = Math.round(window.innerHeight + Math.max(maxV, maxM));
+    if (Math.abs(testi.offsetHeight - wantH) > 1) testi.style.height = wantH + 'px';
+    var ptTotal = testi.offsetHeight - window.innerHeight;
+    var settled = ptTotal <= 0;
+    var pt = settled ? 0 : clamp01(-testi.getBoundingClientRect().top / ptTotal);
+    rail.style.transform = 'translateX(' + (-pt * maxV) + 'px)';
+    mosaic.style.transform = settled ? '' : 'translateY(' + (-pt * maxM).toFixed(2) + 'px)';
+    var revStep = 0.7 / mosaico.length;
+    mosaico.forEach(function (el, i) {
+      el.classList.toggle('in', settled || pt > 0.06 + i * revStep);
+    });
+
+    // Cierre (comentario kszu3nil): «Da el primer paso» llega centrado con
+    // el scroll sobre el fondo de la sección anterior (pc 0 es el momento
+    // en que el fijo arranca con el titular en el centro); desde abajo, en
+    // difuminado, crece la burbuja naranja y a la vez aparece «Reserva tu
+    // valoración inicial»; en el pico el naranja llena la pantalla; al
+    // seguir haciendo scroll el efecto se invierte: el titular se disuelve
+    // en difuminado hacia el fondo y la burbuja baja destapando el negro
+    // del pie. El CTA no se va con la burbuja: permanece en pantalla hasta
+    // que aparezca el pie (og0ld5gh), y cuando el negro llega tras él su
+    // tinta pasa de la oscura (6.9:1 sobre naranja) al token claro
+    // --bi-surface (18.4:1 sobre el negro) ligada al scroll. Mapa de fases
+    // sobre el recorrido del bloque: 0–0.4 crece · 0.4–0.55 pico ·
+    // 0.55–0.95 repliegue · el pie negro sigue sin costura.
+    var pc = progress(cierre);
+    var rb = 110 * Math.max(window.innerWidth, window.innerHeight) / 100; // radio difuminado
+    var yLejos = window.innerHeight + rb;  // centro bajo el borde inferior: sin naranja
+    var yCentro = window.innerHeight / 2;  // centro en pantalla: pico
+    var crece = clamp01(pc / 0.4);
+    var baja = clamp01((pc - 0.55) / 0.4);
+    var yRecorre = yLejos - yCentro;
+    bubble.style.transform = 'translateY(' + (yCentro + yRecorre * ((1 - crece) + baja)).toFixed(1) + 'px)';
+    // el negro del pie se asienta bajo la burbuja, aún cubierta por el naranja
+    night.style.opacity = clamp01((pc - 0.45) / 0.1).toFixed(3);
+    // el titular se disuelve en difuminado hacia el fondo en el repliegue
+    var disuelve = clamp01((pc - 0.6) / 0.3);
+    titulo.style.opacity = (1 - disuelve).toFixed(3);
+    titulo.style.filter = 'blur(' + (disuelve * 12).toFixed(2) + 'px)';
+    // Color del titular (gv51xxgy): negro pincel mientras va solo; cuando
+    // el CTA aparece y ambos textos confluyen en pantalla pasa con el
+    // scroll a marrón tostado --bi-primary-900 (3.4:1 sobre el naranja),
+    // que es su color en el estado estático de pico.
+    var mezclaTitulo = clamp01((pc - 0.2) / 0.25);
+    titulo.style.color = lerpColor(tintaTitulo, tostado, mezclaTitulo);
+    // el CTA entra con la burbuja y permanece hasta que aparezca el pie
+    // (og0ld5gh): en cuanto el borde superior del pie entra en pantalla el
+    // CTA se va — se apaga y baja un poco en un tramo corto — de modo que
+    // al final de la página ya no está (decisión del propietario)
+    var ca = clamp01(pc / 0.35);
+    var pieSale = clamp01((window.innerHeight - pie.getBoundingClientRect().top) / 200);
+    var ctaOp = ca * (1 - pieSale);
+    cta.style.opacity = ctaOp.toFixed(3);
+    cta.style.transform = 'translateY(' + ((1 - ca) * 24 + pieSale * 14).toFixed(1) + 'px)';
+    cta.style.visibility = ctaOp <= 0 ? 'hidden' : 'visible';
+    var mezcla = clamp01((pc - 0.78) / 0.12); // tinta oscura → crema cuando el negro la cubre
+    cta.style.color = lerpColor(tinta, crema, mezcla);
+
+    // Pie: el logo (pictograma + CorporeVivo, todo en blanco) aparece por
+    // el centro y en escalera hacia los lados (comentario kq48ltim): cada
+    // pieza sube y se desenfoca individualmente, con un retraso que crece
+    // con su distancia al centro; el pictograma es el paso más externo de
+    // su lado. El logo queda cortado por el borde inferior de la página.
+    // el revelado termina justo al final de la página (mliopds4): allí el
+    // logo se ve completo, sin difuminado ni grises. La escalera corre
+    // mientras la propia fila del logo sube hasta su sitio final — es el
+    // último tramo de scroll, porque la página termina en el corte del
+    // logo (e9qqo8r8) — y cada pieza completa según su distancia al centro
+    // (el pictograma, el paso más externo de su lado).
+    var fila = pie.querySelector('.footer-name-row');
+    var rf = fila.getBoundingClientRect();
+    var filaAbs = rf.top + window.pageYOffset;
+    var pfTotal = Math.max(document.documentElement.scrollHeight - filaAbs, 1);
+    var pf = clamp01((window.innerHeight - rf.top) / pfTotal);
+    var piezas = letras.slice();
+    if (mark) piezas.push(mark);
+    piezas.forEach(function (s, i) {
+      var d = i < letras.length ? Math.abs(i - centro) / centro : (centro + 1) / centro;
+      var lp = clamp01(pf * (1.9 + 0.15 * d) - d * 0.9);
+      s.style.opacity = (0.25 + 0.75 * lp).toFixed(3);
+      s.style.filter = 'blur(' + ((1 - lp) * 6).toFixed(2) + 'px)';
+      s.style.transform = 'translateY(' + ((1 - lp) * 14).toFixed(1) + 'px)';
+    });
+  };
+
+  var ticking = false;
+  var onScroll = function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; update(); });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  // Las alturas del contenido (el mosaico cambia con las fuentes) asientan
+  // cuando la página termina de cargar; el primer scroll ya las corrige.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(onScroll);
+  update();
+  })();
+
+  // Menú móvil (S11/T5): revelado con aria-expanded; el foco entra al
+  // panel al abrir y vuelve al botón al cerrar (Escape o botón); Tab
+  // queda entre el botón y el panel; sin scroll detrás
+  // (html.menu-abierto). El anillo de foco del primer enlace sale solo
+  // cuando el menú se abrió con teclado (detail 0); con puntero el foco
+  // entra sin anillo hasta la primera tecla. Al pulsar un enlace el panel
+  // se cierra; también al pasar a escritorio. Sin script el menú no abre:
+  // el requisito sin script de S11 es el conmutador del pie, que sigue
+  // funcionando por :has (name/value) con la copia del menú incluida.
+  (function () {
+    var nav = document.querySelector('.nav');
+    var btn = document.getElementById('menu-btn');
+    var panel = document.getElementById('menu-movil');
+    if (!nav || !btn || !panel) return;
+    var abierto = false;
+    var focoPrevio = null;
+    var focusables = function () {
+      return Array.prototype.slice.call(panel.querySelectorAll('a, input'));
+    };
+    var set = function (abrir, teclado) {
+      if (abrir === abierto) return;
+      abierto = abrir;
+      btn.setAttribute('aria-expanded', String(abrir));
+      nav.classList.toggle('menu-open', abrir);
+      document.documentElement.classList.toggle('menu-abierto', abrir);
+      panel.classList.remove('menu-foco-pointer');
+      if (abrir) {
+        focoPrevio = document.activeElement;
+        var primero = panel.querySelector('a, input');
+        if (primero) {
+          if (!teclado) {
+            // abierto con puntero: el foco entra sin anillo hasta la
+            // primera tecla dentro del panel (el anillo es de teclado)
+            panel.classList.add('menu-foco-pointer');
+            var quitarAnillo = function () {
+              panel.classList.remove('menu-foco-pointer');
+              panel.removeEventListener('keydown', quitarAnillo);
+            };
+            panel.addEventListener('keydown', quitarAnillo);
+          }
+          primero.focus();
+        }
+      } else {
+        if (focoPrevio && focoPrevio.isConnected) focoPrevio.focus({ preventScroll: true });
+        focoPrevio = null;
+      }
+    };
+    // click con detail 0 = activación por teclado (Enter/espacio); un
+    // toque o clic de puntero trae detail ≥ 1
+    btn.addEventListener('click', function (e) { set(!abierto, e.detail === 0); });
+    panel.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (a) { focoPrevio = btn; set(false); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!abierto) return;
+      if (e.key === 'Escape') { e.preventDefault(); set(false); return; }
+      if (e.key !== 'Tab') return;
+      var grupo = [btn].concat(focusables());
+      var i = grupo.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { grupo[grupo.length - 1].focus(); e.preventDefault(); }
+      else if (!e.shiftKey && (i === grupo.length - 1 || i === -1)) { grupo[0].focus(); e.preventDefault(); }
+    });
+    var mq = window.matchMedia('(min-width: 1025px)');
+    var alCambiar = function () {
+      if (mq.matches && abierto) { focoPrevio = null; set(false); }
+    };
+    if (mq.addEventListener) mq.addEventListener('change', alCambiar);
+    else if (mq.addListener) mq.addListener(alCambiar);
+  })();
+</script>
+</body>
+</html>
