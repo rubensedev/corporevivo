@@ -30,7 +30,7 @@ On top of that base:
 
   Owner rule: "quiero que se detecte el idioma que tenga el dispositivo. Para los idiomas locales de español hacer fallback a castellano si no se tiene euskera. Para todo lo demás, fallback en inglés." Routing details (switcher, crawler safety) are specified in #8.
 
-- **Structure.** Multi-page with dedicated navigation, not a single page. Owner, verbatim: "Está pensado para ser one single page o página con navegación dedicada? Me gustaría que fuera con navegación dedicada". The owner picked "Inicio + 5 páginas" (Inicio, Método, Sesiones y precios, Horarios, Sobre nosotros, Contacto); every page exists under each language route (`/es/`, `/es/metodo/`, … — proposed per-language slugs in [landing-product.md](../knowledge/landing-product.md)).
+- **Structure.** Multi-page with dedicated navigation, not a single page. Owner, verbatim: "Está pensado para ser one single page o página con navegación dedicada? Me gustaría que fuera con navegación dedicada". The owner first picked "Inicio + 5 páginas" (Inicio, Método, Sesiones y precios, Horarios, Sobre nosotros, Contacto), then reworked the navigation on 2026-12-14: "Por ahora vamos a dividir las secciones en: (inicio, que será el logo), método, servicios, sobre mi, contacto. El cta no irá aquí" — the navigation carries Método, Servicios, Sobre mí and Contacto, Inicio is reached through the logo, and the navigation carries no CTA. Every page exists under each language route (`/es/`, `/es/metodo/`, … — proposed per-language slugs in [landing-product.md](../knowledge/landing-product.md)).
 
 - **Booking.** TidyCal ("Quiero usar tidycal") behind the «Reserva tu valoración inicial» CTA. Product detail: [landing-product.md](../knowledge/landing-product.md).
 
