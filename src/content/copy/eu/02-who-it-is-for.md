@@ -15,3 +15,5 @@ not_for:
 Jende askok gauza bera esaten digu: gimnasioa zalgarria iruditzen zaie, ispiluz eta konparazioz betea, eta inork ez du azaltzen zergatik egiten den gauza bakoitza. Behin baino gehiagotan pentsatu baduzu «hau ez da nirea», ez da ariketarekin ez duzulako bat egiten: formatu horrekin ez duzu bat egiten.
 
 Hemen pertsona bakoitzak bere historia eta bere beharrak ditu. Ez dago entrenamendu unibertsalik: badago zure abiapuntua, eta handik hasiko gara eraikitzen. Agian mugikortasuna berreskuratu nahi duzu, indarra segurtasunez lortu, mugitzeko modu berriak aurkitu, edo besterik gabe denbora bat zure ongizateari eman. Arrazoi horiek denak balio dute.
+
+CorporeVivon prozesu bakoitza zure abiapuntutik eta zure erritmoan eraikitzen da: aurrerapena ez da pisuetan eta errepikapenetan bakarrik neurtzen, baizik eta zure gorputzak egunero egin dezakeena.

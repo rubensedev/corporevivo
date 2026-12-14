@@ -15,3 +15,5 @@ brand-identity/*/.cache/
 # gentle-design canvas references (third-party screenshots) and taste-skill checker artifacts
 design/*/.screenshots/
 design/*/.taste-skill/
+# gentle-design canvas partial-implementation queue (local state, not part of the design)
+design/*/parts.json
