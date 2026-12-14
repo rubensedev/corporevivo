@@ -3,7 +3,7 @@ section: hero
 lang: eu
 review: pending-native
 title: "Aurkitu zure gorputza egin dezakeen guztia"
-subtitle: "Mugimendua eta osasun integrala Donostiako Antiguo auzoan. Aurretiazko esperientziarik gabe eta inorekin konparatu gabe: zure abiapuntutik hasiko gara."
+subtitle: "Mugimendua, indarra eta kontzientzia elkartzen diren espazioa, hobeto mugi zaitezen."
 cta:
   label: "Erreserbatu zure hasierako ebaluazioa"
   href: "/eu/"

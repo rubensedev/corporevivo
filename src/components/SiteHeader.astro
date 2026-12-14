@@ -1,49 +1,70 @@
 ---
 // Site header, from the chosen artboard design/landing/02-bloques-limpios.html
-// (issue #12): nav-split with the centred logo as Inicio, the language
-// switcher in the right group (spec S6) and a mobile menu panel at ≤1024px.
-// The navigation carries one entry per built section, linking to its
-// in-page anchor (owner decision S3: home anchors until the dedicated pages
-// exist; entries for the sections of #13–#15 are added by those issues).
+// (issue #12): nav-split with the centred logo as Inicio, the artboard's four
+// links — Método, Servicios left; Sobre mí, Contacto right — and a mobile
+// menu panel at ≤1024px.
+// Navigation (owner decision S3, 2026-12-14: "Show all links, but they
+// should redirect to the home page, not an internal link"): every link goes
+// to the current language's home as a placeholder until the dedicated
+// pages of #13–#15 exist. The language switcher is not in the bar (owner
+// decision S6: mobile menu and footer only).
 // Light theme only (spec S5): no theme switch, no dark styles.
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import logoColour from '../assets/brand/master-lockup-horizontal.svg';
 import logoLight from '../assets/brand/one-color-light.svg';
 
-const { lang, approachAnchor } = Astro.props;
+const { lang } = Astro.props;
 
-// UI strings in the language of the current page. The nav label follows the
-// owner's navigation rework (docs/knowledge/landing-product.md): Método,
-// Servicios, Sobre mí, Contacto — of these only Método's section
-// (03-approach) is built, so only it gets an entry for now.
+// UI strings in the language of the current page, following the owner's
+// navigation rework (docs/knowledge/landing-product.md): Método, Servicios,
+// Sobre mí, Contacto. The eu labels are drafts pending native review.
 const LABELS = {
   es: {
     skip: 'Saltar al contenido',
     menu: 'Menú',
     home: 'CorporeVivo, inicio',
     approach: 'Método',
+    services: 'Servicios',
+    about: 'Sobre mí',
+    contact: 'Contacto',
   },
   eu: {
     skip: 'Saltatu edukira',
     menu: 'Menua',
     home: 'CorporeVivo, hasiera',
     approach: 'Metodoa',
+    services: 'Zerbitzuak',
+    about: 'Niri buruz',
+    contact: 'Kontaktua',
   },
   en: {
     skip: 'Skip to content',
     menu: 'Menu',
     home: 'CorporeVivo, home',
     approach: 'Method',
+    services: 'Services',
+    about: 'About me',
+    contact: 'Contact',
   },
 };
 const label = LABELS[lang];
+
+// Placeholder destination (owner decision S3): the dedicated pages of
+// #13–#15 do not exist yet, so every nav link redirects to the current
+// language's home.
+const homePath = `/${lang}/`;
 ---
 
 <header class="nav">
   <a class="skip" href="#contenido">{label.skip}</a>
   <div class="wrap">
+    <!-- Placeholder navigation (owner decision S3): every link redirects to
+         the current language's home until the dedicated pages of #13–#15
+         exist (Servicios, Sobre mí, Contacto; Método's page is not built
+         either). -->
     <ul class="site-nav-group site-nav-group--start">
-      <li><a href={`#${approachAnchor}`}>{label.approach}</a></li>
+      <li><a href={homePath}>{label.approach}</a></li>
+      <li><a href={homePath}>{label.services}</a></li>
     </ul>
     <a class="site-logo" href="#contenido" aria-label={label.home} aria-current="page">
       <!-- Colour logo on the opaque bar; one-ink light logo over the hero
@@ -52,9 +73,10 @@ const label = LABELS[lang];
       <img class="logo-light" src={logoLight.src} alt="" width="1005" height="136" />
       <img class="logo-colour" src={logoColour.src} alt="" aria-hidden="true" width="1005" height="136" />
     </a>
-    <div class="site-nav-group site-nav-group--end">
-      <LanguageSwitcher lang={lang} />
-    </div>
+    <ul class="site-nav-group site-nav-group--end">
+      <li><a href={homePath}>{label.about}</a></li>
+      <li><a href={homePath}>{label.contact}</a></li>
+    </ul>
     <button
       class="menu-btn"
       id="menu-btn"
@@ -67,11 +89,15 @@ const label = LABELS[lang];
       <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
     </button>
   </div>
-  <!-- Mobile menu (artboard): the built nav entries plus the language
-       switcher. No theme switch: light theme only (spec S5). -->
+  <!-- Mobile menu (artboard): the same four links as the desktop bar plus
+       the language switcher (owner decision S6). No theme switch: light
+       theme only (spec S5). -->
   <nav id="mobile-menu" class="mobile-menu" aria-label={label.menu}>
     <ul class="menu-list">
-      <li><a href={`#${approachAnchor}`}>{label.approach}</a></li>
+      <li><a href={homePath}>{label.approach}</a></li>
+      <li><a href={homePath}>{label.services}</a></li>
+      <li><a href={homePath}>{label.about}</a></li>
+      <li><a href={homePath}>{label.contact}</a></li>
     </ul>
     <LanguageSwitcher lang={lang} />
   </nav>
@@ -150,5 +176,12 @@ const label = LABELS[lang];
     if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
   }
 
-  enhanceSiteHeader();
+  // This script ships inside the header element, before the hero markup:
+  // called at parse time it would find no #hero and the bar would stay
+  // opaque over the photo for ever. Run it once the DOM is complete.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enhanceSiteHeader);
+  } else {
+    enhanceSiteHeader();
+  }
 </script>

@@ -1,18 +1,27 @@
 ---
-// Hero, from the chosen artboard (issue #12): full-bleed provisional photo
-// darkened for the white text, the headline, the booking CTA and the real
-// address linked to Google Maps (artboard, onepersonaltraining mode).
-import heroPhoto from '../assets/photos/provisional/provisional-hero-adults-studio-stretch.jpg?url';
+// Hero, from the chosen artboard (issue #12): full-bleed photo darkened for
+// the white text, the headline, the booking CTA and the real address linked
+// to Google Maps (artboard, onepersonaltraining mode).
+//
+// PHOTO (owner decision 2026-12-14, superseding "keep the licensed stock
+// photo"): this is the artboard's own reference photo
+// (design/landing/assets/mock-hero-reference.jpg) — a THIRD-PARTY,
+// UNLICENSED image borrowed from onepersonaltraining.co.uk. It ships for
+// the TEST BUILD ONLY and must be replaced before any public launch (the
+// licensed provisional stock photo provisional-hero-adults-studio-stretch.jpg
+// is still available in the same folder as the replacement). Recorded in
+// docs/knowledge/site-copy.md.
+import heroPhoto from '../assets/photos/provisional/mock-hero-reference.jpg?url';
 
 const { hero, lang } = Astro.props;
 
-// Alt text from the photography draft table (docs/knowledge/photography.md);
+// Alt text describing the photo actually shown (artboard alt, adapted);
 // the Basque draft keeps its pending-native-review status like the rest of
 // the eu copy.
 const HERO_ALT = {
-  es: 'Dos personas de mediana edad estirando en colchonetas en un estudio luminoso con grandes ventanas',
-  eu: 'Bi heldu matetan luzatzen estudio argitsu batean, leiho altuekin',
-  en: 'Two adults in their fifties stretching on mats in a bright studio with tall windows',
+  es: 'Sala de entrenamiento luminosa con espejos y una persona corriendo en la cinta',
+  eu: 'Espejodun entrenamendu gela argitsu bat, eta pertsona bat lasterka-makinan',
+  en: 'Bright training room with mirrors and a person running on the treadmill',
 };
 
 // Confirmed real fact (docs/knowledge/site-copy.md): the studio address and
@@ -27,8 +36,8 @@ const MAPS_URL = 'https://maps.app.goo.gl/bv62j5JbMxi23bSL8';
     class="hero-bg"
     src={heroPhoto}
     alt={HERO_ALT[lang]}
-    width="1600"
-    height="1067"
+    width="1920"
+    height="1092"
     fetchpriority="high"
   />
   <div class="wrap">

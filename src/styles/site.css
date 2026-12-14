@@ -271,10 +271,10 @@ main > section.alt {
 
 /* ---------------------------------------------------------------------------
    Header (artboard nav-split): the centred logo is Inicio; the navigation
-   carries one entry per built section (owner decision S3: in-page anchors —
-   the approach section now; Servicios, Sobre mí and Contacto arrive with
-   #13–#15); the language switcher (S6) sits in the right group. No CTA
-   (landing-product.md).
+   carries the artboard's four links (owner decision S3, 2026-12-14:
+   every link redirects to the current language's home until the pages of
+   #13–#15 exist); the language switcher is not in the bar (S6: mobile
+   menu and footer only). No CTA (landing-product.md).
 --------------------------------------------------------------------------- */
 .nav {
   position: fixed;
@@ -376,8 +376,7 @@ main > section.alt {
   text-decoration: none;
 }
 
-.nav--hero .site-nav-group a,
-.nav--hero .language-switcher a {
+.nav--hero .site-nav-group a {
   color: var(--bi-on-ext-1);
 }
 
@@ -385,24 +384,9 @@ main > section.alt {
   outline-color: var(--bi-on-ext-1);
 }
 
-/* Language switcher inside the header (S6). The component keeps its own
-   stylesheet; the header context restyles and positions it. */
-.nav .language-switcher {
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.nav .language-switcher ul {
-  gap: var(--space-2);
-}
-
-.nav .language-switcher a[aria-current='page'] {
-  font-weight: 600;
-}
-
-.nav--hero .language-switcher li + li::before {
-  color: var(--bi-on-ext-1);
-}
+/* The language switcher lives in the mobile menu and the footer (owner
+   decision S6), never in the desktop bar; its base look stays in its own
+   stylesheet (switcher.css). */
 
 /* Mobile menu button and panel (artboard S11/T5): the panel is display:none
    on desktop — it paints nothing and creates no layer there. */
@@ -596,6 +580,31 @@ html.menu-open-scroll {
 
 .hero-address a:hover {
   opacity: 0.85;
+}
+
+/* ---------------------------------------------------------------------------
+   Minimal footer (spec S6 of #12): the language switcher only until the
+   full footer arrives with #15 (artboard: dark footer, navigation, social
+   and the big cut logo).
+--------------------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--bi-border);
+  background-color: var(--bi-background);
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-6);
+}
+
+.site-footer .language-switcher {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.site-footer .language-switcher ul {
+  gap: var(--space-2);
+}
+
+.site-footer .language-switcher a[aria-current='page'] {
+  font-weight: 600;
 }
 
 /* ---------------------------------------------------------------------------
@@ -861,6 +870,16 @@ html.menu-open-scroll {
 
   .mobile-menu .language-switcher {
     margin-top: var(--space-6);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .mobile-menu .language-switcher ul {
+    gap: var(--space-2);
+  }
+
+  .mobile-menu .language-switcher a[aria-current='page'] {
+    font-weight: 600;
   }
 
   main > section {

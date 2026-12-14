@@ -28,6 +28,7 @@ function copyFile(lang, name) {
   return {
     raw,
     title: scalar('title'),
+    subtitle: scalar('subtitle'),
     ctaLabel: scalar('label'),
     ctaHref: scalar('href'),
     anchor: scalar('anchor'),
@@ -66,8 +67,8 @@ describe('home sections from the copy drafts, per language (spec S6)', () => {
   }
 });
 
-describe('navigation to in-page anchors, built sections only (spec S3)', () => {
-  it('every in-page anchor link lands on an existing id in the same page', () => {
+describe('in-page anchor integrity', () => {
+  it('every remaining in-page anchor link lands on an existing id in the same page', () => {
     for (const lang of LANGS) {
       const ids = new Set(
         [...pages[lang].matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]),
@@ -82,14 +83,160 @@ describe('navigation to in-page anchors, built sections only (spec S3)', () => {
       }
     }
   });
+});
 
-  it('the header carries a navigation entry only for the built approach section', () => {
+// The navigation rework (2026-12-14 owner decision, spec S3 of
+// odd/tasks/landing-header-hero.md): the header shows all four artboard
+// links and every one redirects to the current language's home — a
+// placeholder until the dedicated pages exist (#13–#15).
+describe('navigation to the language home, all four artboard links (spec S3)', () => {
+  const NAV = {
+    es: ['Método', 'Servicios', 'Sobre mí', 'Contacto'],
+    eu: ['Metodoa', 'Zerbitzuak', 'Niri buruz', 'Kontaktua'],
+    en: ['Method', 'Services', 'About me', 'Contact'],
+  };
+
+  // Desktop bar minus the mobile-menu panel: the panel lives inside the
+  // header element too, so it must not leak switcher entries into the bar.
+  function desktopBar(html) {
+    const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
+    return header.replace(/<nav id="mobile-menu"[\s\S]*?<\/nav>/, '');
+  }
+
+  function menuPanel(html) {
+    return html.match(/<nav id="mobile-menu"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  }
+
+  it('the desktop header bar shows the four links, each to the current language home', () => {
+    for (const lang of LANGS) {
+      const bar = desktopBar(pages[lang]);
+      for (const label of NAV[lang]) {
+        const link = bar.match(new RegExp(`<a\\b([^>]*)>${label}<`))?.[1];
+        expect(link, `/lang: nav link ${label} renders`).toBeTruthy();
+        expect(link, `/lang: ${label} links to the language home`).toContain(
+          `href="${LANGUAGE_PATHS[lang]}"`,
+        );
+        expect(link, `/lang: ${label} is not an in-page anchor`).not.toContain(
+          'href="#',
+        );
+      }
+    }
+  });
+
+  it('the desktop bar marks the links as placeholders for #13–#15', () => {
     for (const lang of LANGS) {
       const header = pages[lang].match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
-      const approach = copyFile(lang, '03-approach');
-      expect(header).toContain(`href="#${approach.anchor}"`);
-      // No entries to the not-yet-built sections/pages of #13–#15.
-      expect(header).not.toMatch(/#pendiente|metodo\/|servicios\/|sobre-mi\/|contacto\//);
+      expect(header).toContain('#13–#15');
+    }
+  });
+
+  it('the mobile menu shows the same four links to the language home', () => {
+    for (const lang of LANGS) {
+      const panel = menuPanel(pages[lang]);
+      for (const label of NAV[lang]) {
+        const link = panel.match(new RegExp(`<a\\b([^>]*)>${label}<`))?.[1];
+        expect(link, `/lang: menu link ${label} renders`).toBeTruthy();
+        expect(link, `/lang: ${label} links to the language home`).toContain(
+          `href="${LANGUAGE_PATHS[lang]}"`,
+        );
+      }
+    }
+  });
+
+  it('no nav entry points at the not-yet-built pages of #13–#15', () => {
+    for (const lang of LANGS) {
+      expect(pages[lang]).not.toMatch(/metodo\/|servicios\/|sobre-mi\/|contacto\//);
+    }
+  });
+});
+
+// Language switcher placement (2026-12-14 owner decision, spec S6):
+// removed from the desktop header bar, kept in the mobile menu panel and
+// in a minimal footer (the full footer is #15).
+describe('language switcher lives in the mobile menu and the footer (spec S6)', () => {
+  it('the desktop header bar carries no language switcher', () => {
+    for (const lang of LANGS) {
+      const header = pages[lang].match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
+      const bar = header.replace(/<nav id="mobile-menu"[\s\S]*?<\/nav>/, '');
+      expect(bar).not.toContain('language-switcher');
+    }
+  });
+
+  it('the mobile menu panel carries the switcher', () => {
+    for (const lang of LANGS) {
+      const panel = pages[lang].match(/<nav id="mobile-menu"[\s\S]*?<\/nav>/)?.[0] ?? '';
+      expect(panel, '/lang: switcher in the mobile menu').toContain('language-switcher');
+    }
+  });
+
+  it('a minimal footer carries the switcher', () => {
+    for (const lang of LANGS) {
+      const footer = pages[lang].match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+      expect(footer, '/lang: the page has a footer').not.toBe('');
+      expect(footer, '/lang: switcher in the footer').toContain('language-switcher');
+    }
+  });
+});
+
+// Hero subtitle (owner request, spec S8): the short "space" line replaces
+// the long first subtitle in every language; eu stays a draft pending
+// native review (its file keeps review: pending-native).
+describe('hero subtitle, short space line (spec S8)', () => {
+  const SUBTITLES = {
+    es: 'Un espacio donde el movimiento, la fuerza y la conciencia se unen para que te muevas mejor.',
+    en: 'A space where movement, strength and awareness come together to help you move better.',
+    eu: 'Mugimendua, indarra eta kontzientzia elkartzen diren espazioa, hobeto mugi zaitezen.',
+  };
+
+  it('01-hero.md carries the exact subtitle string', () => {
+    for (const lang of LANGS) {
+      expect(copyFile(lang, '01-hero').subtitle).toBe(SUBTITLES[lang]);
+    }
+  });
+
+  it('the hero renders the subtitle as its lead', () => {
+    for (const lang of LANGS) {
+      expect(pages[lang]).toContain(`<p class="lead">${SUBTITLES[lang]}</p>`);
+    }
+  });
+
+  it('subtitle is not a mock value (not listed in the mocks: key)', () => {
+    for (const lang of LANGS) {
+      const mocks = copyFile(lang, '01-hero').raw.match(/^mocks:\s*(.*)$/m)?.[1] ?? '';
+      expect(mocks).not.toContain('subtitle');
+    }
+  });
+});
+
+// Header over the hero (spec S7): transparent bar, one-ink light logo and
+// light links while the hero crosses the bar. The header's inline script
+// ships inside the header element, before the hero markup — a call at
+// parse time sees no #hero and the bar would stay opaque for ever
+// (the owner's white-bar screenshot); the read must wait for the DOM.
+describe('header over the hero (spec S7)', () => {
+  it('the header script reads the hero only after the DOM is complete', () => {
+    for (const lang of LANGS) {
+      const script = pages[lang].match(
+        /<script>[\s\S]*?IntersectionObserver[\s\S]*?<\/script>/,
+      )?.[0];
+      expect(script, '/lang: the header behaviour script ships').toBeTruthy();
+      expect(script, '/lang: hero detection waits for the DOM').toContain(
+        'DOMContentLoaded',
+      );
+    }
+  });
+
+  // Hero photo (owner decision, 2026-12-14, superseding "keep the licensed
+  // stock photo"): the artboard's own reference photo, a third-party
+  // unlicensed image for the test build only — it must be replaced before
+  // any public launch.
+  it('the hero bg photo is the artboard reference photo, full-bleed behind the bar', () => {
+    for (const lang of LANGS) {
+      const hero = pages[lang].match(/<section class="hero"[\s\S]*?<\/section>/)?.[0] ?? '';
+      expect(hero, '/lang: the hero carries the artboard reference photo').toContain(
+        'mock-hero-reference',
+      );
+      expect(hero).not.toContain('provisional-hero-adults-studio-stretch');
     }
   });
 });

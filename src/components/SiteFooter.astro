@@ -1,0 +1,15 @@
+---
+// Minimal footer (spec S6 of odd/tasks/landing-header-hero.md, issue #12):
+// the owner moved the language switcher "Inside the mobile menu and the
+// footer" and out of the desktop header bar; until the full footer arrives
+// with #15 this one holds only the switcher. Light theme only (spec S5).
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+const { lang } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <LanguageSwitcher lang={lang} />
+  </div>
+</footer>

@@ -7,6 +7,7 @@ import WhoItIsFor from '../../components/WhoItIsFor.astro';
 import { LANGUAGE_PATHS } from '../../i18n/language.mjs';
 import languageSource from '../../i18n/language.mjs?raw';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 
 // The home's section styles (site.css) load on the language pages only; the
 // root language-detection page keeps the scaffold styles of #8.
@@ -72,14 +73,16 @@ if (!hero || !who || !approach) {
       }, 700);
     </script>
   </Fragment>
-  <SiteHeader lang={lang} approachAnchor={approach.data.anchor} />
+  <SiteHeader lang={lang} />
   <main id="contenido">
     <Hero hero={hero} lang={lang} />
     <WhoItIsFor who={who} lang={lang} />
     <ApproachSection approach={approach} hero={hero} lang={lang} />
     <!-- The closing section (cierre, artboard) arrives with #15; until then
          the home keeps its one action reachable at the end of the page via
-         the approach section's closing CTA. -->
+         the approach section's closing CTA. The minimal footer (spec S6)
+         holds only the language switcher; the full footer is #15. -->
   </main>
+  <SiteFooter lang={lang} />
   <script is:inline set:html={switcherScript}></script>
 </BaseLayout>

@@ -54,6 +54,22 @@ Section-specific structured fields, which the section issues will render as list
 
 The Markdown body carries the narrative prose of each section; the frontmatter carries the structured data. Descriptions in `sessions[].blurb` are short card texts; the body elaborates.
 
+### Hero subtitle (spec S8 of odd/tasks/landing-header-hero.md)
+
+Owner request, verbatim (2026-12-14): "Improve this copy and give me a shorter version of it to use as a 'subtitle': Un espacio donde el movimiento, la fuerza y la conciencia se integran para ayudarte a moverte mejor, reducir limitaciones y desarrollar un cuerpo fuerte, adaptable y funcional." and "It should talk about the space something like: Un espacio donde el movimiento, la fuerza y la conciencia se integran...but I do not like to repeat cuerpo".
+
+The `subtitle` frontmatter key of `01-hero.md` now carries the short "space" line, replacing the long location-and-welcome subtitle the hero shipped first (that text is retired, not mocked):
+
+- es: «Un espacio donde el movimiento, la fuerza y la conciencia se unen para que te muevas mejor.»
+- en: "A space where movement, strength and awareness come together to help you move better."
+- eu: «Mugimendua, indarra eta kontzientzia elkartzen diren espazioa, hobeto mugi zaitezen.»
+
+The subtitle is copy, not a mock value: no `01-hero.md` lists it in its `mocks:` key. The eu string is a draft pending native review (its file keeps `review: pending-native`).
+
+### Hero background photo (spec S7 of odd/tasks/landing-header-hero.md)
+
+Owner decision, verbatim (2026-12-14, superseding "Keep the licensed stock photo"): "Do not forget to add the bg image from the artwork". The hero background is the artboard's own reference photo, `design/landing/assets/mock-hero-reference.jpg` — borrowed from onepersonaltraining.co.uk and **third-party, unlicensed**. It ships as `src/assets/photos/provisional/mock-hero-reference.jpg` for the **test build only** and must be replaced before any public launch; the licensed provisional stock photo `provisional-hero-adults-studio-stretch.jpg` stays in the same folder as the replacement (issue #11 owns the photo integration).
+
 ## Mock data
 
 Every invented value — prices, schedule hours, testimonials, email, owner's name, photo captions, TidyCal URL, group sizes, spoken languages — ships as a realistic mock value so the copy reads as a real site (decision of 2026-12-13, task T5 of [landing-content](../../odd/tasks/landing-content.md), spec S3). Mock values are never presented as confirmed facts: the table below is the record of what the owner must confirm or replace. Files containing any mock value list the affected field paths in a `mocks:` frontmatter key (body text, when applicable, is listed as `body`); files with no mock carry no `mocks:` key.

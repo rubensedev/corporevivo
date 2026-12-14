@@ -2,7 +2,7 @@
 section: hero
 lang: es
 title: "Descubre lo que tu cuerpo es capaz de hacer"
-subtitle: "Movimiento y salud integral en el Antiguo, Donostia. Sin experiencia previa y sin compararte con nadie: empezamos desde tu punto de partida."
+subtitle: "Un espacio donde el movimiento, la fuerza y la conciencia se unen para que te muevas mejor."
 cta:
   label: "Reserva tu valoración inicial"
   href: "/es/"

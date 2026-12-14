@@ -2,7 +2,7 @@
 section: hero
 lang: en
 title: "Discover what your body is capable of"
-subtitle: "Movement and integral health in the Antiguo neighbourhood, Donostia / San Sebastián. No previous experience needed, and no comparing yourself with anyone: we start from where you are."
+subtitle: "A space where movement, strength and awareness come together to help you move better."
 cta:
   label: "Book your initial assessment"
   href: "/en/"
