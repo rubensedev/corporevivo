@@ -42,7 +42,7 @@ Section-specific structured fields, which the section issues will render as list
 | --- | --- |
 | 01-hero | `subtitle`, `cta` (`label`, `href`), `secondary_cta` |
 | 02-who-it-is-for | `fits` (list), `not_for` (list) |
-| 03-approach | `principles` (list) |
+| 03-approach | `subtitle`, `steps` (list of `title`, `description`) |
 | 04-sessions | `intro`, `sessions` (list of `name`, `blurb`) |
 | 05-prices | `intro`, `prices` (list of `name`, `price`, `unit`, `note`) |
 | 06-schedule | `intro`, `schedule` (list of `day`, `hours`) |
@@ -71,6 +71,14 @@ The subtitle is copy, not a mock value: no `01-hero.md` lists it in its `mocks:`
 Owner request, verbatim (2026-12-14): "For the next section, the same, apply the artboard design to ui, with the same copy, except for one change: remove this copy, place --> Si buscas un plan idéntico para todo el mundo y resultados que solo se midan en pesos y repeticiones, este no es tu sitio."
 
 The closing body paragraph — «En CorporeVivo cada proceso se construye desde tu punto de partida y a tu ritmo: …» and its eu/en equivalents — is retired from the `02-who-it-is-for.md` drafts. The small closing line under the not-for rule (the artboard's `.not-for` slot) shows the `not_for` frontmatter text instead, and that text appears exactly once in the section, in es, eu and en. The `not_for` field stays a list in the frontmatter contract.
+
+### Approach section from the artboard (spec S10 of odd/tasks/landing-header-hero.md)
+
+Owner request, verbatim (2026-12-14): "Do the same for the next section" and "Also bullets are not properly developed in the ui".
+
+The approach section adopts the artboard's copy (design/landing/02-bloques-limpios.html, «Tu proceso empieza por conocerte»): Spanish is taken verbatim from the artboard — heading, subtitle («No hay dos cuerpos iguales. Tampoco debería haber dos procesos iguales.»), body paragraph («En CorporeVivo no empezamos con una rutina estándar. …») and the five steps Escucho tu historia, Comprendo tu cuerpo, Diseño tu propuesta, Trabajamos progresivamente, Evaluamos tu evolución, each with its description. eu and en are drafts (eu keeps `review: pending-native`).
+
+The frontmatter shape changes with it: the old `principles` list (four standalone sentences) is replaced by `steps`, a list of `title` + `description`, and the section gains a `subtitle`. The three narrative paragraphs the drafts carried before (the lead about conscious movement, the sessions paragraph, the longevity paragraph) are retired: the artboard shows a single body paragraph, and no current body copy remains unless the artboard shows it.
 
 ### Hero background photo (spec S7 of odd/tasks/landing-header-hero.md)
 

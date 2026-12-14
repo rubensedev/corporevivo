@@ -2,16 +2,19 @@
 section: approach
 anchor: enfoque
 lang: es
-title: "El enfoque: movimiento consciente"
-principles:
-  - "Escuchar el cuerpo antes que exigirle."
-  - "Entender lo que hacemos, en lugar de repetirlo sin más."
-  - "Autonomía: cada persona adquiere recursos para cuidarse por sí misma."
-  - "Lo que aprendemos en la sesión debe servir en la vida cotidiana."
+title: "Tu proceso empieza por conocerte"
+subtitle: "No hay dos cuerpos iguales. Tampoco debería haber dos procesos iguales."
+steps:
+  - title: "Escucho tu historia"
+    description: "Una entrevista personal para conocer tu situación actual, tus necesidades, tus antecedentes y aquello que quieres conseguir."
+  - title: "Comprendo tu cuerpo"
+    description: "Realizamos una exploración individual de tu movilidad, postura y capacidades de movimiento. Utilizamos herramientas específicas, como K-Stretch cuando está indicado."
+  - title: "Diseño tu propuesta"
+    description: "Identifico tus prioridades y selecciono las herramientas de trabajo más adecuadas para ti. Te explico cómo podemos avanzar y por qué."
+  - title: "Trabajamos progresivamente"
+    description: "Comienzas un proceso adaptado a tu punto de partida, mediante sesiones individuales o grupos reducidos, con acompañamiento cercano."
+  - title: "Evaluamos tu evolución"
+    description: "Revisamos tus avances, ajustamos el trabajo y desarrollamos progresivamente tu capacidad, confianza y autonomía."
 ---
 
-Movimiento consciente significa aprender a escuchar el cuerpo: comprender cómo nos movemos y descubrir qué capacidades podemos desarrollar.
-
-En las sesiones trabajamos movilidad, coordinación, fuerza, equilibrio, respiración y percepción corporal. No se trata de ejecutar ejercicios porque sí, sino de experimentar, entender lo que hacemos y llevarlo a lo que de verdad haces: subir escaleras, cargar con la compra, bajar al mar, caminar por la montaña.
-
-Hablar de longevidad saludable no es hablar de vivir más años, sino de poder disfrutarlos con capacidad y autonomía. El movimiento es la herramienta que mantiene esas capacidades a lo largo del tiempo, y no hace falta esperar a perderlas para empezar a cuidarlas.
+En CorporeVivo no empezamos con una rutina estándar. Primero escucho, observo y comprendo tu punto de partida para proponerte un trabajo adaptado a tus necesidades y objetivos.

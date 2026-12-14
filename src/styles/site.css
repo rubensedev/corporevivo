@@ -56,7 +56,6 @@
   --step-line-x: 7px;
   --step-line-start: 26px;
   --step-dot-top: 18px;
-  --step-dot-x: 22px;
 
   /* Drawing values that mix colours without new colours: the gradients and
      the nav link's underline draw are token mixes, so stylelint sees a
@@ -675,10 +674,13 @@ html.menu-open-scroll {
 }
 
 /* ---------------------------------------------------------------------------
-   Approach (artboard enfoque path): title, lead, copy and photo fixed on the
-   left (sticky, offset by the header height); the copy principles as steps
-   along a vertical line with one dot each on the right. Without script or
-   with reduced motion everything reads in its resting state.
+   Approach (artboard enfoque path): title, subtitle, copy and photo fixed on
+   the left (sticky, offset by the header height); the five steps as a
+   timeline along a vertical line with one dot each on the right. The dot and
+   the line share one coordinate space (dot left: 0, 16px wide; line left:
+   var(--step-line-x), 2px wide): both centred at 8px, so a dot can never sit
+   off the line at any breakpoint. Without script or with reduced motion
+   everything reads in its resting state.
 --------------------------------------------------------------------------- */
 .approach-path {
   display: grid;
@@ -688,11 +690,11 @@ html.menu-open-scroll {
 }
 
 .approach-path .approach-aside {
-  grid-column: 1 / 7;
+  grid-column: 1 / 8;
 }
 
 .approach-path .approach-steps {
-  grid-column: 7 / 13;
+  grid-column: 8 / 13;
   margin-top: calc(var(--space-4) * -1);
 }
 
@@ -720,17 +722,17 @@ html.menu-open-scroll {
   list-style: none;
 }
 
-/* Desktop: the step text starts on the split line the page shares, and the
-   step's dot line hangs in the gutter left of it. */
+/* Every breakpoint (artboard): the step text sits indented left of the
+   column edge; the dot line runs inside that indent. */
 .step {
   position: relative;
-  padding: var(--space-4) 0 var(--space-6) 0;
+  padding: var(--space-4) 0 var(--space-6) var(--space-8);
 }
 
 .step::before {
   content: "";
   position: absolute;
-  left: calc(-1 * var(--step-line-x));
+  left: var(--step-line-x);
   top: 0;
   bottom: 0;
   width: 2px;
@@ -749,7 +751,7 @@ html.menu-open-scroll {
 .step::after {
   content: "";
   position: absolute;
-  left: calc(-1 * var(--step-dot-x));
+  left: 0;
   top: var(--step-dot-top);
   width: 16px;
   height: 16px;
@@ -778,15 +780,18 @@ html.menu-open-scroll {
   margin-bottom: var(--space-2);
 }
 
-/* Without per-step headings in the copy, the principle sentence is the
-   step's own text: full ink at body size. */
+.step h3 {
+  margin-bottom: var(--space-2);
+}
+
 .step p {
-  color: var(--bi-text);
+  color: var(--bi-text-muted);
   max-width: 48ch;
 }
 
 .approach-cta {
   margin-top: var(--space-4);
+  padding-left: var(--space-8);
 }
 
 /* ---------------------------------------------------------------------------
@@ -910,25 +915,7 @@ html.menu-open-scroll {
   }
 
   .approach-steps {
-    margin-top: var(--space-6);
-  }
-
-  /* Phone/tablet: the dot line comes back inside the column, left of an
-     indented step text (artboard mobile). */
-  .step {
-    padding-left: var(--space-8);
-  }
-
-  .step::before {
-    left: var(--step-line-x);
-  }
-
-  .step::after {
-    left: 0;
-  }
-
-  .approach-cta {
-    padding-left: var(--space-8);
+    margin-top: 0;
   }
 
   .approach-left {

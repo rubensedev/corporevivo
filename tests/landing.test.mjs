@@ -264,6 +264,135 @@ describe('who-it-is-for closing line is the not_for text (spec S9)', () => {
   });
 });
 
+// Approach section (spec S10 of odd/tasks/landing-header-hero.md, owner
+// request 2026-12-14: "Do the same for the next section"): the right column
+// is a vertical timeline with the artboard's five steps, each one a «01 /
+// numeral, an h3 title and a description; Spanish is verbatim from the
+// artboard (design/landing/02-bloques-limpios.html, enfoque path). The eu
+// and en strings are drafts; eu keeps review: pending-native.
+describe('approach timeline, five steps from the artboard (spec S10)', () => {
+  const ES_HEADING = 'Tu proceso empieza por conocerte';
+  const ES_SUBTITLE =
+    'No hay dos cuerpos iguales. Tampoco debería haber dos procesos iguales.';
+  const ES_BODY =
+    'En CorporeVivo no empezamos con una rutina estándar. Primero escucho, observo y comprendo tu punto de partida para proponerte un trabajo adaptado a tus necesidades y objetivos.';
+  const STEPS = {
+    es: [
+      [
+        'Escucho tu historia',
+        'Una entrevista personal para conocer tu situación actual, tus necesidades, tus antecedentes y aquello que quieres conseguir.',
+      ],
+      [
+        'Comprendo tu cuerpo',
+        'Realizamos una exploración individual de tu movilidad, postura y capacidades de movimiento. Utilizamos herramientas específicas, como K-Stretch cuando está indicado.',
+      ],
+      [
+        'Diseño tu propuesta',
+        'Identifico tus prioridades y selecciono las herramientas de trabajo más adecuadas para ti. Te explico cómo podemos avanzar y por qué.',
+      ],
+      [
+        'Trabajamos progresivamente',
+        'Comienzas un proceso adaptado a tu punto de partida, mediante sesiones individuales o grupos reducidos, con acompañamiento cercano.',
+      ],
+      [
+        'Evaluamos tu evolución',
+        'Revisamos tus avances, ajustamos el trabajo y desarrollamos progresivamente tu capacidad, confianza y autonomía.',
+      ],
+    ],
+    eu: [
+      [
+        'Zure historia entzuten dut',
+        'Elkarrizketa pertsonal bat zure uneko egoera, beharrak, aurrekariak eta lortu nahi duzun guztia ezagutzeko.',
+      ],
+      [
+        'Zure gorputza ulertzen dut',
+        'Zure mugikortasuna, jarrera eta mugimendu-gaitasunak banaka arakatzen ditugu. Tresna espezifikoak erabiltzen ditugu, adibidez K-Stretch adierazita dagoenean.',
+      ],
+      [
+        'Zure proposamena diseinatzen dut',
+        'Zure lehentasunak identifikatzen ditut eta zuretzako egokienak diren lan-tresnak aukeratzen ditut. Nola aurrera egin dezakegun eta zergatik azaltzen dizut.',
+      ],
+      [
+        'Progresiboki lantzen dugu',
+        'Zure abiapuntuari egokitutako prozesua hasten duzu, saio indibidualen edo talde txikien bidez, hurbileko laguntzarekin.',
+      ],
+      [
+        'Zure eboluzioa ebaluatzen dugu',
+        'Zure aurrerapenak aztertzen ditugu, lana doitzen dugu eta zure gaitasuna, konfiantza eta autonomia pixkanaka garatzen ditugu.',
+      ],
+    ],
+    en: [
+      [
+        'I listen to your story',
+        'A personal interview to learn about your current situation, your needs, your background and what you want to achieve.',
+      ],
+      [
+        'I get to know your body',
+        'We carry out an individual exploration of your mobility, posture and movement capabilities. We use specific tools, such as K-Stretch when indicated.',
+      ],
+      [
+        'I design your proposal',
+        'I identify your priorities and select the working tools that suit you best. I explain how we can progress and why.',
+      ],
+      [
+        'We work progressively',
+        'You start a process adapted to your starting point, through individual sessions or small groups, with close guidance.',
+      ],
+      [
+        'We evaluate your progress',
+        'We review your progress, adjust the work and progressively build your capability, confidence and autonomy.',
+      ],
+    ],
+  };
+
+  function stepsList(html) {
+    return html.match(/<ol class="steps"[\s\S]*?<\/ol>/)?.[0] ?? '';
+  }
+
+  function stepItems(block) {
+    return block.match(/<li class="step">[\s\S]*?<\/li>/g) ?? [];
+  }
+
+  it('every language renders five steps, each with numeral, h3 title and description', () => {
+    for (const lang of LANGS) {
+      const items = stepItems(stepsList(pages[lang]));
+      expect(items, `/${lang}: five steps render`).toHaveLength(5);
+      STEPS[lang].forEach(([title, description], i) => {
+        const num = String(i + 1).padStart(2, '0');
+        expect(items[i], `/${lang}: step ${num} numeral renders`).toContain(
+          `<span class="idx">${num} /</span>`,
+        );
+        expect(items[i], `/${lang}: step ${num} h3 title renders`).toContain(
+          `<h3>${title}</h3>`,
+        );
+        expect(items[i], `/${lang}: step ${num} description renders`).toContain(
+          `<p>${description}</p>`,
+        );
+      });
+    }
+  });
+
+  it('/es/ carries the artboard copy verbatim: heading, subtitle and body paragraph', () => {
+    const section = pages.es.match(/<section id="enfoque"[\s\S]*?<\/section>/)?.[0] ?? '';
+    expect(section).toContain(`<h2 id="approach-title">${ES_HEADING}</h2>`);
+    expect(section).toContain(`<p class="lead approach-lead">${ES_SUBTITLE}</p>`);
+    expect(section).toContain(`<p>${ES_BODY}</p>`);
+  });
+
+  it('the closing booking CTA keeps the placeholder behaviour in the steps column (spec S4)', () => {
+    for (const lang of LANGS) {
+      const block =
+        pages[lang].match(/<div class="approach-steps">[\s\S]*?<\/div>/)?.[0] ?? '';
+      const cta = block.match(/<a class="btn btn-primary"([^>]*)>/)?.[1];
+      expect(cta, `/${lang}: the approach CTA renders`).toBeTruthy();
+      expect(cta).toContain(`href="${LANGUAGE_PATHS[lang]}"`);
+      expect(cta).toContain('target="_blank"');
+      expect(cta).toContain('rel="noopener"');
+      expect(cta).not.toContain(TIDYCAL);
+    }
+  });
+});
+
 // Header over the hero (spec S7): transparent bar, one-ink light logo and
 // light links while the hero crosses the bar. The header's inline script
 // ships inside the header element, before the hero markup — a call at

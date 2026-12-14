@@ -66,10 +66,11 @@ const copy = defineCollection({
     // links to the language home per owner decision S3, 2026-12-14; the
     // anchor ids remain the sections' own ids and the scroll targets).
     anchor: z.string().optional(),
-    // 02-who-it-is-for and 03-approach structured lists (rendered by #12).
+    // 02-who-it-is-for and 03-approach structured data (rendered by #12;
+    // the approach steps are title + description per spec S10, 2026-12-14).
     fits: z.array(z.string()).optional(),
     not_for: z.array(z.string()).optional(),
-    principles: z.array(z.string()).optional(),
+    steps: z.array(z.object({ title: z.string(), description: z.string() })).optional(),
   }),
 });
 

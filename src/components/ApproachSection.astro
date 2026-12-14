@@ -1,10 +1,13 @@
 ---
-// The approach / method section, from the chosen artboard (enfoque path):
-// title, lead, copy and provisional photo fixed on the left (sticky,
-// offset by the header height); the copy principles as numbered steps along
-// a vertical line with one dot each on the right. All text comes from the
-// 03-approach copy drafts. Without script or with reduced motion everything
-// reads in its resting state (the dots simply stay off), as in the artboard.
+// The approach / method section, from the chosen artboard (enfoque path,
+// spec S10): title, muted subtitle, body paragraph and rounded photo fixed
+// on the left (sticky, offset by the header height); on the right a vertical
+// timeline with one dot per step centred on the line (the active step a
+// ringed orange dot lit by the scroll), a «01 /» numeral, an h3 step title
+// and a description. All copy comes from the 03-approach drafts; Spanish is
+// verbatim from the artboard (2026-12-14 owner request "Do the same for the
+// next section"). Without script or with reduced motion everything reads in
+// its resting state (the dots simply stay off), as in the artboard.
 import approachPhoto from '../assets/photos/provisional/provisional-approach-breathing-outdoors.jpg?url';
 
 const { approach, hero, lang } = Astro.props;
@@ -23,11 +26,9 @@ const APPROACH_ALT = {
   en: 'Two adults breathing calmly, seated on mats outdoors',
 };
 
-// The body prose is plain sentences (site-copy.md); the first paragraph is
-// the lead beside the sticky title, the rest elaborate below it.
+// The body prose is plain sentences (site-copy.md); the artboard shows a
+// single body paragraph under the subtitle.
 const paragraphs = approach.body.trim().split(/\n\s*\n/).map((p) => p.trim());
-const lead = paragraphs[0];
-const copy = paragraphs.slice(1);
 ---
 
 <section id={approach.data.anchor} data-approach aria-labelledby="approach-title">
@@ -35,9 +36,9 @@ const copy = paragraphs.slice(1);
     <div class="approach-aside">
       <div class="approach-left">
         <h2 id="approach-title">{approach.data.title}</h2>
-        <p class="lead approach-lead">{lead}</p>
+        <p class="lead approach-lead">{approach.data.subtitle}</p>
         <div class="approach-copy">
-          {copy.map((paragraph) => <p>{paragraph}</p>)}
+          {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
         </div>
         <div class="photo approach-photo">
           <img src={approachPhoto} alt={APPROACH_ALT[lang]} width="1600" height="2400" loading="lazy" />
@@ -47,10 +48,11 @@ const copy = paragraphs.slice(1);
     <div class="approach-steps">
       <ol class="steps" data-approach-steps>
         {
-          approach.data.principles.map((principle, i) => (
+          approach.data.steps.map((step, i) => (
             <li class="step">
               <span class="idx">{String(i + 1).padStart(2, '0')} /</span>
-              <p>{principle}</p>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
             </li>
           ))
         }
