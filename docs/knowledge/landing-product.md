@@ -64,7 +64,7 @@ Owner comments, verbatim (the three design directions in #7 each borrow from the
 
 ## Languages
 
-Spanish, Euskera and English "Todos desde el día 1", default Spanish. Device detection and the fallback table are recorded in [ADR 0002](../adr/0002-landing-architecture.md). The Euskera copy is reviewed by "Yo o alguien cercano" — the owner or someone close — before it ships.
+Spanish, Euskera and English "Todos desde el día 1", default Spanish. Device detection and the fallback table are recorded in [ADR 0002](../adr/0002-landing-architecture.md). The language routes `/es/`, `/eu/` and `/en/` ship as full static pages with hreflang alternates, and `sitemap.xml` lists every language URL; crawlers and visitors without JavaScript always reach real pages listing all three (#8). The Euskera copy is reviewed by "Yo o alguien cercano" — the owner or someone close — before it ships.
 
 ## Copy
 
