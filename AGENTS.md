@@ -59,6 +59,8 @@ This project uses [nub](https://nubjs.com) to run scripts and manage packages (n
 - `nub run build` — build the site
 - `nub run lint` — lint the CSS
 - `nub run test` — run the tests
+- `nub run dev` — start the dev server on http://localhost:4321
+- `nub run preview` — serve the built output on the same port
 - `node tools/check-docs.mjs` — check the documentation
 - `node tools/setup.mjs` — run the GitHub-layer setup (hooks → labels → project → branches)
 - `node tools/setup.mjs --check` — report pending GitHub-layer setup; exit 2 when anything is pending

@@ -17,6 +17,8 @@ This project uses [nub](https://nubjs.com) to run scripts and manage packages (n
 - Build the site with `nub run build` — Astro static output into `dist/`.
 - Lint the CSS with `nub run lint` — stylelint forbids raw colour and spacing values outside `src/styles/tokens.css`, the brand tokens (see [ADR 0003](docs/adr/0003-styling-approach.md)).
 - Run the tests with `nub run test` — Vitest checks the built output in `dist/`.
+- Serve the site with `nub run dev` — Astro dev server on http://localhost:4321.
+- Preview the built site with `nub run preview` — serves `dist/` on the same port.
 - Check the documentation with `node tools/check-docs.mjs`.
 - Install the git hooks with `node tools/setup-hooks.mjs`.
 - Apply the label taxonomy with `node tools/apply-labels.mjs`.
