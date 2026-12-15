@@ -912,3 +912,91 @@ describe('approach steps spaced from the photo on mobile (owner request)', () =>
     );
   });
 });
+
+// Closing section «Da el primer paso» (spec S4 of
+// odd/tasks/home-sections.md, T3a): the artboard's #cierre — one booking
+// action on the orange floor: heading and CTA. Spanish copy verbatim from
+// design/landing/02-bloques-limpios.html; eu and en are drafts (the eu
+// copy draft keeps its pending-native marker). The copy (title, CTA
+// label) comes from the per-language 11-contact copy draft.
+const CLOSING = {
+  es: { title: 'Da el primer paso', cta: 'Reserva tu valoración inicial' },
+};
+
+function closingSection(html) {
+  const start = html.indexOf('<section id="cierre"');
+  if (start === -1) return '';
+  return html.slice(start, html.indexOf('</section>', start) + '</section>'.length);
+}
+
+describe('closing section «Da el primer paso» (spec S4)', () => {
+  it('every language renders the section after the testimonials section', () => {
+    for (const lang of LANGS) {
+      const html = pages[lang];
+      const section = closingSection(html);
+      expect(section, `/${lang}: the closing section renders`).not.toBe('');
+      // Placed after the testimonials section (the previous home section
+      // of the artboard).
+      expect(
+        html.indexOf('data-closing'),
+        `/${lang}: the closing section follows the testimonials section`,
+      ).toBeGreaterThan(html.indexOf('data-testimonials'));
+    }
+  });
+
+  it('renders the artboard heading and CTA label, es verbatim, eu/en from the drafts', () => {
+    for (const lang of LANGS) {
+      const section = closingSection(pages[lang]);
+      const copy = copyFile(lang, '11-contact');
+      expect(section, `/${lang}: the heading renders`).toContain(
+        `<h2 id="closing-title">${copy.title}</h2>`,
+      );
+      if (lang in CLOSING) {
+        expect(copy.title, 'the es heading is the artboard copy verbatim').toBe(
+          CLOSING[lang].title,
+        );
+        expect(copy.ctaLabel, 'the es CTA label is the artboard copy verbatim').toBe(
+          CLOSING[lang].cta,
+        );
+      }
+      const cta = section.match(new RegExp(`<a\\b([^>]*)>[^<]*${copy.ctaLabel}`));
+      expect(cta, `/${lang}: the CTA renders with its label`).not.toBeNull();
+    }
+  });
+
+  it('the CTA is the booking placeholder: language home, new tab, rel=noopener, no TidyCal (spec S5)', () => {
+    for (const lang of LANGS) {
+      const section = closingSection(pages[lang]);
+      const copy = copyFile(lang, '11-contact');
+      const cta = section.match(new RegExp(`<a\\b([^>]*)>[^<]*${copy.ctaLabel}`));
+      expect(cta[1], `/${lang}: the CTA links to the language home`).toContain(
+        `href="${LANGUAGE_PATHS[lang]}"`,
+      );
+      expect(cta[1], `/${lang}: the CTA opens a new tab`).toContain('target="_blank"');
+      expect(cta[1], `/${lang}: the new tab is noopener`).toContain('rel="noopener"');
+      expect(cta[1], `/${lang}: the CTA carries no TidyCal URL`).not.toContain(TIDYCAL);
+      expect(pages[lang], `/${lang}: no TidyCal URL ships`).not.toContain(TIDYCAL);
+    }
+  });
+
+  it('carries the artboard layers with the no-JS resting state intact', () => {
+    for (const lang of LANGS) {
+      const section = closingSection(pages[lang]);
+      // The artboard's pin, night and bubble layers, with the bubble and
+      // night hidden from assistive tech (artboard aria-hidden).
+      expect(section, `/${lang}: the pin wrapper renders`).toContain('class="cierre-pin"');
+      expect(section, `/${lang}: the night layer renders`).toContain(
+        '<div class="cierre-night" aria-hidden="true"></div>',
+      );
+      expect(section, `/${lang}: the bubble layer renders`).toContain(
+        '<div class="cierre-bubble" aria-hidden="true"></div>',
+      );
+      // Without script the layers stay hidden by CSS (the resting state is
+      // the artboard's peak: orange floor, heading and CTA visible); the
+      // effect script must be present in the page.
+      expect(pages[lang], `/${lang}: the closing effect script ships`).toContain(
+        'enhanceClosing',
+      );
+    }
+  });
+});

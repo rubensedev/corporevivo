@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import ApproachSection from '../../components/ApproachSection.astro';
 import Hero from '../../components/Hero.astro';
 import ServicesSection from '../../components/ServicesSection.astro';
+import ClosingSection from '../../components/ClosingSection.astro';
 import TestimonialsSection from '../../components/TestimonialsSection.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import WhoItIsFor from '../../components/WhoItIsFor.astro';
@@ -23,8 +24,9 @@ import '../../styles/site.css';
 // issue #12; the services section is #13 (its card content in the sessions
 // collection data file, src/content/sessions.yaml); the testimonials
 // section is #14 (its quotes in the testimonials collection data file,
-// src/content/testimonials.yaml); the closing section and footer of #15
-// hook into this page later.
+// src/content/testimonials.yaml); the closing section «Da el primer paso»
+// is #15 (T3a, its copy in the 11-contact copy draft); the footer of #15
+// (T3b) hooks into this page next.
 export function getStaticPaths() {
   return Object.entries(LANGUAGE_PATHS).map(([lang]) => ({ params: { lang } }));
 }
@@ -51,7 +53,7 @@ const href = (path) => new URL(path, Astro.site).href;
 const homeSections = await getCollection(
   'copy',
   (entry) =>
-    ['hero', 'who-it-is-for', 'approach', 'sessions', 'testimonials'].includes(
+    ['hero', 'who-it-is-for', 'approach', 'sessions', 'testimonials', 'contact'].includes(
       entry.data.section,
     ) && entry.data.lang === lang,
 );
@@ -61,9 +63,12 @@ const who = section('who-it-is-for');
 const approach = section('approach');
 const sessions = section('sessions');
 const testimonialsCopy = section('testimonials');
-if (!hero || !who || !approach || !sessions || !testimonialsCopy) {
+// The closing section's copy (title, CTA label, anchor) comes from the
+// 11-contact copy draft, the same section the Contacto page will render.
+const closingCopy = section('contact');
+if (!hero || !who || !approach || !sessions || !testimonialsCopy || !closingCopy) {
   throw new Error(
-    `home copy incomplete for ${lang}: hero, who-it-is-for, approach, sessions, testimonials`,
+    `home copy incomplete for ${lang}: hero, who-it-is-for, approach, sessions, testimonials, contact`,
   );
 }
 // The testimonial quotes come from the testimonials collection data file
@@ -115,10 +120,10 @@ const sessionCards = (await getCollection('sessions'))
     <ApproachSection approach={approach} lang={lang} />
     <ServicesSection sessions={sessions} cards={sessionCards} lang={lang} />
     <TestimonialsSection copy={testimonialsCopy} testimonials={testimonials} lang={lang} />
-    <!-- The closing section (cierre, artboard) arrives with #15; until then
-         the home keeps its one action reachable at the end of the page via
-         the approach section's closing CTA. The minimal footer (spec S6)
-         holds only the language switcher; the full footer is #15. -->
+    <ClosingSection copy={closingCopy} lang={lang} />
+    <!-- The full footer (cierre's black resolution, artboard #pie) is the
+         next task (T3b of odd/tasks/home-sections.md). The minimal footer
+         (spec S6) holds only the language switcher until it lands. -->
   </main>
   <SiteFooter lang={lang} />
   <script is:inline set:html={switcherScript}></script>

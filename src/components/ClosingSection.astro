@@ -1,0 +1,151 @@
+---
+// Closing section «Da el primer paso» (#15, spec S4 of
+// odd/tasks/home-sections.md), from the chosen artboard
+// design/landing/02-bloques-limpios.html (#cierre): one booking action on
+// the orange floor — heading «Da el primer paso» and the CTA «Reserva tu
+// valoración inicial», Spanish verbatim from the artboard; eu and en are
+// drafts (the eu copy draft keeps its pending-native marker). The copy
+// (title, CTA label and anchor) comes from the per-language 11-contact
+// copy draft (docs/knowledge/site-copy.md).
+//
+// CTA placeholder (spec S5, carried over from #12): the TidyCal booking
+// URL does not exist yet (issue #16), so the CTA points to the current
+// language home in a new tab with rel="noopener"; the draft's mocked
+// TidyCal href (11-contact `cta.href`, declared in its `mocks:` key)
+// does not ship.
+//
+// Scroll effect (artboard .fx #cierre): on desktop, without reduced
+// motion, the section pins and the scroll grows an orange bubble from
+// below in a fade, revealing the CTA with it; at the peak the orange
+// fills the screen; further down the effect reverses — the heading
+// dissolves in a blur, the bubble drops and uncovers the footer's night,
+// and the CTA retires with the section. Without script or under reduced
+// motion the static resting state shows — the artboard's peak (orange
+// floor, heading and CTA visible) — the default state of this markup and
+// of site.css.
+const { copy, lang } = Astro.props;
+const homePath = `/${lang}/`;
+---
+
+<section id={copy.data.anchor} data-closing aria-labelledby="closing-title">
+  <div class="cierre-pin">
+    <div class="cierre-night" aria-hidden="true"></div>
+    <div class="cierre-bubble" aria-hidden="true"></div>
+    <div class="cierre-inner">
+      <h2 id="closing-title">{copy.data.title}</h2>
+      <a class="cierre-cta" href={homePath} target="_blank" rel="noopener">{copy.data.cta.label}</a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // The closing scroll (artboard .fx #cierre, comment kszu3nil): the fx
+  // class on <html> switches the pinned CSS on; the default markup and CSS
+  // keep the static resting state — the artboard's peak — so no script and
+  // reduced motion lose no content. Phase map over the pinned run:
+  // 0–0.4 the bubble grows · 0.4–0.55 peak · 0.55–0.95 retreat · the
+  // footer's black follows without a seam.
+  function enhanceClosing() {
+    var section = document.querySelector('[data-closing]');
+    if (!section) return;
+    var bubble = section.querySelector('.cierre-bubble');
+    var night = section.querySelector('.cierre-night');
+    var titulo = section.querySelector('.cierre-inner h2');
+    var cta = section.querySelector('.cierre-cta');
+    if (!bubble || !night || !titulo || !cta) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var desktop = window.matchMedia('(min-width: 1025px)').matches;
+    if (reduce || !desktop || !('requestAnimationFrame' in window)) return;
+    document.documentElement.classList.add('fx');
+    var clamp01 = function (v) {
+      return v < 0 ? 0 : v > 1 ? 1 : v;
+    };
+    // The colour mixes read the system tokens, not loose numbers. The
+    // scene floor (orange bubble, footer night) does not change with the
+    // theme, so its inks come from the scale; the heading's initial ink is
+    // --cierre-tinta (brush black in the light theme, the only theme the
+    // site ships).
+    var token = function (name) {
+      var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      var m = /^#([0-9a-f]{6})$/i.exec(v);
+      return m
+        ? [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4, 6), 16)]
+        : [0, 0, 0];
+    };
+    var tinta = token('--bi-neutral-950');
+    var tintaTitulo = token('--cierre-tinta');
+    var tostado = token('--bi-primary-900');
+    var crema = token('--bi-neutral-50');
+    var lerpColor = function (a, b, t) {
+      return (
+        'rgb(' +
+        Math.round(a[0] + (b[0] - a[0]) * t) +
+        ',' +
+        Math.round(a[1] + (b[1] - a[1]) * t) +
+        ',' +
+        Math.round(a[2] + (b[2] - a[2]) * t) +
+        ')'
+      );
+    };
+    var progress = function (sec) {
+      var total = sec.offsetHeight - window.innerHeight;
+      if (total <= 0) return 0;
+      return clamp01(-sec.getBoundingClientRect().top / total);
+    };
+    var update = function () {
+      var pc = progress(section);
+      var rb = (110 * Math.max(window.innerWidth, window.innerHeight)) / 100; // faded radius
+      var yLejos = window.innerHeight + rb; // centre below the bottom edge: no orange
+      var yCentro = window.innerHeight / 2; // centre on screen: peak
+      var crece = clamp01(pc / 0.4);
+      var baja = clamp01((pc - 0.55) / 0.4);
+      var yRecorre = yLejos - yCentro;
+      bubble.style.transform =
+        'translateY(' + (yCentro + yRecorre * (1 - crece + baja)).toFixed(1) + 'px)';
+      // The footer night settles under the bubble, still covered by the orange.
+      night.style.opacity = clamp01((pc - 0.45) / 0.1).toFixed(3);
+      // The heading dissolves in a blur during the retreat.
+      var disuelve = clamp01((pc - 0.6) / 0.3);
+      titulo.style.opacity = (1 - disuelve).toFixed(3);
+      titulo.style.filter = 'blur(' + (disuelve * 12).toFixed(2) + 'px)';
+      // Heading colour (artboard gv51xxgy): brush black while it is alone;
+      // once the CTA appears and both texts meet on screen it passes with
+      // the scroll to toasted brown --bi-primary-900, its resting peak colour.
+      var mezclaTitulo = clamp01((pc - 0.2) / 0.25);
+      titulo.style.color = lerpColor(tintaTitulo, tostado, mezclaTitulo);
+      // The CTA enters with the bubble and stays on screen. The artboard
+      // also retires it as the footer's top edge enters; the footer is the
+      // next task (T3b of odd/tasks/home-sections.md), so without #pie on
+      // the page the exit stage is skipped and the CTA remains.
+      var ca = clamp01(pc / 0.35);
+      var pie = document.getElementById('pie');
+      var pieSale = pie
+        ? clamp01((window.innerHeight - pie.getBoundingClientRect().top) / 200)
+        : 0;
+      var ctaOp = ca * (1 - pieSale);
+      cta.style.opacity = ctaOp.toFixed(3);
+      cta.style.transform = 'translateY(' + ((1 - ca) * 24 + pieSale * 14).toFixed(1) + 'px)';
+      cta.style.visibility = ctaOp <= 0 ? 'hidden' : 'visible';
+      // Brush black → cream once the night covers it.
+      var mezcla = clamp01((pc - 0.78) / 0.12);
+      cta.style.color = lerpColor(tinta, crema, mezcla);
+    };
+    var ticking = false;
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        update();
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    // Content heights settle once the fonts finish loading; the first
+    // scroll already corrects them (artboard).
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(onScroll);
+    update();
+  }
+
+  enhanceClosing();
+</script>

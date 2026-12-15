@@ -1,6 +1,7 @@
 ---
 section: contact
 lang: en
+anchor: cierre
 title: "Take the first step"
 cta:
   label: "Book your initial assessment"

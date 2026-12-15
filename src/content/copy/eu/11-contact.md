@@ -2,6 +2,7 @@
 section: contact
 lang: eu
 review: pending-native
+anchor: cierre
 title: "Eman lehen urratsa"
 cta:
   label: "Erreserbatu zure hasierako ebaluazioa"

@@ -91,6 +91,14 @@ The video part of the artboard section ships without the embeds: per spec S3 thi
 
 The channel link opens in a new tab with `rel="noopener"`, following the site's external-link convention (the hero address link); the artboard's own link is same-tab. The label (`video_cta`) and href (`video_url`) live in the 08-testimonials draft; the channel URL is a confirmed fact, so no file lists it under `mocks:`.
 
+### Closing section from the artboard (spec S4 of odd/tasks/home-sections.md)
+
+Owner request (2026-12-15), verbatim: "Approve 13 to 15, ask me if you need anything and start implementing. Remember to do it like artboard says, copys, design, etc".
+
+The home closing section «Da el primer paso» adopts the `#cierre` section of `design/landing/02-bloques-limpios.html`: the heading («Da el primer paso») and the booking CTA «Reserva tu valoración inicial», Spanish verbatim from the artboard. eu and en are drafts; the eu copy keeps the pending-native marker (`review: pending-native` in its file).
+
+The copy (title, CTA label and the `anchor: cierre` field) comes from the `11-contact` drafts — the same section the Contacto page will render (the artboard shows no other text in this section). The CTA is a booking placeholder per S5 (carried over from #12): until the TidyCal URL exists (#16) it points to the current language home in a new tab with `target="_blank" rel="noopener"` and a code comment naming #16, the same booking placeholder rule as the hero CTA; the draft's mocked `cta.href` (TidyCal, declared in its `mocks:` key) does not ship. The artboard's footer (#pie) is the next task (T3b of odd/tasks/home-sections.md).
+
 ### Hero subtitle (spec S8 of odd/tasks/landing-header-hero.md)
 
 Owner request, verbatim (2026-12-14): "Improve this copy and give me a shorter version of it to use as a 'subtitle': Un espacio donde el movimiento, la fuerza y la conciencia se integran para ayudarte a moverte mejor, reducir limitaciones y desarrollar un cuerpo fuerte, adaptable y funcional." and "It should talk about the space something like: Un espacio donde el movimiento, la fuerza y la conciencia se integran...but I do not like to repeat cuerpo".
@@ -131,7 +139,7 @@ The mock values are identical across `es`, `en` and `eu` — same prices, hours,
 | --- | --- | --- |
 | Booking URL (09-faq, 11-contact `cta.href`) | https://tidycal.com/corporevivo/valoracion-inicial | the real TidyCal booking link |
 
-The booking CTAs built so far (the hero of #12; `01-hero.md` `cta.href`) do not link to the TidyCal URL yet: per the owner (2026-12-14, decision S4 of odd/tasks/landing-header-hero.md) every booking CTA links to the current language's home in a new tab (`target="_blank" rel="noopener"`) as a placeholder, with the final tab behaviour already in place, until the real TidyCal URL exists (#16). Each language's `01-hero.md` carries that placeholder in its `cta.href` (still listed in its `mocks:` key) and the components ship it with a code comment. The not-yet-built sections (09-faq, 11-contact) still carry the TidyCal mock in their drafts; when #14/#15 render them, the same placeholder rule applies until #16 lands. |
+The booking CTAs built so far (the hero of #12; `01-hero.md` `cta.href`; the services fifth card of #13; the closing section of #15) do not link to the TidyCal URL yet: per the owner (2026-12-14, decision S4 of odd/tasks/landing-header-hero.md) every booking CTA links to the current language's home in a new tab (`target="_blank" rel="noopener"`) as a placeholder, with the final tab behaviour already in place, until the real TidyCal URL exists (#16). Each language's `01-hero.md` carries that placeholder in its `cta.href` (still listed in its `mocks:` key) and the components ship it with a code comment. The not-yet-rendered section (09-faq) still carries the TidyCal mock in its draft, and the rendered closing section's `11-contact.md` keeps its mocked `cta.href` unshipped; the same placeholder rule applies until #16 lands. |
 | Initial assessment (05 `prices`) | free, 45-minute session | whether it is free, and its length |
 | Individual session (05 `prices`) | 45 € per session | the real price |
 | Session bundle (05 `prices`) | 380 €, 10 sessions | the real price and number of sessions |

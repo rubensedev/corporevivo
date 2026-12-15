@@ -1,6 +1,7 @@
 ---
 section: contact
 lang: es
+anchor: cierre
 title: "Da el primer paso"
 cta:
   label: "Reserva tu valoración inicial"

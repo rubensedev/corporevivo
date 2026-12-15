@@ -14,6 +14,14 @@
   --lh-display: 1.05;
   --t-h2: 40px;
   --lh-h2: 1.1;
+  /* Closing CTA (--t-closing-cta, design/system.md): sized to fit one line
+     inside the 1025–1440px container. */
+  --t-closing-cta: clamp(48px, 6.4vw, 92px);
+  --lh-closing-cta: 1.1;
+  /* The closing heading's ink before the bubble arrives (brush black in
+     the light theme, the only theme the site ships; the script reads it
+     for its colour mix). */
+  --cierre-tinta: var(--bi-neutral-950);
   --t-h3: 28px;
   --lh-h3: 1.2;
   --t-lead: 20px;
@@ -50,6 +58,9 @@
 
   /* One-off drawing dimensions of the artboard details (the step markers,
      the tick nudge); tokens so stylelint keeps spacing on tokens. */
+  /* Bubble centring of the closing (#15): the 220vmax circle is pulled
+     back by its own radius on both axes (artboard margin). */
+  --cierre-bubble-inset: -110vmax;
   --tick-nudge: 1px;
   --tick-clear: 36px;
   --tick-check-inset: 5px;
@@ -1121,6 +1132,121 @@ html.fx .m-rev.in {
   transition: transform var(--dur-slow) var(--ease-out);
 }
 
+/* -------------------------------------------------------------------------
+   Closing section «Da el primer paso» (#15, artboard #cierre): one booking
+   action on the orange floor. Resting state (no script, reduced motion): the
+   peak — orange ground with the heading and the CTA visible.
+--------------------------------------------------------------------------- */
+#cierre {
+  position: relative;
+  background: var(--bi-primary);
+  color: var(--bi-on-primary);
+}
+
+/* The heading sits at the exact vertical centre (the bubble starts from
+   "when will it sit at the screen centre"): three 1fr/auto/1fr rows with
+   the h2 in the middle one; the CTA lives in the bottom row and enters
+   without moving the heading. */
+.cierre-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  text-align: center;
+  width: min(100% - 2 * var(--gut), var(--wrap-max));
+  margin-inline: auto;
+  padding-block: var(--padt);
+}
+
+/* Colour (owner decision): the CTA stands out in brush ink
+   (--bi-on-primary, 6.9:1 over the orange) and the heading stays as a
+   quieter layer in toasted brown --bi-primary-900 (3.4:1 over the orange,
+   large text). --cierre-tinta is the heading's ink before the bubble
+   arrives (brush black, the only theme the site ships). */
+.cierre-inner h2 {
+  grid-area: 2 / 1;
+  color: var(--bi-primary-900);
+}
+
+.cierre-cta {
+  grid-area: 3 / 1;
+  margin-top: var(--space-7);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--t-closing-cta);
+  line-height: var(--lh-closing-cta);
+  white-space: nowrap;
+  color: var(--bi-on-primary);
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 10px;
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+
+.cierre-cta:hover {
+  text-decoration-thickness: 6px;
+}
+
+.cierre-bubble,
+.cierre-night {
+  display: none;
+}
+
+/* The pinned run (artboard .fx #cierre): the script-only fx class on <html>
+   switches these on; without it the static state above shows. The orange
+   bubble grows from below in a fade (radial gradient, sharp core to 62%);
+   the footer's night sits under it, uncovered as the bubble drops. */
+html.fx .cierre-bubble {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 220vmax;
+  height: 220vmax;
+  margin: var(--cierre-bubble-inset) 0 0 var(--cierre-bubble-inset);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    var(--bi-primary) 0 62%,
+    color-mix(in srgb, var(--bi-primary) 0%, transparent) 100%
+  );
+  transform: translateY(calc(100vh + 110vmax));
+  will-change: transform;
+  pointer-events: none;
+}
+
+html.fx .cierre-night {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: var(--bi-neutral-950);
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.fx #cierre {
+  height: calc(100vh + 900px);
+  min-height: 0;
+  padding: 0;
+  background: var(--bi-surface-alt);
+}
+
+html.fx .cierre-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+html.fx .cierre-inner {
+  padding-block: 0;
+  height: 100vh;
+}
+
 /* ---------------------------------------------------------------------------
    Narrower desktop: the bar compacts (artboard).
 --------------------------------------------------------------------------- */
@@ -1287,6 +1413,7 @@ html.fx .m-rev.in {
     --t-h3: 22px;
     --t-lead: 18px;
     --t-body: 16px;
+    --t-closing-cta: clamp(34px, 9.5vw, 44px);
   }
 
   .hero {
@@ -1396,6 +1523,25 @@ html.fx .m-rev.in {
   .hero-address a {
     display: inline-block;
     padding: var(--space-3) 0;
+  }
+
+  /* Closing: heading + CTA full screen; the CTA wraps to two lines (the
+     desktop nowrap overflows the 390px screen — it caused the sideways
+     overflow, the cut text and the off-centre axis; artboard). */
+  #cierre {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .cierre-inner {
+    min-height: 100svh;
+    padding-block: var(--padt);
+  }
+
+  .cierre-cta {
+    white-space: normal;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
   }
 }
 

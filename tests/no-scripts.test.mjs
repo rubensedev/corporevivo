@@ -46,6 +46,11 @@ const ALLOWED_SCRIPTS = [
   { file: join('es', 'index.html'), description: 'testimonials scroll', marker: 'enhanceTestimonials', count: 1 },
   { file: join('eu', 'index.html'), description: 'testimonials scroll', marker: 'enhanceTestimonials', count: 1 },
   { file: join('en', 'index.html'), description: 'testimonials scroll', marker: 'enhanceTestimonials', count: 1 },
+  // Issue #15 (T3a) adds the closing scroll the same way (the pinned .fx
+  // run of the artboard's #cierre section: bubble, night, heading and CTA).
+  { file: join('es', 'index.html'), description: 'closing scroll', marker: 'enhanceClosing', count: 1 },
+  { file: join('eu', 'index.html'), description: 'closing scroll', marker: 'enhanceClosing', count: 1 },
+  { file: join('en', 'index.html'), description: 'closing scroll', marker: 'enhanceClosing', count: 1 },
 ];
 
 let htmlFiles;
