@@ -5,9 +5,10 @@
 // written testimonials (quote, first name, age and context) and the link
 // «Ver más testimonios en el canal →», Spanish verbatim from the artboard;
 // eu and en are drafts. The heading, intro and channel link come from the
-// 08-testimonials copy draft; the quotes come from the per-language
-// `testimonials` collection (src/content/testimonials/), so adding a
-// testimonial is a content-only change.
+// 08-testimonials copy draft; the quotes come from the `testimonials`
+// collection data file (src/content/testimonials.yaml), with the page
+// language resolved by the page from the item's es/eu/en fields, so adding
+// a testimonial is a content-only change.
 // The artboard's three 9:16 video slots keep their provisional stills as
 // previews of the channel's video testimonials; the video embeds are #33
 // (spec S3: no video embed in this section), so the stills carry no play
@@ -79,9 +80,9 @@ const VIDEO_SLOTS = [
           <div class="mosaic" data-testimonials-mosaic>
             {
               testimonials.map((t) => (
-                <article class:list={['quote', 'm-rev', { wide: t.data.wide }]}>
-                  <blockquote>«{t.data.quote}»</blockquote>
-                  <cite>{t.data.author}</cite>
+                <article class:list={['quote', 'm-rev', { wide: t.wide }]}>
+                  <blockquote>«{t.quote}»</blockquote>
+                  <cite>{t.author}</cite>
                 </article>
               ))
             }

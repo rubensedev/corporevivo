@@ -6,9 +6,10 @@
 // K-Stretch, and the booking card «Valoración inicial», owner decision L3),
 // Spanish verbatim from the artboard; eu and en are drafts. The
 // heading and intro come from the 04-sessions copy draft; the card content
-// (name, blurb, link label, photo and alt) comes from the per-language
-// `sessions` collection (src/content/sessions/), so changing a service text
-// is a content-only change.
+// (name, blurb, link label, photo and alt) comes from the `sessions`
+// collection data file (src/content/sessions.yaml), with the page language
+// resolved by the page from the item's es/eu/en fields, so changing a
+// service text is a content-only change.
 // Card links (spec S5, carried over from #12): placeholder to the current
 // language home, same tab, until the Servicios page exists.
 // Scroll effect (artboard .fx): on desktop, without reduced motion, the
@@ -50,15 +51,15 @@ const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
           <a
             class="svc-card"
             href={homePath}
-            target={card.data.booking ? "_blank" : null}
-            rel={card.data.booking ? "noopener" : null}
+            target={card.booking ? "_blank" : null}
+            rel={card.booking ? "noopener" : null}
           >
-            <img src={photoUrl(card.data.photo)} alt={card.data.alt} loading="lazy" />
+            <img src={photoUrl(card.photo)} alt={card.alt} loading="lazy" />
             <span class="svc-veil" aria-hidden="true" />
-            <span class="svc-name">{card.data.name}</span>
+            <span class="svc-name">{card.name}</span>
             <span class="svc-panel">
-              <span class="svc-blurb">{card.data.blurb}</span>
-              <span class="svc-btn">{card.data.link_label}</span>
+              <span class="svc-blurb">{card.blurb}</span>
+              <span class="svc-btn">{card.link_label}</span>
             </span>
           </a>
         ))

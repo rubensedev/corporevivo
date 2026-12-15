@@ -1,32 +1,44 @@
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { defineCollection, z } from 'astro:content';
 
 // Content collections per ADR 0002: sessions, prices, schedule, FAQ and
 // testimonials. Copy drafts for the page sections live in src/content/copy/
 // and belong to issue #10, not to this scaffold.
 
+// A text field of the structured list collections: the same string in es,
+// eu and en side by side (owner decision L6 of
+// odd/tasks/home-sections.md, recorded in docs/knowledge/site-copy.md —
+// prose sections stay per-language Markdown, short structured list
+// collections read one data file per collection).
+const languageText = z.record(z.enum(['es', 'eu', 'en']), z.string());
+// The eu pending-native marker of the unreviewed Basque drafts
+// (docs/knowledge/site-copy.md), kept per item inside the data files.
+const euPendingNative = z.object({ eu: z.literal('pending-native') }).optional();
+
 // Sessions of the services section (#13, spec S2 of
-// odd/tasks/home-sections.md): one file per session per language,
-// src/content/sessions/<lang>/<NN-session>.md, es the source (docs/knowledge/
-// site-copy.md). The file number (01-, 02-, …) is the card order of the
-// section; the photo names a provisional file of src/assets/photos/
-// provisional/ (docs/knowledge/photography.md) and alt carries its draft
-// alt text in the file's language. The root-level scaffold placeholder of
-// #6 matches no per-language folder and is retired by this pattern.
+// odd/tasks/home-sections.md): one item per card in the single data file
+// src/content/sessions.yaml, read with Astro's `file()` loader. es is the
+// source (docs/knowledge/site-copy.md). `order` is the card order of the
+// section (the old file numbers 01-, 02-, …); the photo names a provisional
+// file of src/assets/photos/provisional/ (docs/knowledge/photography.md)
+// and alt carries its draft alt text in each language. `review` keeps the
+// eu pending-native marker; the scaffold placeholder of #6 is retired with
+// the per-item files.
 const sessions = defineCollection({
-  loader: glob({ pattern: '{es,eu,en}/**/*.md', base: './src/content/sessions' }),
+  // Note: the `file()` loader resolves its fileName from the project root
+  // (astro/loaders file.js), whatever its doc comment says, hence the full
+  // path.
+  loader: file('src/content/sessions.yaml'),
   schema: z.object({
-    lang: z.enum(['es', 'eu', 'en']),
-    name: z.string(),
-    blurb: z.string(),
-    link_label: z.string(),
+    id: z.string(),
+    order: z.number(),
     photo: z.string(),
-    alt: z.string(),
-    duration: z.string().optional(),
-    // True on the artboard's fifth card («Valoración inicial»), the booking
-    // action: the component opens it in a new tab (booking placeholder per
-    // spec S5) instead of the same-tab Servicios placeholder.
     booking: z.boolean().optional(),
+    review: euPendingNative,
+    name: languageText,
+    blurb: languageText,
+    link_label: languageText,
+    alt: languageText,
   }),
 });
 
@@ -57,21 +69,24 @@ const faq = defineCollection({
 });
 
 // Testimonials of the home section «Casos de éxito» (#14, spec S3 of
-// odd/tasks/home-sections.md): one file per testimonial per language,
-// src/content/testimonials/<lang>/<NN-testimonial>.md, es the source
-// (docs/knowledge/site-copy.md). The file number (01-, 02-, …) is the
-// mosaic order of the section; every quote and author of the artboard
-// mosaic is a mock value declared in the file's `mocks:` key. `wide`
-// marks the artboard's two larger feature quotes. The root-level scaffold
-// placeholder of #6 matches no per-language folder and is retired by this
-// pattern.
+// odd/tasks/home-sections.md): one item per testimonial in the single data
+// file src/content/testimonials.yaml, read with Astro's `file()` loader.
+// es is the source (docs/knowledge/site-copy.md). `order` is the mosaic
+// order of the section (the old file numbers 01-, 02-, …); `wide: true`
+// marks the artboard's two larger feature quotes; every quote and author
+// of the artboard mosaic is a mock value declared in the item's `mocks:`
+// key (stripped here: the schema keeps the keys the built pages use);
+// `review` keeps the eu pending-native marker; the scaffold placeholder of
+// #6 is retired with the per-item files.
 const testimonials = defineCollection({
-  loader: glob({ pattern: '{es,eu,en}/**/*.md', base: './src/content/testimonials' }),
+  loader: file('src/content/testimonials.yaml'),
   schema: z.object({
-    lang: z.enum(['es', 'eu', 'en']),
-    quote: z.string(),
-    author: z.string(),
+    id: z.string(),
+    order: z.number(),
     wide: z.boolean().optional(),
+    review: euPendingNative,
+    quote: languageText,
+    author: languageText,
   }),
 });
 

@@ -529,9 +529,10 @@ describe('logo returns to the top (owner request)', () => {
 // booking card «Valoración inicial», owner decision L3), Spanish
 // verbatim from the artboard (design/landing/02-bloques-limpios.html,
 // #servicios). Card content (name, blurb, link label, photo and alt) comes
-// from the per-language `sessions` collection (src/content/sessions/), so
-// changing a service text is a content-only change. eu and en are drafts
-// (eu keeps review: pending-native in its copy file).
+// from the `sessions` data file (src/content/sessions.yaml), each item
+// holding es, eu and en side by side, so changing a service text is a
+// content-only change. eu and en are drafts (the eu strings carry the
+// pending-native marker in the data file).
 const SERVICES = {
   es: {
     heading: 'Un enfoque diferente del movimiento',
@@ -684,19 +685,13 @@ describe('services section «Un enfoque diferente del movimiento» (spec S2)', (
     }
   });
 
-  it('card content comes from the sessions collection, one file per session and language', () => {
+  it('card content comes from the sessions data file, languages side by side', () => {
+    const raw = readFileSync(join('src', 'content', 'sessions.yaml'), 'utf8');
+    expect(raw.match(/^- id:/gm), 'five session items').toHaveLength(5);
     for (const lang of LANGS) {
-      const dir = join('src', 'content', 'sessions', lang);
-      const files = readdirSync(dir).filter((f) => f.endsWith('.md'));
-      expect(files, `/${lang}: five session files`).toHaveLength(5);
       for (const [name, blurb] of SERVICES[lang].cards) {
-        const file = files.find((f) =>
-          readFileSync(join(dir, f), 'utf8').includes(`name: "${name}"`),
-        );
-        expect(file, `/${lang}: ${name} has a session file`).toBeTruthy();
-        expect(readFileSync(join(dir, file), 'utf8'), `/${lang}: ${name} blurb in the file`).toContain(
-          blurb,
-        );
+        expect(raw, `sessions.yaml: ${lang} card name ${name}`).toContain(`"${name}"`);
+        expect(raw, `sessions.yaml: ${lang} blurb of ${name}`).toContain(blurb);
       }
     }
   });
@@ -707,9 +702,10 @@ describe('services section «Un enfoque diferente del movimiento» (spec S2)', (
 // first name, age and context) and the link «Ver más testimonios en el
 // canal →», from the chosen artboard design/landing/02-bloques-limpios.html
 // (#testimonios). The es strings below are verbatim from the artboard's
-// mosaic; eu and en are drafts. The quotes come from the per-language
-// `testimonials` collection (src/content/testimonials/), so adding a
-// testimonial is a content-only change. No video embed ships (#33): the
+// mosaic; eu and en are drafts. The quotes come from the `testimonials`
+// data file (src/content/testimonials.yaml), each item holding es, eu and
+// en side by side, so adding a testimonial is a content-only change. No
+// video embed ships (#33): the
 // artboard's three 9:16 video slots keep their provisional stills only.
 const TESTIMONIALS = {
   es: {
@@ -881,17 +877,14 @@ describe('testimonials section «Casos de éxito» (spec S3)', () => {
     }
   });
 
-  it('the quotes come from the testimonials collection, one file per testimonial and language, declared as mocks', () => {
+  it('the quotes come from the testimonials data file, languages side by side, declared as mocks', () => {
+    const raw = readFileSync(join('src', 'content', 'testimonials.yaml'), 'utf8');
+    expect(raw.match(/^- id:/gm), 'ten testimonial items').toHaveLength(10);
+    expect(raw, 'every testimonial item declares its mocks').toMatch(/^  mocks:/m);
     for (const lang of LANGS) {
-      const dir = join('src', 'content', 'testimonials', lang);
-      const files = readdirSync(dir).filter((f) => f.endsWith('.md'));
-      expect(files, `/${lang}: ten testimonial files`).toHaveLength(10);
       for (const [quote, author] of TESTIMONIALS[lang].cards) {
-        const file = files.find((f) => readFileSync(join(dir, f), 'utf8').includes(quote));
-        expect(file, `/${lang}: the quote has a testimonial file`).toBeTruthy();
-        const raw = readFileSync(join(dir, file), 'utf8');
-        expect(raw, `/${lang}: the author in the file`).toContain(author);
-        expect(raw, `/${lang}: the testimonial is declared as a mock`).toMatch(/^mocks:/m);
+        expect(raw, `testimonials.yaml: ${lang} quote`).toContain(quote);
+        expect(raw, `testimonials.yaml: ${lang} author`).toContain(author);
       }
     }
   });

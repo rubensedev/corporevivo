@@ -21,9 +21,10 @@ import '../../styles/site.css';
 // The home sections come from the per-language copy drafts
 // (src/content/copy/<lang>/): header + hero + who-it-is-for + approach are
 // issue #12; the services section is #13 (its card content in the sessions
-// collection); the testimonials section is #14 (its quotes in the
-// testimonials collection); the closing section and footer of #15 hook
-// into this page later.
+// collection data file, src/content/sessions.yaml); the testimonials
+// section is #14 (its quotes in the testimonials collection data file,
+// src/content/testimonials.yaml); the closing section and footer of #15
+// hook into this page later.
 export function getStaticPaths() {
   return Object.entries(LANGUAGE_PATHS).map(([lang]) => ({ params: { lang } }));
 }
@@ -65,16 +66,30 @@ if (!hero || !who || !approach || !sessions || !testimonialsCopy) {
     `home copy incomplete for ${lang}: hero, who-it-is-for, approach, sessions, testimonials`,
   );
 }
-// The testimonial quotes come from the testimonials collection in the page
-// language, in the order of the collection file names (01-, 02-, …).
-const testimonials = (
-  await getCollection('testimonials', (entry) => entry.data.lang === lang)
-).sort((a, b) => a.id.localeCompare(b.id));
-// The service cards come from the sessions collection in the page language,
-// in the order of the collection file names (01-, 02-, …).
-const sessionCards = (await getCollection('sessions', (entry) => entry.data.lang === lang)).sort(
-  (a, b) => a.id.localeCompare(b.id),
-);
+// The testimonial quotes come from the testimonials collection data file
+// (src/content/testimonials.yaml), each item holding es, eu and en side by
+// side: the page language is resolved from the item's language fields and
+// the mosaic order is the item `order` (the old file numbers 01-, 02-, …).
+const testimonials = (await getCollection('testimonials'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => ({
+    quote: entry.data.quote[lang],
+    author: entry.data.author[lang],
+    wide: entry.data.wide,
+  }));
+// The service cards come from the sessions collection data file
+// (src/content/sessions.yaml), the page language resolved the same way and
+// the card order being the item `order`.
+const sessionCards = (await getCollection('sessions'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => ({
+    name: entry.data.name[lang],
+    blurb: entry.data.blurb[lang],
+    link_label: entry.data.link_label[lang],
+    alt: entry.data.alt[lang],
+    photo: entry.data.photo,
+    booking: entry.data.booking,
+  }));
 ---
 
 <BaseLayout lang={lang} title={hero.data.title} description={hero.data.subtitle}>
