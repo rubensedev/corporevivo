@@ -114,9 +114,9 @@ const homePath = `/${lang}/`;
       var mezclaTitulo = clamp01((pc - 0.2) / 0.25);
       titulo.style.color = lerpColor(tintaTitulo, tostado, mezclaTitulo);
       // The CTA enters with the bubble and stays on screen. The artboard
-      // also retires it as the footer's top edge enters; the footer is the
-      // next task (T3b of odd/tasks/home-sections.md), so without #pie on
-      // the page the exit stage is skipped and the CTA remains.
+      // also retires it as the footer's top edge enters; with the #pie
+      // footer on the page (T3b) the exit stage runs: the CTA fades out and
+      // drops a little while the footer's top edge enters the screen.
       var ca = clamp01(pc / 0.35);
       var pie = document.getElementById('pie');
       var pieSale = pie

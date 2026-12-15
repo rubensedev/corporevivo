@@ -51,6 +51,11 @@ const ALLOWED_SCRIPTS = [
   { file: join('es', 'index.html'), description: 'closing scroll', marker: 'enhanceClosing', count: 1 },
   { file: join('eu', 'index.html'), description: 'closing scroll', marker: 'enhanceClosing', count: 1 },
   { file: join('en', 'index.html'), description: 'closing scroll', marker: 'enhanceClosing', count: 1 },
+  // T3b adds the footer logo reveal the same way (the artboard's
+  // letter-by-letter rise of the cut #pie logo, kq48ltim/mliopds4).
+  { file: join('es', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
+  { file: join('eu', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
+  { file: join('en', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
 ];
 
 let htmlFiles;

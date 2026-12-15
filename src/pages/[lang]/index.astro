@@ -25,8 +25,8 @@ import '../../styles/site.css';
 // collection data file, src/content/sessions.yaml); the testimonials
 // section is #14 (its quotes in the testimonials collection data file,
 // src/content/testimonials.yaml); the closing section «Da el primer paso»
-// is #15 (T3a, its copy in the 11-contact copy draft); the footer of #15
-// (T3b) hooks into this page next.
+// (T3a) and the footer #pie (T3b) are #15, their copy in the 11-contact
+// copy draft.
 export function getStaticPaths() {
   return Object.entries(LANGUAGE_PATHS).map(([lang]) => ({ params: { lang } }));
 }
@@ -121,10 +121,7 @@ const sessionCards = (await getCollection('sessions'))
     <ServicesSection sessions={sessions} cards={sessionCards} lang={lang} />
     <TestimonialsSection copy={testimonialsCopy} testimonials={testimonials} lang={lang} />
     <ClosingSection copy={closingCopy} lang={lang} />
-    <!-- The full footer (cierre's black resolution, artboard #pie) is the
-         next task (T3b of odd/tasks/home-sections.md). The minimal footer
-         (spec S6) holds only the language switcher until it lands. -->
   </main>
-  <SiteFooter lang={lang} />
+  <SiteFooter copy={closingCopy} lang={lang} />
   <script is:inline set:html={switcherScript}></script>
 </BaseLayout>

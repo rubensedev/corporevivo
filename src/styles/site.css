@@ -76,6 +76,11 @@
   --photo-btn-ink: var(--bi-on-primary);
   --services-inset: max(var(--gut), calc((100vw - var(--wrap-max)) / 2));
 
+  /* Full-bleed logo row and pictogram gap of the footer (#pie, T3b);
+     tokens so stylelint keeps spacing on tokens. */
+  --footer-bleed: calc(50% - 50vw);
+  --footer-mark-gap: 0.14em;
+
   /* Drawing values that mix colours without new colours: the gradients and
      the nav link's underline draw are token mixes, so stylelint sees a
      var() and no raw colour enters the site CSS. */
@@ -603,28 +608,141 @@ html.menu-open-scroll {
 }
 
 /* ---------------------------------------------------------------------------
-   Minimal footer (spec S6 of #12): the language switcher only until the
-   full footer arrives with #15 (artboard: dark footer, navigation, social
-   and the big cut logo).
+   Footer #pie of #15 (T3b, spec S4), from the artboard: dark footer, three
+   navigation columns, the legal line (copyright, address, language
+   switcher) and the big logo cut by the page's bottom edge (kq48ltim).
+   The logo row is 0.63 of the letters' height — the cut the owner chose
+   («algo más de dos tercios», never the whole logo) — and the footer holds
+   its content, so the page ends exactly in the cut. Without min-height:
+   the black above it comes from the closing section. The pictogram ships
+   recoloured to one white ink (brightness 0 + invert + the tinta-opaca
+   alpha filter of the component).
 --------------------------------------------------------------------------- */
-.site-footer {
-  border-top: 1px solid var(--bi-border);
-  background-color: var(--bi-background);
-  padding-top: var(--space-5);
+.footer {
+  background: var(--bi-neutral-950);
+  color: var(--bi-on-ext-1);
+  padding-top: var(--padt);
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.footer-call {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
   padding-bottom: var(--space-6);
 }
 
-.site-footer .language-switcher {
-  font-size: 15px;
-  font-weight: 500;
+.footer-cols {
+  display: flex;
+  gap: var(--space-8);
+  justify-content: flex-end;
 }
 
-.site-footer .language-switcher ul {
+.footer-cols ul {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  font-size: 15px;
+  align-content: start;
+}
+
+.footer-cols a {
+  color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
+}
+
+.footer-cols a:hover {
+  color: var(--bi-on-ext-1);
+}
+
+.footer-legal {
+  color: color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
+  font-size: var(--t-small);
+  max-width: 62ch;
+  display: grid;
   gap: var(--space-2);
 }
 
-.site-footer .language-switcher a[aria-current='page'] {
+/* The legal line: copyright, address and the language switcher in a row
+   (the switcher lives in the footer, owner decision on #12). */
+.footer-legal-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+}
+
+.footer-address {
+  font-size: var(--t-small);
+  color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
+}
+
+.footer-address:hover {
+  color: var(--bi-on-ext-1);
+}
+
+/* The switcher inherits the footer's inks: light on the dark footer. */
+.footer .language-switcher a {
+  color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
+}
+
+.footer .language-switcher a[aria-current='page'] {
+  color: var(--bi-on-ext-1);
+}
+
+/* Full-bleed row (the reference kq48ltim carries the logo edge to edge);
+   the footer's overflow hidden cuts it to the page width without a
+   sideways scrollbar. The row measures what is seen of the logo (0.63em,
+   the cut) and hides the rest. */
+.footer-name-row {
+  position: relative;
+  margin-top: var(--space-8);
+  display: grid;
+  justify-items: center;
+  width: 100vw;
+  margin-inline: var(--footer-bleed);
+  height: calc(clamp(120px, 14.2vw, 204px) * 0.63);
+  overflow: hidden;
+}
+
+/* Pictogram of the kit (master-symbol): one white ink via CSS, aligned to
+   the letters' typographic box: the symbol's ink measures 0.69 of the
+   viewBox with a 14.5% margin at the bottom, so the image measures 1.02em
+   and drops 0.148em for its ink to rest on the letters' baseline. */
+.footer-mark-w {
+  display: inline-block;
+  height: 1.02em;
+  vertical-align: -0.148em;
+  margin-right: var(--footer-mark-gap);
+}
+
+.footer-mark {
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: brightness(0) invert(1) url('#tinta-opaca');
+}
+
+.footer-name {
+  position: relative;
+  font-family: var(--font-display);
   font-weight: 600;
+  font-variation-settings: 'opsz' 48, 'wdth' 100;
+  /* 6.79em of total width (pictogram + text): 14.2vw fits edge to edge
+     with a margin each side at 1440. */
+  font-size: clamp(120px, 14.2vw, 204px);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--bi-on-ext-1);
+  letter-spacing: -0.01em;
+  user-select: none;
+}
+
+/* The reveal script (enhanceFooterName) animates each piece; without
+   script and under reduced motion the whole logo shows. */
+.footer-name span {
+  display: inline-block;
+  opacity: 1;
 }
 
 /* ---------------------------------------------------------------------------
@@ -1267,6 +1385,21 @@ html.fx .cierre-inner {
   .nav .language-switcher {
     font-size: 13px;
   }
+
+  /* Footer (artboard ≤1024px): single-column call, the columns wrap from
+     the left and the logo drops closer to the legal line. */
+  .footer-call {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-cols {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .footer-name {
+    margin-top: var(--space-7);
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -1542,6 +1675,42 @@ html.fx .cierre-inner {
     white-space: normal;
     text-decoration-thickness: 3px;
     text-underline-offset: 8px;
+  }
+
+  /* Footer (artboard phone): stacked columns with 44px touch targets, the
+     legal line as a column and the logo fitted to the screen width — the
+     cut only by the bottom edge, never by the sides. */
+  .footer-cols {
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .footer-cols a {
+    display: inline-block;
+    padding: var(--space-3) 0;
+  }
+
+  .footer-legal-line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .footer-address,
+  .footer .language-switcher a {
+    display: inline-block;
+    padding: var(--space-3) 0;
+  }
+
+  /* The logo fits edge to edge with a margin each side (6.79em of total
+     width): at 390px, 13.4vw leaves ~17px per side. */
+  .footer-name {
+    font-size: clamp(40px, 13.4vw, 120px);
+  }
+
+  .footer-name-row {
+    height: calc(clamp(40px, 13.4vw, 120px) * 0.63);
+    margin-top: var(--space-7);
   }
 }
 

@@ -1,15 +1,185 @@
 ---
-// Minimal footer (spec S6 of odd/tasks/landing-header-hero.md, issue #12):
-// the owner moved the language switcher "Inside the mobile menu and the
-// footer" and out of the desktop header bar; until the full footer arrives
-// with #15 this one holds only the switcher. Light theme only (spec S5).
+// Footer #pie of the home page (#15, T3b, spec S4 of
+// odd/tasks/home-sections.md), from the chosen artboard
+// design/landing/02-bloques-limpios.html: the navigation columns, Reservar,
+// the social links, the legal line (copyright, address and the language
+// switcher) and the big logo cut by the page's bottom edge. Spanish copy
+// verbatim from the artboard; eu and en are drafts (the eu copy draft keeps
+// its pending-native marker). The copy (nav, Reservar, social, address,
+// copyright) comes from the per-language 11-contact copy draft
+// (docs/knowledge/site-copy.md).
+//
+// Placeholder links (spec S5, carried over from #12): the navigation points
+// to the current language home, same tab, until the pages of #13–#15 exist;
+// Reservar points to the language home in a new tab with rel="noopener"
+// until the TidyCal URL exists (#16). The artboard's `title` tooltips
+// («página pendiente de diseño») are dropped as design annotations, the
+// same rule as the services cards.
+//
+// Left out (spec S5, light theme only): the theme switch
+// (Automático/Claro/Oscuro) lands with #9; the legal links (aviso legal,
+// privacidad, cookies) with #19.
 import LanguageSwitcher from './LanguageSwitcher.astro';
+// The pictogram is the artboard's own one-ink export (symbol-only.svg,
+// data-mode="light"), recoloured to pure white by the footer's CSS filter
+// chain exactly as the artboard does.
+import footerMark from '../assets/brand/symbol-only.svg';
 
-const { lang } = Astro.props;
+const { copy, lang } = Astro.props;
+const footer = copy.data.footer;
+const homePath = `/${lang}/`;
+
+// Accessible name of the footer navigation, in the language of the current
+// page (artboard: «Navegación del pie»; eu is a draft pending native
+// review). UI strings, following the SiteHeader convention.
+const NAV_LABELS = {
+  es: 'Navegación del pie',
+  eu: 'Beheko nabigazioa',
+  en: 'Footer navigation',
+};
+
+// Real facts (docs/knowledge/site-copy.md, "Real facts already used"); the
+// same URLs the hero (address) and the testimonials section (channel) ship.
+const SOCIAL = {
+  instagram: 'https://www.instagram.com/corporevivo/',
+  youtube: 'https://www.youtube.com/@CORPOREVIVO-j6d/shorts',
+};
+const MAPS_URL = 'https://maps.app.goo.gl/bv62j5JbMxi23bSL8';
 ---
 
-<footer class="site-footer">
+<footer class="footer" id="pie">
   <div class="wrap">
-    <LanguageSwitcher lang={lang} />
+    <div class="footer-call">
+      <nav aria-label={NAV_LABELS[lang]}>
+        <div class="footer-cols">
+          <!-- Placeholder navigation (spec S5): the dedicated pages of
+               #13–#15 do not exist yet, so every link goes to the current
+               language's home, same tab. -->
+          <ul>
+            <li><a href={homePath}>{footer.nav[0]}</a></li>
+            <li><a href={homePath}>{footer.nav[1]}</a></li>
+          </ul>
+          <ul>
+            <li><a href={homePath}>{footer.nav[2]}</a></li>
+            <li><a href={homePath}>{footer.nav[3]}</a></li>
+            <!-- Booking placeholder (spec S5): the TidyCal URL does not
+                 exist yet (issue #16), so Reservar opens the language home
+                 in a new tab. -->
+            <li>
+              <a href={homePath} target="_blank" rel="noopener">{footer.reservar}</a>
+            </li>
+          </ul>
+          <ul>
+            <li>
+              <a href={SOCIAL.instagram} target="_blank" rel="noopener">{footer.instagram}</a>
+            </li>
+            <li>
+              <a href={SOCIAL.youtube} target="_blank" rel="noopener">{footer.youtube}</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-legal-row">
+      <div class="footer-legal-line">
+        <p class="footer-legal">{footer.copyright}</p>
+        <!-- Address (spec S4): linked to Google Maps; no Maps resource
+             loads on the page until the visitor follows the link. -->
+        <a class="footer-address" href={MAPS_URL} target="_blank" rel="noopener">{footer.address}</a>
+        <LanguageSwitcher lang={lang} />
+      </div>
+      <div class="footer-name-row">
+        <!-- One line: the reveal script splits the name's textContent into
+             letters, so no whitespace may sit between the pieces. -->
+        <p class="footer-name" id="footer-name" aria-hidden="true"><span class="footer-mark-w"><img class="footer-mark" src={footerMark.src} alt="" /></span>CorporeVivo</p>
+      </div>
+    </div>
   </div>
+  <!-- The one-ink filter of the pictogram (artboard `tinta-opaca`):
+       brightness(0)+invert paints it white; the discrete alpha transfer
+       saturates any stroke with ink to full opacity, without touching the
+       shape. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="tinta-opaca" color-interpolation-filters="sRGB">
+        <feComponentTransfer>
+          <feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"></feFuncA>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
 </footer>
+
+<script is:inline>
+  // The footer logo reveal (artboard kq48ltim, e9qqo8r8, mliopds4): on
+  // desktop, without reduced motion, the letters of "CorporeVivo" and the
+  // pictogram rise from below in a fade and a blur, with a delay that
+  // grows with the distance to the centre (the pictogram is the most
+  // external step of its side); the reveal completes right at the end of
+  // the page, where the logo shows whole. The default markup and CSS keep
+  // the static resting state — the whole logo visible — so no script and
+  // reduced motion lose no content.
+  function enhanceFooterName() {
+    var pie = document.getElementById('pie');
+    var nombre = document.getElementById('footer-name');
+    if (!pie || !nombre) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var desktop = window.matchMedia('(min-width: 1025px)').matches;
+    if (reduce || !desktop || !('requestAnimationFrame' in window)) return;
+    var mark = nombre.querySelector('.footer-mark-w');
+    var letras = [];
+    (function () {
+      var txt = (nombre.textContent || '').trim();
+      nombre.textContent = '';
+      if (mark) nombre.appendChild(mark);
+      for (var i = 0; i < txt.length; i++) {
+        var s = document.createElement('span');
+        s.textContent = txt[i];
+        nombre.appendChild(s);
+        letras.push(s);
+      }
+    })();
+    var centro = (letras.length - 1) / 2;
+    var clamp01 = function (v) {
+      return v < 0 ? 0 : v > 1 ? 1 : v;
+    };
+    var update = function () {
+      var fila = pie.querySelector('.footer-name-row');
+      var rf = fila.getBoundingClientRect();
+      var filaAbs = rf.top + window.pageYOffset;
+      var pfTotal = Math.max(document.documentElement.scrollHeight - filaAbs, 1);
+      var pf = clamp01((window.innerHeight - rf.top) / pfTotal);
+      var piezas = letras.slice();
+      if (mark) piezas.push(mark);
+      piezas.forEach(function (s, i) {
+        var d = i < letras.length ? Math.abs(i - centro) / centro : (centro + 1) / centro;
+        var lp = clamp01(pf * (1.9 + 0.15 * d) - d * 0.9);
+        s.style.opacity = (0.25 + 0.75 * lp).toFixed(3);
+        // The pictogram keeps its one white ink while it animates: the
+        // reveal's blur composes into the ink filter chain instead of
+        // replacing it (the artboard's script dropped the chain and left
+        // the watercolour inks visible over the night).
+        var ink = s === mark ? 'brightness(0) invert(1) url(#tinta-opaca) ' : '';
+        s.style.filter = ink + 'blur(' + ((1 - lp) * 6).toFixed(2) + 'px)';
+        s.style.transform = 'translateY(' + ((1 - lp) * 14).toFixed(1) + 'px)';
+      });
+    };
+    var ticking = false;
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        update();
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    // The page height settles once the fonts finish loading; the first
+    // scroll already corrects it (artboard).
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(onScroll);
+    update();
+  }
+
+  enhanceFooterName();
+</script>

@@ -59,7 +59,7 @@ Section-specific structured fields, which the section issues will render as list
 | 08-testimonials | `intro`, `video_cta`, `video_url` (the quotes live in the `testimonials` collection, see below) |
 | 09-faq | `intro`, `faq` (list of `q`, `a`) |
 | 10-location | `address`, `neighborhood`, `maps_url`, `instagram`, `youtube`, `map_embed` |
-| 11-contact | `cta` (`label`, `href`), `phone`, `email`, `instagram`, `address` |
+| 11-contact | `cta` (`label`, `href`), `phone`, `email`, `instagram`, `address`, `footer` (`nav`, `reservar`, `instagram`, `youtube`, `address`, `copyright`) |
 
 The Markdown body carries the narrative prose of each section; the frontmatter carries the structured data. The services card texts are short blurbs in the `sessions` collection; the `04-sessions` body elaborates for the future Servicios page.
 
@@ -97,7 +97,21 @@ Owner request (2026-12-15), verbatim: "Approve 13 to 15, ask me if you need anyt
 
 The home closing section «Da el primer paso» adopts the `#cierre` section of `design/landing/02-bloques-limpios.html`: the heading («Da el primer paso») and the booking CTA «Reserva tu valoración inicial», Spanish verbatim from the artboard. eu and en are drafts; the eu copy keeps the pending-native marker (`review: pending-native` in its file).
 
-The copy (title, CTA label and the `anchor: cierre` field) comes from the `11-contact` drafts — the same section the Contacto page will render (the artboard shows no other text in this section). The CTA is a booking placeholder per S5 (carried over from #12): until the TidyCal URL exists (#16) it points to the current language home in a new tab with `target="_blank" rel="noopener"` and a code comment naming #16, the same booking placeholder rule as the hero CTA; the draft's mocked `cta.href` (TidyCal, declared in its `mocks:` key) does not ship. The artboard's footer (#pie) is the next task (T3b of odd/tasks/home-sections.md).
+The copy (title, CTA label and the `anchor: cierre` field) comes from the `11-contact` drafts — the same section the Contacto page will render (the artboard shows no other text in this section). The CTA is a booking placeholder per S5 (carried over from #12): until the TidyCal URL exists (#16) it points to the current language home in a new tab with `target="_blank" rel="noopener"` and a code comment naming #16, the same booking placeholder rule as the hero CTA; the draft's mocked `cta.href` (TidyCal, declared in its `mocks:` key) does not ship. The CTA retires as the footer's top edge enters the screen (the artboard's og0ld5gh phase), which needs the #pie footer of T3b on the page.
+
+### Footer from the artboard (spec S4 of odd/tasks/home-sections.md)
+
+Owner request (2026-12-15), verbatim: "Approve 13 to 15, ask me if you need anything and start implementing. Remember to do it like artboard says, copys, design, etc".
+
+The home footer adopts the `#pie` footer of `design/landing/02-bloques-limpios.html`: the navigation columns (Método, Servicios · Sobre mí, Contacto, Reservar · Instagram, YouTube), the copyright line (© CorporeVivo · Estudio de movimiento en Donostia.) and the big logo cut by the page's bottom edge (kq48ltim), Spanish verbatim from the artboard. eu and en are drafts; the eu copy keeps the pending-native marker (`review: pending-native` in its file).
+
+The copy (`nav`, `reservar`, the social labels, `address`, `copyright`) comes from the `footer:` block of the `11-contact` drafts — the same section the Contacto page will render. The four navigation links are placeholders per S5 (carried over from #12): each points to the current language home, same tab, with a code comment in the component. «Reservar» is the booking placeholder: until the TidyCal URL exists (#16) it points to the current language home in a new tab with `target="_blank" rel="noopener"` and a code comment naming #16, the same booking placeholder rule as the closing CTA. The artboard's `title` tooltips («página pendiente de diseño») are dropped as design annotations, the same rule as the services cards.
+
+The social links (Instagram https://www.instagram.com/corporevivo/, YouTube https://www.youtube.com/@CORPOREVIVO-j6d/shorts) and the address are real facts (see [Real facts already used](#real-facts-already-used)); each opens in a new tab with `rel="noopener"`. The footer address shows «Zarautz Kalea, 33», the short form of the confirmed address, linked to Google Maps; nothing loads from Google Maps on the page until the visitor follows the link (spec S4, tracked with the Google Business Profile of #18).
+
+The language switcher lives in the footer (owner decision on #12: "Inside the mobile menu and the footer"), on the legal line next to the copyright. The theme switch (Automático/Claro/Oscuro) lands with #9 and the legal links (aviso legal, privacidad, cookies) with #19 (spec S5): both are left out, each with a code comment in the component naming where it goes.
+
+The footer's logo reveal (the letters and the pictogram rise from below, kq48ltim/e9qqo8r8/mliopds4) is an artboard scroll effect that needs script; it ships like the other artboard effects: on desktop, without reduced motion, the reveal runs, and without script or under reduced motion the static resting state shows the whole logo. The artboard's pictogram file (`symbol-only.svg`) is missing from the artboard assets folder; the component ships the kit's `master-symbol.svg`, which the artboard's design comment names as its source, recoloured to the one white ink of that comment.
 
 ### Hero subtitle (spec S8 of odd/tasks/landing-header-hero.md)
 
@@ -139,7 +153,7 @@ The mock values are identical across `es`, `en` and `eu` — same prices, hours,
 | --- | --- | --- |
 | Booking URL (09-faq, 11-contact `cta.href`) | https://tidycal.com/corporevivo/valoracion-inicial | the real TidyCal booking link |
 
-The booking CTAs built so far (the hero of #12; `01-hero.md` `cta.href`; the services fifth card of #13; the closing section of #15) do not link to the TidyCal URL yet: per the owner (2026-12-14, decision S4 of odd/tasks/landing-header-hero.md) every booking CTA links to the current language's home in a new tab (`target="_blank" rel="noopener"`) as a placeholder, with the final tab behaviour already in place, until the real TidyCal URL exists (#16). Each language's `01-hero.md` carries that placeholder in its `cta.href` (still listed in its `mocks:` key) and the components ship it with a code comment. The not-yet-rendered section (09-faq) still carries the TidyCal mock in its draft, and the rendered closing section's `11-contact.md` keeps its mocked `cta.href` unshipped; the same placeholder rule applies until #16 lands. |
+The booking CTAs built so far (the hero of #12; `01-hero.md` `cta.href`; the services fifth card of #13; the closing section and the footer «Reservar» of #15) do not link to the TidyCal URL yet: per the owner (2026-12-14, decision S4 of odd/tasks/landing-header-hero.md) every booking CTA links to the current language's home in a new tab (`target="_blank" rel="noopener"`) as a placeholder, with the final tab behaviour already in place, until the real TidyCal URL exists (#16). Each language's `01-hero.md` carries that placeholder in its `cta.href` (still listed in its `mocks:` key) and the components ship it with a code comment. The not-yet-rendered section (09-faq) still carries the TidyCal mock in its draft, and the rendered closing section's `11-contact.md` keeps its mocked `cta.href` unshipped; the same placeholder rule applies until #16 lands. |
 | Initial assessment (05 `prices`) | free, 45-minute session | whether it is free, and its length |
 | Individual session (05 `prices`) | 45 € per session | the real price |
 | Session bundle (05 `prices`) | 380 €, 10 sessions | the real price and number of sessions |

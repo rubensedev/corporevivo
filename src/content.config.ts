@@ -116,6 +116,20 @@ const copy = defineCollection({
     // links to the language home per owner decision S3, 2026-12-14; the
     // anchor ids remain the sections' own ids and the scroll targets).
     anchor: z.string().optional(),
+    // Footer (#pie) of the home page (#15, T3b, spec S4 of
+    // odd/tasks/home-sections.md): the four navigation labels, the booking
+    // label, the social labels, the address line and the copyright line of
+    // the artboard footer.
+    footer: z
+      .object({
+        nav: z.array(z.string()),
+        reservar: z.string(),
+        instagram: z.string(),
+        youtube: z.string(),
+        address: z.string(),
+        copyright: z.string(),
+      })
+      .optional(),
     // 02-who-it-is-for and 03-approach structured data (rendered by #12;
     // the approach steps are title + description per spec S10, 2026-12-14).
     fits: z.array(z.string()).optional(),

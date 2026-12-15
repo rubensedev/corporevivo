@@ -12,6 +12,14 @@ phone_href: "tel:+34611130657"
 email: "hola@corporevivo.com"
 instagram: "https://www.instagram.com/corporevivo/"
 address: "Zarautz Kalea, 33, 20018 Donostia / San Sebastián, Gipuzkoa"
+# Footer (#pie) of the home page (#15, spec S4): draft pending native review.
+footer:
+  nav: ["Metodoa", "Zerbitzuak", "Niri buruz", "Kontaktua"]
+  reservar: "Erreserbatu"
+  instagram: "Instagram"
+  youtube: "YouTube"
+  address: "Zarautz Kalea, 33"
+  copyright: "© CorporeVivo · Donostiako mugimendu estudioa."
 mocks: [cta.href, email]
 ---
 
