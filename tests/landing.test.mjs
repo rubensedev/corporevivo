@@ -1439,3 +1439,138 @@ describe('mobile scroll effects S9 (T6, owner L19)', () => {
     }
   });
 });
+
+// Mobile «Casos de éxito» redesign S10 (T7, owner words in L22 of
+// odd/tasks/home-sections.md), checked statically through the built output:
+// (a) the heading block gets the normal section top spacing (no longer
+// flush under the section edge); (b) shorts first: the stills are 9:16
+// cards of about 260×460px, bounded by the small viewport height so the
+// pinned screen fits under the 56px header on a 390×844 phone with the
+// URL bar visible, sweeping in from the right; (c) the quotes run as a
+// compact strip below — cards sized to their text (no fixed or stretched
+// height, no empty space), about 78vw wide, in the same run; (d) the
+// channel link stays visible with the page gutter. Without script or with
+// reduced motion the static mobile state keeps the same order and sizing.
+describe('mobile «Casos de éxito» redesign S10 (T7, owner L22)', () => {
+  let tablet;
+
+  beforeAll(() => {
+    const css = readdirSync(join(DIST, '_astro'))
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => readFileSync(join(DIST, '_astro', f), 'utf8'))
+      .join('\n');
+    // Every @media block of the built stylesheet that carries the ≤1024px
+    // query, joined (lightningcss may split one source block into several).
+    tablet = '';
+    let from = 0;
+    for (;;) {
+      const start = css.indexOf('@media (width<=1024px)', from);
+      if (start === -1) break;
+      let depth = 0;
+      let i = css.indexOf('{', start);
+      let end = i;
+      for (; i < css.length; i++) {
+        if (css[i] === '{') depth++;
+        if (css[i] === '}') {
+          depth--;
+          if (depth === 0) {
+            end = i;
+            break;
+          }
+        }
+      }
+      tablet += css.slice(start, end + 1);
+      from = end;
+    }
+  });
+
+  function declSets(source, selector) {
+    const sets = [];
+    const re = /([^{}]+)\{([^{}]*)\}/g;
+    for (const m of source.matchAll(re)) {
+      if (m[1].trim() !== selector) continue;
+      sets.push(m[2].split(';').filter(Boolean).sort());
+    }
+    return sets;
+  }
+
+  it('(a) the heading block keeps the normal section top spacing in flow', () => {
+    const sec = declSets(tablet, 'html.fx [data-testimonials]').find((set) =>
+      set.includes('position:relative'),
+    );
+    expect(sec, 'the fx section positions the flow head it measures').toBeDefined();
+    expect(sec, 'the section top spacing matches the other sections').toContain(
+      'padding-top:var(--padt)',
+    );
+  });
+
+  it('(b,c,d) the mobile order is shorts, then quotes, then the channel link', () => {
+    // fx state: the pin lays the two rails and the link out directly.
+    expect(
+      declSets(tablet, 'html.fx .videos-rail').some((set) => set.includes('order:1')),
+      'the shorts lead the pinned screen',
+    ).toBe(true);
+    expect(
+      declSets(tablet, 'html.fx .testi-reel').some((set) => set.includes('order:2')),
+      'the quotes strip follows the shorts',
+    ).toBe(true);
+    expect(
+      declSets(tablet, 'html.fx .channel-cta').some((set) => set.includes('order:3')),
+      'the channel link closes the screen',
+    ).toBe(true);
+    // Static state (no script, reduced motion): the same order.
+    expect(
+      declSets(tablet, '[data-testimonials] .testi-head').some((set) => set.includes('order:0')),
+      'the heading block stays first',
+    ).toBe(true);
+    expect(
+      declSets(tablet, '[data-testimonials] .videos-rail').some((set) => set.includes('order:1')),
+      'the static shorts lead',
+    ).toBe(true);
+    expect(
+      declSets(tablet, '[data-testimonials] .testi-reel').some((set) => set.includes('order:2')),
+      'the static quotes follow the shorts',
+    ).toBe(true);
+    expect(
+      declSets(tablet, '[data-testimonials] .channel-cta').some((set) => set.includes('order:3')),
+      'the static link closes',
+    ).toBe(true);
+  });
+
+  it('(b) the stills are svh-sized 9:16 cards bounded to fit the pinned screen', () => {
+    const slot = declSets(tablet, 'html.fx .video-slot').find((set) =>
+      set.some((d) => d.startsWith('height:min(460px')),
+    );
+    expect(slot, 'the still height is the 460px bound over the small viewport').toBeDefined();
+    expect(slot.join(';'), 'the bound is the small viewport height under the header').toContain(
+      '100svh',
+    );
+    expect(slot.join(';'), 'the width follows the 9:16 ratio, not a fixed size').toContain(
+      'width:auto',
+    );
+  });
+
+  it('(c) the strip cards size to their text — no fixed or stretched height', () => {
+    const quote = declSets(tablet, 'html.fx .quote').find((set) =>
+      set.some((d) => d.startsWith('width:min(78vw')),
+    );
+    expect(quote, 'the strip card is about 78vw wide').toBeDefined();
+    expect(
+      quote.some((d) => d.startsWith('height:')),
+      'the card height is its text, never fixed',
+    ).toBe(false);
+    const mosaic = declSets(tablet, 'html.fx .mosaic').find((set) =>
+      set.includes('align-items:flex-start'),
+    );
+    expect(mosaic, 'the cards do not stretch to the strip tallest').toBeDefined();
+    // Static state: the same compact sizing.
+    const staticQuote = declSets(tablet, '[data-testimonials] .quote').find((set) =>
+      set.some((d) => d.startsWith('width:min(78vw')),
+    );
+    expect(staticQuote, 'the static strip card is about 78vw wide').toBeDefined();
+    expect(
+      staticQuote.some((d) => d.startsWith('height:')),
+      'the static card height is its text, never fixed',
+    ).toBe(false);
+  });
+});

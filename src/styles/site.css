@@ -1243,6 +1243,60 @@ html.fx .svc-card {
   }
 }
 
+/* S10 (owner L22, T7): the mobile «Casos de éxito» redesign. Static
+   mobile state (no script, reduced motion): the same order as the fx run
+   — the shorts lead, the quotes run as the compact strip below them, the
+   channel link closes — and the same compact sizing. The split releases
+   its columns so the flow order can be rearranged without script. */
+@media (max-width: 1024px) {
+  [data-testimonials] .wrap.split {
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-testimonials] .testi-left,
+  [data-testimonials] .testi-right {
+    display: contents;
+  }
+
+  [data-testimonials] .testi-head {
+    order: 0;
+  }
+
+  [data-testimonials] .videos-rail {
+    order: 1;
+  }
+
+  [data-testimonials] .testi-reel {
+    order: 2;
+  }
+
+  [data-testimonials] .channel-cta {
+    order: 3;
+  }
+
+  /* The stills keep the fx run's svh sizing: the pinned screen fits under
+     the header, the static page simply flows on below it. --testi-fit is
+     the strip's measured height plus the pin's gaps and the channel link
+     (set by the script; 250px is the no-script fallback). */
+  [data-testimonials] .video-slot {
+    width: auto;
+    height: min(460px, calc(100svh - var(--nav) - var(--space-4) - var(--testi-fit, 250px)));
+  }
+
+  /* The strip cards size to their text (no fixed or stretched height, no
+     empty space), about 78vw wide; 100% keeps the two-column tablet
+     mosaic inside its column. */
+  [data-testimonials] .quote {
+    width: min(78vw, 340px, 100%);
+    padding: var(--space-4);
+  }
+
+  [data-testimonials] .quote cite {
+    margin-top: var(--space-3);
+  }
+}
+
 /* The pinned run (artboard .fx #testimonios): the script-only fx class on
    <html> switches these on; without it the static state above shows. The
    section height itself is content-driven: the script sets it to one
@@ -1516,12 +1570,17 @@ html.fx .cierre-inner {
     color: var(--photo-btn-ink);
   }
 
-  /* Testimonials (S9b, S9c): the pin holds one screen — the heading and
-     intro have moved into the flow before it (the script does it), the
-     quote mosaic sweeps horizontally like the video rail and the channel
-     link closes the screen. */
+  /* Testimonials (S10, owner L22): the heading block keeps the normal
+     section top spacing in flow before the pin (the script moves it
+     there); the pin holds one screen — the shorts, the quote strip and
+     the channel link — that fits under the header with the URL bar
+     visible. The section is position:relative so the script measures the
+     pin's flow position; the mobile heights are svh so the URL bar
+     cannot break the pinned screen. */
   html.fx [data-testimonials] {
+    position: relative;
     height: calc(100svh + 900px);
+    padding-top: var(--padt);
   }
 
   html.fx .testi-pin {
@@ -1531,36 +1590,62 @@ html.fx .cierre-inner {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: var(--space-5);
-    padding-top: var(--nav);
+    justify-content: flex-start;
+    gap: var(--space-4);
+    padding-top: calc(var(--nav) + var(--space-4));
   }
 
   /* The split wrapper and its columns release their boxes: the pin lays
-     out the quote rail, the video rail and the channel link directly. */
+     out the video rail, the quote rail and the channel link directly,
+     in the S10 order — shorts first, then the quote strip, then the
+     channel link. */
   html.fx .testi-pin .wrap.split,
   html.fx .testi-left,
   html.fx .testi-right {
     display: contents;
   }
 
+  html.fx .videos-rail {
+    order: 1;
+    margin-inline: var(--gut);
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
   html.fx .testi-reel {
+    order: 2;
     flex: none;
     margin-inline: var(--gut);
   }
 
-  /* The quotes ride one row, entering from the right; the rail cards keep
-     the quotes readable at the rail's size (the widest feature quote of the
-     mosaic stays inside one pinned screen). */
+  html.fx .channel-cta {
+    order: 3;
+  }
+
+  /* S10(b): the stills are 9:16 cards of about 260×460px, bounded by the
+     small viewport height — the slot leaves room for the strip and the
+     link (the --testi-fit reserve the script measures from elements the
+     slot height cannot change), so header, shorts, quotes and link fit
+     one pinned screen. The width follows the 9:16 ratio. */
+  html.fx .video-slot {
+    width: auto;
+    height: min(460px, calc(100svh - var(--nav) - var(--space-4) - var(--testi-fit, 250px)));
+  }
+
+  /* S10(c): the quotes ride one row, entering from the right in the same
+     run as the shorts; the cards size to their text — no fixed height,
+     no stretching to the strip tallest, no empty space — about 78vw
+     wide, at the strip's comfortable rail type. */
   html.fx .mosaic {
     display: flex;
+    align-items: flex-start;
     gap: var(--space-4);
     width: max-content;
   }
 
   html.fx .quote {
     flex: none;
-    width: min(88vw, 400px);
+    width: min(78vw, 340px);
     margin-bottom: 0;
   }
 
@@ -1572,14 +1657,8 @@ html.fx .cierre-inner {
     font-size: 15px;
   }
 
-  html.fx .videos-rail {
-    margin-inline: var(--gut);
-    overflow: visible;
-    padding-bottom: 0;
-  }
-
-  html.fx .video-slot {
-    width: min(30vw, 220px);
+  html.fx .quote cite {
+    margin-top: var(--space-3);
   }
 
   /* Closing (S9d): the same run, restated in svh so the URL bar cannot
@@ -1872,13 +1951,10 @@ html.fx .cierre-inner {
   }
 
   /* Testimonials: the video rail keeps its touch sweep; the mosaic drops
-     to one column (the desktop columns would leave quotes of 160px). */
+     to one column (the desktop columns would leave quotes of 160px); the
+     stills keep the ≤1024px svh sizing (about 260×460, S10). */
   .videos-rail {
     gap: var(--space-4);
-  }
-
-  .video-slot {
-    width: 240px;
   }
 
   .mosaic {

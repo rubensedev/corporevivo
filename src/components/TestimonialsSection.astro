@@ -21,13 +21,15 @@
 // Scroll effect (artboard .fx .testi-pin): on desktop, without reduced
 // motion, the section pins and the vertical scroll drives the quote mosaic
 // vertically and the video rail horizontally, revealing the quotes. On
-// mobile (S9(b,c), owner L19, T6) the same pin holds the two rails on one
-// screen — the heading and intro move into the flow before the pin, as the
-// services section does — and the scroll sweeps both horizontally: the
-// written quotes enter from the right, like the video rail. Without script
-// or under reduced motion the static resting state shows — the whole
-// mosaic visible, the rail scrollable — the default state of this markup
-// and of site.css.
+// mobile (S10, owner L22, T7) the heading and intro move into the flow
+// before the pin — with the normal section top spacing — and the pinned
+// screen holds the shorts (9:16 stills bounded by the small viewport
+// height), the quote strip below them and the channel link, all sweeping
+// in from the right as the scroll runs: the shorts lead, the quotes follow
+// in the same run, the link closes the screen. Without script or under
+// reduced motion the static resting state shows the same order and sizing —
+// the whole mosaic visible, the rail scrollable — the default state of
+// this markup and of site.css.
 const { copy, testimonials, lang } = Astro.props;
 
 // The provisional stills of the artboard's video slots
@@ -124,18 +126,22 @@ const VIDEO_SLOTS = [
     var rail = section.querySelector('[data-testimonials-rail]');
     var mosaic = section.querySelector('[data-testimonials-mosaic]');
     var reel = section.querySelector('.testi-reel');
-    if (!rail || !mosaic || !reel) return;
+    var pin = section.querySelector('.testi-pin');
+    var cta = section.querySelector('.channel-cta');
+    if (!rail || !mosaic || !reel || !pin || !cta) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var desktop = window.matchMedia('(min-width: 1025px)').matches;
     if (reduce || !('requestAnimationFrame' in window)) return;
     document.documentElement.classList.add('fx');
-    // S9(b) (owner L19): below the desktop breakpoint the pinned screen
-    // holds only the two rails and the channel link; the heading and intro
-    // move into the flow before the pin — inside their own wrap — and
-    // scroll away first, as the services section's head does.
+    // S10 (owner L22): below the desktop breakpoint the pinned screen
+    // holds the shorts, the quote strip and the channel link; the heading
+    // and intro move into the flow before the pin — inside their own
+    // wrap, with the normal section top spacing — and scroll away first,
+    // as the services section's head does.
     var mobile = !desktop;
+    var head = null;
     if (mobile) {
-      var head = section.querySelector('.testi-head');
+      head = section.querySelector('.testi-head');
       if (head) {
         var flow = document.createElement('div');
         flow.className = 'wrap';
@@ -153,18 +159,62 @@ const VIDEO_SLOTS = [
       // rail's horizontal overflow and the mosaic's overflow — so no empty
       // ground sits between the last resting content and the closing
       // section (artboard). The section height in site.css is the fallback
-      // before the script's first frame. On mobile the mosaic overflows
-      // horizontally (S9(b), owner L19): the quotes enter from the right,
-      // like the video rail.
+      // before the script's first frame. On mobile (S10, owner L22) the
+      // mosaic overflows horizontally: the quotes enter from the right,
+      // in the same run as the video rail.
       var maxV = Math.max(rail.scrollWidth - rail.clientWidth, 0);
       var maxM = mobile
         ? Math.max(mosaic.scrollWidth - reel.clientWidth, 0)
         : Math.max(mosaic.offsetHeight - reel.clientHeight, 0);
-      var wantH = Math.round(window.innerHeight + Math.max(maxV, maxM));
+      var travel = Math.max(maxV, maxM);
+      var wantH;
+      var total;
+      var pinTop = 0;
+      var settled;
+      if (mobile) {
+        // S10(a): the heading block keeps the normal section top spacing
+        // in flow before the pin, so the run starts when the pin — not
+        // the section — reaches the viewport top. The pin's flow position
+        // is read from the head block above it, which never sticks: a
+        // stuck pin's own offsetTop includes the stick offset and would
+        // grow the section on every frame (the services lesson, L14).
+        var headMb = head ? parseFloat(getComputedStyle(head).marginBottom) || 0 : 0;
+        var pinMt = parseFloat(getComputedStyle(pin).marginTop) || 0;
+        pinTop = head
+          ? head.offsetTop + head.offsetHeight + Math.max(headMb, pinMt)
+          : 0;
+        // S10(b): the still height leaves room for the strip and the
+        // link. The reserve is the strip's tallest card plus the pin's
+        // gaps and the channel link — box sizes of elements whose layout
+        // the slot height cannot change, so setting it never feeds back
+        // into the measure (the transforms move the rails, they do not
+        // resize them).
+        var gaps = (parseFloat(getComputedStyle(pin).rowGap) || 0) * 2;
+        // The link's own top margin counts too (it overflowed the pin
+        // by exactly that much before).
+        var ctaMt = parseFloat(getComputedStyle(cta).marginTop) || 0;
+        var fit = Math.round(mosaic.offsetHeight + cta.offsetHeight + ctaMt + gaps);
+        if (
+          Math.abs((parseFloat(section.style.getPropertyValue('--testi-fit')) || 0) - fit) > 1
+        ) {
+          section.style.setProperty('--testi-fit', fit + 'px');
+        }
+        wantH = Math.round(pinTop + pin.offsetHeight + travel);
+        total = pinTop + travel;
+        settled = travel <= 0;
+      } else {
+        wantH = Math.round(window.innerHeight + travel);
+        total = section.offsetHeight - window.innerHeight;
+        settled = total <= 0;
+      }
       if (Math.abs(section.offsetHeight - wantH) > 1) section.style.height = wantH + 'px';
-      var total = section.offsetHeight - window.innerHeight;
-      var settled = total <= 0;
-      var pt = settled ? 0 : clamp01(-section.getBoundingClientRect().top / total);
+      var top = -section.getBoundingClientRect().top;
+      var pt =
+        settled
+          ? 0
+          : mobile
+            ? clamp01((top - pinTop) / travel)
+            : clamp01(top / total);
       rail.style.transform = 'translateX(' + -pt * maxV + 'px)';
       if (mobile) {
         mosaic.style.transform = settled ? '' : 'translateX(' + (-pt * maxM).toFixed(2) + 'px)';
