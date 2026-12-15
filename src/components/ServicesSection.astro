@@ -12,12 +12,18 @@
 // service text is a content-only change.
 // Card links (spec S5, carried over from #12): placeholder to the current
 // language home, same tab, until the Servicios page exists.
-// Scroll effect (artboard .fx, S7(b) of odd/tasks/home-sections.md): on
-// desktop, without reduced motion, the section pins once the card photos'
-// top reaches the viewport top — the heading and intro scroll away first —
-// and the vertical scroll drives the card track horizontally over the
-// same fixed run; without script or under reduced motion the static
-// resting grid shows, the default state of this markup and of site.css.
+// Scroll effect (artboard .fx, S7(b) of odd/tasks/home-sections.md; mobile
+// S9(a), owner L19, T6): without reduced motion, at every width, the section
+// pins once the card photos' top reaches the viewport top — the heading and
+// intro scroll away first — and the vertical scroll drives the card track
+// horizontally over the same fixed run. Below the desktop breakpoint the
+// cards show only photo and name (no hover on touch): a tap reveals the
+// panel the desktop hover shows, tapping it again or another card closes
+// it, and the revealed «Ver …» button follows its link; the first tap on a
+// card never follows the card's link. Keyboard focus reveals the content as
+// on desktop, and aria-expanded tells screen readers the state. Without
+// script or under reduced motion the static resting grid shows, the default
+// state of this markup and of site.css.
 const { sessions, cards, lang } = Astro.props;
 
 const homePath = `/${lang}/`;
@@ -53,17 +59,18 @@ const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
            action: until the TidyCal URL exists (#16) it points to the
            current language home in a new tab with rel="noopener". -->
       {
-        cards.map((card) => (
+        cards.map((card, i) => (
           <a
             class="svc-card"
             href={homePath}
             target={card.booking ? "_blank" : null}
             rel={card.booking ? "noopener" : null}
+            aria-controls={`svc-panel-${i}`}
           >
             <img src={photoUrl(card.photo)} alt={card.alt} loading="lazy" />
             <span class="svc-veil" aria-hidden="true" />
             <span class="svc-name">{card.name}</span>
-            <span class="svc-panel">
+            <span class="svc-panel" id={`svc-panel-${i}`}>
               <span class="svc-blurb">{card.blurb}</span>
               <span class="svc-btn">{card.link_label}</span>
             </span>
@@ -79,18 +86,70 @@ const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
   // for a screen and a half and the vertical scroll drives the cards
   // horizontally. The fx class on <html> switches the pinned CSS on; the
   // default markup and CSS keep the static resting grid, so no script and
-  // reduced motion lose no content.
+  // reduced motion lose no content. S9(a) (owner L19): the run is not
+  // desktop-gated any more — below the breakpoint the same pinned CSS runs
+  // in svh units and the cards get the touch tap-reveal.
   function enhanceServicesTrack() {
     var section = document.querySelector('[data-services]');
     var track = document.querySelector('[data-services-track]');
     if (!section || !track) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var desktop = window.matchMedia('(min-width: 1025px)').matches;
-    if (reduce || !desktop || !('requestAnimationFrame' in window)) return;
+    if (reduce || !('requestAnimationFrame' in window)) return;
     document.documentElement.classList.add('fx');
     var clamp01 = function (v) {
       return v < 0 ? 0 : v > 1 ? 1 : v;
     };
+    // S9(a) (owner L19): below the desktop breakpoint there is no hover,
+    // so a card shows only its photo and name and a tap reveals the panel
+    // the desktop hover shows. The first tap on a card never follows the
+    // card's link; tapping the card again, or tapping another card, closes
+    // it; the revealed «Ver …» button follows its link. Keyboard focus
+    // reveals the content as on desktop (the :focus-visible CSS), and
+    // aria-expanded announces the state to screen readers.
+    if (!desktop) {
+      var cards = Array.prototype.slice.call(track.querySelectorAll('.svc-card'));
+      var closeCards = function (keep) {
+        cards.forEach(function (card) {
+          if (card === keep) return;
+          card.classList.remove('svc-open');
+          card.setAttribute('aria-expanded', 'false');
+        });
+      };
+      var openCard = function (card) {
+        closeCards(card);
+        card.classList.add('svc-open');
+        card.setAttribute('aria-expanded', 'true');
+      };
+      var closeCard = function (card) {
+        card.classList.remove('svc-open');
+        card.setAttribute('aria-expanded', 'false');
+      };
+      cards.forEach(function (card) {
+        card.setAttribute('aria-expanded', 'false');
+        card.addEventListener('click', function (e) {
+          if (!card.classList.contains('svc-open')) {
+            // First tap: reveal, never follow the card link.
+            e.preventDefault();
+            openCard(card);
+            return;
+          }
+          // The revealed «Ver …» button follows its link.
+          if (e.target.closest('.svc-btn')) return;
+          // A keyboard-opened card keeps its content while it is focused.
+          if (card.matches(':focus-visible')) return;
+          // Tapping the open card again closes it.
+          e.preventDefault();
+          closeCard(card);
+        });
+        card.addEventListener('focusin', function () {
+          if (card.matches(':focus-visible')) openCard(card);
+        });
+        card.addEventListener('focusout', function () {
+          closeCard(card);
+        });
+      });
+    }
     var pin = section.querySelector('.services-pin');
     var update = function () {
       // S7(b) (owner L12): the pin starts when its top — the card

@@ -20,10 +20,14 @@
 // artboard's own link is same-tab.
 // Scroll effect (artboard .fx .testi-pin): on desktop, without reduced
 // motion, the section pins and the vertical scroll drives the quote mosaic
-// vertically and the video rail horizontally, revealing the quotes; without
-// script or under reduced motion the static resting state shows — the
-// whole mosaic visible, the rail scrollable — the default state of this
-// markup and of site.css.
+// vertically and the video rail horizontally, revealing the quotes. On
+// mobile (S9(b,c), owner L19, T6) the same pin holds the two rails on one
+// screen — the heading and intro move into the flow before the pin, as the
+// services section does — and the scroll sweeps both horizontally: the
+// written quotes enter from the right, like the video rail. Without script
+// or under reduced motion the static resting state shows — the whole
+// mosaic visible, the rail scrollable — the default state of this markup
+// and of site.css.
 const { copy, testimonials, lang } = Astro.props;
 
 // The provisional stills of the artboard's video slots
@@ -123,27 +127,50 @@ const VIDEO_SLOTS = [
     if (!rail || !mosaic || !reel) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var desktop = window.matchMedia('(min-width: 1025px)').matches;
-    if (reduce || !desktop || !('requestAnimationFrame' in window)) return;
+    if (reduce || !('requestAnimationFrame' in window)) return;
     document.documentElement.classList.add('fx');
+    // S9(b) (owner L19): below the desktop breakpoint the pinned screen
+    // holds only the two rails and the channel link; the heading and intro
+    // move into the flow before the pin — inside their own wrap — and
+    // scroll away first, as the services section's head does.
+    var mobile = !desktop;
+    if (mobile) {
+      var head = section.querySelector('.testi-head');
+      if (head) {
+        var flow = document.createElement('div');
+        flow.className = 'wrap';
+        head.parentNode.insertBefore(flow, head);
+        flow.appendChild(head);
+        section.insertBefore(flow, section.firstElementChild);
+      }
+    }
     var quotes = Array.prototype.slice.call(section.querySelectorAll('.quote'));
     var clamp01 = function (v) {
       return v < 0 ? 0 : v > 1 ? 1 : v;
     };
     var update = function () {
       // The pinned run is as long as its content asks — the larger of the
-      // rail's horizontal overflow and the mosaic's vertical overflow — so
-      // no empty ground sits between the last resting content and the
-      // closing section (artboard). The section height in site.css is the
-      // fallback before the script's first frame.
+      // rail's horizontal overflow and the mosaic's overflow — so no empty
+      // ground sits between the last resting content and the closing
+      // section (artboard). The section height in site.css is the fallback
+      // before the script's first frame. On mobile the mosaic overflows
+      // horizontally (S9(b), owner L19): the quotes enter from the right,
+      // like the video rail.
       var maxV = Math.max(rail.scrollWidth - rail.clientWidth, 0);
-      var maxM = Math.max(mosaic.offsetHeight - reel.clientHeight, 0);
+      var maxM = mobile
+        ? Math.max(mosaic.scrollWidth - reel.clientWidth, 0)
+        : Math.max(mosaic.offsetHeight - reel.clientHeight, 0);
       var wantH = Math.round(window.innerHeight + Math.max(maxV, maxM));
       if (Math.abs(section.offsetHeight - wantH) > 1) section.style.height = wantH + 'px';
       var total = section.offsetHeight - window.innerHeight;
       var settled = total <= 0;
       var pt = settled ? 0 : clamp01(-section.getBoundingClientRect().top / total);
       rail.style.transform = 'translateX(' + -pt * maxV + 'px)';
-      mosaic.style.transform = settled ? '' : 'translateY(' + (-pt * maxM).toFixed(2) + 'px)';
+      if (mobile) {
+        mosaic.style.transform = settled ? '' : 'translateX(' + (-pt * maxM).toFixed(2) + 'px)';
+      } else {
+        mosaic.style.transform = settled ? '' : 'translateY(' + (-pt * maxM).toFixed(2) + 'px)';
+      }
       var revStep = 0.7 / quotes.length;
       quotes.forEach(function (el, i) {
         el.classList.toggle('in', settled || pt > 0.06 + i * revStep);

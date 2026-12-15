@@ -111,8 +111,8 @@ const MAPS_URL = 'https://maps.app.goo.gl/bv62j5JbMxi23bSL8';
 </footer>
 
 <script is:inline>
-  // The footer logo reveal (artboard kq48ltim, e9qqo8r8, mliopds4): on
-  // desktop, without reduced motion, the letters of "CorporeVivo" and the
+  // The footer logo reveal (artboard kq48ltim, e9qqo8r8, mliopds4): at
+  // every width (mobile S9(e), owner L19, T6), without reduced motion, the letters of "CorporeVivo" and the
   // pictogram rise from below in a fade and a blur, with a delay that
   // grows with the distance to the centre (the pictogram is the most
   // external step of its side); the reveal completes right at the end of
@@ -124,8 +124,7 @@ const MAPS_URL = 'https://maps.app.goo.gl/bv62j5JbMxi23bSL8';
     var nombre = document.getElementById('footer-name');
     if (!pie || !nombre) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var desktop = window.matchMedia('(min-width: 1025px)').matches;
-    if (reduce || !desktop || !('requestAnimationFrame' in window)) return;
+    if (reduce || !('requestAnimationFrame' in window)) return;
     var mark = nombre.querySelector('.footer-mark-w');
     var letras = [];
     (function () {

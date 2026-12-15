@@ -14,8 +14,8 @@
 // TidyCal href (11-contact `cta.href`, declared in its `mocks:` key)
 // does not ship.
 //
-// Scroll effect (artboard .fx #cierre): on desktop, without reduced
-// motion, the section pins and the scroll grows an orange bubble from
+// Scroll effect (artboard .fx #cierre): at every width, without reduced
+// motion (mobile S9(d), owner L19, T6), the section pins and the scroll grows an orange bubble from
 // below in a fade, revealing the CTA with it; at the peak the orange
 // fills the screen; further down the effect reverses — the heading
 // dissolves in a blur, the bubble drops and uncovers the footer's night,
@@ -57,8 +57,7 @@ const homePath = `/${lang}/`;
     var cta = section.querySelector('.cierre-cta');
     if (!bubble || !night || !titulo || !inner || !cta) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var desktop = window.matchMedia('(min-width: 1025px)').matches;
-    if (reduce || !desktop || !('requestAnimationFrame' in window)) return;
+    if (reduce || !('requestAnimationFrame' in window)) return;
     document.documentElement.classList.add('fx');
     var clamp01 = function (v) {
       return v < 0 ? 0 : v > 1 ? 1 : v;

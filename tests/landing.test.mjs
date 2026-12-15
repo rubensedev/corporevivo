@@ -1015,12 +1015,23 @@ describe('approach steps spaced from the photo on mobile (owner request)', () =>
       .filter((f) => String(f).endsWith('.css'))
       .map((f) => readFileSync(join(DIST, f), 'utf8'))
       .join('\n');
-    const start = css.indexOf('@media (width<=1024px)');
-    expect(start, 'the built CSS keeps the 1024px breakpoint').toBeGreaterThanOrEqual(0);
-    const tablet = css.slice(start, css.indexOf('@media', start + 1));
-    expect(tablet, '.approach-steps mobile rule').toContain(
-      '.approach-path .approach-steps{margin-top:var(--space-7)}',
-    );
+    // The built stylesheet may carry several ≤1024px blocks (S9, T6 added
+    // one); search every one of them for the mobile rule.
+    const tabletBlocks = [];
+    let from = 0;
+    for (;;) {
+      const start = css.indexOf('@media (width<=1024px)', from);
+      if (start === -1) break;
+      const next = css.indexOf('@media', start + 1);
+      tabletBlocks.push(css.slice(start, next === -1 ? css.length : next));
+      from = start + 1;
+    }
+    expect(
+      tabletBlocks.some((block) =>
+        block.includes('.approach-path .approach-steps{margin-top:var(--space-7)}'),
+      ),
+      '.approach-steps mobile rule',
+    ).toBe(true);
   });
 });
 
@@ -1229,11 +1240,202 @@ describe('desktop refinements S7 (T4, owner L12)', () => {
   });
 
   it('(e) about 75% of the footer brand name stays visible on desktop', () => {
-    expect(css, 'the desktop footer rule keeps 0.78 of the name box, about 75 % visible').toMatch(
-      /@media\s*\((?:min-width:\s*1025px|width>=1025px)\)\{[^@]*footer-name-row\{[^}]*?(?:\*\.78|\/1\.28205)/,
+    // S9(e) (owner L19, T6) unified the cut: the base row rule carries the
+    // 0.78 box (about 75 % visible) at every width, so the desktop rule no
+    // longer needs its own ≥1025px override. (The minifier writes the
+    // multiplier 0.78 as its reciprocal division 1/1.28205.)
+    expect(css, 'the footer name row keeps 0.78 of the name box, about 75 % visible').toMatch(
+      /footer-name-row\{[^}]*height:calc\(clamp\(120px,14\.2vw,204px\)\/1\.28205\)/,
     );
-    expect(css, 'the tablet and phone cut is untouched').toMatch(
-      /footer-name-row\{[^}]*?\/1\.5873/,
+    expect(css, 'the tablet and phone cut rises to the same 0.78').toMatch(
+      /footer-name-row\{[^}]*height:calc\(clamp\(120px,14\.2vw,204px\)\/1\.28205\)/,
     );
+    expect(css, 'the phone cut rises to the same 0.78').toMatch(
+      /footer-name-row\{[^}]*height:calc\(clamp\(40px,13\.4vw,120px\)\/1\.28205\)/,
+    );
+  });
+});
+
+// Mobile scroll effects S9 (T6, owner words in L19 of
+// odd/tasks/home-sections.md), checked statically through the built output:
+// below 1025px the sections get the desktop effects. (a) Services: the same
+// pinned run, the cards entering from the right; on touch a card shows only
+// photo and name and a tap reveals its blurb and «Ver …» button (tap again
+// or another card closes it; the button follows its link; the first tap must
+// not follow the card link), with aria-expanded for screen readers and
+// keyboard focus revealing the content as on desktop. (b) The written quotes
+// run horizontally, entering from the right, like the video rail. (c) The
+// video rail sweeps horizontally while scrolling down, as on desktop.
+// (d) Closing: the bubble, its phases and the CTA centre hold. (e) Footer:
+// the brand-name cut (about 75 %) and the letter reveal. The header keeps
+// its current mobile behaviour. Without script or with reduced motion every
+// section keeps its static resting state; pinned heights use svh so the
+// mobile URL bar cannot break them.
+describe('mobile scroll effects S9 (T6, owner L19)', () => {
+  let css;
+
+  beforeAll(() => {
+    css = readdirSync(join(DIST, '_astro'))
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => readFileSync(join(DIST, '_astro', f), 'utf8'))
+      .join('\n');
+  });
+
+  // Every @media block of the built stylesheet that carries the ≤1024px
+  // query, joined (lightningcss may split one source block into several).
+  function mobileCss() {
+    let out = '';
+    let from = 0;
+    for (;;) {
+      const start = css.indexOf('@media (width<=1024px)', from);
+      if (start === -1) return out;
+      let depth = 0;
+      let i = css.indexOf('{', start);
+      let end = i;
+      for (; i < css.length; i++) {
+        if (css[i] === '{') depth++;
+        if (css[i] === '}') {
+          depth--;
+          if (depth === 0) {
+            end = i;
+            break;
+          }
+        }
+      }
+      out += css.slice(start, end + 1);
+      from = end;
+    }
+  }
+
+  function effectScript(page, fn) {
+    return (
+      page.match(new RegExp(`<script>[\\s\\S]*?function ${fn}[\\s\\S]*?<\\/script>`))?.[0] ?? ''
+    );
+  }
+
+  // The minifier reorders declarations, so the CSS checks go through a map
+  // of selector → sorted declaration set (one entry per matching rule).
+  function declSets(source, selector) {
+    const sets = [];
+    const re = /([^{}]+)\{([^{}]*)\}/g;
+    for (const m of source.matchAll(re)) {
+      if (m[1].trim() !== selector) continue;
+      sets.push(m[2].split(';').filter(Boolean).sort());
+    }
+    return sets;
+  }
+
+  function hasDecl(source, selector, decl) {
+    return declSets(source, selector).some((set) => set.includes(decl));
+  }
+
+  it('(gate) the four fx scripts no longer gate on the 1025px breakpoint', () => {
+    for (const lang of LANGS) {
+      for (const fn of [
+        'enhanceServicesTrack',
+        'enhanceTestimonials',
+        'enhanceClosing',
+        'enhanceFooterName',
+      ]) {
+        const script = effectScript(pages[lang], fn);
+        expect(script, `/${lang}: ${fn} ships`).not.toBe('');
+        // The reduced-motion / no-rAF guard stays; the desktop check must
+        // not return early any more (it only branches the mobile extras).
+        expect(script, `/${lang}: ${fn} must not gate on the desktop width`).not.toMatch(
+          /reduce\s*\|\|\s*!desktop/,
+        );
+      }
+    }
+  });
+
+  it('(a) the services cards carry the tap-reveal state and aria-expanded', () => {
+    for (const lang of LANGS) {
+      const section = servicesSection(pages[lang]);
+      // Every card names its hidden panel; the panel carries the id.
+      expect(section.match(/aria-controls="svc-panel-/g) ?? [], `/${lang}: five aria-controls`).toHaveLength(5);
+      expect(section.match(/id="svc-panel-/g) ?? [], `/${lang}: five panel ids`).toHaveLength(5);
+      const script = effectScript(pages[lang], 'enhanceServicesTrack');
+      expect(script, `/${lang}: the tap state is announced to screen readers`).toContain(
+        "setAttribute('aria-expanded'",
+      );
+      expect(script, `/${lang}: the open state is a class the CSS can show`).toContain('svc-open');
+      expect(script, `/${lang}: the first tap never follows the card link`).toContain(
+        'preventDefault',
+      );
+      expect(script, `/${lang}: tapping another card closes the open one`).toContain(
+        'closeCards',
+      );
+    }
+  });
+
+  it('(a) the fx mobile CSS gives the cards the photo-card look with the open state', () => {
+    const tablet = mobileCss();
+    expect(tablet, 'the mobile pin holds one svh screen under the header').toMatch(
+      /html\.fx \.services-pin\{[^}]*height:calc\(100svh - var\(--services-stick\)\)/,
+    );
+    const card = declSets(tablet, 'html.fx .svc-card').find((set) =>
+      set.includes('width:min(78vw,400px)'),
+    );
+    expect(card, 'the mobile fx card is the photo-card of the pinned run').toBeDefined();
+    expect(card, 'the card rides the track in a row').toContain('flex:none');
+    expect(card, 'the card keeps the photo-card overflow shape').toContain('position:relative');
+    expect(card, 'the card height is svh-bound').toContain('height:min(64svh,520px)');
+    expect(hasDecl(tablet, 'html.fx .svc-card.svc-open .svc-panel', 'opacity:1')).toBe(true);
+    expect(
+      hasDecl(tablet, 'html.fx .svc-card.svc-open .svc-btn', 'background:var(--bi-background)'),
+      'a tap-opened card flips its button to the light ink',
+    ).toBe(true);
+  });
+
+  it('(b) the fx mobile CSS turns the quote mosaic into a horizontal rail', () => {
+    const tablet = mobileCss();
+    const mosaic = declSets(tablet, 'html.fx .mosaic').find((set) =>
+      set.includes('width:max-content'),
+    );
+    expect(mosaic, 'the mosaic becomes a one-row rail that enters from the right').toBeDefined();
+    expect(mosaic).toContain('display:flex');
+    const pin = declSets(tablet, 'html.fx .testi-pin').find((set) => set.includes('height:100svh'));
+    expect(pin, 'the pinned screen is one svh').toBeDefined();
+    expect(pin).toContain('position:sticky');
+    expect(pin).toContain('top:0');
+  });
+
+  it('(b,c) the testimonials script sweeps the quotes horizontally below 1025px', () => {
+    for (const lang of LANGS) {
+      const script = effectScript(pages[lang], 'enhanceTestimonials');
+      expect(script, `/${lang}: the mosaic sweeps horizontally in its mobile mode`).toMatch(
+        /mosaic\.style\.transform[^;\n]*translateX/,
+      );
+      expect(script, `/${lang}: the rail keeps its horizontal sweep`).toContain(
+        "rail.style.transform = 'translateX('",
+      );
+    }
+  });
+
+  it('(d) the fx mobile CSS pins the closing screen in svh units', () => {
+    const tablet = mobileCss();
+    expect(tablet, 'the closing run is one svh plus the 900px run').toMatch(
+      /html\.fx #cierre\{height:calc\(100svh \+ 900px\)/,
+    );
+    const pin = declSets(tablet, 'html.fx .cierre-pin').find((set) => set.includes('height:100svh'));
+    expect(pin, 'the closing pin is one svh').toBeDefined();
+    expect(pin).toContain('position:sticky');
+    expect(pin).toContain('top:0');
+  });
+
+  it('(e) the mobile footer cut is about 75% and the reveal runs at every width', () => {
+    // The minifier writes the multiplier 0.78 as its reciprocal 1/1.28205.
+    expect(css, 'the base cut is the 0.78 box (about 75 % visible)').toMatch(
+      /footer-name-row\{[^}]*height:calc\(clamp\(120px,14\.2vw,204px\)\/1\.28205\)/,
+    );
+    expect(css, 'the phone cut is the 0.78 box').toMatch(
+      /footer-name-row\{[^}]*height:calc\(clamp\(40px,13\.4vw,120px\)\/1\.28205\)/,
+    );
+    for (const lang of LANGS) {
+      const script = effectScript(pages[lang], 'enhanceFooterName');
+      expect(script, `/${lang}: the letter reveal ships at every width`).toContain(
+        'enhanceFooterName',
+      );
+    }
   });
 });
