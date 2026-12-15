@@ -191,12 +191,12 @@
     opacity:0;transition:opacity var(--dur) var(--ease-out);pointer-events:none;z-index:-1}
   .nav--hero{background:transparent;border-bottom-color:transparent}
   .nav--hero::before{opacity:1}
-  /* Desde que el alto de «Da el primer paso» alcanza el borde superior
-     (r0viv83p, 73x5n5hy, ld1d7v4t) el header desaparece y no vuelve a
-     aparecer en el pie: solo regata cuando el viewport vuelve a quedar
-     por encima del cierre. Si un enlace del header tiene el foco no se
-     oculta (:focus-within, sin depender de eventos de foco). Sin script
-     el header no se oculta nunca. */
+  /* Escritorio (S7a, r0viv83p): tras pasar el borde inferior de «¿Sientes
+     que no encajas…?» el header se oculta al bajar y reaparece con
+     cualquier subida (el script decide; por debajo de 1025px rige la
+     regla geográfica del cierre). Si un enlace del header tiene el foco
+     no se oculta (:focus-within, sin depender de eventos de foco), ni el
+     menú móvil abierto. Sin script el header no se oculta nunca. */
   .nav--hidden{transform:translateY(-100%);opacity:0}
   .nav:focus-within{transform:none;opacity:1}
   .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--space-6)}
@@ -529,6 +529,14 @@
        el pie contiene su contenido y el corte sigue siendo el borde
        inferior de la página. */
     height:calc(clamp(120px,14.2vw,204px) * 0.63);overflow:hidden}
+  /* Escritorio (S7d, L12): el corte deja al menos el 80 % del letrero
+     (altura de «CorporeVivo» y de su pictograma) sobre el borde
+     inferior de la página. Por debajo de 1025px sigue el corte de
+     dos tercios (decisión del propietario) mientras su comportamiento
+     en móvil y tablet se decide. */
+  @media (min-width:1025px){
+    .footer-name-row{height:calc(clamp(120px,14.2vw,204px) * 0.85)}
+  }
   /* Pictograma del kit (master-symbol, sin retrace): una tinta blanca por
      CSS (brightness 0 + invert), alineado a la caja tipográfica: la tinta
      del símbolo mide 0.69 del viewBox y deja un margen del 14.5 % abajo,
@@ -553,13 +561,18 @@
   /* Con .fx: secciones fijadas y sus recorridos (solo escritorio, sin
      movimiento reducido; el script decide, el CSS por defecto es el estado
      estático completo). */
-  .fx #servicios{height:calc(100vh + 900px);min-height:0;padding:0}
-  .fx .services-pin{position:sticky;top:0;height:100vh;overflow:hidden;
-    display:flex;flex-direction:column;justify-content:center;gap:var(--space-6);padding-top:var(--nav)}
+  /* S7b (r0viv83p): el pin arranca cuando el borde superior de las fotos
+     llega al borde superior del viewport, así la tarjeta entera — foto
+     y etiqueta — queda a la vista durante todo el recorrido; la
+     cabecera se va antes con el scroll. La altura de la sección la
+     mide el script (posición en flujo del ancla + el mismo recorrido
+     fijo de 900px + una pantalla de fijo); position:relative hace que
+     pin.offsetTop sea esa posición en flujo. */
+  .fx #servicios{position:relative;min-height:0;padding:var(--padt) 0 0}
+  .fx .services-pin{position:sticky;top:0;height:100vh;overflow:hidden}
   .fx .services-track{display:flex;gap:var(--space-5);grid-template-columns:none;
     padding-left:max(var(--gut), calc((100vw - 1280px) / 2));will-change:transform}
   .fx .svc-card{flex:none;width:400px;height:520px;aspect-ratio:auto}
-  .fx .services-head{margin-bottom:0}
   .fx #testimonios{height:calc(100vh + 900px);min-height:0;padding:0}
   .fx .testi-pin{position:sticky;top:0;height:100vh;overflow:hidden;
     display:flex;flex-direction:column;justify-content:center;padding-top:var(--nav)}
@@ -860,13 +873,17 @@
   <!-- Inicio · Servicios: tarjetas-foto grandes, sección fijada con recorrido
        horizontal al hacer scroll (referencia thirdspace) -->
   <section id="servicios" aria-labelledby="servicios-titulo">
-    <div class="services-pin">
-      <div class="wrap">
-        <div class="h-block services-head">
-          <h2 id="servicios-titulo">Un enfoque diferente del movimiento</h2>
-          <p class="lead" style="margin-top:var(--space-4)">Propuestas distintas que se complementan y comparten una misma filosofía: el movimiento como herramienta de conocimiento, desarrollo y cuidado personal.</p>
-        </div>
+    <!-- S7b (r0viv83p): la cabecera (titular + intro) queda en flujo
+         sobre el ancla del recorrido — se va con el scroll antes del
+         pin, que arranca cuando el borde superior de las fotos llega
+         al borde superior del viewport. -->
+    <div class="wrap">
+      <div class="h-block services-head">
+        <h2 id="servicios-titulo">Un enfoque diferente del movimiento</h2>
+        <p class="lead" style="margin-top:var(--space-4)">Propuestas distintas que se complementan y comparten una misma filosofía: el movimiento como herramienta de conocimiento, desarrollo y cuidado personal.</p>
       </div>
+    </div>
+    <div class="services-pin">
       <div class="services-track" id="services-track">
         <a class="svc-card" href="#pendiente-servicios" title="Servicios · Ground — página pendiente de diseño">
           <img src="./assets/provisional-hero-adults-studio-stretch.jpg" alt="Dos personas de mediana edad estirando en colchonetas en un estudio luminoso con grandes ventanas">
@@ -1161,28 +1178,47 @@
     heroIo.observe(hero);
   })();
 
-  // El header desaparece en cuanto el alto de «Da el primer paso» llega al
-  // borde superior del viewport y no vuelve a aparecer en el pie
-  // (r0viv83p, 73x5n5hy, ld1d7v4t): la regla es geográfica — oculto si
-  // cierre.getBoundingClientRect().top < 1 — comprobada al scroll con el
-  // mismo recorriendo rAF de los puntos del enfoque (un observador de
-  // intersección no dispara de forma fiable en el cruce exacto del
-  // borde). Vuelve al subir por encima del cierre; si un enlace del
-  // header tiene el foco, el CSS (:focus-within) lo mantiene visible.
+  // Escritorio (S7a, r0viv83p): una vez el borde inferior de «¿Sientes
+  // que no encajas…?» (para-quien) pasó el borde superior del viewport,
+  // el header se oculta al hacer scroll hacia abajo y cualquier subida
+  // lo vuelve a mostrar; por encima de ese punto siempre visible. El
+  // menú móvil abierto y un enlace del header con el foco lo mantienen
+  // visible (el CSS :focus-within, sin depender de eventos de foco).
+  // Por debajo de 1025px sigue la regla geográfica del cierre
+  // (r0viv83p, 73x5n5hy, ld1d7v4t) — oculto si
+  // cierre.getBoundingClientRect().top < 1 — mientras su comportamiento
+  // en móvil se decide. Sin script el header no se oculta nunca.
   (function () {
     var nav = document.querySelector('.nav');
+    var quien = document.getElementById('para-quien');
     var cierre = document.getElementById('cierre');
-    if (!nav || !cierre || !('requestAnimationFrame' in window)) return;
+    var escritorio = window.matchMedia('(min-width: 1025px)');
+    if (!nav || !quien || !cierre || !('requestAnimationFrame' in window)) return;
     var ticking = false;
+    var ultimaY = window.pageYOffset;
+    var bajando = false;
     var aplicar = function () {
       ticking = false;
-      // 1px de tolerancia: el alto de la sección cae en una fracción de
-      // píxel y debe contar como «alcanzado» en el arranque del cierre
-      var pasado = cierre.getBoundingClientRect().top < 1;
-      var enfocado = nav.contains(document.activeElement);
-      nav.classList.toggle('nav--hidden', pasado && !enfocado);
+      var ocultar;
+      if (escritorio.matches) {
+        var pasado = quien.getBoundingClientRect().bottom < 0;
+        var enfocado = nav.contains(document.activeElement);
+        var menu = nav.classList.contains('menu-open');
+        ocultar = pasado && bajando && !enfocado && !menu;
+      } else {
+        // 1px de tolerancia: el alto de la sección cae en una fracción de
+        // píxel y debe contar como «alcanzado» en el arranque del cierre
+        ocultar =
+          cierre.getBoundingClientRect().top < 1 &&
+          !nav.contains(document.activeElement);
+      }
+      nav.classList.toggle('nav--hidden', !!ocultar);
     };
     var onScroll = function () {
+      var y = window.pageYOffset;
+      if (y > ultimaY) bajando = true;
+      else if (y < ultimaY) bajando = false;
+      ultimaY = y;
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(aplicar);
@@ -1293,6 +1329,7 @@
 
   var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var servicios = document.getElementById('servicios');
+  var serviciosPin = servicios.querySelector('.services-pin');
   var svcTrack = document.getElementById('services-track');
   var testi = document.getElementById('testimonios');
   var rail = document.getElementById('videos-rail');
@@ -1303,6 +1340,7 @@
   var bubble = cierre.querySelector('.cierre-bubble');
   var night = cierre.querySelector('.cierre-night');
   var titulo = cierre.querySelector('h2');
+  var cierreInner = cierre.querySelector('.cierre-inner');
   var cta = cierre.querySelector('.cierre-cta');
   var pie = document.getElementById('pie');
   var nombre = document.getElementById('footer-name');
@@ -1350,8 +1388,25 @@
   };
 
   var update = function () {
-    // Servicios: el recorrido vertical recorre las tarjetas en horizontal
-    var ps = progress(servicios);
+    // Servicios (S7b, r0viv83p): el recorrido vertical recorre las
+    // tarjetas en horizontal. El anclaje dura el mismo tramo fijo de
+    // 900px del artboard y arranca cuando el ancla llega arriba — la
+    // cabecera se va antes con el scroll. La sección mide su posición
+    // en flujo (pin.offsetTop, bajo la cabecera ya desaparecida) más
+    // el recorrido más una pantalla de fijo, como el mosaico de casos
+    // de éxito mide el suyo.
+    // El offsetTop del ancla fija incluye su desplazamiento mientras está
+    // pegada (la sección crecía en cada fotograma): la posición en flujo
+    // se lee del bloque de cabecera anterior, que nunca se pega.
+    var cabS = serviciosPin.previousElementSibling;
+    var pinTop = cabS
+      ? cabS.offsetTop + cabS.offsetHeight + Math.max(
+          parseFloat(getComputedStyle(cabS).marginBottom) || 0,
+          parseFloat(getComputedStyle(serviciosPin).marginTop) || 0)
+      : 0;
+    var altoS = Math.round(pinTop + 900 + window.innerHeight);
+    if (Math.abs(servicios.offsetHeight - altoS) > 1) servicios.style.height = altoS + 'px';
+    var ps = clamp01((-servicios.getBoundingClientRect().top - pinTop) / 900);
     var maxS = Math.max(svcTrack.scrollWidth - svcTrack.clientWidth, 0);
     svcTrack.style.transform = 'translateX(' + (-ps * maxS) + 'px)';
 
@@ -1382,10 +1437,11 @@
     // valoración inicial»; en el pico el naranja llena la pantalla; al
     // seguir haciendo scroll el efecto se invierte: el titular se disuelve
     // en difuminado hacia el fondo y la burbuja baja destapando el negro
-    // del pie. El CTA no se va con la burbuja: permanece en pantalla hasta
-    // que aparezca el pie (og0ld5gh), y cuando el negro llega tras él su
-    // tinta pasa de la oscura (6.9:1 sobre naranja) al token claro
-    // --bi-surface (18.4:1 sobre el negro) ligada al scroll. Mapa de fases
+    // del pie. El CTA no se va con la burbuja (og0ld5gh): en el repliegue
+    // sube al centro vertical del viewport y se queda a plena vista
+    // (S7c), y cuando el negro llega tras él su tinta pasa de la oscura
+    // (6.9:1 sobre naranja) al token claro --bi-surface (18.4:1 sobre el
+    // negro) ligada al scroll. Mapa de fases
     // sobre el recorrido del bloque: 0–0.4 crece · 0.4–0.55 pico ·
     // 0.55–0.95 repliegue · el pie negro sigue sin costura.
     var pc = progress(cierre);
@@ -1408,16 +1464,20 @@
     // que es su color en el estado estático de pico.
     var mezclaTitulo = clamp01((pc - 0.2) / 0.25);
     titulo.style.color = lerpColor(tintaTitulo, tostado, mezclaTitulo);
-    // el CTA entra con la burbuja y permanece hasta que aparezca el pie
-    // (og0ld5gh): en cuanto el borde superior del pie entra en pantalla el
-    // CTA se va — se apaga y baja un poco en un tramo corto — de modo que
-    // al final de la página ya no está (decisión del propietario)
+    // el CTA entra con la burbuja (og0ld5gh) y, en el repliegue, sube al
+    // centro vertical del viewport y se queda a plena vista — sin
+    // fundido, difuminado ni escala (S7c, r0viv83p): su tinta pasa de la
+    // oscura (6.9:1 sobre naranja) al token claro --bi-surface (18.4:1
+    // sobre el negro) ligada al scroll, y al soltarse el fijo se va con
+    // la página como un elemento normal. La subida mide su distancia
+    // natural al centro (offsetTop, inmune a la propia transformada).
     var ca = clamp01(pc / 0.35);
-    var pieSale = clamp01((window.innerHeight - pie.getBoundingClientRect().top) / 200);
-    var ctaOp = ca * (1 - pieSale);
-    cta.style.opacity = ctaOp.toFixed(3);
-    cta.style.transform = 'translateY(' + ((1 - ca) * 24 + pieSale * 14).toFixed(1) + 'px)';
-    cta.style.visibility = ctaOp <= 0 ? 'hidden' : 'visible';
+    var centroTop = (window.innerHeight - cta.offsetHeight) / 2;
+    var subida = cierreInner.offsetTop + cta.offsetTop - centroTop;
+    var sube = clamp01((pc - 0.55) / 0.35);
+    cta.style.opacity = ca.toFixed(3);
+    cta.style.transform = 'translateY(' + ((1 - ca) * 24 - sube * subida).toFixed(1) + 'px)';
+    cta.style.visibility = ca <= 0 ? 'hidden' : 'visible';
     var mezcla = clamp01((pc - 0.78) / 0.12); // tinta oscura → crema cuando el negro la cubre
     cta.style.color = lerpColor(tinta, crema, mezcla);
 

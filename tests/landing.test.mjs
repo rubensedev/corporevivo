@@ -1111,3 +1111,126 @@ describe('closing section «Da el primer paso» (spec S4)', () => {
     }
   });
 });
+
+// Desktop refinements S7 (T4, owner words in L12 of
+// odd/tasks/home-sections.md), checked statically through the built
+// output: (a) the header hides past the who-it-is-for section while
+// scrolling down and returns on any scroll up, desktop only, with the
+// open mobile menu and a focused link keeping it visible; (b) the
+// services pin starts when the card photos' top reaches the viewport
+// top, the heading and intro scrolling away first, with the same fixed
+// horizontal run; (c) the closing CTA rises to the vertical centre and
+// stays fully visible, then leaves with the page; (d) at least 80% of
+// the footer brand name (and its pictogram) stays visible above the
+// page's bottom edge at desktop widths. Every rule applies above the
+// 1024px breakpoint only; phones and tablets keep the previous
+// behaviour.
+describe('desktop refinements S7 (T4, owner L12)', () => {
+  let css;
+
+  beforeAll(() => {
+    css = readdirSync(join(DIST, '_astro'))
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => readFileSync(join(DIST, '_astro', f), 'utf8'))
+      .join('\n');
+  });
+
+  // One minified declaration block of the built stylesheet.
+  function cssRule(selector) {
+    const i = css.indexOf(`${selector}{`);
+    if (i === -1) return '';
+    return css.slice(i, css.indexOf('}', i));
+  }
+
+  it('(a) the header hides past the who-it-is-for section on scroll down, desktop only', () => {
+    for (const lang of LANGS) {
+      const page = pages[lang];
+      expect(page, `/${lang}: the hide threshold is the who-it-is-for section`).toContain(
+        "getElementById('para-quien')",
+      );
+      expect(
+        page,
+        `/${lang}: hidden once its bottom has passed the viewport top`,
+      ).toMatch(/getBoundingClientRect\(\)\.bottom\s*<\s*0/);
+      expect(page, `/${lang}: the direction tracks the scroll offset`).toMatch(/lastY/);
+      expect(page, `/${lang}: scroll down hides and any scroll up shows`).toMatch(
+        /\bgoingDown\b/,   // the artboard's `bajando`, same algorithm
+      );
+      expect(page, `/${lang}: an open mobile menu is never hidden`).toMatch(
+        /menu-open/,
+      );
+      expect(
+        page,
+        `/${lang}: the hide only runs above the 1024px breakpoint`,
+      ).toMatch(/min-width:\s*1025px/);
+    }
+    expect(cssRule('.nav--hidden'), 'the hidden state slides the bar away').toContain(
+      'translateY(-100%)',
+    );
+    expect(
+      cssRule('.nav:focus-within'),
+      'keyboard focus inside the header shows it',
+    ).toContain('transform:none');
+  });
+
+  it('(b) the services pin starts when the card photos reach the viewport top', () => {
+    for (const lang of LANGS) {
+      const page = pages[lang];
+      expect(
+        page,
+        `/${lang}: the heading and intro sit in flow before the pin`,
+      ).toMatch(/<\/div><div class="services-pin"><div class="services-track"/);
+      expect(
+        page,
+        `/${lang}: the pin starts at the anchor's flow position`,
+      ).toMatch(/\.offsetTop/);
+      expect(page, `/${lang}: the fixed horizontal run of 900px stays`).toMatch(
+        /\+\s*900\s*\+/,
+      );
+    }
+    const pin = cssRule('html.fx .services-pin');
+    expect(pin, 'the pin keeps its screen-height sticky anchor at the top').toContain(
+      'position:sticky',
+    );
+    expect(pin, 'the pin keeps its screen-height anchor').toContain('height:100vh');
+    expect(pin, 'the head no longer rides the pinned screen').not.toContain(
+      'justify-content:center',
+    );
+    expect(pin, 'the photos reach the viewport top when the pin starts').not.toContain(
+      'padding-top',
+    );
+  });
+
+  it('(c) the closing CTA rises to the vertical centre and stays fully visible', () => {
+    for (const lang of LANGS) {
+      const page = pages[lang];
+      expect(
+        page,
+        `/${lang}: the CTA rise is measured to the centre line`,
+      ).toMatch(/centroTop/);
+      expect(
+        page,
+        `/${lang}: the rise runs with the bubble's retreat`,
+      ).toMatch(/\bsube\b/);
+      expect(
+        page,
+        `/${lang}: the CTA keeps entering with the bubble`,
+      ).toMatch(/clamp01\(pc\s*\/\s*0\.35\)/);
+    }
+  });
+
+  it('(d) the old CTA exit tied to the footer is gone (it leaves with the page)', () => {
+    for (const lang of LANGS) {
+      expect(pages[lang], `/${lang}: no footer-entry fade`).not.toContain('pieSale');
+    }
+  });
+
+  it('(e) at least 80% of the footer brand name stays visible on desktop', () => {
+    expect(css, 'the desktop footer rule keeps 0.85 of the name box, about 80 % of the glyphs').toMatch(
+      /@media\s*\((?:min-width:\s*1025px|width>=1025px)\)\{[^@]*footer-name-row\{[^}]*?(?:\*\.85|\/1\.17647)/,
+    );
+    expect(css, 'the tablet and phone cut is untouched').toMatch(
+      /footer-name-row\{[^}]*?\/1\.5873/,
+    );
+  });
+});

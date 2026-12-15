@@ -12,10 +12,12 @@
 // service text is a content-only change.
 // Card links (spec S5, carried over from #12): placeholder to the current
 // language home, same tab, until the Servicios page exists.
-// Scroll effect (artboard .fx): on desktop, without reduced motion, the
-// section pins and the vertical scroll drives the card track horizontally;
-// without script or under reduced motion the static resting grid shows, the
-// default state of this markup and of site.css.
+// Scroll effect (artboard .fx, S7(b) of odd/tasks/home-sections.md): on
+// desktop, without reduced motion, the section pins once the card photos'
+// top reaches the viewport top — the heading and intro scroll away first —
+// and the vertical scroll drives the card track horizontally over the
+// same fixed run; without script or under reduced motion the static
+// resting grid shows, the default state of this markup and of site.css.
 const { sessions, cards, lang } = Astro.props;
 
 const homePath = `/${lang}/`;
@@ -32,20 +34,24 @@ const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
 ---
 
 <section id={sessions.data.anchor} data-services aria-labelledby="services-title">
-  <div class="services-pin">
-    <div class="wrap">
-      <div class="h-block services-head">
-        <h2 id="services-title">{sessions.data.title}</h2>
-        <p class="lead services-lead">{sessions.data.intro}</p>
-      </div>
+  <!-- S7(b) (owner L12): the heading and intro sit in flow before the
+       pin — they scroll away first — and the pin starts when the card
+       photos' top reaches the viewport top, so the whole card height
+       stays visible during the horizontal run. -->
+  <div class="wrap">
+    <div class="h-block services-head">
+      <h2 id="services-title">{sessions.data.title}</h2>
+      <p class="lead services-lead">{sessions.data.intro}</p>
     </div>
-    <!-- Placeholder card links (spec S5, carried over from #12): the
-         Servicios page does not exist yet, so the four service cards point
-         to the current language home, same tab. The booking card
-         («Valoración inicial», the artboard's fifth) is a booking action:
-         until the TidyCal URL exists (#16) it points to the current
-         language home in a new tab with rel="noopener". -->
+  </div>
+  <div class="services-pin">
     <div class="services-track" data-services-track>
+      <!-- Placeholder card links (spec S5, carried over from #12): the
+           Servicios page does not exist yet, so the four service cards
+           point to the current language home, same tab. The booking card
+           («Valoración inicial», the artboard's fifth) is a booking
+           action: until the TidyCal URL exists (#16) it points to the
+           current language home in a new tab with rel="noopener". -->
       {
         cards.map((card) => (
           <a
@@ -85,13 +91,29 @@ const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
     var clamp01 = function (v) {
       return v < 0 ? 0 : v > 1 ? 1 : v;
     };
-    var progress = function (sec) {
-      var total = sec.offsetHeight - window.innerHeight;
-      if (total <= 0) return 0;
-      return clamp01(-sec.getBoundingClientRect().top / total);
-    };
+    var pin = section.querySelector('.services-pin');
     var update = function () {
-      var ps = progress(section);
+      // S7(b) (owner L12): the pin starts when its top — the card
+      // photos' top, the heading and intro having scrolled away —
+      // reaches the viewport top, and the horizontal run keeps its
+      // fixed 900px. The section measures the pin's flow position plus
+      // the run plus one pinned screen, as the artboard's testimonial
+      // mosaic measures its own height; pin.offsetTop is that flow
+      // position. While the pin is stuck, its own offsetTop includes the
+      // stick offset, which made the section grow on every frame; the
+      // heading block above it never sticks, so the pin's flow position
+      // is read from there (sibling margins collapse to the larger one).
+      var head = pin.previousElementSibling;
+      var pinTop = head
+        ? head.offsetTop + head.offsetHeight + Math.max(
+            parseFloat(getComputedStyle(head).marginBottom) || 0,
+            parseFloat(getComputedStyle(pin).marginTop) || 0)
+        : 0;
+      var height = Math.round(pinTop + 900 + window.innerHeight);
+      if (Math.abs(section.offsetHeight - height) > 1) {
+        section.style.height = height + 'px';
+      }
+      var ps = clamp01((-section.getBoundingClientRect().top - pinTop) / 900);
       var max = Math.max(track.scrollWidth - track.clientWidth, 0);
       track.style.transform = 'translateX(' + (-ps * max) + 'px)';
     };

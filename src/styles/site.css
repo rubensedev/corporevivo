@@ -311,7 +311,9 @@ main > section.alt {
   background-color: var(--bi-background);
   border-bottom: 1px solid var(--bi-border);
   transition: background var(--dur) var(--ease-out),
-    border-color var(--dur) var(--ease-out);
+    border-color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out);
 }
 
 /* Veil behind the header content (inside the header's own stacking
@@ -340,6 +342,25 @@ main > section.alt {
 }
 
 .nav.nav--hero::before {
+  opacity: 1;
+}
+
+/* Hidden on scroll down past the who-it-is-for section (artboard S7(a),
+   T4): the script only toggles the class at ≥1025px, so phones and
+   tablets keep the always-visible bar; without script the class never
+   exists and the bar never hides. The global reduced-motion rule kills
+   the transition, so the hide and the return are instant there. A
+   focused header link keeps the bar visible (:focus-within, no focus
+   events needed); the open mobile menu never hides (the script checks
+   it too, and the menu only exists below the breakpoint where the bar
+   never hides). */
+.nav--hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.nav:focus-within {
+  transform: none;
   opacity: 1;
 }
 
@@ -705,6 +726,17 @@ html.menu-open-scroll {
   overflow: hidden;
 }
 
+/* Desktop cut (S7(d), owner L12): at least 80% of the brand name's
+   height — and of its pictogram — stays visible above the page's bottom
+   edge. The base row keeps the artboard's two-thirds cut below the
+   1025px breakpoint, where the phone and tablet behaviour is unchanged
+   (the phone rule at ≤640px keeps its own 0.63 cut). */
+@media (min-width: 1025px) {
+  .footer-name-row {
+    height: calc(clamp(120px, 14.2vw, 204px) * 0.85);
+  }
+}
+
 /* Pictogram of the kit (master-symbol): one white ink via CSS, aligned to
    the letters' typographic box: the symbol's ink measures 0.69 of the
    viewBox with a 14.5% margin at the bottom, so the image measures 1.02em
@@ -1060,11 +1092,18 @@ html.menu-open-scroll {
 }
 
 /* The pinned run (artboard .fx #servicios): the script-only fx class on
-   <html> switches these on; without it the static grid above shows. */
+   <html> switches these on; without it the static grid above shows.
+   S7(b) (owner L12): the heading and intro sit in flow before the pin
+   and scroll away first; the pin starts when the card photos' top
+   reaches the viewport top, so the whole card height (photo bottom and
+   label) stays visible during the run. The section's height is measured
+   by the script — the pin's flow position plus the same fixed 900px run
+   plus one pinned screen; position:relative makes pin.offsetTop that
+   flow position. */
 html.fx [data-services] {
-  height: calc(100vh + 900px);
+  position: relative;
   min-height: 0;
-  padding: 0;
+  padding: var(--padt) 0 0;
 }
 
 html.fx .services-pin {
@@ -1072,11 +1111,6 @@ html.fx .services-pin {
   top: 0;
   height: 100vh;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--space-6);
-  padding-top: var(--nav);
 }
 
 html.fx .services-track {
@@ -1092,10 +1126,6 @@ html.fx .svc-card {
   width: 400px;
   height: 520px;
   aspect-ratio: auto;
-}
-
-html.fx .services-head {
-  margin-bottom: 0;
 }
 
 /* ---------------------------------------------------------------------------

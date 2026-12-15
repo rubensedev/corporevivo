@@ -19,7 +19,9 @@
 // below in a fade, revealing the CTA with it; at the peak the orange
 // fills the screen; further down the effect reverses — the heading
 // dissolves in a blur, the bubble drops and uncovers the footer's night,
-// and the CTA retires with the section. Without script or under reduced
+// and the CTA rises to the vertical centre of the viewport and stays
+// fully visible until the pin releases, when it leaves with the page
+// (S7(c), owner L12). Without script or under reduced
 // motion the static resting state shows — the artboard's peak (orange
 // floor, heading and CTA visible) — the default state of this markup and
 // of site.css.
@@ -51,8 +53,9 @@ const homePath = `/${lang}/`;
     var bubble = section.querySelector('.cierre-bubble');
     var night = section.querySelector('.cierre-night');
     var titulo = section.querySelector('.cierre-inner h2');
+    var inner = section.querySelector('.cierre-inner');
     var cta = section.querySelector('.cierre-cta');
-    if (!bubble || !night || !titulo || !cta) return;
+    if (!bubble || !night || !titulo || !inner || !cta) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var desktop = window.matchMedia('(min-width: 1025px)').matches;
     if (reduce || !desktop || !('requestAnimationFrame' in window)) return;
@@ -113,19 +116,21 @@ const homePath = `/${lang}/`;
       // the scroll to toasted brown --bi-primary-900, its resting peak colour.
       var mezclaTitulo = clamp01((pc - 0.2) / 0.25);
       titulo.style.color = lerpColor(tintaTitulo, tostado, mezclaTitulo);
-      // The CTA enters with the bubble and stays on screen. The artboard
-      // also retires it as the footer's top edge enters; with the #pie
-      // footer on the page (T3b) the exit stage runs: the CTA fades out and
-      // drops a little while the footer's top edge enters the screen.
+      // The CTA enters with the bubble (artboard og0ld5gh) and, during
+      // the retreat, rises to the vertical centre of the viewport and
+      // stays fully visible — no fade, blur or shrink (S7(c), owner L12);
+      // its ink passes from brush black (6.9:1 over the orange) to the
+      // light token --bi-surface (18.4:1 over the black) tied to the
+      // scroll. When the pin releases, the CTA leaves with the page like
+      // a normal element. The rise measures its natural distance to the
+      // centre line (offsetTop, unaffected by its own transform).
       var ca = clamp01(pc / 0.35);
-      var pie = document.getElementById('pie');
-      var pieSale = pie
-        ? clamp01((window.innerHeight - pie.getBoundingClientRect().top) / 200)
-        : 0;
-      var ctaOp = ca * (1 - pieSale);
-      cta.style.opacity = ctaOp.toFixed(3);
-      cta.style.transform = 'translateY(' + ((1 - ca) * 24 + pieSale * 14).toFixed(1) + 'px)';
-      cta.style.visibility = ctaOp <= 0 ? 'hidden' : 'visible';
+      var centroTop = (window.innerHeight - cta.offsetHeight) / 2;
+      var rise = inner.offsetTop + cta.offsetTop - centroTop;
+      var sube = clamp01((pc - 0.55) / 0.35);
+      cta.style.opacity = ca.toFixed(3);
+      cta.style.transform = 'translateY(' + ((1 - ca) * 24 - sube * rise).toFixed(1) + 'px)';
+      cta.style.visibility = ca <= 0 ? 'hidden' : 'visible';
       // Brush black → cream once the night covers it.
       var mezcla = clamp01((pc - 0.78) / 0.12);
       cta.style.color = lerpColor(tinta, crema, mezcla);
