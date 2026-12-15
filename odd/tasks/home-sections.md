@@ -24,3 +24,4 @@ The tasks run one after another: they share `src/pages/[lang]/index.astro`, `src
 ## Log
 
 - L1 — Owner request (2026-12-15), verbatim: "Approve 13 to 15, ask me if you need anything and start implementing. Remember to do it like artboard says, copys, design, etc". Recorded via `tools/approve-issue.mjs 13 14 15`.
+- L2 — T1 done in 1121d9c (services, four cards; parent compared 1440 screenshots with the artboard: match). Writer left out the artboard fifth card «Valoración inicial» and flagged the «Ver …» button as near-invisible on mobile (white on cream, same in the artboard): asked the owner. Merged fix/approach-mobile-spacing (5430056, owner: "on mobile version, this section is very close one to another. Fix thad in the artboard and then into the ui") in a12e816; parent observed at 390 px: 48 px gap, all five steps visible; suite 98/98. Terminal error diagnosed as Astro 7 dev-server lock from an old server (no code change; `nub run dev --force`).
