@@ -920,8 +920,14 @@ html.menu-open-scroll {
     display: block;
   }
 
-  .approach-steps {
-    margin-top: 0;
+  /* Desktop pulls the steps up over the first step's padding (negative
+     margin). Stacked on mobile that left the photo touching the steps and
+     the ringed dot on the photo (owner request 2026-12-15): the bare
+     `.approach-steps` override never applied — the desktop `.approach-path
+     .approach-steps` wins on specificity — so the mobile rule keeps the
+     same selector and a section-rhythm gap instead of zeroing it. */
+  .approach-path .approach-steps {
+    margin-top: var(--space-7);
   }
 
   .approach-left {

@@ -522,3 +522,26 @@ describe('logo returns to the top (owner request)', () => {
     expect(css).toMatch(/html\{[^}]*scroll-behavior:smooth/);
   });
 });
+
+// Owner, 2026-12-15: "on mobile version, this section is very close one to
+// another. Fix thad in the artboard and then into the ui". The desktop
+// `.approach-path .approach-steps` pulls the steps up over their own padding
+// (negative margin) and outranks the old bare `.approach-steps` mobile rule
+// on specificity — that override never applied, so the stacked photo sat
+// flush under the first step and the ringed dot touched the photo. The
+// ≤1024px rule must keep the same selector and a positive section-rhythm
+// gap (--space-7) instead.
+describe('approach steps spaced from the photo on mobile (owner request)', () => {
+  it('the ≤1024px rule gives .approach-steps a positive top margin', () => {
+    const css = readdirSync(DIST, { recursive: true })
+      .filter((f) => String(f).endsWith('.css'))
+      .map((f) => readFileSync(join(DIST, f), 'utf8'))
+      .join('\n');
+    const start = css.indexOf('@media (width<=1024px)');
+    expect(start, 'the built CSS keeps the 1024px breakpoint').toBeGreaterThanOrEqual(0);
+    const tablet = css.slice(start, css.indexOf('@media', start + 1));
+    expect(tablet, '.approach-steps mobile rule').toContain(
+      '.approach-path .approach-steps{margin-top:var(--space-7)}',
+    );
+  });
+});
