@@ -691,6 +691,10 @@ html.menu-open-scroll {
 
 .approach-path .approach-aside {
   grid-column: 1 / 8;
+
+  /* Stretch to the steps' height so the sticky .approach-left has a track
+     to stay pinned along while the steps scroll (artboard .enfoque-left). */
+  align-self: stretch;
 }
 
 .approach-path .approach-steps {
