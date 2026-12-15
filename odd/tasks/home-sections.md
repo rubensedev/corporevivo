@@ -15,7 +15,7 @@ Builds the rest of the home from the chosen artboard `design/landing/02-bloques-
 
 | ID | Specs | Route | Commit |
 |---|---|---|---|
-| T1 | S1, S2, S5, S6 | gentle-ai-worker: services section (#13) | pending |
+| T1 | S1, S2, S5, S6 | gentle-ai-worker: services section (#13) | 1121d9c |
 | T2 | S1, S3, S6 | gentle-ai-worker: testimonials section (#14), after T1 | pending |
 | T3 | S1, S4, S5, S6 | gentle-ai-worker: closing section and footer (#15), after T2 | pending |
 
