@@ -233,6 +233,21 @@ describe('who-it-is-for closing line is the not_for text (spec S9)', () => {
     }
   });
 
+  // Owner, 2026-12-15: "Remove this copy" — the second prose paragraph.
+  const REMOVED_PROSE = {
+    es: 'Aquí cada persona tiene una historia',
+    eu: 'Hemen pertsona bakoitzak bere historia',
+    en: 'Here, every person has their own story',
+  };
+
+  it('the "every person has a story" paragraph is gone from copy and page', () => {
+    for (const lang of LANGS) {
+      const who = copyFile(lang, '02-who-it-is-for');
+      expect(who.raw, `/${lang}: paragraph out of the copy draft`).not.toContain(REMOVED_PROSE[lang]);
+      expect(pages[lang], `/${lang}: paragraph out of the page`).not.toContain(REMOVED_PROSE[lang]);
+    }
+  });
+
   it('the closing-line slot shows the not_for text and nothing else', () => {
     for (const lang of LANGS) {
       const block = pages[lang].match(/<div class="not-for">[\s\S]*?<\/div>/)?.[0] ?? '';

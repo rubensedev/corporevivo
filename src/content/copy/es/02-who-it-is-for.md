@@ -13,5 +13,3 @@ not_for:
 ---
 
 Muchas personas nos cuentan lo mismo: el gimnasio les resulta un sitio ruidoso, de espejos y comparaciones, donde nadie explica por qué se hace cada cosa. Si alguna vez pensaste «esto no va conmigo», no es que no encajes en el ejercicio: no encajas en ese formato.
-
-Aquí cada persona tiene una historia y unas necesidades distintas. No existe el entrenamiento universal: existe tu punto de partida, y desde ahí construimos. Puede que quieras recuperar movilidad, ganar fuerza con seguridad, descubrir formas nuevas de moverte o simplemente dedicar un espacio a tu bienestar. Todas esas razones son igual de válidas.
