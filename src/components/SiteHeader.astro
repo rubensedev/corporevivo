@@ -66,7 +66,7 @@ const homePath = `/${lang}/`;
       <li><a href={homePath}>{label.approach}</a></li>
       <li><a href={homePath}>{label.services}</a></li>
     </ul>
-    <a class="site-logo" href="#contenido" aria-label={label.home} aria-current="page">
+    <a class="site-logo" href="#top" aria-label={label.home} aria-current="page">
       <!-- Colour logo on the opaque bar; one-ink light logo over the hero
            (artboard G05: where the colour logo does not reach 3:1 against a
            photo, the kit's one-ink version is used). -->
@@ -110,7 +110,7 @@ const homePath = `/${lang}/`;
   // plain anchor links keep working — decision D1 of odd/tasks/i18n.md, #8).
   function enhanceSiteHeader() {
     var header = document.querySelector('.nav');
-    var hero = document.getElementById('hero');
+    var hero = document.getElementById('top');
 
     // Transparent over the hero (artboard): opaque by default; with an
     // IntersectionObserver the bar goes transparent while the hero crosses
@@ -177,7 +177,7 @@ const homePath = `/${lang}/`;
   }
 
   // This script ships inside the header element, before the hero markup:
-  // called at parse time it would find no #hero and the bar would stay
+  // called at parse time it would find no #top and the bar would stay
   // opaque over the photo for ever. Run it once the DOM is complete.
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', enhanceSiteHeader);

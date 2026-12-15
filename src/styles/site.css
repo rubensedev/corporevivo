@@ -85,6 +85,8 @@
 }
 
 html {
+  /* Logo link to #top glides up; reduced motion switches this off below. */
+  scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav) + var(--space-2));
   font-size: var(--t-body);
 }

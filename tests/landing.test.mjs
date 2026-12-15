@@ -498,3 +498,27 @@ describe('light theme only (spec S5)', () => {
     }
   });
 });
+
+// Owner, 2026-12-15: clicking the logo goes to the hero, which is the page
+// top: the logo links to #top, the hero section carries id="top", and the
+// page scrolls smoothly (reduced motion turns that off in site.css).
+describe('logo returns to the top (owner request)', () => {
+  it('the logo links to #top and the hero section is the #top target', () => {
+    for (const lang of LANGS) {
+      const logo = pages[lang].match(/<a class="site-logo"[^>]*>/)?.[0] ?? '';
+      expect(logo, `/${lang}: the logo links to #top`).toContain('href="#top"');
+      expect(pages[lang], `/${lang}: exactly one #top target`).toMatch(
+        /<section class="hero" id="top"/,
+      );
+      expect(pages[lang].match(/id="top"/g) ?? [], `/${lang}: one id="top"`).toHaveLength(1);
+    }
+  });
+
+  it('the page scrolls smoothly by default', () => {
+    const css = readdirSync(DIST, { recursive: true })
+      .filter((f) => String(f).endsWith('.css'))
+      .map((f) => readFileSync(join(DIST, f), 'utf8'))
+      .join('\n');
+    expect(css).toMatch(/html\{[^}]*scroll-behavior:smooth/);
+  });
+});
