@@ -394,16 +394,26 @@ describe('approach timeline, five steps from the artboard (spec S10)', () => {
     expect(section).toContain(`<p>${ES_BODY}</p>`);
   });
 
-  it('the closing booking CTA keeps the placeholder behaviour in the steps column (spec S4)', () => {
+  // Owner, 2026-12-15: "Also the cta is not that, take what is from artboard"
+  // — the artboard closes the steps with the text link «Conoce el método →»,
+  // not the booking button. Like the nav links (S3) it points to the
+  // language home until the method page exists.
+  const METHOD_LINK = {
+    es: 'Conoce el método →',
+    eu: 'Ezagutu metodoa →',
+    en: 'Discover the method →',
+  };
+
+  it('the steps close with the artboard text link, not the booking button', () => {
     for (const lang of LANGS) {
       const block =
         pages[lang].match(/<div class="approach-steps">[\s\S]*?<\/div>/)?.[0] ?? '';
-      const cta = block.match(/<a class="btn btn-primary"([^>]*)>/)?.[1];
-      expect(cta, `/${lang}: the approach CTA renders`).toBeTruthy();
-      expect(cta).toContain(`href="${LANGUAGE_PATHS[lang]}"`);
-      expect(cta).toContain('target="_blank"');
-      expect(cta).toContain('rel="noopener"');
-      expect(cta).not.toContain(TIDYCAL);
+      expect(block, `/${lang}: no booking button in the steps`).not.toContain('btn-primary');
+      const link = block.match(/<p class="steps-cta"><a([^>]*)>([^<]*)<\/a><\/p>/);
+      expect(link, `/${lang}: the steps link renders`).toBeTruthy();
+      expect(link[2]).toBe(METHOD_LINK[lang]);
+      expect(link[1]).toContain(`href="${LANGUAGE_PATHS[lang]}"`);
+      expect(link[1]).not.toContain('target=');
     }
   });
 });

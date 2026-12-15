@@ -10,12 +10,8 @@
 // its resting state (the dots simply stay off), as in the artboard.
 import approachPhoto from '../assets/photos/provisional/provisional-approach-breathing-outdoors.jpg?url';
 
-const { approach, hero, lang } = Astro.props;
+const { approach, lang } = Astro.props;
 
-// The booking CTA data comes from the hero copy (the page's one action);
-// the placeholder semantics are the owner decision recorded on the hero.
-const bookingHref = hero.data.cta.href;
-const bookingLabel = hero.data.cta.label;
 
 // Alt text from the photography draft table (docs/knowledge/photography.md);
 // the Basque draft keeps its pending-native-review status like the rest of
@@ -57,13 +53,10 @@ const paragraphs = approach.body.trim().split(/\n\s*\n/).map((p) => p.trim());
           ))
         }
       </ol>
-      <!-- Closing action until the cierre section arrives with #15: the
-           booking CTA placeholder (owner decision S4 on #12 — the real
-           TidyCal URL does not exist yet, issue #16; links to the current
-           language's home in a new tab, href from the copy draft). -->
-      <p class="approach-cta">
-        <a class="btn btn-primary" href={bookingHref} target="_blank" rel="noopener">{bookingLabel}</a>
-      </p>
+      <!-- Closing link from the artboard («Conoce el método →», owner on #12,
+           2026-12-15). Placeholder like the nav links (S3): it points to the
+           current language home until the method page exists. -->
+      <p class="steps-cta"><a href={approach.data.cta.href}>{approach.data.cta.label}</a></p>
     </div>
   </div>
 </section>

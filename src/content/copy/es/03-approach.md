@@ -4,6 +4,9 @@ anchor: enfoque
 lang: es
 title: "Tu proceso empieza por conocerte"
 subtitle: "No hay dos cuerpos iguales. Tampoco debería haber dos procesos iguales."
+cta:
+  label: "Conoce el método →"
+  href: "/es/"
 steps:
   - title: "Escucho tu historia"
     description: "Una entrevista personal para conocer tu situación actual, tus necesidades, tus antecedentes y aquello que quieres conseguir."

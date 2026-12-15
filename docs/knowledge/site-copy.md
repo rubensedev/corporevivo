@@ -42,7 +42,7 @@ Section-specific structured fields, which the section issues will render as list
 | --- | --- |
 | 01-hero | `subtitle`, `cta` (`label`, `href`), `secondary_cta` |
 | 02-who-it-is-for | `fits` (list), `not_for` (list) |
-| 03-approach | `subtitle`, `steps` (list of `title`, `description`) |
+| 03-approach | `subtitle`, `steps` (list of `title`, `description`), `cta` (closing link «Conoce el método →»; `href` is the language home until the method page exists) |
 | 04-sessions | `intro`, `sessions` (list of `name`, `blurb`) |
 | 05-prices | `intro`, `prices` (list of `name`, `price`, `unit`, `note`) |
 | 06-schedule | `intro`, `schedule` (list of `day`, `hours`) |

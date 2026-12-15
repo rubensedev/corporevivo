@@ -5,6 +5,9 @@ lang: eu
 review: pending-native
 title: "Zure prozesua zu ezagutzen hasten da"
 subtitle: "Ez dago berdin-berdinak diren bi gorputzik; ez luke izan behar bi prozesuk ere."
+cta:
+  label: "Ezagutu metodoa →"
+  href: "/eu/"
 steps:
   - title: "Zure historia entzuten dut"
     description: "Elkarrizketa pertsonal bat zure uneko egoera, beharrak, aurrekariak eta lortu nahi duzun guztia ezagutzeko."

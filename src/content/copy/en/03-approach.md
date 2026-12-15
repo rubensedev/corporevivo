@@ -4,6 +4,9 @@ anchor: approach
 lang: en
 title: "Your process starts by getting to know you"
 subtitle: "No two bodies are alike. Nor should two processes be."
+cta:
+  label: "Discover the method →"
+  href: "/en/"
 steps:
   - title: "I listen to your story"
     description: "A personal interview to learn about your current situation, your needs, your background and what you want to achieve."
