@@ -1,15 +1,24 @@
 ---
-import { getCollection, render } from 'astro:content';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
+import { getCollection } from 'astro:content';
+import ApproachSection from '../../components/ApproachSection.astro';
+import Hero from '../../components/Hero.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import WhoItIsFor from '../../components/WhoItIsFor.astro';
 import { LANGUAGE_PATHS } from '../../i18n/language.mjs';
 import languageSource from '../../i18n/language.mjs?raw';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+
+// The home's section styles (site.css) load on the language pages only; the
+// root language-detection page keeps the scaffold styles of #8.
+import '../../styles/site.css';
 
 // One full static page per language at /es/, /eu/ and /en/ (spec S2). The
 // language routes come from LANGUAGE_PATHS — the same source the sitemap
 // (T3) lists — so a new language cannot drift between pages and sitemap.
-// The hero comes from the per-language copy drafts (src/content/copy/<lang>/);
-// the landing sections (#12–#15) are later issues, so the pages stay minimal.
+// The home sections come from the per-language copy drafts
+// (src/content/copy/<lang>/): header + hero + who-it-is-for + approach are
+// issue #12; the sections of #13–#15 hook into this page as they are built.
 export function getStaticPaths() {
   return Object.entries(LANGUAGE_PATHS).map(([lang]) => ({ params: { lang } }));
 }
@@ -20,8 +29,8 @@ const lang = Astro.params.lang;
 // the root detection script — the tested module is inlined at build time by
 // stripping its trailing export statement, here with the switcher entry call.
 // It carries the current section anchor on the switcher links and remembers
-// the manual choice on click (spec S5); the plain links above keep the page
-// fully working without JS.
+// the manual choice on click (spec S5); the plain links in the header keep
+// the page fully working without JS.
 const moduleBody = languageSource
   .replace(/^export \{[\s\S]*?\};\s*$/m, '')
   .trim();
@@ -33,27 +42,47 @@ const switcherScript = `${moduleBody}\nenhanceSwitcher();`;
 // three languages.
 const href = (path) => new URL(path, Astro.site).href;
 
-const [hero] = await getCollection(
+const homeSections = await getCollection(
   'copy',
-  (entry) => entry.data.section === 'hero' && entry.data.lang === lang,
+  (entry) =>
+    ['hero', 'who-it-is-for', 'approach'].includes(entry.data.section) &&
+    entry.data.lang === lang,
 );
-const { Content } = await render(hero);
+const section = (name) => homeSections.find((entry) => entry.data.section === name);
+const hero = section('hero');
+const who = section('who-it-is-for');
+const approach = section('approach');
+if (!hero || !who || !approach) {
+  throw new Error(`home copy incomplete for ${lang}: hero, who-it-is-for, approach`);
+}
 ---
 
-<BaseLayout lang={lang} title={hero.data.title}>
+<BaseLayout lang={lang} title={hero.data.title} description={hero.data.subtitle}>
   <Fragment slot="head">
     {Object.entries(LANGUAGE_PATHS).map(([altLang, altPath]) => (
       <link rel="alternate" hreflang={altLang} href={href(altPath)} />
     ))}
     <link rel="alternate" hreflang="x-default" href={href('/')} />
+    <!-- Hero entrance (artboard): the m-enter classes are set synchronously
+         in the head, before the stylesheet applies, so the hero enters once
+         on load without flashing. -->
+    <script is:inline>
+      document.documentElement.classList.add('m-enter');
+      setTimeout(function () {
+        document.documentElement.classList.add('m-enter-done');
+      }, 700);
+    </script>
   </Fragment>
-  <main class="page-intro">
-    <h1>{hero.data.title}</h1>
-    <p>{hero.data.subtitle}</p>
-    <p><a href={hero.data.cta.href}>{hero.data.cta.label}</a></p>
-    <Content />
-    <!-- Placement is provisional; the #7 design decides the final position. -->
-    <LanguageSwitcher lang={lang} />
+  <SiteHeader lang={lang} />
+  <main id="contenido">
+    <Hero hero={hero} lang={lang} />
+    <WhoItIsFor who={who} lang={lang} />
+    <ApproachSection approach={approach} lang={lang} />
+    <!-- The closing section (cierre, artboard) arrives with #15; until then
+         the home keeps its one action reachable at the end of the page via
+         the approach section's closing CTA. The minimal footer (spec S6)
+         holds only the language switcher; the full footer is #15. -->
   </main>
+  <SiteFooter lang={lang} />
   <script is:inline set:html={switcherScript}></script>
 </BaseLayout>

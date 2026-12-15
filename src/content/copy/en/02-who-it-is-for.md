@@ -1,5 +1,6 @@
 ---
 section: who-it-is-for
+anchor: who-its-for
 lang: en
 title: "Feel like you never fit in at the gym?"
 fits:
@@ -12,7 +13,3 @@ not_for:
 ---
 
 So many people tell us the same thing: the gym feels like a loud place of mirrors and comparisons, where nobody explains why you do what you do. If you have ever thought "this is not for me", it is not that you don't fit into exercise — you don't fit into that format.
-
-Here, every person has their own story and their own needs. There is no universal training programme: there is your starting point, and we build from there. Maybe you want to regain mobility, get stronger safely, discover new ways of moving, or simply give some time back to your own wellbeing. All of those reasons are equally valid.
-
-At CorporeVivo, every process is built from your starting point and at your own pace: progress is measured not only in weights and repetitions, but in what your body can do each day.

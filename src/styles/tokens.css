@@ -134,26 +134,6 @@
   --bi-on-ext-1: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bi-background: #160d08;
-    --bi-surface: #241912;
-    --bi-surface-alt: #342922;
-    --bi-border: #4b3e36;
-    --bi-text: #f5f2f1;
-    --bi-text-muted: #a89f9a;
-    --bi-primary: #ef7c13;
-    --bi-on-primary: #160d08;
-    --bi-accent: #f9b217;
-    --bi-on-accent: #160d08;
-    --bi-link: #ef7c13;
-    --bi-focus: #ef7c13;
-    --bi-success: #3fc6a0;
-    --bi-warning: #c9aa37;
-    --bi-danger: #fe8477;
-    --bi-info: #66b2fd;
-    --bi-ext-1: #777777;
-    --bi-on-ext-1: #ffffff;
-  }
-}
+/* Automatic dark mode (prefers-color-scheme) is deferred to #9: the site
+   renders light whatever the device preference until then. The explicit
+   [data-theme="dark"] block above stays, ready for #9 to reuse. */

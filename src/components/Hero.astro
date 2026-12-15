@@ -1,0 +1,63 @@
+---
+// Hero, from the chosen artboard (issue #12): full-bleed photo darkened for
+// the white text, the headline, the booking CTA and the real address linked
+// to Google Maps (artboard, onepersonaltraining mode).
+//
+// PHOTO (owner decision 2026-12-14, superseding "keep the licensed stock
+// photo"): this is the artboard's own reference photo
+// (design/landing/assets/mock-hero-reference.jpg) — a THIRD-PARTY,
+// UNLICENSED image borrowed from onepersonaltraining.co.uk. It ships for
+// the TEST BUILD ONLY and must be replaced before any public launch (the
+// licensed provisional stock photo provisional-hero-adults-studio-stretch.jpg
+// is still available in the same folder as the replacement). Recorded in
+// docs/knowledge/site-copy.md.
+import heroPhoto from '../assets/photos/provisional/mock-hero-reference.jpg?url';
+
+const { hero, lang } = Astro.props;
+
+// Alt text describing the photo actually shown (artboard alt, adapted);
+// the Basque draft keeps its pending-native-review status like the rest of
+// the eu copy.
+const HERO_ALT = {
+  es: 'Sala de entrenamiento luminosa con espejos y una persona corriendo en la cinta',
+  eu: 'Espejodun entrenamendu gela argitsu bat, eta pertsona bat lasterka-makinan',
+  en: 'Bright training room with mirrors and a person running on the treadmill',
+};
+
+// Confirmed real fact (docs/knowledge/site-copy.md): the studio address and
+// its Google Maps link.
+const MAPS_URL = 'https://maps.app.goo.gl/bv62j5JbMxi23bSL8';
+---
+
+<!-- data-enter: the hero enters once on load (artboard; the head line on the
+     language page sets html.m-enter before the first paint). -->
+<section class="hero" id="top" data-enter aria-labelledby="hero-title">
+  <img
+    class="hero-bg"
+    src={heroPhoto}
+    alt={HERO_ALT[lang]}
+    width="1920"
+    height="1092"
+    fetchpriority="high"
+  />
+  <div class="wrap">
+    <div class="hero-text">
+      <h1 id="hero-title">{hero.data.title}</h1>
+      <p class="lead">{hero.data.subtitle}</p>
+      <!-- Booking CTA placeholder (owner decision S4 on #12): the real
+           TidyCal booking URL does not exist yet (issue #16), so every
+           booking CTA built before then links to the current language's
+           home in a new tab, already exercising the final target
+           behaviour. The href comes from the copy draft's cta.href, still
+           listed in the file's mocks: key (docs/knowledge/site-copy.md). -->
+      <a class="btn btn-primary" href={hero.data.cta.href} target="_blank" rel="noopener">
+        {hero.data.cta.label}
+      </a>
+    </div>
+    <p class="hero-address">
+      <a href={MAPS_URL} target="_blank" rel="noopener">
+        Zarautz Kalea, 33,<br />Antiguo–Benta Berri, Donostia
+      </a>
+    </p>
+  </div>
+</section>

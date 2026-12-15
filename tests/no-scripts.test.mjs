@@ -12,16 +12,30 @@ function walk(dir) {
   });
 }
 
-// Client-JS allowlist, decision D1 of odd/tasks/i18n.md (issue #8): the only
-// scripts shipped are the root `/` language-detection script and the language
-// switcher script on every language page (T2), both inlined at build time from
-// src/i18n/language.mjs — the same tested module body, a different entry call.
-// The markers identify the entry call of each script.
+// Client-JS allowlist, decision D1 of odd/tasks/i18n.md (issue #8): the root
+// `/` language-detection script and, on every language page, the language
+// switcher script — both inlined at build time from src/i18n/language.mjs, the
+// same tested module body with a different entry call. Issue #12 adds two
+// artboard behaviours that need script (the transparent-over-hero header and
+// the mobile navigation menu of design/landing/02-bloques-limpios.html, plus
+// the enfoque step markers): the header script and the approach script,
+// inlined from their components, plus the artboard's hero-entrance head
+// line (one synchronous line that sets html.m-enter before the first paint).
+// The markers identify each script.
 const ALLOWED_SCRIPTS = [
-  { file: 'index.html', description: 'root language detection', marker: 'detectRedirect' },
-  { file: join('es', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher' },
-  { file: join('eu', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher' },
-  { file: join('en', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher' },
+  { file: 'index.html', description: 'root language detection', marker: 'detectRedirect', count: 1 },
+  { file: join('es', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher', count: 1 },
+  { file: join('eu', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher', count: 1 },
+  { file: join('en', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher', count: 1 },
+  { file: join('es', 'index.html'), description: 'site header (nav + mobile menu)', marker: 'enhanceSiteHeader', count: 1 },
+  { file: join('eu', 'index.html'), description: 'site header (nav + mobile menu)', marker: 'enhanceSiteHeader', count: 1 },
+  { file: join('en', 'index.html'), description: 'site header (nav + mobile menu)', marker: 'enhanceSiteHeader', count: 1 },
+  { file: join('es', 'index.html'), description: 'approach step markers', marker: 'enhanceApproachSteps', count: 1 },
+  { file: join('eu', 'index.html'), description: 'approach step markers', marker: 'enhanceApproachSteps', count: 1 },
+  { file: join('en', 'index.html'), description: 'approach step markers', marker: 'enhanceApproachSteps', count: 1 },
+  { file: join('es', 'index.html'), description: 'hero entrance head line', marker: 'm-enter', count: 1 },
+  { file: join('eu', 'index.html'), description: 'hero entrance head line', marker: 'm-enter', count: 1 },
+  { file: join('en', 'index.html'), description: 'hero entrance head line', marker: 'm-enter', count: 1 },
 ];
 
 let htmlFiles;
@@ -44,8 +58,8 @@ describe('built public output', () => {
         const html = readFileSync(file, 'utf8');
         const relPath = relative(DIST, file);
         const scriptCount = (html.match(/<script\b/gi) ?? []).length;
-        const allowed = ALLOWED_SCRIPTS.find((entry) => entry.file === relPath);
-        if (!allowed) {
+        const allowedScripts = ALLOWED_SCRIPTS.filter((entry) => entry.file === relPath);
+        if (allowedScripts.length === 0) {
           expect(
             scriptCount,
             `${relPath} must have no <script>`,
@@ -54,13 +68,15 @@ describe('built public output', () => {
         }
         expect(
           scriptCount,
-          `${relPath} must ship exactly one <script>: ${allowed.description}`,
-        ).toBe(1);
-        const script = html.match(/<script\b[\s\S]*?<\/script>/i)?.[0] ?? '';
-        expect(
-          script.includes(allowed.marker),
-          `${relPath} script must be the ${allowed.description} script`,
-        ).toBe(true);
+          `${relPath} must ship exactly ${allowedScripts.length} <script>: ${allowedScripts.map((s) => s.description).join(', ')}`,
+        ).toBe(allowedScripts.length);
+        for (const allowed of allowedScripts) {
+          const scripts = html.match(/<script\b[\s\S]*?<\/script>/gi) ?? [];
+          expect(
+            scripts.some((script) => script.includes(allowed.marker)),
+            `${relPath} must ship the ${allowed.description} script`,
+          ).toBe(true);
+        }
       }
     },
   );

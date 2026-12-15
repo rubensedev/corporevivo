@@ -22,7 +22,13 @@ The navigation was reworked on 2026-12-14. Owner, verbatim:
 
 > "Por ahora vamos a dividir las secciones en: (inicio, que será el logo), método, servicios, sobre mi, contacto. El cta no irá aquí"
 
-So the navigation carries four items — Método, Servicios, Sobre mí, Contacto — and Inicio is reached through the logo; the navigation carries no CTA item. The minimum sections above are distributed across the pages:
+So the navigation carries four items — Método, Servicios, Sobre mí, Contacto — and Inicio is reached through the logo; the navigation carries no CTA item.
+
+**Interim navigation — home links until the pages exist** (owner decision on #12, 2026-12-14, odd/tasks/landing-header-hero.md S3, replacing the earlier anchor decision: "Show all links, but they should redirect to the home page, not an internal link"): the header shows the artboard's four links now, in the artboard groups — Método, Servicios left; Sobre mí, Contacto right — and every one links to the current language's home (`/es/`, `/eu/`, `/en/`) as a placeholder until the dedicated pages exist (#13–#15). The mobile menu carries the same four links. Section anchor ids live in the copy drafts (`anchor` frontmatter key, per language: es `#enfoque`, eu `#ikuspuntua`, en `#approach` for Método) as the sections' own ids on the home page.
+
+**Language switcher placement** (owner decision on #12, 2026-12-14, odd/tasks/landing-header-hero.md S6: "Inside the mobile menu and the footer"): the switcher is not in the desktop header bar; it lives in the mobile menu panel and, until the full footer arrives with #15, in a minimal footer that holds only the switcher.
+
+The minimum sections above are distributed across the pages:
 
 | Page | Sections from the minimum list |
 | --- | --- |

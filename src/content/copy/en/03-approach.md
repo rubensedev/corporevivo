@@ -1,16 +1,23 @@
 ---
 section: approach
+anchor: approach
 lang: en
-title: "The approach: conscious movement"
-principles:
-  - "Listen to the body before demanding from it."
-  - "Understand what we do instead of just repeating it."
-  - "Autonomy: each person gains the tools to look after themselves."
-  - "What we learn in the session has to serve everyday life."
+title: "Your process starts by getting to know you"
+subtitle: "No two bodies are alike. Nor should two processes be."
+cta:
+  label: "Discover the method →"
+  href: "/en/"
+steps:
+  - title: "I listen to your story"
+    description: "A personal interview to learn about your current situation, your needs, your background and what you want to achieve."
+  - title: "I get to know your body"
+    description: "We carry out an individual exploration of your mobility, posture and movement capabilities. We use specific tools, such as K-Stretch when indicated."
+  - title: "I design your proposal"
+    description: "I identify your priorities and select the working tools that suit you best. I explain how we can progress and why."
+  - title: "We work progressively"
+    description: "You start a process adapted to your starting point, through individual sessions or small groups, with close guidance."
+  - title: "We evaluate your progress"
+    description: "We review your progress, adjust the work and progressively build your capability, confidence and autonomy."
 ---
 
-Conscious movement means learning to listen to your body: understanding how you move and discovering what you are capable of developing.
-
-In the sessions we work on mobility, coordination, strength, balance, breathing and body awareness. It is not about performing exercises for their own sake, but about experimenting, understanding what you do and carrying it into what you actually do: climbing stairs, carrying the shopping, getting into the sea, walking in the mountains.
-
-Healthy longevity is not about living more years — it is about enjoying them with capability and autonomy. Movement is the tool that keeps those abilities alive over time, and you don't need to wait until you lose them to start looking after them.
+At CorporeVivo we do not start with a standard routine. First I listen, observe and understand your starting point to propose work adapted to your needs and goals.

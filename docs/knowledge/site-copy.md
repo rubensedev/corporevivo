@@ -42,7 +42,7 @@ Section-specific structured fields, which the section issues will render as list
 | --- | --- |
 | 01-hero | `subtitle`, `cta` (`label`, `href`), `secondary_cta` |
 | 02-who-it-is-for | `fits` (list), `not_for` (list) |
-| 03-approach | `principles` (list) |
+| 03-approach | `subtitle`, `steps` (list of `title`, `description`), `cta` (closing link «Conoce el método →»; `href` is the language home until the method page exists) |
 | 04-sessions | `intro`, `sessions` (list of `name`, `blurb`) |
 | 05-prices | `intro`, `prices` (list of `name`, `price`, `unit`, `note`) |
 | 06-schedule | `intro`, `schedule` (list of `day`, `hours`) |
@@ -54,6 +54,36 @@ Section-specific structured fields, which the section issues will render as list
 
 The Markdown body carries the narrative prose of each section; the frontmatter carries the structured data. Descriptions in `sessions[].blurb` are short card texts; the body elaborates.
 
+### Hero subtitle (spec S8 of odd/tasks/landing-header-hero.md)
+
+Owner request, verbatim (2026-12-14): "Improve this copy and give me a shorter version of it to use as a 'subtitle': Un espacio donde el movimiento, la fuerza y la conciencia se integran para ayudarte a moverte mejor, reducir limitaciones y desarrollar un cuerpo fuerte, adaptable y funcional." and "It should talk about the space something like: Un espacio donde el movimiento, la fuerza y la conciencia se integran...but I do not like to repeat cuerpo".
+
+The `subtitle` frontmatter key of `01-hero.md` now carries the short "space" line, replacing the long location-and-welcome subtitle the hero shipped first (that text is retired, not mocked):
+
+- es: «Un espacio donde el movimiento, la fuerza y la conciencia se unen para que te muevas mejor.»
+- en: "A space where movement, strength and awareness come together to help you move better."
+- eu: «Mugimendua, indarra eta kontzientzia elkartzen diren espazioa, hobeto mugi zaitezen.»
+
+The subtitle is copy, not a mock value: no `01-hero.md` lists it in its `mocks:` key. The eu string is a draft pending native review (its file keeps `review: pending-native`).
+
+### Who it is for closing line (spec S9 of odd/tasks/landing-header-hero.md)
+
+Owner request, verbatim (2026-12-14): "For the next section, the same, apply the artboard design to ui, with the same copy, except for one change: remove this copy, place --> Si buscas un plan idéntico para todo el mundo y resultados que solo se midan en pesos y repeticiones, este no es tu sitio."
+
+The closing body paragraph — «En CorporeVivo cada proceso se construye desde tu punto de partida y a tu ritmo: …» and its eu/en equivalents — is retired from the `02-who-it-is-for.md` drafts. The small closing line under the not-for rule (the artboard's `.not-for` slot) shows the `not_for` frontmatter text instead, and that text appears exactly once in the section, in es, eu and en. The `not_for` field stays a list in the frontmatter contract.
+
+### Approach section from the artboard (spec S10 of odd/tasks/landing-header-hero.md)
+
+Owner request, verbatim (2026-12-14): "Do the same for the next section" and "Also bullets are not properly developed in the ui".
+
+The approach section adopts the artboard's copy (design/landing/02-bloques-limpios.html, «Tu proceso empieza por conocerte»): Spanish is taken verbatim from the artboard — heading, subtitle («No hay dos cuerpos iguales. Tampoco debería haber dos procesos iguales.»), body paragraph («En CorporeVivo no empezamos con una rutina estándar. …») and the five steps Escucho tu historia, Comprendo tu cuerpo, Diseño tu propuesta, Trabajamos progresivamente, Evaluamos tu evolución, each with its description. eu and en are drafts (eu keeps `review: pending-native`).
+
+The frontmatter shape changes with it: the old `principles` list (four standalone sentences) is replaced by `steps`, a list of `title` + `description`, and the section gains a `subtitle`. The three narrative paragraphs the drafts carried before (the lead about conscious movement, the sessions paragraph, the longevity paragraph) are retired: the artboard shows a single body paragraph, and no current body copy remains unless the artboard shows it.
+
+### Hero background photo (spec S7 of odd/tasks/landing-header-hero.md)
+
+Owner decision, verbatim (2026-12-14, superseding "Keep the licensed stock photo"): "Do not forget to add the bg image from the artwork". The hero background is the artboard's own reference photo, `design/landing/assets/mock-hero-reference.jpg` — borrowed from onepersonaltraining.co.uk and **third-party, unlicensed**. It ships as `src/assets/photos/provisional/mock-hero-reference.jpg` for the **test build only** and must be replaced before any public launch; the licensed provisional stock photo `provisional-hero-adults-studio-stretch.jpg` stays in the same folder as the replacement (issue #11 owns the photo integration).
+
 ## Mock data
 
 Every invented value — prices, schedule hours, testimonials, email, owner's name, photo captions, TidyCal URL, group sizes, spoken languages — ships as a realistic mock value so the copy reads as a real site (decision of 2026-12-13, task T5 of [landing-content](../../odd/tasks/landing-content.md), spec S3). Mock values are never presented as confirmed facts: the table below is the record of what the owner must confirm or replace. Files containing any mock value list the affected field paths in a `mocks:` frontmatter key (body text, when applicable, is listed as `body`); files with no mock carry no `mocks:` key.
@@ -62,7 +92,9 @@ The mock values are identical across `es`, `en` and `eu` — same prices, hours,
 
 | Field (file) | Mock value | The owner must confirm |
 | --- | --- | --- |
-| Booking URL (01-hero `cta.href`, 09-faq, 11-contact `cta.href`) | https://tidycal.com/corporevivo/valoracion-inicial | the real TidyCal booking link |
+| Booking URL (09-faq, 11-contact `cta.href`) | https://tidycal.com/corporevivo/valoracion-inicial | the real TidyCal booking link |
+
+The booking CTAs built so far (the hero of #12; `01-hero.md` `cta.href`) do not link to the TidyCal URL yet: per the owner (2026-12-14, decision S4 of odd/tasks/landing-header-hero.md) every booking CTA links to the current language's home in a new tab (`target="_blank" rel="noopener"`) as a placeholder, with the final tab behaviour already in place, until the real TidyCal URL exists (#16). Each language's `01-hero.md` carries that placeholder in its `cta.href` (still listed in its `mocks:` key) and the components ship it with a code comment. The not-yet-built sections (09-faq, 11-contact) still carry the TidyCal mock in their drafts; when #14/#15 render them, the same placeholder rule applies until #16 lands. |
 | Initial assessment (05 `prices`) | free, 45-minute session | whether it is free, and its length |
 | Individual session (05 `prices`) | 45 € per session | the real price |
 | Session bundle (05 `prices`) | 380 €, 10 sessions | the real price and number of sessions |

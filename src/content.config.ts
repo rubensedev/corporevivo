@@ -51,9 +51,9 @@ const testimonials = defineCollection({
 
 // Landing copy drafts per language, src/content/copy/<lang>/<NN-section>.md
 // (docs/knowledge/site-copy.md, issue #10). The language pages of #8 read the
-// hero section from here. The schema keeps only the keys those pages use;
-// zod silently strips the section-specific structured keys until issue #10
-// renders them.
+// hero section; #12 renders hero, who-it-is-for and approach. The schema keeps
+// only the keys the built pages use; zod silently strips the structured keys
+// of the sections their issues have not built yet (#13–#15).
 const copy = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/copy' }),
   schema: z.object({
@@ -62,6 +62,15 @@ const copy = defineCollection({
     title: z.string(),
     subtitle: z.string().optional(),
     cta: z.object({ label: z.string(), href: z.string() }).optional(),
+    // In-page anchor id of the section on the home page (the navigation
+    // links to the language home per owner decision S3, 2026-12-14; the
+    // anchor ids remain the sections' own ids and the scroll targets).
+    anchor: z.string().optional(),
+    // 02-who-it-is-for and 03-approach structured data (rendered by #12;
+    // the approach steps are title + description per spec S10, 2026-12-14).
+    fits: z.array(z.string()).optional(),
+    not_for: z.array(z.string()).optional(),
+    steps: z.array(z.object({ title: z.string(), description: z.string() })).optional(),
   }),
 });
 

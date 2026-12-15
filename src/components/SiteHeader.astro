@@ -1,0 +1,187 @@
+---
+// Site header, from the chosen artboard design/landing/02-bloques-limpios.html
+// (issue #12): nav-split with the centred logo as Inicio, the artboard's four
+// links — Método, Servicios left; Sobre mí, Contacto right — and a mobile
+// menu panel at ≤1024px.
+// Navigation (owner decision S3, 2026-12-14: "Show all links, but they
+// should redirect to the home page, not an internal link"): every link goes
+// to the current language's home as a placeholder until the dedicated
+// pages of #13–#15 exist. The language switcher is not in the bar (owner
+// decision S6: mobile menu and footer only).
+// Light theme only (spec S5): no theme switch, no dark styles.
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import logoColour from '../assets/brand/master-lockup-horizontal.svg';
+import logoLight from '../assets/brand/one-color-light.svg';
+
+const { lang } = Astro.props;
+
+// UI strings in the language of the current page, following the owner's
+// navigation rework (docs/knowledge/landing-product.md): Método, Servicios,
+// Sobre mí, Contacto. The eu labels are drafts pending native review.
+const LABELS = {
+  es: {
+    skip: 'Saltar al contenido',
+    menu: 'Menú',
+    home: 'CorporeVivo, inicio',
+    approach: 'Método',
+    services: 'Servicios',
+    about: 'Sobre mí',
+    contact: 'Contacto',
+  },
+  eu: {
+    skip: 'Saltatu edukira',
+    menu: 'Menua',
+    home: 'CorporeVivo, hasiera',
+    approach: 'Metodoa',
+    services: 'Zerbitzuak',
+    about: 'Niri buruz',
+    contact: 'Kontaktua',
+  },
+  en: {
+    skip: 'Skip to content',
+    menu: 'Menu',
+    home: 'CorporeVivo, home',
+    approach: 'Method',
+    services: 'Services',
+    about: 'About me',
+    contact: 'Contact',
+  },
+};
+const label = LABELS[lang];
+
+// Placeholder destination (owner decision S3): the dedicated pages of
+// #13–#15 do not exist yet, so every nav link redirects to the current
+// language's home.
+const homePath = `/${lang}/`;
+---
+
+<header class="nav">
+  <a class="skip" href="#contenido">{label.skip}</a>
+  <div class="wrap">
+    <!-- Placeholder navigation (owner decision S3): every link redirects to
+         the current language's home until the dedicated pages of #13–#15
+         exist (Servicios, Sobre mí, Contacto; Método's page is not built
+         either). -->
+    <ul class="site-nav-group site-nav-group--start">
+      <li><a href={homePath}>{label.approach}</a></li>
+      <li><a href={homePath}>{label.services}</a></li>
+    </ul>
+    <a class="site-logo" href="#top" aria-label={label.home} aria-current="page">
+      <!-- Colour logo on the opaque bar; one-ink light logo over the hero
+           (artboard G05: where the colour logo does not reach 3:1 against a
+           photo, the kit's one-ink version is used). -->
+      <img class="logo-light" src={logoLight.src} alt="" width="1005" height="136" />
+      <img class="logo-colour" src={logoColour.src} alt="" aria-hidden="true" width="1005" height="136" />
+    </a>
+    <ul class="site-nav-group site-nav-group--end">
+      <li><a href={homePath}>{label.about}</a></li>
+      <li><a href={homePath}>{label.contact}</a></li>
+    </ul>
+    <button
+      class="menu-btn"
+      id="menu-btn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label={label.menu}
+    >
+      <svg class="i-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+      <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+    </button>
+  </div>
+  <!-- Mobile menu (artboard): the same four links as the desktop bar plus
+       the language switcher (owner decision S6). No theme switch: light
+       theme only (spec S5). -->
+  <nav id="mobile-menu" class="mobile-menu" aria-label={label.menu}>
+    <ul class="menu-list">
+      <li><a href={homePath}>{label.approach}</a></li>
+      <li><a href={homePath}>{label.services}</a></li>
+      <li><a href={homePath}>{label.about}</a></li>
+      <li><a href={homePath}>{label.contact}</a></li>
+    </ul>
+    <LanguageSwitcher lang={lang} />
+  </nav>
+</header>
+
+<script is:inline>
+  // Header behaviour from the artboard, shipped as one inline script per
+  // language page (zero-JS-by-default exception: the mobile menu and the
+  // over-hero state need script; without it the opaque default state and the
+  // plain anchor links keep working — decision D1 of odd/tasks/i18n.md, #8).
+  function enhanceSiteHeader() {
+    var header = document.querySelector('.nav');
+    var hero = document.getElementById('top');
+
+    // Transparent over the hero (artboard): opaque by default; with an
+    // IntersectionObserver the bar goes transparent while the hero crosses
+    // the bar's line and solid again after it. The initial state is set once,
+    // synchronously, so nothing flashes on load.
+    if (header && hero && 'IntersectionObserver' in window) {
+      var heroIo = new IntersectionObserver(function (entries) {
+        header.classList.toggle('nav--hero', entries[0].isIntersecting);
+      }, { rootMargin: -header.offsetHeight + 'px 0px 0px 0px', threshold: 0 });
+      header.classList.toggle(
+        'nav--hero',
+        hero.getBoundingClientRect().bottom > header.offsetHeight
+      );
+      heroIo.observe(hero);
+    }
+
+    // Mobile menu: reveal with aria-expanded; a link click, Escape or a
+    // desktop viewport closes it; Tab stays between the button and the
+    // panel; no scrolling behind the open panel.
+    var btn = document.getElementById('menu-btn');
+    var panel = document.getElementById('mobile-menu');
+    if (!header || !btn || !panel) return;
+    var open = false;
+    var set = function (next) {
+      if (next === open) return;
+      open = next;
+      btn.setAttribute('aria-expanded', String(open));
+      header.classList.toggle('menu-open', open);
+      document.documentElement.classList.toggle('menu-open-scroll', open);
+    };
+    btn.addEventListener('click', function () {
+      set(!open);
+    });
+    panel.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (a) set(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!open) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        set(false);
+        btn.focus();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      var group = [btn].concat(
+        Array.prototype.slice.call(panel.querySelectorAll('a, input'))
+      );
+      var i = group.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) {
+        group[group.length - 1].focus();
+        e.preventDefault();
+      } else if (!e.shiftKey && (i === group.length - 1 || i === -1)) {
+        group[0].focus();
+        e.preventDefault();
+      }
+    });
+    var mq = window.matchMedia('(min-width: 1025px)');
+    var onViewportChange = function () {
+      if (mq.matches && open) set(false);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+  }
+
+  // This script ships inside the header element, before the hero markup:
+  // called at parse time it would find no #top and the bar would stay
+  // opaque over the photo for ever. Run it once the DOM is complete.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enhanceSiteHeader);
+  } else {
+    enhanceSiteHeader();
+  }
+</script>

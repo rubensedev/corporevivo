@@ -1,0 +1,524 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { beforeAll, describe, expect, it } from 'vitest';
+
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
+const LANGS = ['es', 'eu', 'en'];
+const LANGUAGE_PATHS = { es: '/es/', eu: '/eu/', en: '/en/' };
+
+// The booking CTA is a placeholder until the real TidyCal URL exists (#16):
+// every built CTA links to the current language's home in a new tab. The
+// TidyCal URL must not ship until #16 lands (docs/knowledge/site-copy.md).
+const TIDYCAL = 'tidycal.com';
+
+// Minimal frontmatter reader for the copy drafts (no YAML dependency): the
+// tests read the same source the pages render, so a copy change cannot
+// silently break the pages the tests pin.
+function copyFile(lang, name) {
+  const raw = readFileSync(
+    join('src', 'content', 'copy', lang, `${name}.md`),
+    'utf8',
+  );
+  const fm = raw.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+  const scalar = (key) =>
+    fm.match(new RegExp(`^\\s*${key}:\\s*"?(.*?)"?\\s*$`, 'm'))?.[1];
+  const list = (key) =>
+    [...fm.matchAll(new RegExp(`^  - "(.*?)"\\s*$`, 'gm'))].map((m) => m[1]);
+  return {
+    raw,
+    title: scalar('title'),
+    subtitle: scalar('subtitle'),
+    ctaLabel: scalar('label'),
+    ctaHref: scalar('href'),
+    anchor: scalar('anchor'),
+  };
+}
+
+let pages;
+
+beforeAll(() => {
+  pages = Object.fromEntries(
+    LANGS.map((lang) => [lang, readFileSync(join(DIST, lang, 'index.html'), 'utf8')]),
+  );
+});
+
+// All anchor hrefs (in-page `#…` links) of an element with the given tag.
+function anchorHrefs(html, tag = 'a') {
+  return [...html.matchAll(new RegExp(`<${tag}\\b[^>]*href="#([^"]*)"`, 'g'))].map(
+    (m) => m[1],
+  );
+}
+
+describe('home sections from the copy drafts, per language (spec S6)', () => {
+  for (const lang of LANGS) {
+    it(`/es/, /eu/ and /en/: /${lang}/ renders hero, who-it-is-for and approach`, () => {
+      const hero = copyFile(lang, '01-hero');
+      const who = copyFile(lang, '02-who-it-is-for');
+      const approach = copyFile(lang, '03-approach');
+
+      expect(pages[lang]).toContain(`<h1 id="hero-title">${hero.title}</h1>`);
+      expect(pages[lang]).toContain(`<h2 id="who-title">${who.title}</h2>`);
+      expect(pages[lang]).toContain(`<h2 id="approach-title">${approach.title}</h2>`);
+      // One section per source file, ids coming from the copy anchors.
+      expect(pages[lang]).toContain(`id="${who.anchor}"`);
+      expect(pages[lang]).toContain(`id="${approach.anchor}"`);
+    });
+  }
+});
+
+describe('in-page anchor integrity', () => {
+  it('every remaining in-page anchor link lands on an existing id in the same page', () => {
+    for (const lang of LANGS) {
+      const ids = new Set(
+        [...pages[lang].matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]),
+      );
+      const hashes = [...new Set(anchorHrefs(pages[lang]))];
+      expect(hashes.length, 'the page carries in-page anchor links').toBeGreaterThan(0);
+      for (const hash of hashes) {
+        expect(
+          ids.has(hash),
+          `/lang page: link to #${hash} must point to an existing id`,
+        ).toBe(true);
+      }
+    }
+  });
+});
+
+// The navigation rework (2026-12-14 owner decision, spec S3 of
+// odd/tasks/landing-header-hero.md): the header shows all four artboard
+// links and every one redirects to the current language's home — a
+// placeholder until the dedicated pages exist (#13–#15).
+describe('navigation to the language home, all four artboard links (spec S3)', () => {
+  const NAV = {
+    es: ['Método', 'Servicios', 'Sobre mí', 'Contacto'],
+    eu: ['Metodoa', 'Zerbitzuak', 'Niri buruz', 'Kontaktua'],
+    en: ['Method', 'Services', 'About me', 'Contact'],
+  };
+
+  // Desktop bar minus the mobile-menu panel: the panel lives inside the
+  // header element too, so it must not leak switcher entries into the bar.
+  function desktopBar(html) {
+    const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
+    return header.replace(/<nav id="mobile-menu"[\s\S]*?<\/nav>/, '');
+  }
+
+  function menuPanel(html) {
+    return html.match(/<nav id="mobile-menu"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  }
+
+  it('the desktop header bar shows the four links, each to the current language home', () => {
+    for (const lang of LANGS) {
+      const bar = desktopBar(pages[lang]);
+      for (const label of NAV[lang]) {
+        const link = bar.match(new RegExp(`<a\\b([^>]*)>${label}<`))?.[1];
+        expect(link, `/lang: nav link ${label} renders`).toBeTruthy();
+        expect(link, `/lang: ${label} links to the language home`).toContain(
+          `href="${LANGUAGE_PATHS[lang]}"`,
+        );
+        expect(link, `/lang: ${label} is not an in-page anchor`).not.toContain(
+          'href="#',
+        );
+      }
+    }
+  });
+
+  it('the desktop bar marks the links as placeholders for #13–#15', () => {
+    for (const lang of LANGS) {
+      const header = pages[lang].match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
+      expect(header).toContain('#13–#15');
+    }
+  });
+
+  it('the mobile menu shows the same four links to the language home', () => {
+    for (const lang of LANGS) {
+      const panel = menuPanel(pages[lang]);
+      for (const label of NAV[lang]) {
+        const link = panel.match(new RegExp(`<a\\b([^>]*)>${label}<`))?.[1];
+        expect(link, `/lang: menu link ${label} renders`).toBeTruthy();
+        expect(link, `/lang: ${label} links to the language home`).toContain(
+          `href="${LANGUAGE_PATHS[lang]}"`,
+        );
+      }
+    }
+  });
+
+  it('no nav entry points at the not-yet-built pages of #13–#15', () => {
+    for (const lang of LANGS) {
+      expect(pages[lang]).not.toMatch(/metodo\/|servicios\/|sobre-mi\/|contacto\//);
+    }
+  });
+});
+
+// Language switcher placement (2026-12-14 owner decision, spec S6):
+// removed from the desktop header bar, kept in the mobile menu panel and
+// in a minimal footer (the full footer is #15).
+describe('language switcher lives in the mobile menu and the footer (spec S6)', () => {
+  it('the desktop header bar carries no language switcher', () => {
+    for (const lang of LANGS) {
+      const header = pages[lang].match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
+      const bar = header.replace(/<nav id="mobile-menu"[\s\S]*?<\/nav>/, '');
+      expect(bar).not.toContain('language-switcher');
+    }
+  });
+
+  it('the mobile menu panel carries the switcher', () => {
+    for (const lang of LANGS) {
+      const panel = pages[lang].match(/<nav id="mobile-menu"[\s\S]*?<\/nav>/)?.[0] ?? '';
+      expect(panel, '/lang: switcher in the mobile menu').toContain('language-switcher');
+    }
+  });
+
+  it('a minimal footer carries the switcher', () => {
+    for (const lang of LANGS) {
+      const footer = pages[lang].match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+      expect(footer, '/lang: the page has a footer').not.toBe('');
+      expect(footer, '/lang: switcher in the footer').toContain('language-switcher');
+    }
+  });
+});
+
+// Hero subtitle (owner request, spec S8): the short "space" line replaces
+// the long first subtitle in every language; eu stays a draft pending
+// native review (its file keeps review: pending-native).
+describe('hero subtitle, short space line (spec S8)', () => {
+  const SUBTITLES = {
+    es: 'Un espacio donde el movimiento, la fuerza y la conciencia se unen para que te muevas mejor.',
+    en: 'A space where movement, strength and awareness come together to help you move better.',
+    eu: 'Mugimendua, indarra eta kontzientzia elkartzen diren espazioa, hobeto mugi zaitezen.',
+  };
+
+  it('01-hero.md carries the exact subtitle string', () => {
+    for (const lang of LANGS) {
+      expect(copyFile(lang, '01-hero').subtitle).toBe(SUBTITLES[lang]);
+    }
+  });
+
+  it('the hero renders the subtitle as its lead', () => {
+    for (const lang of LANGS) {
+      expect(pages[lang]).toContain(`<p class="lead">${SUBTITLES[lang]}</p>`);
+    }
+  });
+
+  it('subtitle is not a mock value (not listed in the mocks: key)', () => {
+    for (const lang of LANGS) {
+      const mocks = copyFile(lang, '01-hero').raw.match(/^mocks:\s*(.*)$/m)?.[1] ?? '';
+      expect(mocks).not.toContain('subtitle');
+    }
+  });
+});
+
+// Who it is for closing line (owner request, spec S9 of
+// odd/tasks/landing-header-hero.md, 2026-12-14): the closing body paragraph
+// is retired from the copy drafts and the closing-line slot under the rule
+// shows the not_for text — exactly once per section, in every language.
+describe('who-it-is-for closing line is the not_for text (spec S9)', () => {
+  const NOT_FOR = {
+    es: 'Si buscas un plan idéntico para todo el mundo y resultados que solo se midan en pesos y repeticiones, este no es tu sitio.',
+    eu: 'Denontzat berdina den plan bat eta pisuetan eta errepikapenetan neurtzen diren emaitzak bilatzen badituzu, hau ez da zure lekua.',
+    en: 'If you are looking for an identical plan for everyone, with results measured only in weights and repetitions, this is not your place.',
+  };
+  const REMOVED = {
+    es: 'cada proceso se construye desde tu punto de partida y a tu ritmo',
+    eu: 'prozesu bakoitza zure abiapuntutik eta zure erritmoan eraikitzen da',
+    en: 'every process is built from your starting point and at your own pace',
+  };
+
+  it('the copy draft no longer carries the removed closing paragraph', () => {
+    for (const lang of LANGS) {
+      const who = copyFile(lang, '02-who-it-is-for');
+      expect(who.raw, `/${lang}: the removed paragraph is out of the copy draft`).not.toContain(
+        REMOVED[lang],
+      );
+    }
+  });
+
+  // Owner, 2026-12-15: "Remove this copy" — the second prose paragraph.
+  const REMOVED_PROSE = {
+    es: 'Aquí cada persona tiene una historia',
+    eu: 'Hemen pertsona bakoitzak bere historia',
+    en: 'Here, every person has their own story',
+  };
+
+  it('the "every person has a story" paragraph is gone from copy and page', () => {
+    for (const lang of LANGS) {
+      const who = copyFile(lang, '02-who-it-is-for');
+      expect(who.raw, `/${lang}: paragraph out of the copy draft`).not.toContain(REMOVED_PROSE[lang]);
+      expect(pages[lang], `/${lang}: paragraph out of the page`).not.toContain(REMOVED_PROSE[lang]);
+    }
+  });
+
+  it('the closing-line slot shows the not_for text and nothing else', () => {
+    for (const lang of LANGS) {
+      const block = pages[lang].match(/<div class="not-for">[\s\S]*?<\/div>/)?.[0] ?? '';
+      expect(block, `/${lang}: the closing-line slot renders`).toContain(
+        `<p class="small">${NOT_FOR[lang]}</p>`,
+      );
+      expect(block, `/${lang}: the slot holds exactly one small line`).toMatch(
+        /^<div class="not-for">\s*<p class="small">[^<]*<\/p>\s*<\/div>$/,
+      );
+      expect(block, `/${lang}: the removed paragraph is not in the closing slot`).not.toContain(
+        REMOVED[lang],
+      );
+    }
+  });
+
+  it('the not_for text appears exactly once on the page', () => {
+    for (const lang of LANGS) {
+      const count = pages[lang].split(NOT_FOR[lang]).length - 1;
+      expect(count, `/${lang}: not_for renders exactly once`).toBe(1);
+    }
+  });
+
+  it('the removed paragraph is not rendered anywhere on the page', () => {
+    for (const lang of LANGS) {
+      expect(pages[lang], `/${lang}: the removed paragraph is absent`).not.toContain(
+        REMOVED[lang],
+      );
+    }
+  });
+});
+
+// Approach section (spec S10 of odd/tasks/landing-header-hero.md, owner
+// request 2026-12-14: "Do the same for the next section"): the right column
+// is a vertical timeline with the artboard's five steps, each one a «01 /
+// numeral, an h3 title and a description; Spanish is verbatim from the
+// artboard (design/landing/02-bloques-limpios.html, enfoque path). The eu
+// and en strings are drafts; eu keeps review: pending-native.
+describe('approach timeline, five steps from the artboard (spec S10)', () => {
+  const ES_HEADING = 'Tu proceso empieza por conocerte';
+  const ES_SUBTITLE =
+    'No hay dos cuerpos iguales. Tampoco debería haber dos procesos iguales.';
+  const ES_BODY =
+    'En CorporeVivo no empezamos con una rutina estándar. Primero escucho, observo y comprendo tu punto de partida para proponerte un trabajo adaptado a tus necesidades y objetivos.';
+  const STEPS = {
+    es: [
+      [
+        'Escucho tu historia',
+        'Una entrevista personal para conocer tu situación actual, tus necesidades, tus antecedentes y aquello que quieres conseguir.',
+      ],
+      [
+        'Comprendo tu cuerpo',
+        'Realizamos una exploración individual de tu movilidad, postura y capacidades de movimiento. Utilizamos herramientas específicas, como K-Stretch cuando está indicado.',
+      ],
+      [
+        'Diseño tu propuesta',
+        'Identifico tus prioridades y selecciono las herramientas de trabajo más adecuadas para ti. Te explico cómo podemos avanzar y por qué.',
+      ],
+      [
+        'Trabajamos progresivamente',
+        'Comienzas un proceso adaptado a tu punto de partida, mediante sesiones individuales o grupos reducidos, con acompañamiento cercano.',
+      ],
+      [
+        'Evaluamos tu evolución',
+        'Revisamos tus avances, ajustamos el trabajo y desarrollamos progresivamente tu capacidad, confianza y autonomía.',
+      ],
+    ],
+    eu: [
+      [
+        'Zure historia entzuten dut',
+        'Elkarrizketa pertsonal bat zure uneko egoera, beharrak, aurrekariak eta lortu nahi duzun guztia ezagutzeko.',
+      ],
+      [
+        'Zure gorputza ulertzen dut',
+        'Zure mugikortasuna, jarrera eta mugimendu-gaitasunak banaka arakatzen ditugu. Tresna espezifikoak erabiltzen ditugu, adibidez K-Stretch adierazita dagoenean.',
+      ],
+      [
+        'Zure proposamena diseinatzen dut',
+        'Zure lehentasunak identifikatzen ditut eta zuretzako egokienak diren lan-tresnak aukeratzen ditut. Nola aurrera egin dezakegun eta zergatik azaltzen dizut.',
+      ],
+      [
+        'Progresiboki lantzen dugu',
+        'Zure abiapuntuari egokitutako prozesua hasten duzu, saio indibidualen edo talde txikien bidez, hurbileko laguntzarekin.',
+      ],
+      [
+        'Zure eboluzioa ebaluatzen dugu',
+        'Zure aurrerapenak aztertzen ditugu, lana doitzen dugu eta zure gaitasuna, konfiantza eta autonomia pixkanaka garatzen ditugu.',
+      ],
+    ],
+    en: [
+      [
+        'I listen to your story',
+        'A personal interview to learn about your current situation, your needs, your background and what you want to achieve.',
+      ],
+      [
+        'I get to know your body',
+        'We carry out an individual exploration of your mobility, posture and movement capabilities. We use specific tools, such as K-Stretch when indicated.',
+      ],
+      [
+        'I design your proposal',
+        'I identify your priorities and select the working tools that suit you best. I explain how we can progress and why.',
+      ],
+      [
+        'We work progressively',
+        'You start a process adapted to your starting point, through individual sessions or small groups, with close guidance.',
+      ],
+      [
+        'We evaluate your progress',
+        'We review your progress, adjust the work and progressively build your capability, confidence and autonomy.',
+      ],
+    ],
+  };
+
+  function stepsList(html) {
+    return html.match(/<ol class="steps"[\s\S]*?<\/ol>/)?.[0] ?? '';
+  }
+
+  function stepItems(block) {
+    return block.match(/<li class="step">[\s\S]*?<\/li>/g) ?? [];
+  }
+
+  it('every language renders five steps, each with numeral, h3 title and description', () => {
+    for (const lang of LANGS) {
+      const items = stepItems(stepsList(pages[lang]));
+      expect(items, `/${lang}: five steps render`).toHaveLength(5);
+      STEPS[lang].forEach(([title, description], i) => {
+        const num = String(i + 1).padStart(2, '0');
+        expect(items[i], `/${lang}: step ${num} numeral renders`).toContain(
+          `<span class="idx">${num} /</span>`,
+        );
+        expect(items[i], `/${lang}: step ${num} h3 title renders`).toContain(
+          `<h3>${title}</h3>`,
+        );
+        expect(items[i], `/${lang}: step ${num} description renders`).toContain(
+          `<p>${description}</p>`,
+        );
+      });
+    }
+  });
+
+  it('/es/ carries the artboard copy verbatim: heading, subtitle and body paragraph', () => {
+    const section = pages.es.match(/<section id="enfoque"[\s\S]*?<\/section>/)?.[0] ?? '';
+    expect(section).toContain(`<h2 id="approach-title">${ES_HEADING}</h2>`);
+    expect(section).toContain(`<p class="lead approach-lead">${ES_SUBTITLE}</p>`);
+    expect(section).toContain(`<p>${ES_BODY}</p>`);
+  });
+
+  // Owner, 2026-12-15: "Also the cta is not that, take what is from artboard"
+  // — the artboard closes the steps with the text link «Conoce el método →»,
+  // not the booking button. Like the nav links (S3) it points to the
+  // language home until the method page exists.
+  const METHOD_LINK = {
+    es: 'Conoce el método →',
+    eu: 'Ezagutu metodoa →',
+    en: 'Discover the method →',
+  };
+
+  it('the steps close with the artboard text link, not the booking button', () => {
+    for (const lang of LANGS) {
+      const block =
+        pages[lang].match(/<div class="approach-steps">[\s\S]*?<\/div>/)?.[0] ?? '';
+      expect(block, `/${lang}: no booking button in the steps`).not.toContain('btn-primary');
+      const link = block.match(/<p class="steps-cta"><a([^>]*)>([^<]*)<\/a><\/p>/);
+      expect(link, `/${lang}: the steps link renders`).toBeTruthy();
+      expect(link[2]).toBe(METHOD_LINK[lang]);
+      expect(link[1]).toContain(`href="${LANGUAGE_PATHS[lang]}"`);
+      expect(link[1]).not.toContain('target=');
+    }
+  });
+});
+
+// Header over the hero (spec S7): transparent bar, one-ink light logo and
+// light links while the hero crosses the bar. The header's inline script
+// ships inside the header element, before the hero markup — a call at
+// parse time sees no #hero and the bar would stay opaque for ever
+// (the owner's white-bar screenshot); the read must wait for the DOM.
+describe('header over the hero (spec S7)', () => {
+  it('the header script reads the hero only after the DOM is complete', () => {
+    for (const lang of LANGS) {
+      const script = pages[lang].match(
+        /<script>[\s\S]*?IntersectionObserver[\s\S]*?<\/script>/,
+      )?.[0];
+      expect(script, '/lang: the header behaviour script ships').toBeTruthy();
+      expect(script, '/lang: hero detection waits for the DOM').toContain(
+        'DOMContentLoaded',
+      );
+    }
+  });
+
+  // Hero photo (owner decision, 2026-12-14, superseding "keep the licensed
+  // stock photo"): the artboard's own reference photo, a third-party
+  // unlicensed image for the test build only — it must be replaced before
+  // any public launch.
+  it('the hero bg photo is the artboard reference photo, full-bleed behind the bar', () => {
+    for (const lang of LANGS) {
+      const hero = pages[lang].match(/<section class="hero"[\s\S]*?<\/section>/)?.[0] ?? '';
+      expect(hero, '/lang: the hero carries the artboard reference photo').toContain(
+        'mock-hero-reference',
+      );
+      expect(hero).not.toContain('provisional-hero-adults-studio-stretch');
+    }
+  });
+});
+
+describe('booking CTA is a home-link placeholder, new tab (spec S4)', () => {
+  for (const lang of LANGS) {
+    it(`on /${lang}/ the hero CTA links to the language home, target=_blank, rel=noopener`, () => {
+      const hero = copyFile(lang, '01-hero');
+      expect(hero.ctaHref, 'the copy keeps the placeholder href').toBe(LANGUAGE_PATHS[lang]);
+
+      const cta = pages[lang].match(
+        new RegExp(`<a\\b([^>]*)>[^<]*${hero.ctaLabel}`),
+      )?.[1];
+      expect(cta, 'the hero renders the booking CTA').toBeTruthy();
+      expect(cta).toContain(`href="${LANGUAGE_PATHS[lang]}"`);
+      expect(cta).toContain('target="_blank"');
+      expect(cta).toContain('rel="noopener"');
+      expect(cta).not.toContain(TIDYCAL);
+    });
+  }
+
+  it('no built link points at the TidyCal URL before #16 exists', () => {
+    for (const lang of LANGS) {
+      expect(pages[lang]).not.toContain(TIDYCAL);
+    }
+  });
+});
+
+describe('light theme only (spec S5)', () => {
+  it('the pages ship no theme switch and no dark-theme markup', () => {
+    for (const lang of LANGS) {
+      expect(pages[lang]).not.toMatch(/name="tema|cv-theme|data-theme="dark"/);
+      expect(pages[lang]).not.toMatch(/theme-switch/);
+    }
+  });
+
+  // Automatic dark mode is deferred to #9: until then the site renders light
+  // even on dark-preference devices, so no built CSS may swap the tokens.
+  it('the built CSS contains no automatic dark-mode rule', () => {
+    const cssFiles = readdirSync(DIST, { recursive: true }).filter((f) =>
+      f.endsWith('.css'),
+    );
+    expect(cssFiles.length, 'the build emits CSS files').toBeGreaterThan(0);
+    for (const file of cssFiles) {
+      expect(
+        readFileSync(join(DIST, file), 'utf8'),
+        `${file} must not switch tokens on prefers-color-scheme: dark`,
+      ).not.toMatch(/prefers-color-scheme\s*:\s*dark/);
+    }
+  });
+});
+
+// Owner, 2026-12-15: clicking the logo goes to the hero, which is the page
+// top: the logo links to #top, the hero section carries id="top", and the
+// page scrolls smoothly (reduced motion turns that off in site.css).
+describe('logo returns to the top (owner request)', () => {
+  it('the logo links to #top and the hero section is the #top target', () => {
+    for (const lang of LANGS) {
+      const logo = pages[lang].match(/<a class="site-logo"[^>]*>/)?.[0] ?? '';
+      expect(logo, `/${lang}: the logo links to #top`).toContain('href="#top"');
+      expect(pages[lang], `/${lang}: exactly one #top target`).toMatch(
+        /<section class="hero" id="top"/,
+      );
+      expect(pages[lang].match(/id="top"/g) ?? [], `/${lang}: one id="top"`).toHaveLength(1);
+    }
+  });
+
+  it('the page scrolls smoothly by default', () => {
+    const css = readdirSync(DIST, { recursive: true })
+      .filter((f) => String(f).endsWith('.css'))
+      .map((f) => readFileSync(join(DIST, f), 'utf8'))
+      .join('\n');
+    expect(css).toMatch(/html\{[^}]*scroll-behavior:smooth/);
+  });
+});
