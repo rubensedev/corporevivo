@@ -522,3 +522,163 @@ describe('logo returns to the top (owner request)', () => {
     expect(css).toMatch(/html\{[^}]*scroll-behavior:smooth/);
   });
 });
+
+// Services section «Un enfoque diferente del movimiento» (#13, spec S2 of
+// odd/tasks/home-sections.md): intro and four photo cards (Ground,
+// Functional+ (PNM), trabajo restaurativo y postural, K-Stretch), Spanish
+// verbatim from the artboard (design/landing/02-bloques-limpios.html,
+// #servicios). Card content (name, blurb, link label, photo and alt) comes
+// from the per-language `sessions` collection (src/content/sessions/), so
+// changing a service text is a content-only change. eu and en are drafts
+// (eu keeps review: pending-native in its copy file).
+const SERVICES = {
+  es: {
+    heading: 'Un enfoque diferente del movimiento',
+    intro:
+      'Propuestas distintas que se complementan y comparten una misma filosofía: el movimiento como herramienta de conocimiento, desarrollo y cuidado personal.',
+    cards: [
+      ['Ground', 'Suelo y peso corporal para explorar patrones básicos de movimiento: movilidad, coordinación, estabilidad y fuerza.', 'Ver Ground', 'provisional-hero-adults-studio-stretch'],
+      ['Functional+ (PNM)', 'Fuerza y capacidades físicas desde la Programación Neuromotriz, con kettlebells, clubbells y el propio peso corporal.', 'Ver Functional+', 'provisional-session-kettlebells-pair'],
+      ['Trabajo restaurativo y postural', 'Un espacio para bajar el ritmo, atender la respiración y reorganizar el cuerpo con calma.', 'Ver trabajo restaurativo', 'provisional-contact-breathing'],
+      ['K-Stretch', 'Trabajo de las cadenas musculares en posiciones específicas, para una mayor conciencia corporal y un trabajo postural adaptado.', 'Ver K-Stretch', 'provisional-session-stretching-mat'],
+    ],
+  },
+  eu: {
+    heading: 'Mugimenduaren ikuspegi desberdina',
+    intro:
+      'Elkar osatzen duten praktikak, filosofia berarekin: mugimendua ezagutzeko, garatzeko eta zaintzeko tresna gisa.',
+    cards: [
+      ['Ground', 'Lurra eta gorputz-pisuak oinarritzat hartuta mugimendu-eredu basikoak lantzea: mugikortasuna, koordinazioa, egonkortasuna eta indarra.', 'Ground ikusi', 'provisional-hero-adults-studio-stretch'],
+      ['Functional+ (PNM)', 'Programazio Neuromotorrean oinarritutako indarra eta gaitasun fisikoak, kettlebell, clubbell eta gorputz-pisuarekin.', 'Functional+ (PNM) ikusi', 'provisional-session-kettlebells-pair'],
+      ['Lan restauratibo eta posturala', 'Doadiago egoteko espazioa: arreta, arnasketa eta gorputza lasaitasunez berrantolatzea.', 'Lan restauratiboa ikusi', 'provisional-contact-breathing'],
+      ['K-Stretch', 'Kate muskularrak posizio espezifikoen bidez lantzea, gorputz-kontzientzia handiagoa lortzeko eta lan posturala egokituz.', 'K-Stretch ikusi', 'provisional-session-stretching-mat'],
+    ],
+  },
+  en: {
+    heading: 'A different approach to movement',
+    intro:
+      'Different practices that complement each other and share one philosophy: movement as a tool for knowing, developing and caring for yourself.',
+    cards: [
+      ['Ground', 'Floor and bodyweight work to explore basic movement patterns: mobility, coordination, stability and strength.', 'See Ground', 'provisional-hero-adults-studio-stretch'],
+      ['Functional+ (PNM)', 'Strength and physical abilities built on Neuromotor Programming, using kettlebells, clubbells and your own bodyweight.', 'See Functional+ (PNM)', 'provisional-session-kettlebells-pair'],
+      ['Restorative and postural work', 'A space to slow down, pay attention to breathing and reorganise the body with calm.', 'See restorative work', 'provisional-contact-breathing'],
+      ['K-Stretch', 'Work on the muscular chains through specific positions, for greater body awareness and adapted postural work.', 'See K-Stretch', 'provisional-session-stretching-mat'],
+    ],
+  },
+};
+
+function servicesSection(html) {
+  return html.match(/<section id="[^"]*" data-services[\s\S]*?<\/section>/)?.[0] ?? '';
+}
+
+function servicesCards(block) {
+  return block.match(/<a class="svc-card"[\s\S]*?<\/a>/g) ?? [];
+}
+
+describe('services section «Un enfoque diferente del movimiento» (spec S2)', () => {
+  it('every language renders the section after the approach section, at its own anchor', () => {
+    for (const lang of LANGS) {
+      const html = pages[lang];
+      const copy = copyFile(lang, '04-sessions');
+      const approachAnchor = copyFile(lang, '03-approach').anchor;
+      const section = servicesSection(html);
+      expect(section, `/${lang}: the services section renders`).not.toBe('');
+      expect(section, `/${lang}: the section id comes from the copy anchor`).toContain(
+        `<section id="${copy.anchor}" data-services`,
+      );
+      // Placed after the approach section (the next home section of the
+      // artboard; the sections of #14–#15 follow it later).
+      expect(
+        html.indexOf('data-services'),
+        `/${lang}: the services section follows the approach section`,
+      ).toBeGreaterThan(html.indexOf(`id="${approachAnchor}"`));
+    }
+  });
+
+  it('every language renders the artboard heading and its intro as the section lead', () => {
+    for (const lang of LANGS) {
+      const section = servicesSection(pages[lang]);
+      expect(section, `/${lang}: the heading renders`).toContain(
+        `<h2 id="services-title">${SERVICES[lang].heading}</h2>`,
+      );
+      expect(section, `/${lang}: the intro renders as the lead`).toContain(
+        `<p class="lead services-lead">${SERVICES[lang].intro}</p>`,
+      );
+    }
+  });
+
+  it('every language renders exactly four cards, each with name, blurb, link label and photo, in the artboard order', () => {
+    for (const lang of LANGS) {
+      const cards = servicesCards(servicesSection(pages[lang]));
+      expect(cards, `/${lang}: four cards render`).toHaveLength(4);
+      SERVICES[lang].cards.forEach(([name, blurb, label, photo], i) => {
+        expect(cards[i], `/${lang}: card ${i + 1} shows the service name`).toContain(
+          `<span class="svc-name">${name}</span>`,
+        );
+        expect(cards[i], `/${lang}: card ${i + 1} shows the blurb`).toContain(blurb);
+        expect(cards[i], `/${lang}: card ${i + 1} shows the link label`).toContain(
+          `<span class="svc-btn">${label}</span>`,
+        );
+        expect(cards[i], `/${lang}: card ${i + 1} shows the artboard photo`).toContain(photo);
+      });
+    }
+  });
+
+  it('/es/ carries the artboard copy verbatim: heading, intro, card names and blurbs', () => {
+    const section = servicesSection(pages.es);
+    expect(section).toContain(`<h2 id="services-title">${SERVICES.es.heading}</h2>`);
+    expect(section).toContain(SERVICES.es.intro);
+    for (const [name, blurb] of SERVICES.es.cards) {
+      expect(section).toContain(`<span class="svc-name">${name}</span>`);
+      expect(section).toContain(blurb);
+    }
+  });
+
+  it('every card links to the current language home, same tab (spec S5 placeholder)', () => {
+    for (const lang of LANGS) {
+      const cards = servicesCards(servicesSection(pages[lang]));
+      expect(cards.length, `/${lang}: cards render`).toBe(4);
+      for (const card of cards) {
+        expect(card, `/${lang}: card links to the language home`).toContain(
+          `href="/${lang}/"`,
+        );
+        expect(card, `/${lang}: the placeholder opens in the same tab`).not.toContain(
+          'target=',
+        );
+      }
+    }
+  });
+
+  it('the card links are marked as placeholders for the Servicios page in a code comment', () => {
+    for (const lang of LANGS) {
+      const section = servicesSection(pages[lang]);
+      expect(section, `/${lang}: placeholder comment ships`).toContain('spec S5');
+      expect(section, `/${lang}: the comment names the missing page`).toContain('Servicios page');
+    }
+  });
+
+  it('the section ships no «Foto provisional» chip or design annotation', () => {
+    for (const lang of LANGS) {
+      const section = servicesSection(pages[lang]);
+      expect(section, `/${lang}: no provisional chip`).not.toContain('Foto provisional');
+      expect(section, `/${lang}: no provisional chip span`).not.toContain('class="provisional"');
+    }
+  });
+
+  it('card content comes from the sessions collection, one file per session and language', () => {
+    for (const lang of LANGS) {
+      const dir = join('src', 'content', 'sessions', lang);
+      const files = readdirSync(dir).filter((f) => f.endsWith('.md'));
+      expect(files, `/${lang}: four session files`).toHaveLength(4);
+      for (const [name, blurb] of SERVICES[lang].cards) {
+        const file = files.find((f) =>
+          readFileSync(join(dir, f), 'utf8').includes(`name: "${name}"`),
+        );
+        expect(file, `/${lang}: ${name} has a session file`).toBeTruthy();
+        expect(readFileSync(join(dir, file), 'utf8'), `/${lang}: ${name} blurb in the file`).toContain(
+          blurb,
+        );
+      }
+    }
+  });
+});

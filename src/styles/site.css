@@ -57,6 +57,14 @@
   --step-line-start: 26px;
   --step-dot-top: 18px;
 
+  /* Inks and insets of the services cards (#13, artboard #servicios): the
+     photo-card button ink of the artboard, theme-independent in the light
+     theme (dark themes are #9), and the track's left line in the fx run —
+     the wrap's own left edge, kept a custom property because raw lengths
+     cannot enter padding declarations. */
+  --photo-btn-ink: var(--bi-on-primary);
+  --services-inset: max(var(--gut), calc((100vw - var(--wrap-max)) / 2));
+
   /* Drawing values that mix colours without new colours: the gradients and
      the nav link's underline draw are token mixes, so stylelint sees a
      var() and no raw colour enters the site CSS. */
@@ -801,6 +809,167 @@ html.menu-open-scroll {
 }
 
 /* ---------------------------------------------------------------------------
+   Services (artboard #servicios, #13): four photo cards under the intro.
+   Static resting state (no script, reduced motion): a two-row grid, full
+   width with only the inter-card gap, readable as in the artboard. With the
+   fx class (html.fx, set by the script on desktop without reduced motion)
+   the section pins for a screen and a half and the vertical scroll drives
+   the track horizontally. On hover the photo blurs and darkens and the
+   card's panel with the service link appears.
+--------------------------------------------------------------------------- */
+.services-head .lead {
+  margin-top: var(--space-4);
+}
+
+.services-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.svc-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background-color: var(--bi-surface-alt);
+  text-decoration: none;
+  color: var(--bi-on-ext-1);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.svc-card:hover {
+  transform: translateY(-2px);
+}
+
+.svc-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter var(--dur-slow) var(--ease-out);
+}
+
+.svc-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bi-neutral-950) 0%, transparent) 45%,
+    color-mix(in srgb, var(--bi-neutral-950) 55%, transparent)
+  );
+}
+
+/* With the panel open the veil turns uniform, so the 18px blurb keeps AA
+   contrast on the worst pixel of the photo (artboard). */
+.svc-card:hover .svc-veil,
+.svc-card:focus-visible .svc-veil {
+  background: color-mix(in srgb, var(--bi-neutral-950) 72%, transparent);
+}
+
+.svc-name {
+  position: absolute;
+  left: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 2;
+  color: var(--bi-on-ext-1);
+  font-size: var(--t-h3);
+}
+
+.svc-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.svc-blurb {
+  max-width: 34ch;
+  text-shadow: 0 1px 8px color-mix(in srgb, var(--bi-neutral-950) 60%, transparent);
+}
+
+.svc-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding-inline: var(--space-5);
+  border-radius: var(--r-btn);
+  border: 1px solid color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
+  color: var(--bi-on-ext-1); /* kept: label over photo in both themes of the artboard */
+  font-family: var(--font-text);
+  font-size: 16px;
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.svc-card:hover .svc-btn,
+.svc-card:focus-visible .svc-btn {
+  background: var(--bi-background);
+  color: var(--photo-btn-ink);
+}
+
+.svc-card:hover img,
+.svc-card:focus-visible img {
+  filter: blur(5px) brightness(0.6);
+}
+
+.svc-card:hover .svc-panel,
+.svc-card:focus-visible .svc-panel {
+  opacity: 1;
+  transform: none;
+}
+
+/* The pinned run (artboard .fx #servicios): the script-only fx class on
+   <html> switches these on; without it the static grid above shows. */
+html.fx [data-services] {
+  height: calc(100vh + 900px);
+  min-height: 0;
+  padding: 0;
+}
+
+html.fx .services-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-6);
+  padding-top: var(--nav);
+}
+
+html.fx .services-track {
+  display: flex;
+  gap: var(--space-5);
+  grid-template-columns: none;
+  padding-left: var(--services-inset);
+  will-change: transform;
+}
+
+html.fx .svc-card {
+  flex: none;
+  width: 400px;
+  height: 520px;
+  aspect-ratio: auto;
+}
+
+html.fx .services-head {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------------------
    Narrower desktop: the bar compacts (artboard).
 --------------------------------------------------------------------------- */
 @media (max-width: 1240px) {
@@ -931,6 +1100,14 @@ html.menu-open-scroll {
   .approach-photo {
     max-width: 480px;
   }
+
+  .services-track {
+    grid-template-columns: 1fr;
+  }
+
+  .svc-card {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -974,6 +1151,61 @@ html.menu-open-scroll {
 
   .hero-address {
     bottom: var(--space-5);
+  }
+
+  /* Services: flat card — photo on top, name, description and link always
+     visible (no hover on touch); the block respects the container margin
+     (the track is not inside a .wrap, artboard). */
+  .services-track {
+    width: min(100% - 2 * var(--gut), var(--wrap-max));
+    margin-inline: auto;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .svc-card {
+    aspect-ratio: auto;
+    background-color: var(--bi-surface);
+    border: 1px solid var(--bi-border);
+  }
+
+  .svc-card img {
+    position: static;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    filter: none;
+  }
+
+  .svc-veil {
+    display: none;
+  }
+
+  .svc-name {
+    position: static;
+    padding: var(--space-4) var(--space-4) 0;
+    color: var(--bi-text);
+    font-size: var(--t-h3);
+  }
+
+  .svc-panel {
+    position: static;
+    opacity: 1;
+    transform: none;
+    padding: 0 var(--space-4) var(--space-5);
+    gap: var(--space-3);
+  }
+
+  .svc-blurb {
+    max-width: none;
+    font-size: var(--t-body);
+    color: var(--bi-text-muted);
+    text-shadow: none;
+  }
+
+  .svc-btn {
+    height: 44px;
+    padding-inline: var(--space-4);
+    font-size: 15px;
   }
 
   /* Touch targets of 44px on standalone links outside running text. */

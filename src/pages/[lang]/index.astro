@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import ApproachSection from '../../components/ApproachSection.astro';
 import Hero from '../../components/Hero.astro';
+import ServicesSection from '../../components/ServicesSection.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import WhoItIsFor from '../../components/WhoItIsFor.astro';
 import { LANGUAGE_PATHS } from '../../i18n/language.mjs';
@@ -18,7 +19,8 @@ import '../../styles/site.css';
 // (T3) lists — so a new language cannot drift between pages and sitemap.
 // The home sections come from the per-language copy drafts
 // (src/content/copy/<lang>/): header + hero + who-it-is-for + approach are
-// issue #12; the sections of #13–#15 hook into this page as they are built.
+// issue #12; the services section is #13 (its card content in the sessions
+// collection); the sections of #14–#15 hook into this page as they are built.
 export function getStaticPaths() {
   return Object.entries(LANGUAGE_PATHS).map(([lang]) => ({ params: { lang } }));
 }
@@ -45,16 +47,24 @@ const href = (path) => new URL(path, Astro.site).href;
 const homeSections = await getCollection(
   'copy',
   (entry) =>
-    ['hero', 'who-it-is-for', 'approach'].includes(entry.data.section) &&
+    ['hero', 'who-it-is-for', 'approach', 'sessions'].includes(entry.data.section) &&
     entry.data.lang === lang,
 );
 const section = (name) => homeSections.find((entry) => entry.data.section === name);
 const hero = section('hero');
 const who = section('who-it-is-for');
 const approach = section('approach');
-if (!hero || !who || !approach) {
-  throw new Error(`home copy incomplete for ${lang}: hero, who-it-is-for, approach`);
+const sessions = section('sessions');
+if (!hero || !who || !approach || !sessions) {
+  throw new Error(
+    `home copy incomplete for ${lang}: hero, who-it-is-for, approach, sessions`,
+  );
 }
+// The service cards come from the sessions collection in the page language,
+// in the order of the collection file names (01-, 02-, …).
+const sessionCards = (await getCollection('sessions', (entry) => entry.data.lang === lang)).sort(
+  (a, b) => a.id.localeCompare(b.id),
+);
 ---
 
 <BaseLayout lang={lang} title={hero.data.title} description={hero.data.subtitle}>
@@ -78,6 +88,7 @@ if (!hero || !who || !approach) {
     <Hero hero={hero} lang={lang} />
     <WhoItIsFor who={who} lang={lang} />
     <ApproachSection approach={approach} lang={lang} />
+    <ServicesSection sessions={sessions} cards={sessionCards} lang={lang} />
     <!-- The closing section (cierre, artboard) arrives with #15; until then
          the home keeps its one action reachable at the end of the page via
          the approach section's closing CTA. The minimal footer (spec S6)

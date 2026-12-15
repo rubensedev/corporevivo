@@ -18,19 +18,23 @@ Retrieved on 2026-12-13, each at ~1600 px wide JPEG (the `provisional-who-its-fo
 
 | File | Section | Photographer | Source | Licence |
 | --- | --- | --- | --- | --- |
-| `provisional-hero-adults-studio-stretch.jpg` | Hero | Mikhail Nilov | [pexels.com/photo/…7500321](https://www.pexels.com/photo/elderly-man-and-woman-doing-leg-stretching-exercise-on-yoga-mat-7500321/) | [Pexels License](https://www.pexels.com/license/) |
+| `provisional-hero-adults-studio-stretch.jpg` | Services card: Ground (#13; former hero stand-in, superseded by the artboard reference photo) | Mikhail Nilov | [pexels.com/photo/…7500321](https://www.pexels.com/photo/elderly-man-and-woman-doing-leg-stretching-exercise-on-yoga-mat-7500321/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-who-its-for-senior-woman-mat.jpg` | Who it is for | Yan Krukau | [pexels.com/photo/…8436937](https://www.pexels.com/photo/elderly-woman-sitting-on-yoga-mat-8436937/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-approach-breathing-outdoors.jpg` | Approach / method | Vlada Karpovich | [pexels.com/photo/…8940009](https://www.pexels.com/photo/photo-of-people-meditating-8940009/) | [Pexels License](https://www.pexels.com/license/) |
-| `provisional-session-kettlebells-pair.jpg` | Sessions: strength (kettlebells) | Anastasia Shuraeva | [pexels.com/photo/…4945525](https://www.pexels.com/photo/a-couple-exercising-outdoors-4945525/) | [Pexels License](https://www.pexels.com/license/) |
+| `provisional-session-kettlebells-pair.jpg` | Services card: Functional+ (PNM) (#13); sessions: strength (kettlebells) | Anastasia Shuraeva | [pexels.com/photo/…4945525](https://www.pexels.com/photo/a-couple-exercising-outdoors-4945525/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-session-clubbells-placeholder.jpg` | Sessions: clubbells | — | generated placeholder, no third-party content | n/a |
-| `provisional-session-stretching-mat.jpg` | Sessions: stretching | Ron Lach | [pexels.com/photo/…10223015](https://www.pexels.com/photo/close-up-on-woman-stretching-on-mat-10223015/) | [Pexels License](https://www.pexels.com/license/) |
+| `provisional-session-stretching-mat.jpg` | Services card: K-Stretch (#13); sessions: stretching | Ron Lach | [pexels.com/photo/…10223015](https://www.pexels.com/photo/close-up-on-woman-stretching-on-mat-10223015/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-session-ground-movement.jpg` | Sessions: floor / ground movement | Marta Wave | [pexels.com/photo/…6454024](https://www.pexels.com/photo/active-woman-practicing-utthita-supta-hasta-padangusthasana-posture-6454024/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-session-one-to-one-assessment.jpg` | Sessions: one-to-one assessment | Kampus Production | [pexels.com/photo/…6922123](https://www.pexels.com/photo/man-talking-to-a-woman-while-doing-stretching-6922123/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-session-small-group.jpg` | Sessions: small group | Pavel Danilyuk | [pexels.com/photo/…6339459](https://www.pexels.com/photo/a-group-of-people-sitting-on-floor-stretching-6339459/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-about-studio-placeholder.jpg` | About / team (placeholder) | Zulema Laborde | [pexels.com/photo/…38470685](https://www.pexels.com/photo/peaceful-yoga-studio-interior-in-argentina-38470685/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-testimonials-background.jpg` | Testimonials background (optional) | Pavel Danilyuk | [pexels.com/photo/…6339344](https://www.pexels.com/photo/group-of-people-stretching-in-yoga-studio-6339344/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-location-la-concha.jpg` | Location | luis Peralta | [pexels.com/photo/…29283772](https://www.pexels.com/photo/beautiful-coastal-view-of-la-concha-beach-29283772/) | [Pexels License](https://www.pexels.com/license/) |
-| `provisional-contact-breathing.jpg` | Contact | Anastasia Shuraeva | [pexels.com/photo/…8795388](https://www.pexels.com/photo/person-s-hands-on-his-chest-8795388/) | [Pexels License](https://www.pexels.com/license/) |
+| `provisional-contact-breathing.jpg` | Services card: Trabajo restaurativo y postural (#13); contact | Anastasia Shuraeva | [pexels.com/photo/…8795388](https://www.pexels.com/photo/person-s-hands-on-his-chest-8795388/) | [Pexels License](https://www.pexels.com/license/) |
+
+## Services section (#13)
+
+The services cards use the four provisional photos the artboard's `#servicios` section uses (`provisional-hero-adults-studio-stretch.jpg` for Ground — the artboard reuses its hero reference photo there —, `provisional-session-kettlebells-pair.jpg`, `provisional-contact-breathing.jpg` and `provisional-session-stretching-mat.jpg`); all four were already in `src/assets/photos/provisional/`, so nothing was copied from `design/landing/assets/`. The cards' alt text is the draft table above, in each language's `sessions` collection file; for the K-Stretch card the artboard's alt («Persona realizando un estiramiento guiado sobre una colchoneta») differs slightly from the table's draft, and the table wins.
 
 ## Known gap: clubbells
 

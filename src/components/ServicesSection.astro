@@ -1,0 +1,103 @@
+---
+// Services section «Un enfoque diferente del movimiento» (#13, spec S2 of
+// odd/tasks/home-sections.md), from the chosen artboard
+// design/landing/02-bloques-limpios.html (#servicios): an intro and four
+// photo cards (Ground, Functional+ (PNM), trabajo restaurativo y postural,
+// K-Stretch), Spanish verbatim from the artboard; eu and en are drafts. The
+// heading and intro come from the 04-sessions copy draft; the card content
+// (name, blurb, link label, photo and alt) comes from the per-language
+// `sessions` collection (src/content/sessions/), so changing a service text
+// is a content-only change.
+// Card links (spec S5, carried over from #12): placeholder to the current
+// language home, same tab, until the Servicios page exists.
+// Scroll effect (artboard .fx): on desktop, without reduced motion, the
+// section pins and the vertical scroll drives the card track horizontally;
+// without script or under reduced motion the static resting grid shows, the
+// default state of this markup and of site.css.
+const { sessions, cards, lang } = Astro.props;
+
+const homePath = `/${lang}/`;
+
+// The provisional photos of the artboard (docs/knowledge/photography.md),
+// resolved at build time from src/assets/photos/provisional/: the session
+// content names its photo file, so a photo swap stays a content-only change.
+const photoFiles = import.meta.glob('../assets/photos/provisional/*.jpg', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+});
+const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
+---
+
+<section id={sessions.data.anchor} data-services aria-labelledby="services-title">
+  <div class="services-pin">
+    <div class="wrap">
+      <div class="h-block services-head">
+        <h2 id="services-title">{sessions.data.title}</h2>
+        <p class="lead services-lead">{sessions.data.intro}</p>
+      </div>
+    </div>
+    <!-- Placeholder card links (spec S5, carried over from #12): the
+         Servicios page does not exist yet, so each card points to the
+         current language home, same tab. -->
+    <div class="services-track" data-services-track>
+      {
+        cards.map((card) => (
+          <a class="svc-card" href={homePath}>
+            <img src={photoUrl(card.data.photo)} alt={card.data.alt} loading="lazy" />
+            <span class="svc-veil" aria-hidden="true" />
+            <span class="svc-name">{card.data.name}</span>
+            <span class="svc-panel">
+              <span class="svc-blurb">{card.data.blurb}</span>
+              <span class="svc-btn">{card.data.link_label}</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // The services track scroll (artboard .fx #servicios): the section pins
+  // for a screen and a half and the vertical scroll drives the cards
+  // horizontally. The fx class on <html> switches the pinned CSS on; the
+  // default markup and CSS keep the static resting grid, so no script and
+  // reduced motion lose no content.
+  function enhanceServicesTrack() {
+    var section = document.querySelector('[data-services]');
+    var track = document.querySelector('[data-services-track]');
+    if (!section || !track) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var desktop = window.matchMedia('(min-width: 1025px)').matches;
+    if (reduce || !desktop || !('requestAnimationFrame' in window)) return;
+    document.documentElement.classList.add('fx');
+    var clamp01 = function (v) {
+      return v < 0 ? 0 : v > 1 ? 1 : v;
+    };
+    var progress = function (sec) {
+      var total = sec.offsetHeight - window.innerHeight;
+      if (total <= 0) return 0;
+      return clamp01(-sec.getBoundingClientRect().top / total);
+    };
+    var update = function () {
+      var ps = progress(section);
+      var max = Math.max(track.scrollWidth - track.clientWidth, 0);
+      track.style.transform = 'translateX(' + (-ps * max) + 'px)';
+    };
+    var ticking = false;
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        update();
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+
+  enhanceServicesTrack();
+</script>

@@ -18,9 +18,9 @@ The section list is the owner's minimum list, verbatim in [landing-product.md](l
 
 | Page | Section files |
 | --- | --- |
-| Inicio | `01-hero`, `02-who-it-is-for`, `08-testimonials` |
+| Inicio | `01-hero`, `02-who-it-is-for`, `03-approach`, the services section (`04-sessions` heading and intro; the cards come from the `sessions` collection, see below), `08-testimonials` |
 | Método | `03-approach` |
-| Servicios | `04-sessions`, `05-prices`, `06-schedule` |
+| Servicios | `05-prices`, `06-schedule`; the `04-sessions` body prose elaborates the services when that page is designed |
 | Sobre mí | `07-about` |
 | Contacto | `09-faq`, `10-location`, `11-contact` |
 
@@ -43,7 +43,7 @@ Section-specific structured fields, which the section issues will render as list
 | 01-hero | `subtitle`, `cta` (`label`, `href`), `secondary_cta` |
 | 02-who-it-is-for | `fits` (list), `not_for` (list) |
 | 03-approach | `subtitle`, `steps` (list of `title`, `description`), `cta` (closing link «Conoce el método →»; `href` is the language home until the method page exists) |
-| 04-sessions | `intro`, `sessions` (list of `name`, `blurb`) |
+| 04-sessions | `intro` (the card data lives in the `sessions` collection, not in this file) |
 | 05-prices | `intro`, `prices` (list of `name`, `price`, `unit`, `note`) |
 | 06-schedule | `intro`, `schedule` (list of `day`, `hours`) |
 | 07-about | `person` (`name`, `role`, `photo_caption`), `credentials` (list) |
@@ -52,7 +52,17 @@ Section-specific structured fields, which the section issues will render as list
 | 10-location | `address`, `neighborhood`, `maps_url`, `instagram`, `youtube`, `map_embed` |
 | 11-contact | `cta` (`label`, `href`), `phone`, `email`, `instagram`, `address` |
 
-The Markdown body carries the narrative prose of each section; the frontmatter carries the structured data. Descriptions in `sessions[].blurb` are short card texts; the body elaborates.
+The Markdown body carries the narrative prose of each section; the frontmatter carries the structured data. The services card texts are short blurbs in the `sessions` collection; the `04-sessions` body elaborates for the future Servicios page.
+
+### Services section from the artboard (spec S2 of odd/tasks/home-sections.md)
+
+Owner request (2026-12-15), verbatim: "Approve 13 to 15, ask me if you need anything and start implementing. Remember to do it like artboard says, copys, design, etc".
+
+The home services section «Un enfoque diferente del movimiento» adopts the `#servicios` section of `design/landing/02-bloques-limpios.html`: heading, intro and photo cards, Spanish verbatim from the artboard — heading, intro («Propuestas distintas que se complementan y comparten una misma filosofía: el movimiento como herramienta de conocimiento, desarrollo y cuidado personal.») and the four cards Ground, Functional+ (PNM), Trabajo restaurativo y postural and K-Stretch, each with its blurb and its «Ver …» link label. eu and en are drafts; the eu files keep `review: pending-native`.
+
+The card content lives in the `sessions` collection, one file per session per language at `src/content/sessions/<lang>/<NN-session>.md` (es is the source; the file number `01-`, `02-`, … is the card order). Each file carries `lang`, `name`, `blurb`, `link_label`, `photo` (a file of `src/assets/photos/provisional/`, the photos the artboard uses) and `alt` (the photo's draft alt text in the file's language, from the photography draft table). Changing a service text is a content-only change.
+
+The card links are placeholders per S5 (carried over from #12): each points to the current language home, same tab, with a code comment in the component, until the Servicios page exists. The artboard's fifth card («Valoración inicial», the booking CTA) is not part of the home section: the booking CTA belongs to the closing section (#15/#16). The artboard's `title` tooltips («página pendiente de diseño») are dropped as design annotations. The K-Stretch card's alt text follows the photography draft table, which differs slightly from the artboard's alt (see [photography.md](photography.md)). No «Foto provisional» chips.
 
 ### Hero subtitle (spec S8 of odd/tasks/landing-header-hero.md)
 
