@@ -1364,10 +1364,17 @@ html.fx .m-rev.in {
     text-shadow: none;
   }
 
+  /* Flat card (mobile): the button rests on the cream surface, not on the
+     photo, so its resting ink is the dark text token — the photo ink
+     (white) was invisible on cream. Border drawn in the same ink, and the
+     hover state still flips to the light button via the :hover rule above.
+     Same fix as the artboard (owner, 2026-12-15). */
   .svc-btn {
     height: 44px;
     padding-inline: var(--space-4);
     font-size: 15px;
+    color: var(--bi-text);
+    border-color: color-mix(in srgb, var(--bi-text) 75%, transparent);
   }
 
   /* Testimonials: the video rail keeps its touch sweep; the mosaic drops

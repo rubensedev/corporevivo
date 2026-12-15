@@ -524,8 +524,9 @@ describe('logo returns to the top (owner request)', () => {
 });
 
 // Services section «Un enfoque diferente del movimiento» (#13, spec S2 of
-// odd/tasks/home-sections.md): intro and four photo cards (Ground,
-// Functional+ (PNM), trabajo restaurativo y postural, K-Stretch), Spanish
+// odd/tasks/home-sections.md): intro and five photo cards (Ground,
+// Functional+ (PNM), trabajo restaurativo y postural, K-Stretch and the
+// booking card «Valoración inicial», owner decision L3), Spanish
 // verbatim from the artboard (design/landing/02-bloques-limpios.html,
 // #servicios). Card content (name, blurb, link label, photo and alt) comes
 // from the per-language `sessions` collection (src/content/sessions/), so
@@ -541,6 +542,7 @@ const SERVICES = {
       ['Functional+ (PNM)', 'Fuerza y capacidades físicas desde la Programación Neuromotriz, con kettlebells, clubbells y el propio peso corporal.', 'Ver Functional+', 'provisional-session-kettlebells-pair'],
       ['Trabajo restaurativo y postural', 'Un espacio para bajar el ritmo, atender la respiración y reorganizar el cuerpo con calma.', 'Ver trabajo restaurativo', 'provisional-contact-breathing'],
       ['K-Stretch', 'Trabajo de las cadenas musculares en posiciones específicas, para una mayor conciencia corporal y un trabajo postural adaptado.', 'Ver K-Stretch', 'provisional-session-stretching-mat'],
+      ['Valoración inicial', 'El primer paso: conversar, conocer tu historia y explorar tu punto de partida.', 'Reserva tu valoración inicial', 'provisional-session-one-to-one-assessment'],
     ],
   },
   eu: {
@@ -552,6 +554,7 @@ const SERVICES = {
       ['Functional+ (PNM)', 'Programazio Neuromotorrean oinarritutako indarra eta gaitasun fisikoak, kettlebell, clubbell eta gorputz-pisuarekin.', 'Functional+ (PNM) ikusi', 'provisional-session-kettlebells-pair'],
       ['Lan restauratibo eta posturala', 'Doadiago egoteko espazioa: arreta, arnasketa eta gorputza lasaitasunez berrantolatzea.', 'Lan restauratiboa ikusi', 'provisional-contact-breathing'],
       ['K-Stretch', 'Kate muskularrak posizio espezifikoen bidez lantzea, gorputz-kontzientzia handiagoa lortzeko eta lan posturala egokituz.', 'K-Stretch ikusi', 'provisional-session-stretching-mat'],
+      ['Hasierako ebaluazioa', 'Lehen urratsa: hitz egin, zure historia ezagutu eta zure abiapuntua aztertzea.', 'Erreserbatu hasierako ebaluazioa', 'provisional-session-one-to-one-assessment'],
     ],
   },
   en: {
@@ -563,6 +566,7 @@ const SERVICES = {
       ['Functional+ (PNM)', 'Strength and physical abilities built on Neuromotor Programming, using kettlebells, clubbells and your own bodyweight.', 'See Functional+ (PNM)', 'provisional-session-kettlebells-pair'],
       ['Restorative and postural work', 'A space to slow down, pay attention to breathing and reorganise the body with calm.', 'See restorative work', 'provisional-contact-breathing'],
       ['K-Stretch', 'Work on the muscular chains through specific positions, for greater body awareness and adapted postural work.', 'See K-Stretch', 'provisional-session-stretching-mat'],
+      ['Initial assessment', 'The first step: talk, get to know your story and explore your starting point.', 'Book your initial assessment', 'provisional-session-one-to-one-assessment'],
     ],
   },
 };
@@ -607,10 +611,10 @@ describe('services section «Un enfoque diferente del movimiento» (spec S2)', (
     }
   });
 
-  it('every language renders exactly four cards, each with name, blurb, link label and photo, in the artboard order', () => {
+  it('every language renders exactly five cards, each with name, blurb, link label and photo, in the artboard order', () => {
     for (const lang of LANGS) {
       const cards = servicesCards(servicesSection(pages[lang]));
-      expect(cards, `/${lang}: four cards render`).toHaveLength(4);
+      expect(cards, `/${lang}: five cards render`).toHaveLength(5);
       SERVICES[lang].cards.forEach(([name, blurb, label, photo], i) => {
         expect(cards[i], `/${lang}: card ${i + 1} shows the service name`).toContain(
           `<span class="svc-name">${name}</span>`,
@@ -634,11 +638,13 @@ describe('services section «Un enfoque diferente del movimiento» (spec S2)', (
     }
   });
 
-  it('every card links to the current language home, same tab (spec S5 placeholder)', () => {
+  it('the four service cards link to the current language home, same tab (spec S5 placeholder)', () => {
     for (const lang of LANGS) {
       const cards = servicesCards(servicesSection(pages[lang]));
-      expect(cards.length, `/${lang}: cards render`).toBe(4);
-      for (const card of cards) {
+      expect(cards.length, `/${lang}: cards render`).toBe(5);
+      // The four service placeholders open in the same tab; the fifth card
+      // (the booking action) has its own new-tab test below.
+      for (const card of cards.slice(0, 4)) {
         expect(card, `/${lang}: card links to the language home`).toContain(
           `href="/${lang}/"`,
         );
@@ -646,6 +652,19 @@ describe('services section «Un enfoque diferente del movimiento» (spec S2)', (
           'target=',
         );
       }
+    }
+  });
+
+  it('the fifth card is the booking action: language home in a new tab with rel noopener and no TidyCal (spec S5)', () => {
+    for (const lang of LANGS) {
+      const fifth = servicesCards(servicesSection(pages[lang]))[4];
+      expect(fifth, `/${lang}: the booking card renders`).toBeTruthy();
+      expect(fifth, `/${lang}: the booking card links to the language home`).toContain(
+        `href="/${lang}/"`,
+      );
+      expect(fifth, `/${lang}: the booking card opens a new tab`).toContain('target="_blank"');
+      expect(fifth, `/${lang}: the booking card is rel noopener`).toContain('rel="noopener"');
+      expect(fifth, `/${lang}: no TidyCal URL before #16`).not.toContain(TIDYCAL);
     }
   });
 
@@ -669,7 +688,7 @@ describe('services section «Un enfoque diferente del movimiento» (spec S2)', (
     for (const lang of LANGS) {
       const dir = join('src', 'content', 'sessions', lang);
       const files = readdirSync(dir).filter((f) => f.endsWith('.md'));
-      expect(files, `/${lang}: four session files`).toHaveLength(4);
+      expect(files, `/${lang}: five session files`).toHaveLength(5);
       for (const [name, blurb] of SERVICES[lang].cards) {
         const file = files.find((f) =>
           readFileSync(join(dir, f), 'utf8').includes(`name: "${name}"`),

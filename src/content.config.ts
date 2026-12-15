@@ -23,6 +23,10 @@ const sessions = defineCollection({
     photo: z.string(),
     alt: z.string(),
     duration: z.string().optional(),
+    // True on the artboard's fifth card («Valoración inicial»), the booking
+    // action: the component opens it in a new tab (booking placeholder per
+    // spec S5) instead of the same-tab Servicios placeholder.
+    booking: z.boolean().optional(),
   }),
 });
 

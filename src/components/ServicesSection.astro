@@ -1,9 +1,10 @@
 ---
 // Services section «Un enfoque diferente del movimiento» (#13, spec S2 of
 // odd/tasks/home-sections.md), from the chosen artboard
-// design/landing/02-bloques-limpios.html (#servicios): an intro and four
+// design/landing/02-bloques-limpios.html (#servicios): an intro and five
 // photo cards (Ground, Functional+ (PNM), trabajo restaurativo y postural,
-// K-Stretch), Spanish verbatim from the artboard; eu and en are drafts. The
+// K-Stretch, and the booking card «Valoración inicial», owner decision L3),
+// Spanish verbatim from the artboard; eu and en are drafts. The
 // heading and intro come from the 04-sessions copy draft; the card content
 // (name, blurb, link label, photo and alt) comes from the per-language
 // `sessions` collection (src/content/sessions/), so changing a service text
@@ -38,12 +39,20 @@ const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
       </div>
     </div>
     <!-- Placeholder card links (spec S5, carried over from #12): the
-         Servicios page does not exist yet, so each card points to the
-         current language home, same tab. -->
+         Servicios page does not exist yet, so the four service cards point
+         to the current language home, same tab. The booking card
+         («Valoración inicial», the artboard's fifth) is a booking action:
+         until the TidyCal URL exists (#16) it points to the current
+         language home in a new tab with rel="noopener". -->
     <div class="services-track" data-services-track>
       {
         cards.map((card) => (
-          <a class="svc-card" href={homePath}>
+          <a
+            class="svc-card"
+            href={homePath}
+            target={card.data.booking ? "_blank" : null}
+            rel={card.data.booking ? "noopener" : null}
+          >
             <img src={photoUrl(card.data.photo)} alt={card.data.alt} loading="lazy" />
             <span class="svc-veil" aria-hidden="true" />
             <span class="svc-name">{card.data.name}</span>

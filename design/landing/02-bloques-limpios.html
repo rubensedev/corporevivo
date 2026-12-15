@@ -675,7 +675,11 @@
     .svc-name{position:static;padding:var(--space-4) var(--space-4) 0;color:var(--bi-text);font-size:var(--t-h3)}
     .svc-panel{position:static;opacity:1;transform:none;padding:0 var(--space-4) var(--space-5);gap:var(--space-3)}
     .svc-panel span:first-child{max-width:none;font-size:16px;color:var(--bi-text-muted);text-shadow:none}
-    .svc-btn{height:44px;padding-inline:var(--space-4);font-size:15px}
+    /* Tinta oscura sobre crema: en la tarjeta plana el botón se asienta
+       sobre --bi-surface (crema) y la tinta de foto (blanca) era invisible;
+       texto oscuro y borde a juego cumplen AA (dueño, 2026-12-15). */
+    .svc-btn{height:44px;padding-inline:var(--space-4);font-size:15px;
+      color:var(--bi-text);border-color:color-mix(in srgb,var(--bi-text) 75%,transparent)}
     /* Cierre: titular + CTA a pantalla completa; el CTA pasa a dos líneas
        (el nowrap del escritorio se sale de la pantalla de 390px y era la
        causa del desbordamiento lateral, del texto cortado y del eje
