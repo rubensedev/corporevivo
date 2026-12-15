@@ -629,7 +629,11 @@
     .split,.testi-grid,.mosaic,.fits{display:block}
     .split > .col-a,.split > .col-b{height:auto}
     .enfoque-path{display:block}
-    .enfoque-steps{margin-top:0}
+    /* En columna única la foto queda sobre los pasos: sin hueco el punto
+       anillado toca la foto (propietario 2026-12-15). El margen negativo de
+       escritorio compensaba el padding del primer paso; aquí el hueco es el
+       ritmo de sección (--space-7). */
+    .enfoque-path .enfoque-steps{margin-top:var(--space-7)}
     .enfoque-left{position:static}
     .enfoque-photo{max-width:480px}
     .services-track{grid-template-columns:1fr}
