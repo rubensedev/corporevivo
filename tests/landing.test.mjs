@@ -1142,16 +1142,16 @@ describe('desktop refinements S7 (T4, owner L12)', () => {
     return css.slice(i, css.indexOf('}', i));
   }
 
-  it('(a) the header hides past the who-it-is-for section on scroll down, desktop only', () => {
+  it('(a) the header hides on scroll down once the closing section is reached, desktop only', () => {
     for (const lang of LANGS) {
       const page = pages[lang];
-      expect(page, `/${lang}: the hide threshold is the who-it-is-for section`).toContain(
-        "getElementById('para-quien')",
+      expect(page, `/${lang}: the hide threshold is the closing section`).toContain(
+        "getElementById('cierre')",
       );
       expect(
         page,
-        `/${lang}: hidden once its bottom has passed the viewport top`,
-      ).toMatch(/getBoundingClientRect\(\)\.bottom\s*<\s*0/);
+        `/${lang}: hidden once its top reaches the viewport top`,
+      ).toMatch(/getBoundingClientRect\(\)\.top\s*<=\s*0/);
       expect(page, `/${lang}: the direction tracks the scroll offset`).toMatch(/lastY/);
       expect(page, `/${lang}: scroll down hides and any scroll up shows`).toMatch(
         /\bgoingDown\b/,   // the artboard's `bajando`, same algorithm
@@ -1173,7 +1173,7 @@ describe('desktop refinements S7 (T4, owner L12)', () => {
     ).toContain('transform:none');
   });
 
-  it('(b) the services pin starts when the card photos reach the viewport top', () => {
+  it('(b) the services pin holds the cards just below the header', () => {
     for (const lang of LANGS) {
       const page = pages[lang];
       expect(
@@ -1192,7 +1192,10 @@ describe('desktop refinements S7 (T4, owner L12)', () => {
     expect(pin, 'the pin keeps its screen-height sticky anchor at the top').toContain(
       'position:sticky',
     );
-    expect(pin, 'the pin keeps its screen-height anchor').toContain('height:100vh');
+    expect(pin, 'the pin sticks below the header').toContain('top:var(--services-stick)');
+    expect(pin, 'the pin fills the screen under the header').toContain(
+      'height:calc(100vh - var(--services-stick))',
+    );
     expect(pin, 'the head no longer rides the pinned screen').not.toContain(
       'justify-content:center',
     );
@@ -1225,9 +1228,9 @@ describe('desktop refinements S7 (T4, owner L12)', () => {
     }
   });
 
-  it('(e) at least 80% of the footer brand name stays visible on desktop', () => {
-    expect(css, 'the desktop footer rule keeps 0.85 of the name box, about 80 % of the glyphs').toMatch(
-      /@media\s*\((?:min-width:\s*1025px|width>=1025px)\)\{[^@]*footer-name-row\{[^}]*?(?:\*\.85|\/1\.17647)/,
+  it('(e) about 75% of the footer brand name stays visible on desktop', () => {
+    expect(css, 'the desktop footer rule keeps 0.78 of the name box, about 75 % visible').toMatch(
+      /@media\s*\((?:min-width:\s*1025px|width>=1025px)\)\{[^@]*footer-name-row\{[^}]*?(?:\*\.78|\/1\.28205)/,
     );
     expect(css, 'the tablet and phone cut is untouched').toMatch(
       /footer-name-row\{[^}]*?\/1\.5873/,

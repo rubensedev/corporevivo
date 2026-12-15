@@ -109,11 +109,15 @@ const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
             parseFloat(getComputedStyle(head).marginBottom) || 0,
             parseFloat(getComputedStyle(pin).marginTop) || 0)
         : 0;
-      var height = Math.round(pinTop + 900 + window.innerHeight);
+      // The pin sticks below the header (its CSS top), so the run starts
+      // when its flow position reaches that line and the section holds
+      // the run plus the pin's own height.
+      var stick = parseFloat(getComputedStyle(pin).top) || 0;
+      var height = Math.round(pinTop + 900 + pin.offsetHeight);
       if (Math.abs(section.offsetHeight - height) > 1) {
         section.style.height = height + 'px';
       }
-      var ps = clamp01((-section.getBoundingClientRect().top - pinTop) / 900);
+      var ps = clamp01((stick - section.getBoundingClientRect().top - pinTop) / 900);
       var max = Math.max(track.scrollWidth - track.clientWidth, 0);
       track.style.transform = 'translateX(' + (-ps * max) + 'px)';
     };

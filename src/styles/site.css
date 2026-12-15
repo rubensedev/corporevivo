@@ -733,7 +733,7 @@ html.menu-open-scroll {
    (the phone rule at ≤640px keeps its own 0.63 cut). */
 @media (min-width: 1025px) {
   .footer-name-row {
-    height: calc(clamp(120px, 14.2vw, 204px) * 0.85);
+    height: calc(clamp(120px, 14.2vw, 204px) * 0.78);
   }
 }
 
@@ -1107,9 +1107,13 @@ html.fx [data-services] {
 }
 
 html.fx .services-pin {
+  /* Pinned just below the header (owner, 2026-12-15): the header stays
+     visible over the services run, so the cards stick under it. */
+  --services-stick: calc(var(--nav) + var(--space-5));
+
   position: sticky;
-  top: 0;
-  height: 100vh;
+  top: var(--services-stick);
+  height: calc(100vh - var(--services-stick));
   overflow: hidden;
 }
 
