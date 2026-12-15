@@ -2,19 +2,9 @@
 section: sessions
 lang: eu
 review: pending-native
-title: "Saioak"
+title: "Mugimenduaren ikuspegi desberdina"
+anchor: zerbitzuak
 intro: "Elkar osatzen duten praktikak, filosofia berarekin: mugimendua ezagutzeko, garatzeko eta zaintzeko tresna gisa."
-sessions:
-  - name: "Ground"
-    blurb: "Lurra eta gorputz-pisuak oinarritzat hartuta mugimendu-eredu basikoak lantzea: mugikortasuna, koordinazioa, egonkortasuna eta indarra."
-  - name: "Functional+ (PNM)"
-    blurb: "Programazio Neuromotorrean oinarritutako indarra eta gaitasun fisikoak, kettlebell, clubbell eta gorputz-pisuarekin."
-  - name: "Lan restauratibo eta posturala"
-    blurb: "Doadiago egoteko espazioa: arreta, arnasketa eta gorputza lasaitasunez berrantolatzea."
-  - name: "K-Stretch"
-    blurb: "Kate muskularrak posizio espezifikoen bidez lantzea, gorputz-kontzientzia handiagoa lortzeko eta lan posturala egokituz."
-  - name: "Hasierako ebaluazioa"
-    blurb: "Lehen urratsa: hitz egin, zure historia ezagutu eta zure abiapuntua aztertu."
 ---
 
 Ground-ean lurra eta gorputzaren pisua dira oinarria: arrasteka, biraka edo altxatzea bezalako oinarrizko ereduak berriro aurkitzen dituzu, eta haiekin mugikortasuna, koordinazioa, egonkortasuna eta indarra. Eguneroko mugimenduetarako konfiantza lortzen ere laguntzen du.

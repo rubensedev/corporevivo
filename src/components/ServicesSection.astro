@@ -1,0 +1,198 @@
+---
+// Services section «Un enfoque diferente del movimiento» (#13, spec S2 of
+// odd/tasks/home-sections.md), from the chosen artboard
+// design/landing/02-bloques-limpios.html (#servicios): an intro and five
+// photo cards (Ground, Functional+ (PNM), trabajo restaurativo y postural,
+// K-Stretch, and the booking card «Valoración inicial», owner decision L3),
+// Spanish verbatim from the artboard; eu and en are drafts. The
+// heading and intro come from the 04-sessions copy draft; the card content
+// (name, blurb, link label, photo and alt) comes from the `sessions`
+// collection data file (src/content/sessions.yaml), with the page language
+// resolved by the page from the item's es/eu/en fields, so changing a
+// service text is a content-only change.
+// Card links (spec S5, carried over from #12): placeholder to the current
+// language home, same tab, until the Servicios page exists.
+// Scroll effect (artboard .fx, S7(b) of odd/tasks/home-sections.md; mobile
+// S9(a), owner L19, T6): without reduced motion, at every width, the section
+// pins once the card photos' top reaches the viewport top — the heading and
+// intro scroll away first — and the vertical scroll drives the card track
+// horizontally over the same fixed run. Below the desktop breakpoint the
+// cards show only photo and name (no hover on touch): a tap reveals the
+// panel the desktop hover shows, tapping it again or another card closes
+// it, and the revealed «Ver …» button follows its link; the first tap on a
+// card never follows the card's link. Keyboard focus reveals the content as
+// on desktop, and aria-expanded tells screen readers the state. Without
+// script or under reduced motion the static resting grid shows, the default
+// state of this markup and of site.css.
+const { sessions, cards, lang } = Astro.props;
+
+const homePath = `/${lang}/`;
+
+// The provisional photos of the artboard (docs/knowledge/photography.md),
+// resolved at build time from src/assets/photos/provisional/: the session
+// content names its photo file, so a photo swap stays a content-only change.
+const photoFiles = import.meta.glob('../assets/photos/provisional/*.jpg', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+});
+const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
+---
+
+<section id={sessions.data.anchor} data-services aria-labelledby="services-title">
+  <!-- S7(b) (owner L12): the heading and intro sit in flow before the
+       pin — they scroll away first — and the pin starts when the card
+       photos' top reaches the viewport top, so the whole card height
+       stays visible during the horizontal run. -->
+  <div class="wrap">
+    <div class="h-block services-head">
+      <h2 id="services-title">{sessions.data.title}</h2>
+      <p class="lead services-lead">{sessions.data.intro}</p>
+    </div>
+  </div>
+  <div class="services-pin">
+    <div class="services-track" data-services-track>
+      <!-- Placeholder card links (spec S5, carried over from #12): the
+           Servicios page does not exist yet, so the four service cards
+           point to the current language home, same tab. The booking card
+           («Valoración inicial», the artboard's fifth) is a booking
+           action: until the TidyCal URL exists (#16) it points to the
+           current language home in a new tab with rel="noopener". -->
+      {
+        cards.map((card, i) => (
+          <a
+            class="svc-card"
+            href={homePath}
+            target={card.booking ? "_blank" : null}
+            rel={card.booking ? "noopener" : null}
+            aria-controls={`svc-panel-${i}`}
+          >
+            <img src={photoUrl(card.photo)} alt={card.alt} loading="lazy" />
+            <span class="svc-veil" aria-hidden="true" />
+            <span class="svc-name">{card.name}</span>
+            <span class="svc-panel" id={`svc-panel-${i}`}>
+              <span class="svc-blurb">{card.blurb}</span>
+              <span class="svc-btn">{card.link_label}</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // The services track scroll (artboard .fx #servicios): the section pins
+  // for a screen and a half and the vertical scroll drives the cards
+  // horizontally. The fx class on <html> switches the pinned CSS on; the
+  // default markup and CSS keep the static resting grid, so no script and
+  // reduced motion lose no content. S9(a) (owner L19): the run is not
+  // desktop-gated any more — below the breakpoint the same pinned CSS runs
+  // in svh units and the cards get the touch tap-reveal.
+  function enhanceServicesTrack() {
+    var section = document.querySelector('[data-services]');
+    var track = document.querySelector('[data-services-track]');
+    if (!section || !track) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var desktop = window.matchMedia('(min-width: 1025px)').matches;
+    if (reduce || !('requestAnimationFrame' in window)) return;
+    document.documentElement.classList.add('fx');
+    var clamp01 = function (v) {
+      return v < 0 ? 0 : v > 1 ? 1 : v;
+    };
+    // S9(a) (owner L19): below the desktop breakpoint there is no hover,
+    // so a card shows only its photo and name and a tap reveals the panel
+    // the desktop hover shows. The first tap on a card never follows the
+    // card's link; tapping the card again, or tapping another card, closes
+    // it; the revealed «Ver …» button follows its link. Keyboard focus
+    // reveals the content as on desktop (the :focus-visible CSS), and
+    // aria-expanded announces the state to screen readers.
+    if (!desktop) {
+      var cards = Array.prototype.slice.call(track.querySelectorAll('.svc-card'));
+      var closeCards = function (keep) {
+        cards.forEach(function (card) {
+          if (card === keep) return;
+          card.classList.remove('svc-open');
+          card.setAttribute('aria-expanded', 'false');
+        });
+      };
+      var openCard = function (card) {
+        closeCards(card);
+        card.classList.add('svc-open');
+        card.setAttribute('aria-expanded', 'true');
+      };
+      var closeCard = function (card) {
+        card.classList.remove('svc-open');
+        card.setAttribute('aria-expanded', 'false');
+      };
+      cards.forEach(function (card) {
+        card.setAttribute('aria-expanded', 'false');
+        card.addEventListener('click', function (e) {
+          if (!card.classList.contains('svc-open')) {
+            // First tap: reveal, never follow the card link.
+            e.preventDefault();
+            openCard(card);
+            return;
+          }
+          // The revealed «Ver …» button follows its link.
+          if (e.target.closest('.svc-btn')) return;
+          // A keyboard-opened card keeps its content while it is focused.
+          if (card.matches(':focus-visible')) return;
+          // Tapping the open card again closes it.
+          e.preventDefault();
+          closeCard(card);
+        });
+        card.addEventListener('focusin', function () {
+          if (card.matches(':focus-visible')) openCard(card);
+        });
+        card.addEventListener('focusout', function () {
+          closeCard(card);
+        });
+      });
+    }
+    var pin = section.querySelector('.services-pin');
+    var update = function () {
+      // S7(b) (owner L12): the pin starts when its top — the card
+      // photos' top, the heading and intro having scrolled away —
+      // reaches the viewport top, and the horizontal run keeps its
+      // fixed 900px. The section measures the pin's flow position plus
+      // the run plus one pinned screen, as the artboard's testimonial
+      // mosaic measures its own height; pin.offsetTop is that flow
+      // position. While the pin is stuck, its own offsetTop includes the
+      // stick offset, which made the section grow on every frame; the
+      // heading block above it never sticks, so the pin's flow position
+      // is read from there (sibling margins collapse to the larger one).
+      var head = pin.previousElementSibling;
+      var pinTop = head
+        ? head.offsetTop + head.offsetHeight + Math.max(
+            parseFloat(getComputedStyle(head).marginBottom) || 0,
+            parseFloat(getComputedStyle(pin).marginTop) || 0)
+        : 0;
+      // The pin sticks below the header (its CSS top), so the run starts
+      // when its flow position reaches that line and the section holds
+      // the run plus the pin's own height.
+      var stick = parseFloat(getComputedStyle(pin).top) || 0;
+      var height = Math.round(pinTop + 900 + pin.offsetHeight);
+      if (Math.abs(section.offsetHeight - height) > 1) {
+        section.style.height = height + 'px';
+      }
+      var ps = clamp01((stick - section.getBoundingClientRect().top - pinTop) / 900);
+      var max = Math.max(track.scrollWidth - track.clientWidth, 0);
+      track.style.transform = 'translateX(' + (-ps * max) + 'px)';
+    };
+    var ticking = false;
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        update();
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+
+  enhanceServicesTrack();
+</script>

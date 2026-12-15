@@ -14,6 +14,14 @@
   --lh-display: 1.05;
   --t-h2: 40px;
   --lh-h2: 1.1;
+  /* Closing CTA (--t-closing-cta, design/system.md): sized to fit one line
+     inside the 1025–1440px container. */
+  --t-closing-cta: clamp(48px, 6.4vw, 92px);
+  --lh-closing-cta: 1.1;
+  /* The closing heading's ink before the bubble arrives (brush black in
+     the light theme, the only theme the site ships; the script reads it
+     for its colour mix). */
+  --cierre-tinta: var(--bi-neutral-950);
   --t-h3: 28px;
   --lh-h3: 1.2;
   --t-lead: 20px;
@@ -50,12 +58,28 @@
 
   /* One-off drawing dimensions of the artboard details (the step markers,
      the tick nudge); tokens so stylelint keeps spacing on tokens. */
+  /* Bubble centring of the closing (#15): the 220vmax circle is pulled
+     back by its own radius on both axes (artboard margin). */
+  --cierre-bubble-inset: -110vmax;
   --tick-nudge: 1px;
   --tick-clear: 36px;
   --tick-check-inset: 5px;
   --step-line-x: 7px;
   --step-line-start: 26px;
   --step-dot-top: 18px;
+
+  /* Inks and insets of the services cards (#13, artboard #servicios): the
+     photo-card button ink of the artboard, theme-independent in the light
+     theme (dark themes are #9), and the track's left line in the fx run —
+     the wrap's own left edge, kept a custom property because raw lengths
+     cannot enter padding declarations. */
+  --photo-btn-ink: var(--bi-on-primary);
+  --services-inset: max(var(--gut), calc((100vw - var(--wrap-max)) / 2));
+
+  /* Full-bleed logo row and pictogram gap of the footer (#pie, T3b);
+     tokens so stylelint keeps spacing on tokens. */
+  --footer-bleed: calc(50% - 50vw);
+  --footer-mark-gap: 0.14em;
 
   /* Drawing values that mix colours without new colours: the gradients and
      the nav link's underline draw are token mixes, so stylelint sees a
@@ -287,7 +311,9 @@ main > section.alt {
   background-color: var(--bi-background);
   border-bottom: 1px solid var(--bi-border);
   transition: background var(--dur) var(--ease-out),
-    border-color var(--dur) var(--ease-out);
+    border-color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out);
 }
 
 /* Veil behind the header content (inside the header's own stacking
@@ -316,6 +342,25 @@ main > section.alt {
 }
 
 .nav.nav--hero::before {
+  opacity: 1;
+}
+
+/* Hidden on scroll down past the who-it-is-for section (artboard S7(a),
+   T4): the script only toggles the class at ≥1025px, so phones and
+   tablets keep the always-visible bar; without script the class never
+   exists and the bar never hides. The global reduced-motion rule kills
+   the transition, so the hide and the return are instant there. A
+   focused header link keeps the bar visible (:focus-within, no focus
+   events needed); the open mobile menu never hides (the script checks
+   it too, and the menu only exists below the breakpoint where the bar
+   never hides). */
+.nav--hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.nav:focus-within {
+  transform: none;
   opacity: 1;
 }
 
@@ -584,28 +629,149 @@ html.menu-open-scroll {
 }
 
 /* ---------------------------------------------------------------------------
-   Minimal footer (spec S6 of #12): the language switcher only until the
-   full footer arrives with #15 (artboard: dark footer, navigation, social
-   and the big cut logo).
+   Footer #pie of #15 (T3b, spec S4), from the artboard: dark footer, three
+   navigation columns, the legal line (copyright, address, language
+   switcher) and the big logo cut by the page's bottom edge (kq48ltim).
+   The logo row is 0.78 of the letters' box — about 75 % of their height
+   visible above the page's bottom edge (owner L18 on desktop, L19 on
+   mobile: «The same for the footer») — and the footer holds its content,
+   so the page ends exactly in the cut. Without min-height: the black
+   above it comes from the closing section. The pictogram ships
+   recoloured to one white ink (brightness 0 + invert + the tinta-opaca
+   alpha filter of the component).
 --------------------------------------------------------------------------- */
-.site-footer {
-  border-top: 1px solid var(--bi-border);
-  background-color: var(--bi-background);
-  padding-top: var(--space-5);
+.footer {
+  background: var(--bi-neutral-950);
+  color: var(--bi-on-ext-1);
+  padding-top: var(--padt);
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.footer-call {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
   padding-bottom: var(--space-6);
 }
 
-.site-footer .language-switcher {
-  font-size: 15px;
-  font-weight: 500;
+.footer-cols {
+  display: flex;
+  gap: var(--space-8);
+  justify-content: flex-end;
 }
 
-.site-footer .language-switcher ul {
+.footer-cols ul {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  font-size: 15px;
+  align-content: start;
+}
+
+.footer-cols a {
+  color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
+}
+
+.footer-cols a:hover {
+  color: var(--bi-on-ext-1);
+}
+
+.footer-legal {
+  color: color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
+  font-size: var(--t-small);
+  max-width: 62ch;
+  display: grid;
   gap: var(--space-2);
 }
 
-.site-footer .language-switcher a[aria-current='page'] {
+/* The legal line: copyright, address and the language switcher in a row
+   (the switcher lives in the footer, owner decision on #12). */
+.footer-legal-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+}
+
+.footer-address {
+  font-size: var(--t-small);
+  color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
+}
+
+.footer-address:hover {
+  color: var(--bi-on-ext-1);
+}
+
+/* The switcher inherits the footer's inks: light on the dark footer. */
+.footer .language-switcher a {
+  color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
+}
+
+.footer .language-switcher a[aria-current='page'] {
+  color: var(--bi-on-ext-1);
+}
+
+/* Full-bleed row (the reference kq48ltim carries the logo edge to edge);
+   the footer's overflow hidden cuts it to the page width without a
+   sideways scrollbar. The row measures what is seen of the logo (0.63em,
+   the cut) and hides the rest. */
+.footer-name-row {
+  position: relative;
+  margin-top: var(--space-8);
+  display: grid;
+  justify-items: center;
+  width: 100vw;
+  margin-inline: var(--footer-bleed);
+  height: calc(clamp(120px, 14.2vw, 204px) * 0.78);
+  overflow: hidden;
+}
+
+/* Desktop cut (S7(d), owner L12): at least 80% of the brand name's
+   height — and of its pictogram — stays visible above the page's bottom
+   edge; the measured visible share is about 75 % (owner L14/L18). S9(e)
+   (owner L19, T6) gives the phone and tablet the same cut, so the phone
+   strip is no longer empty; the base row above is now the 0.78 box at
+   every width. */
+
+/* Pictogram of the kit (master-symbol): one white ink via CSS, aligned to
+   the letters' typographic box: the symbol's ink measures 0.69 of the
+   viewBox with a 14.5% margin at the bottom, so the image measures 1.02em
+   and drops 0.148em for its ink to rest on the letters' baseline. */
+.footer-mark-w {
+  display: inline-block;
+  height: 1.02em;
+  vertical-align: -0.148em;
+  margin-right: var(--footer-mark-gap);
+}
+
+.footer-mark {
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: brightness(0) invert(1) url('#tinta-opaca');
+}
+
+.footer-name {
+  position: relative;
+  font-family: var(--font-display);
   font-weight: 600;
+  font-variation-settings: 'opsz' 48, 'wdth' 100;
+  /* 6.79em of total width (pictogram + text): 14.2vw fits edge to edge
+     with a margin each side at 1440. */
+  font-size: clamp(120px, 14.2vw, 204px);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--bi-on-ext-1);
+  letter-spacing: -0.01em;
+  user-select: none;
+}
+
+/* The reveal script (enhanceFooterName) animates each piece; without
+   script and under reduced motion the whole logo shows. */
+.footer-name span {
+  display: inline-block;
+  opacity: 1;
 }
 
 /* ---------------------------------------------------------------------------
@@ -801,6 +967,718 @@ html.menu-open-scroll {
 }
 
 /* ---------------------------------------------------------------------------
+   Services (artboard #servicios, #13): four photo cards under the intro.
+   Static resting state (no script, reduced motion): a two-row grid, full
+   width with only the inter-card gap, readable as in the artboard. With the
+   fx class (html.fx, set by the script on desktop without reduced motion)
+   the section pins for a screen and a half and the vertical scroll drives
+   the track horizontally. On hover the photo blurs and darkens and the
+   card's panel with the service link appears.
+--------------------------------------------------------------------------- */
+.services-head .lead {
+  margin-top: var(--space-4);
+}
+
+.services-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.svc-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background-color: var(--bi-surface-alt);
+  text-decoration: none;
+  color: var(--bi-on-ext-1);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.svc-card:hover {
+  transform: translateY(-2px);
+}
+
+.svc-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter var(--dur-slow) var(--ease-out);
+}
+
+.svc-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bi-neutral-950) 0%, transparent) 45%,
+    color-mix(in srgb, var(--bi-neutral-950) 55%, transparent)
+  );
+}
+
+/* With the panel open the veil turns uniform, so the 18px blurb keeps AA
+   contrast on the worst pixel of the photo (artboard). The hover reveal is
+   pointer-only (S9a, T6): on touch the tap script owns the panel, so a
+   tap's sticky hover must not re-open a card the visitor just closed. */
+.svc-card:focus-visible .svc-veil {
+  background: color-mix(in srgb, var(--bi-neutral-950) 72%, transparent);
+}
+
+@media (hover: hover) {
+  .svc-card:hover .svc-veil {
+    background: color-mix(in srgb, var(--bi-neutral-950) 72%, transparent);
+  }
+
+  .svc-card:hover .svc-btn {
+    background: var(--bi-background);
+    color: var(--photo-btn-ink);
+  }
+
+  .svc-card:hover img {
+    filter: blur(5px) brightness(0.6);
+  }
+
+  .svc-card:hover .svc-panel {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.svc-name {
+  position: absolute;
+  left: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 2;
+  color: var(--bi-on-ext-1);
+  font-size: var(--t-h3);
+}
+
+.svc-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.svc-blurb {
+  max-width: 34ch;
+  text-shadow: 0 1px 8px color-mix(in srgb, var(--bi-neutral-950) 60%, transparent);
+}
+
+.svc-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding-inline: var(--space-5);
+  border-radius: var(--r-btn);
+  border: 1px solid color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
+  color: var(--bi-on-ext-1); /* kept: label over photo in both themes of the artboard */
+  font-family: var(--font-text);
+  font-size: 16px;
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.svc-card:focus-visible .svc-btn {
+  background: var(--bi-background);
+  color: var(--photo-btn-ink);
+}
+
+.svc-card:focus-visible img {
+  filter: blur(5px) brightness(0.6);
+}
+
+.svc-card:focus-visible .svc-panel {
+  opacity: 1;
+  transform: none;
+}
+
+/* The pinned run (artboard .fx #servicios): the script-only fx class on
+   <html> switches these on; without it the static grid above shows.
+   S7(b) (owner L12): the heading and intro sit in flow before the pin
+   and scroll away first; the pin starts when the card photos' top
+   reaches the viewport top, so the whole card height (photo bottom and
+   label) stays visible during the run. The section's height is measured
+   by the script — the pin's flow position plus the same fixed 900px run
+   plus one pinned screen; position:relative makes pin.offsetTop that
+   flow position. */
+html.fx [data-services] {
+  position: relative;
+  min-height: 0;
+  padding: var(--padt) 0 0;
+}
+
+html.fx .services-pin {
+  /* Pinned just below the header (owner, 2026-12-15): the header stays
+     visible over the services run, so the cards stick under it. */
+  --services-stick: calc(var(--nav) + var(--space-5));
+
+  position: sticky;
+  top: var(--services-stick);
+  height: calc(100vh - var(--services-stick));
+  overflow: hidden;
+}
+
+html.fx .services-track {
+  display: flex;
+  gap: var(--space-5);
+  grid-template-columns: none;
+  padding-left: var(--services-inset);
+  will-change: transform;
+}
+
+html.fx .svc-card {
+  flex: none;
+  width: 400px;
+  height: 520px;
+  aspect-ratio: auto;
+}
+
+/* ---------------------------------------------------------------------------
+   Testimonials «Casos de éxito» (artboard #testimonios, #14): a compact
+   mosaic of written quotes on the left (CSS columns — the cards flow
+   packed, with no aligned rows or gaps, and are never split), the
+   provisional stills of the artboard's video rail and the channel link on
+   the right. Static resting state (no script, reduced motion): the whole
+   mosaic visible, the rail scrollable. With the fx class (html.fx, set by
+   the script on desktop without reduced motion) the section pins: the
+   scroll drives the mosaic vertically, sweeps the rail horizontally and
+   reveals the quotes.
+--------------------------------------------------------------------------- */
+/* The testimonials split follows the artboard's 7/5 cut (its mosaic needs
+   the wider left column); the other splits keep the shared cut above. */
+[data-testimonials] .split > .col-a {
+  grid-column: 1 / 8;
+}
+
+[data-testimonials] .split > .col-b {
+  grid-column: 8 / 13;
+}
+
+.testi-head .lead {
+  margin-top: var(--space-4);
+}
+
+.testi-left .h-block {
+  margin-bottom: var(--space-6);
+}
+
+.mosaic {
+  columns: 2;
+  column-gap: var(--space-5);
+}
+
+.quote {
+  background-color: var(--bi-surface);
+  border: 1px solid var(--bi-border);
+  border-radius: var(--r-lg);
+  padding: var(--space-5);
+  margin-bottom: var(--space-5);
+  break-inside: avoid;
+}
+
+.quote blockquote {
+  font-size: 16px;
+}
+
+.quote.wide blockquote {
+  font-size: var(--t-lead);
+  line-height: 1.45;
+}
+
+.quote cite {
+  display: block;
+  margin-top: var(--space-4);
+  font-style: normal;
+  font-size: var(--t-small);
+  color: var(--bi-text-muted);
+}
+
+.videos-rail {
+  display: flex;
+  gap: var(--space-5);
+  overflow-x: auto;
+  padding-bottom: var(--space-3);
+}
+
+.video-slot {
+  position: relative;
+  flex: none;
+  width: 220px;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background-color: var(--bi-surface-alt);
+}
+
+.video-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+}
+
+.channel-cta {
+  margin-top: var(--space-3);
+}
+
+/* On the mobile pinned run the right column is display:contents, so the
+   channel link keeps the page gutter itself. */
+@media (max-width: 1024px) {
+  html.fx .channel-cta {
+    padding-inline: var(--gut);
+  }
+}
+
+/* S10 (owner L22, T7): the mobile «Casos de éxito» redesign. Static
+   mobile state (no script, reduced motion): the same order as the fx run
+   — the shorts lead, the quotes run as the compact strip below them, the
+   channel link closes — and the same compact sizing. The split releases
+   its columns so the flow order can be rearranged without script. */
+@media (max-width: 1024px) {
+  [data-testimonials] .wrap.split {
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-testimonials] .testi-left,
+  [data-testimonials] .testi-right {
+    display: contents;
+  }
+
+  [data-testimonials] .testi-head {
+    order: 0;
+  }
+
+  [data-testimonials] .videos-rail {
+    order: 1;
+  }
+
+  [data-testimonials] .testi-reel {
+    order: 2;
+  }
+
+  [data-testimonials] .channel-cta {
+    order: 3;
+  }
+
+  /* The stills keep the fx run's svh sizing: the pinned screen fits under
+     the header, the static page simply flows on below it. --testi-fit is
+     the strip's measured height plus the pin's gaps and the channel link
+     (set by the script; 250px is the no-script fallback). */
+  [data-testimonials] .video-slot {
+    width: auto;
+    height: min(460px, calc(100svh - var(--nav) - var(--space-4) - var(--testi-fit, 250px)));
+  }
+
+  /* The strip cards size to their text (no fixed or stretched height, no
+     empty space), about 78vw wide; 100% keeps the two-column tablet
+     mosaic inside its column. */
+  [data-testimonials] .quote {
+    width: min(78vw, 340px, 100%);
+    padding: var(--space-4);
+  }
+
+  [data-testimonials] .quote cite {
+    margin-top: var(--space-3);
+  }
+}
+
+/* The pinned run (artboard .fx #testimonios): the script-only fx class on
+   <html> switches these on; without it the static state above shows. The
+   section height itself is content-driven: the script sets it to one
+   screen plus the larger of the rail's horizontal and the mosaic's
+   vertical overflow — the value below is the fallback before the script's
+   first frame. */
+html.fx [data-testimonials] {
+  height: calc(100vh + 900px);
+  min-height: 0;
+  padding: 0;
+}
+
+html.fx .testi-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: var(--nav);
+}
+
+html.fx .testi-right {
+  /* The video rail sweeps inside its column, never over the quotes. */
+  overflow: hidden;
+}
+
+html.fx .videos-rail {
+  overflow: visible;
+  padding-bottom: 0;
+  will-change: transform;
+}
+
+/* With ten quotes the mosaic no longer fits the pinned screen: the left
+   column becomes a window (the heading stays on top) and the mosaic
+   travels vertically with the scroll, as the rail does horizontally.
+   Without the run (static, tall frame) the mosaic shows whole. */
+html.fx .testi-left {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--nav) - var(--space-8));
+  overflow: hidden;
+}
+
+html.fx .testi-reel {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+html.fx .mosaic {
+  will-change: transform;
+}
+
+html.fx .m-rev {
+  transform: translateY(12px);
+}
+
+html.fx .m-rev.in {
+  transform: none;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+/* -------------------------------------------------------------------------
+   Closing section «Da el primer paso» (#15, artboard #cierre): one booking
+   action on the orange floor. Resting state (no script, reduced motion): the
+   peak — orange ground with the heading and the CTA visible.
+--------------------------------------------------------------------------- */
+#cierre {
+  position: relative;
+  background: var(--bi-primary);
+  color: var(--bi-on-primary);
+}
+
+/* The heading sits at the exact vertical centre (the bubble starts from
+   "when will it sit at the screen centre"): three 1fr/auto/1fr rows with
+   the h2 in the middle one; the CTA lives in the bottom row and enters
+   without moving the heading. */
+.cierre-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  text-align: center;
+  width: min(100% - 2 * var(--gut), var(--wrap-max));
+  margin-inline: auto;
+  padding-block: var(--padt);
+}
+
+/* Colour (owner decision): the CTA stands out in brush ink
+   (--bi-on-primary, 6.9:1 over the orange) and the heading stays as a
+   quieter layer in toasted brown --bi-primary-900 (3.4:1 over the orange,
+   large text). --cierre-tinta is the heading's ink before the bubble
+   arrives (brush black, the only theme the site ships). */
+.cierre-inner h2 {
+  grid-area: 2 / 1;
+  color: var(--bi-primary-900);
+}
+
+.cierre-cta {
+  grid-area: 3 / 1;
+  margin-top: var(--space-7);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--t-closing-cta);
+  line-height: var(--lh-closing-cta);
+  white-space: nowrap;
+  color: var(--bi-on-primary);
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 10px;
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+
+.cierre-cta:hover {
+  text-decoration-thickness: 6px;
+}
+
+.cierre-bubble,
+.cierre-night {
+  display: none;
+}
+
+/* The pinned run (artboard .fx #cierre): the script-only fx class on <html>
+   switches these on; without it the static state above shows. The orange
+   bubble grows from below in a fade (radial gradient, sharp core to 62%);
+   the footer's night sits under it, uncovered as the bubble drops. */
+html.fx .cierre-bubble {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 220vmax;
+  height: 220vmax;
+  margin: var(--cierre-bubble-inset) 0 0 var(--cierre-bubble-inset);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    var(--bi-primary) 0 62%,
+    color-mix(in srgb, var(--bi-primary) 0%, transparent) 100%
+  );
+  transform: translateY(calc(100vh + 110vmax));
+  will-change: transform;
+  pointer-events: none;
+}
+
+html.fx .cierre-night {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: var(--bi-neutral-950);
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.fx #cierre {
+  height: calc(100vh + 900px);
+  min-height: 0;
+  padding: 0;
+  background: var(--bi-surface-alt);
+}
+
+html.fx .cierre-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+html.fx .cierre-inner {
+  padding-block: 0;
+  height: 100vh;
+}
+
+/* ---------------------------------------------------------------------------
+   S9 (owner L19, T6): below 1025px the sections get the desktop effects.
+   The scripts add the fx class at every width without reduced motion; these
+   ≤1024px rules restate the pinned runs in svh so the mobile URL bar cannot
+   break the pinned heights, give the services cards the photo-card look with
+   the tap-open state, and turn the quote mosaic into the horizontal rail.
+   Without the fx class (no script, reduced motion) the static mobile rules
+   below keep their resting state.
+--------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  /* Services (S9a): the same pinned run — one screen under the header,
+     the cards entering from the right. */
+  html.fx .services-pin {
+    height: calc(100svh - var(--services-stick));
+  }
+
+  html.fx .services-track {
+    padding-left: var(--gut);
+  }
+
+  html.fx .svc-card {
+    position: relative;
+    flex: none;
+    width: min(78vw, 400px);
+    height: min(64svh, 520px);
+    aspect-ratio: auto;
+    border: 0;
+    background-color: var(--bi-surface-alt);
+  }
+
+  html.fx .svc-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  html.fx .svc-veil {
+    display: block;
+  }
+
+  html.fx .svc-name {
+    position: absolute;
+    left: var(--space-5);
+    bottom: var(--space-5);
+    padding: 0;
+    color: var(--bi-on-ext-1);
+  }
+
+  html.fx .svc-panel {
+    position: absolute;
+    inset: 0;
+    padding: var(--space-6);
+    gap: var(--space-4);
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  html.fx .svc-blurb {
+    max-width: 34ch;
+    color: inherit;
+    text-shadow: 0 1px 8px color-mix(in srgb, var(--bi-neutral-950) 60%, transparent);
+  }
+
+  html.fx .svc-btn {
+    height: 48px;
+    padding-inline: var(--space-5);
+    font-size: 16px;
+    color: var(--bi-on-ext-1);
+    border-color: color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
+  }
+
+  /* The tap-open state — the panel the desktop hover shows: the veil turns
+     uniform for the blurb's AA contrast, the photo blurs and the button
+     flips to the light ink. */
+  html.fx .svc-card.svc-open .svc-veil {
+    background: color-mix(in srgb, var(--bi-neutral-950) 72%, transparent);
+  }
+
+  html.fx .svc-card.svc-open img {
+    filter: blur(5px) brightness(0.6);
+  }
+
+  html.fx .svc-card.svc-open .svc-panel {
+    opacity: 1;
+    transform: none;
+  }
+
+  html.fx .svc-card.svc-open .svc-btn {
+    background: var(--bi-background);
+    color: var(--photo-btn-ink);
+  }
+
+  /* Testimonials (S10, owner L22): the heading block keeps the normal
+     section top spacing in flow before the pin (the script moves it
+     there); the pin holds one screen — the shorts, the quote strip and
+     the channel link — that fits under the header with the URL bar
+     visible. The section is position:relative so the script measures the
+     pin's flow position; the mobile heights are svh so the URL bar
+     cannot break the pinned screen. */
+  html.fx [data-testimonials] {
+    position: relative;
+    height: calc(100svh + 900px);
+    padding-top: var(--padt);
+  }
+
+  html.fx .testi-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--space-4);
+    padding-top: calc(var(--nav) + var(--space-4));
+  }
+
+  /* The split wrapper and its columns release their boxes: the pin lays
+     out the video rail, the quote rail and the channel link directly,
+     in the S10 order — shorts first, then the quote strip, then the
+     channel link. */
+  html.fx .testi-pin .wrap.split,
+  html.fx .testi-left,
+  html.fx .testi-right {
+    display: contents;
+  }
+
+  html.fx .videos-rail {
+    order: 1;
+    margin-inline: var(--gut);
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  html.fx .testi-reel {
+    order: 2;
+    flex: none;
+    margin-inline: var(--gut);
+  }
+
+  html.fx .channel-cta {
+    order: 3;
+  }
+
+  /* S10(b): the stills are 9:16 cards of about 260×460px, bounded by the
+     small viewport height — the slot leaves room for the strip and the
+     link (the --testi-fit reserve the script measures from elements the
+     slot height cannot change), so header, shorts, quotes and link fit
+     one pinned screen. The width follows the 9:16 ratio. */
+  html.fx .video-slot {
+    width: auto;
+    height: min(460px, calc(100svh - var(--nav) - var(--space-4) - var(--testi-fit, 250px)));
+  }
+
+  /* S10(c): the quotes ride one row, entering from the right in the same
+     run as the shorts; the cards size to their text — no fixed height,
+     no stretching to the strip tallest, no empty space — about 78vw
+     wide, at the strip's comfortable rail type. */
+  html.fx .mosaic {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    width: max-content;
+  }
+
+  html.fx .quote {
+    flex: none;
+    width: min(78vw, 340px);
+    margin-bottom: 0;
+  }
+
+  html.fx .quote blockquote {
+    font-size: 14px;
+  }
+
+  html.fx .quote.wide blockquote {
+    font-size: 15px;
+  }
+
+  html.fx .quote cite {
+    margin-top: var(--space-3);
+  }
+
+  /* Closing (S9d): the same run, restated in svh so the URL bar cannot
+     break the pinned heights. */
+  html.fx #cierre {
+    height: calc(100svh + 900px);
+  }
+
+  html.fx .cierre-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  html.fx .cierre-inner {
+    height: 100svh;
+  }
+}
+
+/* ---------------------------------------------------------------------------
    Narrower desktop: the bar compacts (artboard).
 --------------------------------------------------------------------------- */
 @media (max-width: 1240px) {
@@ -820,6 +1698,21 @@ html.menu-open-scroll {
   .nav .language-switcher {
     font-size: 13px;
   }
+
+  /* Footer (artboard ≤1024px): single-column call, the columns wrap from
+     the left and the logo drops closer to the legal line. */
+  .footer-call {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-cols {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  /* No extra top margin on the name: the row clips at 0.78 of the
+     letters, and a margin pushed the name below the clip, leaving an
+     empty strip on phones. */
 }
 
 /* ---------------------------------------------------------------------------
@@ -920,8 +1813,14 @@ html.menu-open-scroll {
     display: block;
   }
 
-  .approach-steps {
-    margin-top: 0;
+  /* Desktop pulls the steps up over the first step's padding (negative
+     margin). Stacked on mobile that left the photo touching the steps and
+     the ringed dot on the photo (owner request 2026-12-15): the bare
+     `.approach-steps` override never applied — the desktop `.approach-path
+     .approach-steps` wins on specificity — so the mobile rule keeps the
+     same selector and a section-rhythm gap instead of zeroing it. */
+  .approach-path .approach-steps {
+    margin-top: var(--space-7);
   }
 
   .approach-left {
@@ -930,6 +1829,18 @@ html.menu-open-scroll {
 
   .approach-photo {
     max-width: 480px;
+  }
+
+  .services-track {
+    grid-template-columns: 1fr;
+  }
+
+  .svc-card {
+    aspect-ratio: 4 / 3;
+  }
+
+  .quote + .quote {
+    margin-top: var(--space-4);
   }
 }
 
@@ -948,6 +1859,7 @@ html.menu-open-scroll {
     --t-h3: 22px;
     --t-lead: 18px;
     --t-body: 16px;
+    --t-closing-cta: clamp(34px, 9.5vw, 44px);
   }
 
   .hero {
@@ -976,10 +1888,139 @@ html.menu-open-scroll {
     bottom: var(--space-5);
   }
 
+  /* Services: flat card — photo on top, name, description and link always
+     visible (no hover on touch); the block respects the container margin
+     (the track is not inside a .wrap, artboard). */
+  .services-track {
+    width: min(100% - 2 * var(--gut), var(--wrap-max));
+    margin-inline: auto;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .svc-card {
+    aspect-ratio: auto;
+    background-color: var(--bi-surface);
+    border: 1px solid var(--bi-border);
+  }
+
+  .svc-card img {
+    position: static;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    filter: none;
+  }
+
+  .svc-veil {
+    display: none;
+  }
+
+  .svc-name {
+    position: static;
+    padding: var(--space-4) var(--space-4) 0;
+    color: var(--bi-text);
+    font-size: var(--t-h3);
+  }
+
+  .svc-panel {
+    position: static;
+    opacity: 1;
+    transform: none;
+    padding: 0 var(--space-4) var(--space-5);
+    gap: var(--space-3);
+  }
+
+  .svc-blurb {
+    max-width: none;
+    font-size: var(--t-body);
+    color: var(--bi-text-muted);
+    text-shadow: none;
+  }
+
+  /* Flat card (mobile): the button rests on the cream surface, not on the
+     photo, so its resting ink is the dark text token — the photo ink
+     (white) was invisible on cream. Border drawn in the same ink, and the
+     hover state still flips to the light button via the :hover rule above.
+     Same fix as the artboard (owner, 2026-12-15). */
+  .svc-btn {
+    height: 44px;
+    padding-inline: var(--space-4);
+    font-size: 15px;
+    color: var(--bi-text);
+    border-color: color-mix(in srgb, var(--bi-text) 75%, transparent);
+  }
+
+  /* Testimonials: the video rail keeps its touch sweep; the mosaic drops
+     to one column (the desktop columns would leave quotes of 160px); the
+     stills keep the ≤1024px svh sizing (about 260×460, S10). */
+  .videos-rail {
+    gap: var(--space-4);
+  }
+
+  .mosaic {
+    columns: 1;
+  }
+
   /* Touch targets of 44px on standalone links outside running text. */
+  .channel-cta a,
   .hero-address a {
     display: inline-block;
     padding: var(--space-3) 0;
+  }
+
+  /* Closing: heading + CTA full screen; the CTA wraps to two lines (the
+     desktop nowrap overflows the 390px screen — it caused the sideways
+     overflow, the cut text and the off-centre axis; artboard). */
+  #cierre {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .cierre-inner {
+    min-height: 100svh;
+    padding-block: var(--padt);
+  }
+
+  .cierre-cta {
+    white-space: normal;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+  }
+
+  /* Footer (artboard phone): stacked columns with 44px touch targets, the
+     legal line as a column and the logo fitted to the screen width — the
+     cut only by the bottom edge, never by the sides. */
+  .footer-cols {
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .footer-cols a {
+    display: inline-block;
+    padding: var(--space-3) 0;
+  }
+
+  .footer-legal-line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .footer-address,
+  .footer .language-switcher a {
+    display: inline-block;
+    padding: var(--space-3) 0;
+  }
+
+  /* The logo fits edge to edge with a margin each side (6.79em of total
+     width): at 390px, 13.4vw leaves ~17px per side. */
+  .footer-name {
+    font-size: clamp(40px, 13.4vw, 120px);
+  }
+
+  .footer-name-row {
+    height: calc(clamp(40px, 13.4vw, 120px) * 0.78);
+    margin-top: var(--space-7);
   }
 }
 

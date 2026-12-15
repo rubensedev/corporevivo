@@ -2,6 +2,8 @@
 
 What the landing page must contain, agreed with the owner on 2026-12-12. Architecture decisions live in [ADR 0002](../adr/0002-landing-architecture.md) (stack, languages, analytics) and [ADR 0003](../adr/0003-styling-approach.md) (styling); how AI assistants find the site lives in [ai-discoverability.md](ai-discoverability.md). The work is tracked as the roadmap #3 and its children.
 
+The artboard `design/landing/02-bloques-limpios.html` is the visual reference only; the behaviour (scroll and load effects) is specified in [landing-behaviour.md](landing-behaviour.md), and a behaviour change touches the site and that document, never the artboard.
+
 ## Minimum sections
 
 Owner list, verbatim:

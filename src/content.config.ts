@@ -1,16 +1,44 @@
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { defineCollection, z } from 'astro:content';
 
 // Content collections per ADR 0002: sessions, prices, schedule, FAQ and
 // testimonials. Copy drafts for the page sections live in src/content/copy/
 // and belong to issue #10, not to this scaffold.
 
+// A text field of the structured list collections: the same string in es,
+// eu and en side by side (owner decision L6 of
+// odd/tasks/home-sections.md, recorded in docs/knowledge/site-copy.md —
+// prose sections stay per-language Markdown, short structured list
+// collections read one data file per collection).
+const languageText = z.record(z.enum(['es', 'eu', 'en']), z.string());
+// The eu pending-native marker of the unreviewed Basque drafts
+// (docs/knowledge/site-copy.md), kept per item inside the data files.
+const euPendingNative = z.object({ eu: z.literal('pending-native') }).optional();
+
+// Sessions of the services section (#13, spec S2 of
+// odd/tasks/home-sections.md): one item per card in the single data file
+// src/content/sessions.yaml, read with Astro's `file()` loader. es is the
+// source (docs/knowledge/site-copy.md). `order` is the card order of the
+// section (the old file numbers 01-, 02-, …); the photo names a provisional
+// file of src/assets/photos/provisional/ (docs/knowledge/photography.md)
+// and alt carries its draft alt text in each language. `review` keeps the
+// eu pending-native marker; the scaffold placeholder of #6 is retired with
+// the per-item files.
 const sessions = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/sessions' }),
+  // Note: the `file()` loader resolves its fileName from the project root
+  // (astro/loaders file.js), whatever its doc comment says, hence the full
+  // path.
+  loader: file('src/content/sessions.yaml'),
   schema: z.object({
-    name: z.string(),
-    blurb: z.string(),
-    duration: z.string().optional(),
+    id: z.string(),
+    order: z.number(),
+    photo: z.string(),
+    booking: z.boolean().optional(),
+    review: euPendingNative,
+    name: languageText,
+    blurb: languageText,
+    link_label: languageText,
+    alt: languageText,
   }),
 });
 
@@ -40,20 +68,34 @@ const faq = defineCollection({
   }),
 });
 
+// Testimonials of the home section «Casos de éxito» (#14, spec S3 of
+// odd/tasks/home-sections.md): one item per testimonial in the single data
+// file src/content/testimonials.yaml, read with Astro's `file()` loader.
+// es is the source (docs/knowledge/site-copy.md). `order` is the mosaic
+// order of the section (the old file numbers 01-, 02-, …); `wide: true`
+// marks the artboard's two larger feature quotes; every quote and author
+// of the artboard mosaic is a mock value declared in the item's `mocks:`
+// key (stripped here: the schema keeps the keys the built pages use);
+// `review` keeps the eu pending-native marker; the scaffold placeholder of
+// #6 is retired with the per-item files.
 const testimonials = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/testimonials' }),
+  loader: file('src/content/testimonials.yaml'),
   schema: z.object({
-    quote: z.string(),
-    author: z.string(),
-    source: z.string().optional(),
+    id: z.string(),
+    order: z.number(),
+    wide: z.boolean().optional(),
+    review: euPendingNative,
+    quote: languageText,
+    author: languageText,
   }),
 });
 
 // Landing copy drafts per language, src/content/copy/<lang>/<NN-section>.md
 // (docs/knowledge/site-copy.md, issue #10). The language pages of #8 read the
-// hero section; #12 renders hero, who-it-is-for and approach. The schema keeps
-// only the keys the built pages use; zod silently strips the structured keys
-// of the sections their issues have not built yet (#13–#15).
+// hero section; #12 renders hero, who-it-is-for and approach; #13 renders the
+// sessions section. The schema keeps only the keys the built pages use; zod
+// silently strips the structured keys of the sections their issues have not
+// built yet (#14–#15).
 const copy = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/copy' }),
   schema: z.object({
@@ -62,10 +104,32 @@ const copy = defineCollection({
     title: z.string(),
     subtitle: z.string().optional(),
     cta: z.object({ label: z.string(), href: z.string() }).optional(),
+    // 04-sessions section lead of #13 (the card content lives in the
+    // sessions collection, not in the copy draft).
+    intro: z.string().optional(),
+    // 08-testimonials channel link of #14 (the quote content lives in the
+    // testimonials collection, not in the copy draft): the label and href
+    // of the «Ver más testimonios en el canal →» link.
+    video_cta: z.string().optional(),
+    video_url: z.string().optional(),
     // In-page anchor id of the section on the home page (the navigation
     // links to the language home per owner decision S3, 2026-12-14; the
     // anchor ids remain the sections' own ids and the scroll targets).
     anchor: z.string().optional(),
+    // Footer (#pie) of the home page (#15, T3b, spec S4 of
+    // odd/tasks/home-sections.md): the four navigation labels, the booking
+    // label, the social labels, the address line and the copyright line of
+    // the artboard footer.
+    footer: z
+      .object({
+        nav: z.array(z.string()),
+        reservar: z.string(),
+        instagram: z.string(),
+        youtube: z.string(),
+        address: z.string(),
+        copyright: z.string(),
+      })
+      .optional(),
     // 02-who-it-is-for and 03-approach structured data (rendered by #12;
     // the approach steps are title + description per spec S10, 2026-12-14).
     fits: z.array(z.string()).optional(),

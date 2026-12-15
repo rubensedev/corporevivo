@@ -127,6 +127,49 @@ const homePath = `/${lang}/`;
       heroIo.observe(hero);
     }
 
+    // Hide on scroll down once the closing section is reached (owner,
+    // 2026-12-15: "hide header when scrolling down when 'da el primer
+    // paso' section is reached"): once the top of «Da el primer paso»
+    // (cierre) reaches the viewport top, scrolling down hides the bar and
+    // any scroll up shows it again; above that point it always shows. An open mobile menu and a focused header link keep it
+    // visible (CSS :focus-within enforces the focus case). Desktop only:
+    // below the 1025px breakpoint the bar never hides, so phones and
+    // tablets keep the always-visible behaviour. Without script the
+    // class never exists and the bar never hides. Reduced motion hides
+    // and shows without animation (the global rule kills the
+    // transition). The class is re-checked per scroll frame, as the
+    // artboard does (an intersection observer misses the exact crossing).
+    var closing = document.getElementById('cierre');
+    if (header && closing && 'requestAnimationFrame' in window) {
+      var desktop = window.matchMedia('(min-width: 1025px)');
+      var hideTicking = false;
+      var lastY = window.pageYOffset;
+      var goingDown = false;
+      var aplicar = function () {
+        hideTicking = false;
+        if (!desktop.matches) {
+          header.classList.remove('nav--hidden');
+          return;
+        }
+        var passed = closing.getBoundingClientRect().top <= 0;
+        var focused = header.contains(document.activeElement);
+        var menuOpen = header.classList.contains('menu-open');
+        header.classList.toggle('nav--hidden', passed && goingDown && !focused && !menuOpen);
+      };
+      var onHideScroll = function () {
+        var y = window.pageYOffset;
+        if (y > lastY) goingDown = true;
+        else if (y < lastY) goingDown = false;
+        lastY = y;
+        if (hideTicking) return;
+        hideTicking = true;
+        requestAnimationFrame(aplicar);
+      };
+      window.addEventListener('scroll', onHideScroll, { passive: true });
+      window.addEventListener('resize', onHideScroll);
+      aplicar();
+    }
+
     // Mobile menu: reveal with aria-expanded; a link click, Escape or a
     // desktop viewport closes it; Tab stays between the button and the
     // panel; no scrolling behind the open panel.

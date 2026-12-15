@@ -1,0 +1,142 @@
+# Testimonials of the home section «Casos de éxito» (#14, spec S3 of
+# odd/tasks/home-sections.md): one item per testimonial, its text fields
+# holding es, eu and en side by side (owner decision on the many small
+# content files, L6 of odd/tasks/home-sections.md; the rule is recorded in
+# docs/knowledge/site-copy.md). es is the source: when copy changes, change
+# Spanish first, then port to eu and en. `order` is the mosaic order of the
+# section; `wide: true` marks the artboard's two larger feature quotes.
+# Every quote and author of the artboard mosaic is a mock value, declared
+# in the item's `mocks:` key per docs/knowledge/site-copy.md. `review`
+# keeps the eu pending-native marker of the unreviewed Basque drafts.
+- id: miren-g
+  order: 1
+  mocks: [quote, author]
+  review:
+    eu: pending-native
+  quote:
+    es: "Después de muchos años sin hacer nada pensaba que ya era tarde para empezar. En la valoración me sentí escuchada y sin ningún juicio."
+    eu: "Urte askotan ezer egin gabe ibili ondoren, beranduegia zela uste nuen hasitzako. Ebaluazioan entzuna sentitu nuen, epairik gabe."
+    en: "After many years without exercising, I thought it was too late to start. At the assessment I felt listened to, with no judgement at all."
+  author:
+    es: "Miren G., 52 años, vuelve al ejercicio después de años"
+    eu: "Miren G., 52 urte, urte askoren ondoren ariketara itzulia"
+    en: "Miren G., 52, back to exercise after years"
+- id: jon-a
+  order: 2
+  mocks: [quote, author]
+  review:
+    eu: pending-native
+  quote:
+    es: "Llegué con miedo a la rodilla y a estropear algo. Aquí cada ejercicio tiene su explicación y se adapta a cómo estoy cada día."
+    eu: "Belaunaren beldurrez eta zerbait apurtzearen beldurrez heldu nintzen. Hemen ariketa bakoitzak bere azalpena du eta egunero nola nagoenaren arabera egokitzen da."
+    en: "I came afraid for my knee and afraid of breaking something. Here every exercise has its explanation and is adapted to how I am each day."
+  author:
+    es: "Jon A., 46 años, molestias de rodilla"
+    eu: "Jon A., 46 urte, belauneko deserosotasunak"
+    en: "Jon A., 46, knee discomfort"
+- id: ainhoa-l
+  order: 3
+  wide: true
+  mocks: [quote, author]
+  review:
+    eu: pending-native
+  quote:
+    es: "Jubilada, con ganas de cuidarme y de seguir activa. Me encanta el grupo pequeño y la calma con la que se trabaja. Sigo subiendo escaleras sin pensar y bailando en las bodas, pero mejor acompañada."
+    eu: "Pensionatua, neure burua zaintzea eta aktibo jarraitzea gustoko ditut. Talde txikia eta lan egiteko lasaitasuna maite ditut. Eskailerak pentsatu gabe igotzen jarraitzen dut eta ezteietan dantzatzen, baina hobeki lagundurik."
+    en: "Retired, keen to take care of myself and stay active. I love the small group and the calm pace of the work. I still climb the stairs without thinking and dance at weddings — but better accompanied now."
+  author:
+    es: "Ainhoa L., 68 años, jubilada activa"
+    eu: "Ainhoa L., 68 urte, pensionatu aktiboa"
+    en: "Ainhoa L., 68, active retiree"
+- id: iker-b
+  order: 4
+  mocks: [quote, author]
+  review:
+    eu: pending-native
+  quote:
+    es: "Ya no me levanto rígido cada mañana."
+    eu: "Ez dut goeroetan zurrun jaikitzen."
+    en: "I no longer wake up stiff every morning."
+  author:
+    es: "Iker B., 39 años, rigidez matinal"
+    eu: "Iker B., 39 urte, goizeko zurruntasuna"
+    en: "Iker B., 39, morning stiffness"
+- id: maialen-f
+  order: 5
+  mocks: [quote, author]
+  review:
+    eu: pending-native
+  quote:
+    es: "En el gimnasio me sentía un número. Aquí voy a mi ritmo y noto los avances semana a semana."
+    eu: "Gimnasian zenbaki bat sentitzen nintzen. Hemen nire erritmoan noa eta aurrerapena nabaritzen dut astero."
+    en: "At the gym I felt like a number. Here I go at my own pace and notice the progress week by week."
+  author:
+    es: "Maialen F., 44 años, dejaba el gimnasio cada mes"
+    eu: "Maialen F., 44 urte, gimnasioa uzten zuen hilero"
+    en: "Maialen F., 44, left the gym every month"
+- id: pello-a
+  order: 6
+  mocks: [quote, author]
+  review:
+    eu: pending-native
+  quote:
+    es: "Entiendo por fin por qué me dolía la espalda: trabajo sentado y nunca había aprendido a moverme."
+    eu: "Azkenik ulertzen dut zergatik min egiten zidan bizkarrak: eserita lan egiten dut eta inoiz ez nuen mugitzen ikasi."
+    en: "I finally understand why my back hurt: I work sitting down and had never learned to move."
+  author:
+    es: "Pello A., 58 años, trabajo de oficina"
+    eu: "Pello A., 58 urte, bulegoko lana"
+    en: "Pello A., 58, office work"
+- id: nerea-t
+  order: 7
+  mocks: [quote, author]
+  review:
+    eu: pending-native
+  quote:
+    es: "Entreno fuerza desde hace años, pero aquí entendí mi cadera y mi respiración; mis sesiones han mejorado."
+    eu: "Indarra urteetan entrenatu dut, baina hemen nire aldaka eta arnasketa ulertu ditut; nire saioak hobetu egin dira."
+    en: "I had trained strength for years, but here I understood my hip and my breathing; my sessions have improved."
+  author:
+    es: "Nerea T., 31 años, ya entrenaba en el gimnasio"
+    eu: "Nerea T., 31 urte, gimnasioan entrenatzen zen dagoeneko"
+    en: "Nerea T., 31, already trained at the gym"
+- id: unai-s
+  order: 8
+  mocks: [quote, author]
+  review:
+    eu: pending-native
+  quote:
+    es: "Con miedo a lesionarme llevaba dos años sin hacer apenas ejercicio. La valoración inicial me dio un punto de partida realista y, por primera vez, un plan que puedo sostener."
+    eu: "Lesioaren beldurrez, ia ezer egin gabe ibili nintzen bi urtez. Hasierako ebaluazioak abiapuntu errealista eman dit eta, lehenengo aldiz, mantendu ditudan plan bat."
+    en: "Afraid of getting injured, I had barely exercised for two years. The initial assessment gave me a realistic starting point and, for the first time, a plan I can sustain."
+  author:
+    es: "Unai S., 35 años, vuelta tras una lesión"
+    eu: "Unai S., 35 urte, lesio baten ondoren itzulia"
+    en: "Unai S., 35, back after an injury"
+- id: jose-mari-r
+  order: 9
+  mocks: [quote, author]
+  review:
+    eu: pending-native
+  quote:
+    es: "Con 71 años he recuperado el movimiento del hombro y la confianza para volver a nadar. Nadie me apura y cada sesión se adapta a cómo amanezco."
+    eu: "71 urterekin sorbaldaren mugimendua berreskuratu dut eta igeri egiteko konfiantza. Inork ez dit azkartzen eta saio bakoitza nola esnatzen nuenean egokitzen da."
+    en: "At 71 I have recovered the movement of my shoulder and the confidence to swim again. Nobody rushes me and each session adapts to how I wake up."
+  author:
+    es: "José Mari R., 71 años, jubilado"
+    eu: "José Mari R., 71 urte, pensionatua"
+    en: "José Mari R., 71, retired"
+- id: carmen-m
+  order: 10
+  wide: true
+  mocks: [quote, author]
+  review:
+    eu: pending-native
+  quote:
+    es: "Me costaba bajar al suelo y levantarme, y había dejado de intentarlo. Ahora trabajo en el suelo cada semana, con calma y sin prisa, y he vuelto a jugar con mi nieta en el parque sin miedo a quedarme atrapada en el suelo. Nunca me he sentido un caso raro ni un número: cada ejercicio se explica, se entiende para qué sirve y se adapta a cómo amanezco ese día."
+    eu: "Lurrera jaistea eta igotzea kostatzen zitzaidan, eta saiatzeari utzi nion. Orain astero lurrean lantzen dut, lasai eta presarik gabe, eta berriro jolasten dut nire bilobarekin parkean, lurrean harrapatuta geratzeko beldurrik gabe. Inoiz ez dut kasu bitxi edo zenbaki bat sentitu: ariketa bakoitza azaltzen da, zergatik den ulertzen da eta egunero nola esnatzen nuenean egokitzen da."
+    en: "Getting down to the floor and back up was hard, and I had stopped trying. Now I work on the floor every week, calmly and without hurry, and I play with my granddaughter in the park again without fear of getting stuck on the floor. I have never felt like a strange case or a number: every exercise is explained, you understand what it is for and it adapts to how I wake up that day."
+  author:
+    es: "Carmen M., 66 años, rigidez generalizada"
+    eu: "Carmen M., 66 urte, zurruntasun orokorra"
+    en: "Carmen M., 66, generalised stiffness"

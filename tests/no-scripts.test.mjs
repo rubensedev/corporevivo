@@ -21,6 +21,10 @@ function walk(dir) {
 // the enfoque step markers): the header script and the approach script,
 // inlined from their components, plus the artboard's hero-entrance head
 // line (one synchronous line that sets html.m-enter before the first paint).
+// Issue #13 adds the services track scroll (the pinned .fx run of the
+// artboard's #servicios section), also inlined from its component. Issue
+// #14 adds the testimonials scroll the same way (the pinned .fx run of
+// the artboard's #testimonios section).
 // The markers identify each script.
 const ALLOWED_SCRIPTS = [
   { file: 'index.html', description: 'root language detection', marker: 'detectRedirect', count: 1 },
@@ -36,6 +40,22 @@ const ALLOWED_SCRIPTS = [
   { file: join('es', 'index.html'), description: 'hero entrance head line', marker: 'm-enter', count: 1 },
   { file: join('eu', 'index.html'), description: 'hero entrance head line', marker: 'm-enter', count: 1 },
   { file: join('en', 'index.html'), description: 'hero entrance head line', marker: 'm-enter', count: 1 },
+  { file: join('es', 'index.html'), description: 'services track scroll', marker: 'enhanceServicesTrack', count: 1 },
+  { file: join('eu', 'index.html'), description: 'services track scroll', marker: 'enhanceServicesTrack', count: 1 },
+  { file: join('en', 'index.html'), description: 'services track scroll', marker: 'enhanceServicesTrack', count: 1 },
+  { file: join('es', 'index.html'), description: 'testimonials scroll', marker: 'enhanceTestimonials', count: 1 },
+  { file: join('eu', 'index.html'), description: 'testimonials scroll', marker: 'enhanceTestimonials', count: 1 },
+  { file: join('en', 'index.html'), description: 'testimonials scroll', marker: 'enhanceTestimonials', count: 1 },
+  // Issue #15 (T3a) adds the closing scroll the same way (the pinned .fx
+  // run of the artboard's #cierre section: bubble, night, heading and CTA).
+  { file: join('es', 'index.html'), description: 'closing scroll', marker: 'enhanceClosing', count: 1 },
+  { file: join('eu', 'index.html'), description: 'closing scroll', marker: 'enhanceClosing', count: 1 },
+  { file: join('en', 'index.html'), description: 'closing scroll', marker: 'enhanceClosing', count: 1 },
+  // T3b adds the footer logo reveal the same way (the artboard's
+  // letter-by-letter rise of the cut #pie logo, kq48ltim/mliopds4).
+  { file: join('es', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
+  { file: join('eu', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
+  { file: join('en', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
 ];
 
 let htmlFiles;

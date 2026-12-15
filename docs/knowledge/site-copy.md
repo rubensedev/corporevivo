@@ -18,13 +18,22 @@ The section list is the owner's minimum list, verbatim in [landing-product.md](l
 
 | Page | Section files |
 | --- | --- |
-| Inicio | `01-hero`, `02-who-it-is-for`, `08-testimonials` |
+| Inicio | `01-hero`, `02-who-it-is-for`, `03-approach`, the services section (`04-sessions` heading and intro; the cards come from the `sessions` collection, see below), `08-testimonials` |
 | Método | `03-approach` |
-| Servicios | `04-sessions`, `05-prices`, `06-schedule` |
+| Servicios | `05-prices`, `06-schedule`; the `04-sessions` body prose elaborates the services when that page is designed |
 | Sobre mí | `07-about` |
 | Contacto | `09-faq`, `10-location`, `11-contact` |
 
 The primary CTA is «Reserva tu valoración inicial» / "Book your initial assessment": the navigation carries no CTA, so it lives in the hero (01) and contact (11) sections, and every page keeps it reachable in its closing section (exact placement pending the design).
+
+## Prose per language, lists in one data file
+
+Owner decision (2026-12-15, L6 of [odd/tasks/home-sections.md](../../odd/tasks/home-sections.md)). The owner asked why the site used so many small content files: "Why is this way to work? Creating a lot of sources files, is it a more expensive (in time and tokens) and messy work?" and "Is it the correct way to place content on a landing page like this, to have multiple content files?". The decision, accepted on the parent's recommendation:
+
+- **Prose sections stay one Markdown file per section per language** (`src/content/copy/<lang>/<NN-section>.md`, the drafts above).
+- **Short structured list collections are one data file per collection**, read with Astro's `file()` loader, with the languages side by side: each item holds its non-text fields once (`id`, `order`, and the item's own fields such as `photo`, `booking`, `wide`, `mocks`) and every text field as an object with `es`, `eu` and `en`. es is the source; the eu strings keep the pending-native marker per item as `review: { eu: pending-native }`.
+
+The structured collections built so far follow it: the services cards in `src/content/sessions.yaml` (#13) and the testimonial quotes in `src/content/testimonials.yaml` (#14). `order` is the item's position (the old per-language file numbers `01-`, `02-`, …).
 
 ## Frontmatter contract
 
@@ -43,16 +52,66 @@ Section-specific structured fields, which the section issues will render as list
 | 01-hero | `subtitle`, `cta` (`label`, `href`), `secondary_cta` |
 | 02-who-it-is-for | `fits` (list), `not_for` (list) |
 | 03-approach | `subtitle`, `steps` (list of `title`, `description`), `cta` (closing link «Conoce el método →»; `href` is the language home until the method page exists) |
-| 04-sessions | `intro`, `sessions` (list of `name`, `blurb`) |
+| 04-sessions | `intro` (the card data lives in the `sessions` collection, not in this file) |
 | 05-prices | `intro`, `prices` (list of `name`, `price`, `unit`, `note`) |
 | 06-schedule | `intro`, `schedule` (list of `day`, `hours`) |
 | 07-about | `person` (`name`, `role`, `photo_caption`), `credentials` (list) |
-| 08-testimonials | `intro`, `testimonials` (list of `quote`, `author`), `video_url` |
+| 08-testimonials | `intro`, `video_cta`, `video_url` (the quotes live in the `testimonials` collection, see below) |
 | 09-faq | `intro`, `faq` (list of `q`, `a`) |
 | 10-location | `address`, `neighborhood`, `maps_url`, `instagram`, `youtube`, `map_embed` |
-| 11-contact | `cta` (`label`, `href`), `phone`, `email`, `instagram`, `address` |
+| 11-contact | `cta` (`label`, `href`), `phone`, `email`, `instagram`, `address`, `footer` (`nav`, `reservar`, `instagram`, `youtube`, `address`, `copyright`) |
 
-The Markdown body carries the narrative prose of each section; the frontmatter carries the structured data. Descriptions in `sessions[].blurb` are short card texts; the body elaborates.
+The Markdown body carries the narrative prose of each section; the frontmatter carries the structured data. The services card texts are short blurbs in the `sessions` collection; the `04-sessions` body elaborates for the future Servicios page.
+
+### Services section from the artboard (spec S2 of odd/tasks/home-sections.md)
+
+Owner request (2026-12-15), verbatim: "Approve 13 to 15, ask me if you need anything and start implementing. Remember to do it like artboard says, copys, design, etc".
+
+The home services section «Un enfoque diferente del movimiento» adopts the `#servicios` section of `design/landing/02-bloques-limpios.html`: heading, intro and photo cards, Spanish verbatim from the artboard — heading, intro («Propuestas distintas que se complementan y comparten una misma filosofía: el movimiento como herramienta de conocimiento, desarrollo y cuidado personal.») and the five cards Ground, Functional+ (PNM), Trabajo restaurativo y postural, K-Stretch and «Valoración inicial», each with its blurb and its link label. eu and en are drafts; the eu strings keep the pending-native marker (`review: { eu: pending-native }` in each item).
+
+The card content lives in the `sessions` collection data file `src/content/sessions.yaml`, one item per card (es is the source; `order` is the card order, the rule of [Prose per language, lists in one data file](#prose-per-language-lists-in-one-data-file)). Each item carries `id`, `order`, `photo` (a file of `src/assets/photos/provisional/`, the photos the artboard uses) and the text fields `name`, `blurb`, `link_label` and `alt` (the photo's draft alt text in each language, from the photography draft table) as `es`/`eu`/`en` objects. Changing a service text is a content-only change. The artboard's fifth card («Valoración inicial») additionally carries `booking: true`: it is a booking action, not a service page link.
+
+The card links are placeholders per S5 (carried over from #12): the four service cards point to the current language home, same tab, with a code comment in the component, until the Servicios page exists. The fifth card ships as a booking card (owner decision, 2026-12-15, L3: "Add it, like the artboard (Recommended)"): until the TidyCal URL exists (#16) it points to the current language home in a new tab with `target="_blank" rel="noopener"` and a code comment naming #16, the same booking placeholder rule as the hero CTA. The artboard's `title` tooltips («página pendiente de diseño») are dropped as design annotations. The K-Stretch card's alt text follows the photography draft table, which differs slightly from the artboard's alt (see [photography.md](photography.md)); the same rule applies to the fifth card's alt. No «Foto provisional» chips.
+
+### Hero subtitle (spec S8 of odd/tasks/landing-header-hero.md)
+
+Owner request, verbatim (2026-12-14): "Improve this copy and give me a shorter version of it to use as a 'subtitle': Un espacio donde el movimiento, la fuerza y la conciencia se integran para ayudarte a moverte mejor, reducir limitaciones y desarrollar un cuerpo fuerte, adaptable y funcional." and "It should talk about the space something like: Un espacio donde el movimiento, la fuerza y la conciencia se integran...but I do not like to repeat cuerpo".
+
+### Testimonials section from the artboard (spec S3 of odd/tasks/home-sections.md)
+
+Owner request (2026-12-15), verbatim: "Approve 13 to 15, ask me if you need anything and start implementing. Remember to do it like artboard says, copys, design, etc".
+
+The home testimonials section «Casos de éxito» adopts the `#testimonios` section of `design/landing/02-bloques-limpios.html`: heading, intro («Historias reales, con el permiso de quien las cuenta.»), the mosaic of written testimonials and the link «Ver más testimonios en el canal →», Spanish verbatim from the artboard. eu and en are drafts; the eu strings keep the pending-native marker (`review: { eu: pending-native }` in each item). The old drafts' video sentence («Próximamente también en vídeo…») and their body prose are retired: the artboard shows no such line, and no video embed ships.
+
+The quotes live in the `testimonials` collection data file `src/content/testimonials.yaml`, one item per testimonial (es is the source; `order` is the mosaic order, the rule of [Prose per language, lists in one data file](#prose-per-language-lists-in-one-data-file)). Each item carries `id`, `order`, `quote` (without guillemets: the component wraps it in «…») and `author` (first name, age and context in one string, as the artboard's `cite`) as `es`/`eu`/`en` objects, and `wide: true` on the artboard's two larger feature quotes. Adding a testimonial is a content-only change.
+
+Every quote is a mock value: the owner has collected none yet. Each item declares `mocks: [quote, author]`, and the table under [Mock data](#mock-data) lists them.
+
+The video part of the artboard section ships without the embeds: per spec S3 this issue builds the written testimonials and the channel link, and the video embeds are tracked in #33. The right column keeps the artboard's three 9:16 slots as provisional stills ([photography.md](photography.md)) with no play control — a control with nothing to play would be a fake control — and the artboard's «Vídeo provisional» chips are dropped as design annotations. Whether the stills should link to the channel until #33 lands is an owner decision.
+
+The channel link opens in a new tab with `rel="noopener"`, following the site's external-link convention (the hero address link); the artboard's own link is same-tab. The label (`video_cta`) and href (`video_url`) live in the 08-testimonials draft; the channel URL is a confirmed fact, so no file lists it under `mocks:`.
+
+### Closing section from the artboard (spec S4 of odd/tasks/home-sections.md)
+
+Owner request (2026-12-15), verbatim: "Approve 13 to 15, ask me if you need anything and start implementing. Remember to do it like artboard says, copys, design, etc".
+
+The home closing section «Da el primer paso» adopts the `#cierre` section of `design/landing/02-bloques-limpios.html`: the heading («Da el primer paso») and the booking CTA «Reserva tu valoración inicial», Spanish verbatim from the artboard. eu and en are drafts; the eu copy keeps the pending-native marker (`review: pending-native` in its file).
+
+The copy (title, CTA label and the `anchor: cierre` field) comes from the `11-contact` drafts — the same section the Contacto page will render (the artboard shows no other text in this section). The CTA is a booking placeholder per S5 (carried over from #12): until the TidyCal URL exists (#16) it points to the current language home in a new tab with `target="_blank" rel="noopener"` and a code comment naming #16, the same booking placeholder rule as the hero CTA; the draft's mocked `cta.href` (TidyCal, declared in its `mocks:` key) does not ship. The CTA retires as the footer's top edge enters the screen (the artboard's og0ld5gh phase), which needs the #pie footer of T3b on the page.
+
+### Footer from the artboard (spec S4 of odd/tasks/home-sections.md)
+
+Owner request (2026-12-15), verbatim: "Approve 13 to 15, ask me if you need anything and start implementing. Remember to do it like artboard says, copys, design, etc".
+
+The home footer adopts the `#pie` footer of `design/landing/02-bloques-limpios.html`: the navigation columns (Método, Servicios · Sobre mí, Contacto, Reservar · Instagram, YouTube), the copyright line (© CorporeVivo · Estudio de movimiento en Donostia.) and the big logo cut by the page's bottom edge (kq48ltim), Spanish verbatim from the artboard. eu and en are drafts; the eu copy keeps the pending-native marker (`review: pending-native` in its file).
+
+The copy (`nav`, `reservar`, the social labels, `address`, `copyright`) comes from the `footer:` block of the `11-contact` drafts — the same section the Contacto page will render. The four navigation links are placeholders per S5 (carried over from #12): each points to the current language home, same tab, with a code comment in the component. «Reservar» is the booking placeholder: until the TidyCal URL exists (#16) it points to the current language home in a new tab with `target="_blank" rel="noopener"` and a code comment naming #16, the same booking placeholder rule as the closing CTA. The artboard's `title` tooltips («página pendiente de diseño») are dropped as design annotations, the same rule as the services cards.
+
+The social links (Instagram https://www.instagram.com/corporevivo/, YouTube https://www.youtube.com/@CORPOREVIVO-j6d/shorts) and the address are real facts (see [Real facts already used](#real-facts-already-used)); each opens in a new tab with `rel="noopener"`. The footer address shows «Zarautz Kalea, 33», the short form of the confirmed address, linked to Google Maps; nothing loads from Google Maps on the page until the visitor follows the link (spec S4, tracked with the Google Business Profile of #18).
+
+The language switcher lives in the footer (owner decision on #12: "Inside the mobile menu and the footer"), on the legal line next to the copyright. The theme switch (Automático/Claro/Oscuro) lands with #9 and the legal links (aviso legal, privacidad, cookies) with #19 (spec S5): both are left out, each with a code comment in the component naming where it goes.
+
+The footer's logo reveal (the letters and the pictogram rise from below, kq48ltim/e9qqo8r8/mliopds4) is an artboard scroll effect that needs script; it ships like the other artboard effects: on desktop, without reduced motion, the reveal runs, and without script or under reduced motion the static resting state shows the whole logo. The artboard's pictogram file (`symbol-only.svg`) is missing from the artboard assets folder; the component ships the kit's `master-symbol.svg`, which the artboard's design comment names as its source, recoloured to the one white ink of that comment.
 
 ### Hero subtitle (spec S8 of odd/tasks/landing-header-hero.md)
 
@@ -86,7 +145,7 @@ Owner decision, verbatim (2026-12-14, superseding "Keep the licensed stock photo
 
 ## Mock data
 
-Every invented value — prices, schedule hours, testimonials, email, owner's name, photo captions, TidyCal URL, group sizes, spoken languages — ships as a realistic mock value so the copy reads as a real site (decision of 2026-12-13, task T5 of [landing-content](../../odd/tasks/landing-content.md), spec S3). Mock values are never presented as confirmed facts: the table below is the record of what the owner must confirm or replace. Files containing any mock value list the affected field paths in a `mocks:` frontmatter key (body text, when applicable, is listed as `body`); files with no mock carry no `mocks:` key.
+Every invented value — prices, schedule hours, testimonials, email, owner's name, photo captions, TidyCal URL, group sizes, spoken languages — ships as a realistic mock value so the copy reads as a real site (decision of 2026-12-13, task T5 of [landing-content](../../odd/tasks/landing-content.md), spec S3). Mock values are never presented as confirmed facts: the table below is the record of what the owner must confirm or replace. Files containing any mock value list the affected field paths in a `mocks:` key — frontmatter in the copy drafts, an item key in the data files (body text, when applicable, is listed as `body`); files with no mock carry no `mocks:` key. The data files carry the key the same way (the testimonials of #14 live in `src/content/testimonials.yaml`, not in the copy drafts).
 
 The mock values are identical across `es`, `en` and `eu` — same prices, hours, names and URLs; only the wording is translated.
 
@@ -94,7 +153,7 @@ The mock values are identical across `es`, `en` and `eu` — same prices, hours,
 | --- | --- | --- |
 | Booking URL (09-faq, 11-contact `cta.href`) | https://tidycal.com/corporevivo/valoracion-inicial | the real TidyCal booking link |
 
-The booking CTAs built so far (the hero of #12; `01-hero.md` `cta.href`) do not link to the TidyCal URL yet: per the owner (2026-12-14, decision S4 of odd/tasks/landing-header-hero.md) every booking CTA links to the current language's home in a new tab (`target="_blank" rel="noopener"`) as a placeholder, with the final tab behaviour already in place, until the real TidyCal URL exists (#16). Each language's `01-hero.md` carries that placeholder in its `cta.href` (still listed in its `mocks:` key) and the components ship it with a code comment. The not-yet-built sections (09-faq, 11-contact) still carry the TidyCal mock in their drafts; when #14/#15 render them, the same placeholder rule applies until #16 lands. |
+The booking CTAs built so far (the hero of #12; `01-hero.md` `cta.href`; the services fifth card of #13; the closing section and the footer «Reservar» of #15) do not link to the TidyCal URL yet: per the owner (2026-12-14, decision S4 of odd/tasks/landing-header-hero.md) every booking CTA links to the current language's home in a new tab (`target="_blank" rel="noopener"`) as a placeholder, with the final tab behaviour already in place, until the real TidyCal URL exists (#16). Each language's `01-hero.md` carries that placeholder in its `cta.href` (still listed in its `mocks:` key) and the components ship it with a code comment. The not-yet-rendered section (09-faq) still carries the TidyCal mock in its draft, and the rendered closing section's `11-contact.md` keeps its mocked `cta.href` unshipped; the same placeholder rule applies until #16 lands. |
 | Initial assessment (05 `prices`) | free, 45-minute session | whether it is free, and its length |
 | Individual session (05 `prices`) | 45 € per session | the real price |
 | Session bundle (05 `prices`) | 380 €, 10 sessions | the real price and number of sessions |
@@ -106,12 +165,12 @@ The booking CTAs built so far (the hero of #12; `01-hero.md` `cta.href`) do not 
 | Owner name (07-about `person`) | Iker Etxeberria (an invented mock name) | the owner's real name |
 | Photo caption (07-about `person.photo_caption`) | "Iker Etxeberria, en el estudio de CorporeVivo (foto provisional)" | the caption after the real photo shoot |
 | Map (10-location `map_embed`) | the Google Maps link https://maps.app.goo.gl/bv62j5JbMxi23bSL8 as a stand-in | the cookieless interactive embed, delivered with #15 |
-| Testimonials (08 `testimonials`) | 3 written mock testimonials: Miren G., 52, back to exercise after years; Jon A., 46, knee discomfort; Ainhoa L., 68, active retiree | real testimonials, collected with consent |
+| Testimonials (`src/content/testimonials.yaml` `quote`, `author`) | 10 written mock testimonials from the artboard mosaic: Miren G., 52; Jon A., 46; Ainhoa L., 68; Iker B., 39; Maialen F., 44; Pello A., 58; Nerea T., 31; Unai S., 35; José Mari R., 71; Carmen M., 66 | real testimonials, collected with consent |
 
 **No mock value remains at launch.** Before launch the owner confirms or replaces every value in the table above; a file stops being mocked only when its `mocks:` key is updated or removed with it. Find the files that still declare mocks:
 
 ```bash
-grep -rln "^mocks:" src/content/copy
+grep -rln "mocks:" src/content
 ```
 
 ## Real facts already used
@@ -135,8 +194,8 @@ Close, calm, alive, for people who never felt at home in a gym (spec S4). Second
 
 ## Basque review status
 
-`eu/` drafts are machine-drafted and **not** reviewed: each file carries `review: pending-native`. Per the owner, the Basque copy is reviewed by the owner or someone close before it ships (spec S2 / landing-product.md). Before launch, every `review: pending-native` must be resolved; find them with:
+`eu/` drafts are machine-drafted and **not** reviewed: each copy file carries `review: pending-native`, and each item of the structured list data files carries `review: { eu: pending-native }`. Per the owner, the Basque copy is reviewed by the owner or someone close before it ships (spec S2 / landing-product.md). Before launch, every pending-native marker must be resolved; find them with:
 
 ```bash
-grep -rln "review: pending-native" src/content/copy
+grep -rln "pending-native" src/content
 ```
