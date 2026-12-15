@@ -52,12 +52,22 @@ const faq = defineCollection({
   }),
 });
 
+// Testimonials of the home section «Casos de éxito» (#14, spec S3 of
+// odd/tasks/home-sections.md): one file per testimonial per language,
+// src/content/testimonials/<lang>/<NN-testimonial>.md, es the source
+// (docs/knowledge/site-copy.md). The file number (01-, 02-, …) is the
+// mosaic order of the section; every quote and author of the artboard
+// mosaic is a mock value declared in the file's `mocks:` key. `wide`
+// marks the artboard's two larger feature quotes. The root-level scaffold
+// placeholder of #6 matches no per-language folder and is retired by this
+// pattern.
 const testimonials = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/testimonials' }),
+  loader: glob({ pattern: '{es,eu,en}/**/*.md', base: './src/content/testimonials' }),
   schema: z.object({
+    lang: z.enum(['es', 'eu', 'en']),
     quote: z.string(),
     author: z.string(),
-    source: z.string().optional(),
+    wide: z.boolean().optional(),
   }),
 });
 
@@ -78,6 +88,11 @@ const copy = defineCollection({
     // 04-sessions section lead of #13 (the card content lives in the
     // sessions collection, not in the copy draft).
     intro: z.string().optional(),
+    // 08-testimonials channel link of #14 (the quote content lives in the
+    // testimonials collection, not in the copy draft): the label and href
+    // of the «Ver más testimonios en el canal →» link.
+    video_cta: z.string().optional(),
+    video_url: z.string().optional(),
     // In-page anchor id of the section on the home page (the navigation
     // links to the language home per owner decision S3, 2026-12-14; the
     // anchor ids remain the sections' own ids and the scroll targets).

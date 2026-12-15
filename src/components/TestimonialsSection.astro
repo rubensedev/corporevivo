@@ -1,0 +1,166 @@
+---
+// Testimonials section «Casos de éxito» (#14, spec S3 of
+// odd/tasks/home-sections.md), from the chosen artboard
+// design/landing/02-bloques-limpios.html (#testimonios): a mosaic of
+// written testimonials (quote, first name, age and context) and the link
+// «Ver más testimonios en el canal →», Spanish verbatim from the artboard;
+// eu and en are drafts. The heading, intro and channel link come from the
+// 08-testimonials copy draft; the quotes come from the per-language
+// `testimonials` collection (src/content/testimonials/), so adding a
+// testimonial is a content-only change.
+// The artboard's three 9:16 video slots keep their provisional stills as
+// previews of the channel's video testimonials; the video embeds are #33
+// (spec S3: no video embed in this section), so the stills carry no play
+// control — a control with nothing to play would be a fake control — and
+// the artboard's «Vídeo provisional» chips are dropped as design
+// annotations.
+// Channel link: the site's external-link convention (the hero address
+// link) opens external links in a new tab with rel="noopener"; the
+// artboard's own link is same-tab.
+// Scroll effect (artboard .fx .testi-pin): on desktop, without reduced
+// motion, the section pins and the vertical scroll drives the quote mosaic
+// vertically and the video rail horizontally, revealing the quotes; without
+// script or under reduced motion the static resting state shows — the
+// whole mosaic visible, the rail scrollable — the default state of this
+// markup and of site.css.
+const { copy, testimonials, lang } = Astro.props;
+
+// The provisional stills of the artboard's video slots
+// (docs/knowledge/photography.md), resolved at build time from
+// src/assets/photos/provisional/: the alt texts are the photography draft
+// table's, in the file's language (the eu draft keeps its
+// pending-native-review status like the rest of the eu copy). For the
+// third slot the artboard's alt differs from the draft table and the table
+// wins, as with the K-Stretch card of #13.
+const photoFiles = import.meta.glob('../assets/photos/provisional/*.jpg', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+});
+const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
+
+const VIDEO_SLOTS = [
+  {
+    photo: 'provisional-testimonials-background.jpg',
+    alt: {
+      es: 'Personas de distintas edades estirando juntas en un estudio',
+      eu: 'Adin desberdineko pertsonak elkarrekin luzatzen estudio batean',
+      en: 'People of different ages stretching together in a studio',
+    },
+  },
+  {
+    photo: 'provisional-session-small-group.jpg',
+    alt: {
+      es: 'Grupo pequeño estirando en el suelo en un estudio de madera con luz natural',
+      eu: 'Pertsona gutxiko talde bat lurrean luzatzen, egurrezko estudio batean',
+      en: 'A small group stretching on the floor in a wood-panelled, natural-light studio',
+    },
+  },
+  {
+    photo: 'provisional-about-studio-placeholder.jpg',
+    alt: {
+      es: 'Estudio tranquilo con colchonetas y una manta doblada a la luz de una ventana',
+      eu: 'Estudio lasai bat, mat eta manta tolestuekin leihoaren argian',
+      en: 'A quiet studio with mats and a folded blanket in window light',
+    },
+  },
+];
+---
+
+<section class="alt" id={copy.data.anchor} data-testimonials aria-labelledby="testimonials-title">
+  <div class="testi-pin">
+    <div class="wrap split">
+      <div class="testi-left col-a">
+        <div class="h-block testi-head">
+          <h2 id="testimonials-title">{copy.data.title}</h2>
+          <p class="lead">{copy.data.intro}</p>
+        </div>
+        <div class="testi-reel">
+          <div class="mosaic" data-testimonials-mosaic>
+            {
+              testimonials.map((t) => (
+                <article class:list={['quote', 'm-rev', { wide: t.data.wide }]}>
+                  <blockquote>«{t.data.quote}»</blockquote>
+                  <cite>{t.data.author}</cite>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+      <div class="testi-right col-b">
+        <div class="videos-rail" data-testimonials-rail>
+          {
+            VIDEO_SLOTS.map((slot) => (
+              <div class="video-slot">
+                <img src={photoUrl(slot.photo)} alt={slot.alt[lang]} loading="lazy" />
+              </div>
+            ))
+          }
+        </div>
+        <p class="channel-cta">
+          <a href={copy.data.video_url} target="_blank" rel="noopener">{copy.data.video_cta}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // The testimonials scroll (artboard .fx #testimonios): the section pins
+  // and the vertical scroll drives the quote mosaic vertically and the
+  // video rail horizontally, revealing the quotes as they enter. The fx
+  // class on <html> switches the pinned CSS on; the default markup and CSS
+  // keep the static resting state — the whole mosaic visible and the rail
+  // scrollable — so no script and reduced motion lose no content.
+  function enhanceTestimonials() {
+    var section = document.querySelector('[data-testimonials]');
+    if (!section) return;
+    var rail = section.querySelector('[data-testimonials-rail]');
+    var mosaic = section.querySelector('[data-testimonials-mosaic]');
+    var reel = section.querySelector('.testi-reel');
+    if (!rail || !mosaic || !reel) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var desktop = window.matchMedia('(min-width: 1025px)').matches;
+    if (reduce || !desktop || !('requestAnimationFrame' in window)) return;
+    document.documentElement.classList.add('fx');
+    var quotes = Array.prototype.slice.call(section.querySelectorAll('.quote'));
+    var clamp01 = function (v) {
+      return v < 0 ? 0 : v > 1 ? 1 : v;
+    };
+    var update = function () {
+      // The pinned run is as long as its content asks — the larger of the
+      // rail's horizontal overflow and the mosaic's vertical overflow — so
+      // no empty ground sits between the last resting content and the
+      // closing section (artboard). The section height in site.css is the
+      // fallback before the script's first frame.
+      var maxV = Math.max(rail.scrollWidth - rail.clientWidth, 0);
+      var maxM = Math.max(mosaic.offsetHeight - reel.clientHeight, 0);
+      var wantH = Math.round(window.innerHeight + Math.max(maxV, maxM));
+      if (Math.abs(section.offsetHeight - wantH) > 1) section.style.height = wantH + 'px';
+      var total = section.offsetHeight - window.innerHeight;
+      var settled = total <= 0;
+      var pt = settled ? 0 : clamp01(-section.getBoundingClientRect().top / total);
+      rail.style.transform = 'translateX(' + -pt * maxV + 'px)';
+      mosaic.style.transform = settled ? '' : 'translateY(' + (-pt * maxM).toFixed(2) + 'px)';
+      var revStep = 0.7 / quotes.length;
+      quotes.forEach(function (el, i) {
+        el.classList.toggle('in', settled || pt > 0.06 + i * revStep);
+      });
+    };
+    var ticking = false;
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        update();
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+
+  enhanceTestimonials();
+</script>

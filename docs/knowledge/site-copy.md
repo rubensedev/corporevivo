@@ -47,7 +47,7 @@ Section-specific structured fields, which the section issues will render as list
 | 05-prices | `intro`, `prices` (list of `name`, `price`, `unit`, `note`) |
 | 06-schedule | `intro`, `schedule` (list of `day`, `hours`) |
 | 07-about | `person` (`name`, `role`, `photo_caption`), `credentials` (list) |
-| 08-testimonials | `intro`, `testimonials` (list of `quote`, `author`), `video_url` |
+| 08-testimonials | `intro`, `video_cta`, `video_url` (the quotes live in the `testimonials` collection, see below) |
 | 09-faq | `intro`, `faq` (list of `q`, `a`) |
 | 10-location | `address`, `neighborhood`, `maps_url`, `instagram`, `youtube`, `map_embed` |
 | 11-contact | `cta` (`label`, `href`), `phone`, `email`, `instagram`, `address` |
@@ -63,6 +63,24 @@ The home services section «Un enfoque diferente del movimiento» adopts the `#s
 The card content lives in the `sessions` collection, one file per session per language at `src/content/sessions/<lang>/<NN-session>.md` (es is the source; the file number `01-`, `02-`, … is the card order). Each file carries `lang`, `name`, `blurb`, `link_label`, `photo` (a file of `src/assets/photos/provisional/`, the photos the artboard uses) and `alt` (the photo's draft alt text in the file's language, from the photography draft table). Changing a service text is a content-only change.
 
 The card links are placeholders per S5 (carried over from #12): each points to the current language home, same tab, with a code comment in the component, until the Servicios page exists. The artboard's fifth card («Valoración inicial», the booking CTA) is not part of the home section: the booking CTA belongs to the closing section (#15/#16). The artboard's `title` tooltips («página pendiente de diseño») are dropped as design annotations. The K-Stretch card's alt text follows the photography draft table, which differs slightly from the artboard's alt (see [photography.md](photography.md)). No «Foto provisional» chips.
+
+### Hero subtitle (spec S8 of odd/tasks/landing-header-hero.md)
+
+Owner request, verbatim (2026-12-14): "Improve this copy and give me a shorter version of it to use as a 'subtitle': Un espacio donde el movimiento, la fuerza y la conciencia se integran para ayudarte a moverte mejor, reducir limitaciones y desarrollar un cuerpo fuerte, adaptable y funcional." and "It should talk about the space something like: Un espacio donde el movimiento, la fuerza y la conciencia se integran...but I do not like to repeat cuerpo".
+
+### Testimonials section from the artboard (spec S3 of odd/tasks/home-sections.md)
+
+Owner request (2026-12-15), verbatim: "Approve 13 to 15, ask me if you need anything and start implementing. Remember to do it like artboard says, copys, design, etc".
+
+The home testimonials section «Casos de éxito» adopts the `#testimonios` section of `design/landing/02-bloques-limpios.html`: heading, intro («Historias reales, con el permiso de quien las cuenta.»), the mosaic of written testimonials and the link «Ver más testimonios en el canal →», Spanish verbatim from the artboard. eu and en are drafts; the eu files keep `review: pending-native`. The old drafts' video sentence («Próximamente también en vídeo…») and their body prose are retired: the artboard shows no such line, and no video embed ships.
+
+The quotes live in the `testimonials` collection, one file per testimonial per language at `src/content/testimonials/<lang>/<NN-testimonial>.md` (es is the source; the file number `01-`, `02-`, … is the mosaic order). Each file carries `lang`, `quote` (without guillemets: the component wraps it in «…»), `author` (first name, age and context in one string, as the artboard's `cite`) and `wide: true` on the artboard's two larger feature quotes. Adding a testimonial is a content-only change.
+
+Every quote is a mock value: the owner has collected none yet. Each file declares `mocks: [quote, author]`, and the table under [Mock data](#mock-data) lists them.
+
+The video part of the artboard section ships without the embeds: per spec S3 this issue builds the written testimonials and the channel link, and the video embeds are tracked in #33. The right column keeps the artboard's three 9:16 slots as provisional stills ([photography.md](photography.md)) with no play control — a control with nothing to play would be a fake control — and the artboard's «Vídeo provisional» chips are dropped as design annotations. Whether the stills should link to the channel until #33 lands is an owner decision.
+
+The channel link opens in a new tab with `rel="noopener"`, following the site's external-link convention (the hero address link); the artboard's own link is same-tab. The label (`video_cta`) and href (`video_url`) live in the 08-testimonials draft; the channel URL is a confirmed fact, so no file lists it under `mocks:`.
 
 ### Hero subtitle (spec S8 of odd/tasks/landing-header-hero.md)
 
@@ -96,7 +114,7 @@ Owner decision, verbatim (2026-12-14, superseding "Keep the licensed stock photo
 
 ## Mock data
 
-Every invented value — prices, schedule hours, testimonials, email, owner's name, photo captions, TidyCal URL, group sizes, spoken languages — ships as a realistic mock value so the copy reads as a real site (decision of 2026-12-13, task T5 of [landing-content](../../odd/tasks/landing-content.md), spec S3). Mock values are never presented as confirmed facts: the table below is the record of what the owner must confirm or replace. Files containing any mock value list the affected field paths in a `mocks:` frontmatter key (body text, when applicable, is listed as `body`); files with no mock carry no `mocks:` key.
+Every invented value — prices, schedule hours, testimonials, email, owner's name, photo captions, TidyCal URL, group sizes, spoken languages — ships as a realistic mock value so the copy reads as a real site (decision of 2026-12-13, task T5 of [landing-content](../../odd/tasks/landing-content.md), spec S3). Mock values are never presented as confirmed facts: the table below is the record of what the owner must confirm or replace. Files containing any mock value list the affected field paths in a `mocks:` frontmatter key (body text, when applicable, is listed as `body`); files with no mock carry no `mocks:` key. Collection files carry the key the same way (the testimonials of #14 live in `src/content/testimonials/`, not in the copy drafts).
 
 The mock values are identical across `es`, `en` and `eu` — same prices, hours, names and URLs; only the wording is translated.
 
@@ -116,12 +134,12 @@ The booking CTAs built so far (the hero of #12; `01-hero.md` `cta.href`) do not 
 | Owner name (07-about `person`) | Iker Etxeberria (an invented mock name) | the owner's real name |
 | Photo caption (07-about `person.photo_caption`) | "Iker Etxeberria, en el estudio de CorporeVivo (foto provisional)" | the caption after the real photo shoot |
 | Map (10-location `map_embed`) | the Google Maps link https://maps.app.goo.gl/bv62j5JbMxi23bSL8 as a stand-in | the cookieless interactive embed, delivered with #15 |
-| Testimonials (08 `testimonials`) | 3 written mock testimonials: Miren G., 52, back to exercise after years; Jon A., 46, knee discomfort; Ainhoa L., 68, active retiree | real testimonials, collected with consent |
+| Testimonials (`src/content/testimonials/<lang>/` `quote`, `author`) | 10 written mock testimonials from the artboard mosaic: Miren G., 52; Jon A., 46; Ainhoa L., 68; Iker B., 39; Maialen F., 44; Pello A., 58; Nerea T., 31; Unai S., 35; José Mari R., 71; Carmen M., 66 | real testimonials, collected with consent |
 
 **No mock value remains at launch.** Before launch the owner confirms or replaces every value in the table above; a file stops being mocked only when its `mocks:` key is updated or removed with it. Find the files that still declare mocks:
 
 ```bash
-grep -rln "^mocks:" src/content/copy
+grep -rln "^mocks:" src/content
 ```
 
 ## Real facts already used

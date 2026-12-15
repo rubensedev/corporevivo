@@ -22,7 +22,9 @@ function walk(dir) {
 // inlined from their components, plus the artboard's hero-entrance head
 // line (one synchronous line that sets html.m-enter before the first paint).
 // Issue #13 adds the services track scroll (the pinned .fx run of the
-// artboard's #servicios section), also inlined from its component.
+// artboard's #servicios section), also inlined from its component. Issue
+// #14 adds the testimonials scroll the same way (the pinned .fx run of
+// the artboard's #testimonios section).
 // The markers identify each script.
 const ALLOWED_SCRIPTS = [
   { file: 'index.html', description: 'root language detection', marker: 'detectRedirect', count: 1 },
@@ -41,6 +43,9 @@ const ALLOWED_SCRIPTS = [
   { file: join('es', 'index.html'), description: 'services track scroll', marker: 'enhanceServicesTrack', count: 1 },
   { file: join('eu', 'index.html'), description: 'services track scroll', marker: 'enhanceServicesTrack', count: 1 },
   { file: join('en', 'index.html'), description: 'services track scroll', marker: 'enhanceServicesTrack', count: 1 },
+  { file: join('es', 'index.html'), description: 'testimonials scroll', marker: 'enhanceTestimonials', count: 1 },
+  { file: join('eu', 'index.html'), description: 'testimonials scroll', marker: 'enhanceTestimonials', count: 1 },
+  { file: join('en', 'index.html'), description: 'testimonials scroll', marker: 'enhanceTestimonials', count: 1 },
 ];
 
 let htmlFiles;
