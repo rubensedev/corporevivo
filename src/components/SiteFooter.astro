@@ -155,9 +155,9 @@ const GITHUB_URL = 'https://github.com/rubensedev';
   //   2 the other letters follow outward from the centre (the delay grows
   //     with the distance to the centre, in CSS through --d);
   //   3 the blur clears and the name settles.
-  // Scrolling back up removes the arrived class, so the reveal plays again on
-  // the next arrival; it resets below half visible, which keeps it from
-  // flickering at the edge. Without script or under reduced motion the
+  // Scrolling well back up removes the is-in class, so the reveal plays again
+  // on the next arrival; it resets only once the row is mostly out of view
+  // (below 15% visible), which keeps it from flickering at the edge. Without script or under reduced motion the
   // markup and CSS keep the static resting state — the whole logo visible —
   // so no content is lost.
   function enhanceFooterName() {
@@ -189,14 +189,16 @@ const GITHUB_URL = 'https://github.com/rubensedev';
     nombre.classList.add('footer-name--armed');
     // The row is the element that actually reaches the viewport: the name is
     // taller than the cut. Arriving at half visible arms the clock; falling
-    // back below half visible resets it.
+    // back below 15% visible resets it.
     var io = new IntersectionObserver(
       function (entries) {
         var e = entries[0];
         if (e.intersectionRatio >= 0.5) nombre.classList.add('is-in');
-        else if (e.intersectionRatio < 0.5) nombre.classList.remove('is-in');
+        // Reset only once the row is mostly out of view, so a small scroll up
+        // at the page end does not snap the visible logo back to hidden.
+        else if (e.intersectionRatio < 0.15) nombre.classList.remove('is-in');
       },
-      { threshold: [0, 0.5, 1] }
+      { threshold: [0, 0.15, 0.5, 1] }
     );
     io.observe(fila);
   }

@@ -1933,7 +1933,7 @@ describe('tall screens and the footer logo (T4, owner L13)', () => {
     expect(pin).toMatch(/justify-content:center/);
     const card = css.match(/html\.fx \.svc-card\{[^}]*\}/)?.[0] ?? '';
     expect(card, 'the card height is a clamp of the screen height, bounded').toMatch(
-      /--svc-h:clamp\(480px, ?calc\(\(100svh ?- ?var\(--services-stick\)\) ?\* ?\.66\), ?72svh\)/,
+      /--svc-h:clamp\(480px, ?calc\(\(100svh ?- ?var\(--services-stick\)\) ?\* ?\.66\), ?760px\)/,
     );
     expect(card, 'the card height follows the variable').toMatch(/height:var\(--svc-h\)/);
     expect(card, 'the width keeps the 10:13 card proportion').toMatch(/calc\(var\(--svc-h\) ?\* ?10 ?\/ ?13\)/);
@@ -1956,8 +1956,8 @@ describe('tall screens and the footer logo (T4, owner L13)', () => {
       expect(page, `/${lang}/: the logo reveal observes the logo row`).toContain('IntersectionObserver');
       expect(page, `/${lang}/: the armed state is set by the script`).toContain('footer-name--armed');
       expect(page, `/${lang}/: the trigger class toggles on arrival`).toContain("'is-in'");
-      expect(page, `/${lang}/: the reveal resets below half visible (hysteresis)`).toMatch(
-        /intersectionRatio < 0\.5/,
+      expect(page, `/${lang}/: the reveal resets only when the row is mostly out of view (hysteresis)`).toMatch(
+        /intersectionRatio < 0\.15/,
       );
     }
   });

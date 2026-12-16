@@ -687,14 +687,12 @@ html.menu-open-scroll {
    one white ink (brightness 0 + invert + the tinta-opaca alpha filter of
    the component).
 
-   Round 2 (#38, T3, spec S10–S11, owner L9): the footer fills at least the
-   viewport (min-height, svh over the vh fallback), so the page's last
-   screen is the footer itself and no closing black shows above its content;
-   the free height goes above the bottom bar. The logo row is sticky to the
-   viewport bottom (its containing block is the footer's wrapper), so the
-   logo reveal has a scroll runway of the footer's own height — about one
-   viewport (enhanceFooterName). The footer clips sideways with overflow-x
-   clip, not hidden: a hidden overflow would make it the sticky container.
+   Round 2 (#38, T3/T4, spec S10-S11, owner L9 and L13): the footer fills at
+   least the viewport (min-height, svh over the vh fallback), so the page's
+   last screen is the footer itself, and its top block is centred in the free
+   height. The logo row sits in normal flow at the very end of the page; its
+   reveal runs on a clock when the page end is reached (enhanceFooterName),
+   not on a scroll runway. The footer clips sideways with overflow-x clip.
 --------------------------------------------------------------------------- */
 .footer {
   display: flex;
@@ -1434,13 +1432,13 @@ html.fx .services-track {
 }
 
 /* The cards take about two thirds of the pinned screen, between a readable
-   minimum and 72% of the screen, and keep the 10:13 proportion of the
+   minimum and a 760px cap (owner: "it is huge" on a very tall window), and keep the 10:13 proportion of the
    artboard card: the heading scrolls in flow before the pin, so the pinned
    block is the cards alone, centred in the screen; on a tall screen they
    grow instead of leaving the band empty (owner L9). */
 html.fx .svc-card {
   flex: none;
-  --svc-h: clamp(480px, calc((100svh - var(--services-stick)) * 0.66), 72svh);
+  --svc-h: clamp(480px, calc((100svh - var(--services-stick)) * 0.66), 760px);
 
   height: var(--svc-h);
   width: calc(var(--svc-h) * 10 / 13);
