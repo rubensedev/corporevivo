@@ -5,33 +5,48 @@
 // radios keep the checked state, the keyboard and the focus ring; the page's
 // head script (src/theme/theme.mjs) applies and remembers the choice.
 //
+// Round 2 (#38, spec S12, owner L9: "use lucide icons"): each option shows a
+// Lucide icon. `iconOnly` (the footer's copy) hides the visible words; each
+// option keeps its translated name as visually hidden text inside its label,
+// so the radio's accessible name does not change. The mobile menu's copy shows
+// the icon and the visible label. Icons: Lucide (ISC licence, © Lucide
+// Contributors), inlined by src/components/icons/LucideIcon.astro.
+//
 // Self-contained like LanguageSwitcher.astro: markup here, look in
 // src/styles/theme-switcher.css. The `name` prop is the radio group name and
 // must be unique per copy on the page: the mobile menu uses "tema-menu", the
-// footer's copy (#38) uses "tema". Each copy's radios share the data-theme-choice
-// attribute, so the one script keeps every copy in step.
+// footer's copy uses "tema" (the no-script :has() rules in site.css key on
+// it). Each copy's radios share the data-theme-choice attribute, so the one
+// script keeps every copy in step.
 //
 // The strings follow the language of the page; the eu strings are drafts
 // pending native review, like the rest of the eu copy.
+import LucideIcon from './icons/LucideIcon.astro';
+
 const LABELS = {
   es: { group: 'Tema', device: 'Automático', light: 'Claro', dark: 'Oscuro' },
   eu: { group: 'Gaia', device: 'Automatikoa', light: 'Argia', dark: 'Iluna' },
   en: { group: 'Theme', device: 'Automatic', light: 'Light', dark: 'Dark' },
 };
 
-const CHOICES = ['device', 'light', 'dark'];
+// Choice → Lucide icon: Monitor follows the device, Sun is light, Moon dark.
+const CHOICES = [
+  { choice: 'device', icon: 'monitor' },
+  { choice: 'light', icon: 'sun' },
+  { choice: 'dark', icon: 'moon' },
+];
 
-const { lang, name } = Astro.props;
+const { lang, name, iconOnly = false } = Astro.props;
 const label = LABELS[lang];
 const labelId = `${name}-label`;
 ---
 
-<div class="theme-switch">
+<div class="theme-switch" data-variant={iconOnly ? 'icons' : 'text'}>
   <span class="theme-switch-label" id={labelId}>{label.group}</span>
   <div class="theme-opts" role="radiogroup" aria-labelledby={labelId}>
     {
-      CHOICES.map((choice) => (
-        <label>
+      CHOICES.map(({ choice, icon }) => (
+        <label class="theme-opt">
           <input
             type="radio"
             name={name}
@@ -39,7 +54,8 @@ const labelId = `${name}-label`;
             data-theme-choice={choice}
             checked={choice === 'device'}
           />
-          <span>{label[choice]}</span>
+          <LucideIcon name={icon} />
+          <span class="theme-opt-text">{label[choice]}</span>
         </label>
       ))
     }

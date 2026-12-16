@@ -1,0 +1,34 @@
+---
+// Lucide icons (S12, odd/tasks/footer-theme.md; owner L9: "use lucide icons"),
+// inlined so the theme switch needs no package. Lucide is ISC-licensed
+// (https://lucide.dev, © Lucide Contributors); the paths are the Lucide
+// 1.2 outline set (@iconify-json/lucide), as in the repository icon kit
+// (.agents/skills/design-taste-frontend/assets/icons/demo/ui-*.svg).
+// Only the three the theme switch uses: monitor (Automático), sun (Claro),
+// moon (Oscuro). The icon is decorative: the radio's label names it.
+const PATHS = {
+  monitor: '<rect width="20" height="14" x="2" y="3" rx="2" /><path d="M8 21h8m-4-4v4" />',
+  sun: '<circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />',
+  moon: '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />',
+};
+
+const { name } = Astro.props;
+if (!PATHS[name]) throw new Error(`LucideIcon: unknown icon "${name}"`);
+---
+
+<svg
+  class="lucide-icon"
+  data-icon={name}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="20"
+  height="20"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  set:html={PATHS[name]}
+></svg>

@@ -20,6 +20,8 @@
 // #19 (spec S6); the online services are not listed yet (spec S4).
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import ThemeSwitcher from './ThemeSwitcher.astro';
+import InstagramMark from './icons/InstagramMark.astro';
+import YouTubeMark from './icons/YouTubeMark.astro';
 // The pictogram is the artboard's own one-ink export (symbol-only.svg,
 // data-mode="light"), recoloured to pure white by the footer's CSS filter
 // chain exactly as the artboard does.
@@ -82,18 +84,21 @@ const GITHUB_URL = 'https://github.com/rubensedev';
                  exist yet (issue #16), so Reserva ahora opens the language
                  home in a new tab. -->
             <li>
-              <a href={homePath} target="_blank" rel="noopener">{footer.reservar}</a>
+              <a class="footer-cta" href={homePath} target="_blank" rel="noopener">{footer.reservar}</a>
             </li>
           </ul>
         </section>
         <section class="footer-group">
           <h2 class="footer-group-title">{footer.groups[2]}</h2>
-          <ul>
+          <!-- Social marks (spec S15, owner L9): the real Instagram and YouTube
+               marks in white, icon-only; the link keeps the translated name
+               as its accessible name (aria-label), the marks are aria-hidden. -->
+          <ul class="footer-socials">
             <li>
-              <a href={SOCIAL.instagram} target="_blank" rel="noopener">{footer.instagram}</a>
+              <a class="footer-social" href={SOCIAL.instagram} target="_blank" rel="noopener" aria-label={footer.instagram}><InstagramMark /></a>
             </li>
             <li>
-              <a href={SOCIAL.youtube} target="_blank" rel="noopener">{footer.youtube}</a>
+              <a class="footer-social" href={SOCIAL.youtube} target="_blank" rel="noopener" aria-label={footer.youtube}><YouTubeMark /></a>
             </li>
           </ul>
         </section>
@@ -104,11 +109,18 @@ const GITHUB_URL = 'https://github.com/rubensedev';
          #19 adds their pages. -->
     <div class="footer-bottom">
       <p class="footer-credit">{creditBefore}<a href={GITHUB_URL} target="_blank" rel="noopener">@rubensedev</a>{creditAfter}</p>
+      <!-- Centre block (spec S19, owner): the © line, then the legal labels on
+           their own line; plain text until #19 adds the pages. -->
+      <div class="footer-centre">
+        <p class="footer-legal">{footer.copyright}</p>
+        <p class="footer-legal-links">{footer.legal.join(' · ')}</p>
+      </div>
+      <!-- Right column (spec S19, owner): the language switcher above the theme
+           switch, in that order, right-aligned. -->
       <div class="footer-switches">
         <LanguageSwitcher lang={lang} />
-        <ThemeSwitcher lang={lang} name="tema" />
+        <ThemeSwitcher lang={lang} name="tema" iconOnly />
       </div>
-      <p class="footer-legal">{footer.copyright} · {footer.legal.join(' · ')}</p>
     </div>
     <div class="footer-name-row">
         <!-- One line: the reveal script splits the name's textContent into
@@ -132,14 +144,18 @@ const GITHUB_URL = 'https://github.com/rubensedev';
 </footer>
 
 <script is:inline>
-  // The footer logo reveal (artboard kq48ltim, e9qqo8r8, mliopds4): at
-  // every width (mobile S9(e), owner L19, T6), without reduced motion, the letters of "CorporeVivo" and the
-  // pictogram rise from below in a fade and a blur, with a delay that
-  // grows with the distance to the centre (the pictogram is the most
-  // external step of its side); the reveal completes right at the end of
-  // the page, where the logo shows whole. The default markup and CSS keep
-  // the static resting state — the whole logo visible — so no script and
-  // reduced motion lose no content.
+  // The footer logo reveal (artboard kq48ltim, e9qqo8r8, mliopds4), round 2
+  // (#38, spec S10, owner L9: "more slow ... at least two or three phases of
+  // scrolling"). The logo row is sticky to the viewport bottom (site.css), so
+  // it stays on screen while the footer scrolls: the runway is the footer's own
+  // height, about one viewport. Progress pf runs 0 when the footer's top edge
+  // reaches the viewport bottom and 1 at the page end, where the logo shows
+  // whole. Three phases of that runway:
+  //   1 the pictogram and the centre letters rise and fade in;
+  //   2 the other letters rise outward from the centre, inner ones first;
+  //   3 the blur clears and the whole name settles.
+  // Without script or under reduced motion the default markup and CSS keep
+  // the static resting state — the whole logo visible — so no content is lost.
   function enhanceFooterName() {
     var pie = document.getElementById('pie');
     var nombre = document.getElementById('footer-name');
@@ -159,29 +175,35 @@ const GITHUB_URL = 'https://github.com/rubensedev';
         letras.push(s);
       }
     })();
+    var FASE = 1 / 3; // one of the three phases, as a share of the runway
     var centro = (letras.length - 1) / 2;
     var clamp01 = function (v) {
       return v < 0 ? 0 : v > 1 ? 1 : v;
     };
+    // Each piece starts rising at `inicio` (a share of the runway) and takes
+    // one phase to arrive. d is the distance to the centre: 0 at the centre
+    // letter, 1 at the outermost letter.
+    var piezas = letras.map(function (s, i) {
+      var d = centro ? Math.abs(i - centro) / centro : 0;
+      return { el: s, inicio: d <= 0.2 ? 0 : FASE + ((FASE * 0.9) * (d - 0.2)) / 0.8 };
+    });
+    if (mark) piezas.push({ el: mark, inicio: 0, ink: true });
     var update = function () {
-      var fila = pie.querySelector('.footer-name-row');
-      var rf = fila.getBoundingClientRect();
-      var filaAbs = rf.top + window.pageYOffset;
-      var pfTotal = Math.max(document.documentElement.scrollHeight - filaAbs, 1);
-      var pf = clamp01((window.innerHeight - rf.top) / pfTotal);
-      var piezas = letras.slice();
-      if (mark) piezas.push(mark);
-      piezas.forEach(function (s, i) {
-        var d = i < letras.length ? Math.abs(i - centro) / centro : (centro + 1) / centro;
-        var lp = clamp01(pf * (1.9 + 0.15 * d) - d * 0.9);
-        s.style.opacity = (0.25 + 0.75 * lp).toFixed(3);
+      var alto = pie.offsetHeight || 1;
+      var fTop = pie.getBoundingClientRect().top;
+      var pf = clamp01((window.innerHeight - fTop) / alto);
+      // Phase 3: the blur clears over the last third of the runway.
+      var nitido = clamp01((pf - 2 * FASE) / FASE);
+      piezas.forEach(function (p) {
+        var lp = clamp01((pf - p.inicio) / FASE);
+        p.el.style.opacity = lp.toFixed(3);
         // The pictogram keeps its one white ink while it animates: the
         // reveal's blur composes into the ink filter chain instead of
         // replacing it (the artboard's script dropped the chain and left
         // the watercolour inks visible over the night).
-        var ink = s === mark ? 'brightness(0) invert(1) url(#tinta-opaca) ' : '';
-        s.style.filter = ink + 'blur(' + ((1 - lp) * 6).toFixed(2) + 'px)';
-        s.style.transform = 'translateY(' + ((1 - lp) * 14).toFixed(1) + 'px)';
+        var ink = p.ink ? 'brightness(0) invert(1) url(#tinta-opaca) ' : '';
+        p.el.style.filter = ink + 'blur(' + ((1 - nitido) * 6).toFixed(2) + 'px)';
+        p.el.style.transform = 'translateY(' + ((1 - lp) * 14).toFixed(1) + 'px)';
       });
     };
     var ticking = false;

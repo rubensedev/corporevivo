@@ -191,7 +191,7 @@ const INSTAGRAM_URL = 'https://www.instagram.com/corporevivo/';
 const YOUTUBE_URL = 'https://www.youtube.com/@CORPOREVIVO-j6d/shorts';
 const ADDRESS_LINES = ['Zarautz Kalea, 33', '20018 Donostia / San Sebastián'];
 const PHONE = '611 13 06 57';
-const EMAIL = 'hola@corporevivo.com';
+const EMAIL = 'jesus@corporevivo.com';
 
 const FOOTER = {
   es: {
@@ -285,9 +285,10 @@ describe('footer on every page (#38, spec S1–S7 of odd/tasks/footer-theme.md)'
       expect(footerLinks(sections[1]), `/${lang}/: booking placeholder`).toEqual([
         { href: `/${lang}/`, target: '_blank', rel: 'noopener', text: f.reservar },
       ]);
+      // Social links are icon-only (S15, T3): named by aria-label, not text.
       expect(footerLinks(sections[2]), `/${lang}/: social links`).toEqual([
-        { href: INSTAGRAM_URL, target: '_blank', rel: 'noopener', text: 'Instagram' },
-        { href: YOUTUBE_URL, target: '_blank', rel: 'noopener', text: 'YouTube' },
+        { href: INSTAGRAM_URL, target: '_blank', rel: 'noopener', text: '' },
+        { href: YOUTUBE_URL, target: '_blank', rel: 'noopener', text: '' },
       ]);
     });
 
@@ -300,8 +301,13 @@ describe('footer on every page (#38, spec S1–S7 of odd/tasks/footer-theme.md)'
     });
 
     it(`/${lang}/ S6: © line and the two legal labels as plain text, no link`, () => {
-      expect(bottom(), `/${lang}/: © line then the legal labels`).toContain(
-        `${f.copyright} · ${f.legal[0]} · ${f.legal[1]}`,
+      // Two lines in the centre block (S19, owner): the © line, then the legal
+      // labels on their own line, both plain text.
+      expect(bottom(), `/${lang}/: © line as its own paragraph`).toContain(
+        `<p class="footer-legal">${f.copyright}</p>`,
+      );
+      expect(bottom(), `/${lang}/: legal labels on their own line`).toContain(
+        `<p class="footer-legal-links">${f.legal[0]} · ${f.legal[1]}</p>`,
       );
       const texts = footerLinks(footer()).map((link) => link.text);
       for (const label of f.legal) expect(texts).not.toContain(label);
@@ -317,15 +323,15 @@ describe('footer on every page (#38, spec S1–S7 of odd/tasks/footer-theme.md)'
         'dark',
       ]);
       expect(inputs.map((input) => /\schecked[\s=>/]/.test(input))).toEqual([true, false, false]);
-      for (const label of f.theme) expect(footer()).toContain(`<span>${label}</span>`);
+      for (const label of f.theme) expect(footer()).toContain(`theme-opt-text">${label}</span>`);
     });
 
-    it(`/${lang}/ bottom bar order: credit, switchers, then the © line`, () => {
+    it(`/${lang}/ bottom bar order (desktop reading order): credit left, centre block, then the switchers right`, () => {
       const order = [
         bottom().indexOf('@rubensedev'),
+        bottom().indexOf('class="footer-legal"'),
         bottom().indexOf('language-switcher'),
         bottom().indexOf('theme-switch'),
-        bottom().indexOf(f.copyright),
       ];
       expect(order).toEqual([...order].sort((a, b) => a - b));
       expect(order.every((index) => index >= 0)).toBe(true);
@@ -353,7 +359,8 @@ describe('footer on every page (#38, spec S1–S7 of odd/tasks/footer-theme.md)'
   }
 
   it('the es footer copy is the owner-approved text, verbatim', () => {
-    expect(footerOf(pages.es)).toContain(`${FOOTER.es.copyright} · Aviso legal · Privacidad`);
+    expect(footerOf(pages.es)).toContain(`<p class="footer-legal">${FOOTER.es.copyright}</p>`);
+    expect(footerOf(pages.es)).toContain('<p class="footer-legal-links">Aviso legal · Privacidad</p>');
   });
 });
 
@@ -387,6 +394,125 @@ describe('footer on the root page too (spec S2)', () => {
     expect(root).toContain('enhanceFooterName');
   });
 });
+// Footer round 2 (T3 of odd/tasks/footer-theme.md, owner L9): spec S11 tall
+// screens, S12 Lucide theme icons, S13 the new email, S14 the booking button
+// and S15 the white social marks, S10 the reveal runway.
+describe('footer round 2 (T3, spec S10–S15 of odd/tasks/footer-theme.md)', () => {
+  const SOCIAL_LABELS = ['Instagram', 'YouTube'];
+  const EMAIL_NEW = 'jesus@corporevivo.com';
+
+  for (const lang of LANGS) {
+    const f = FOOTER[lang];
+    const footer = () => footerOf(pages[lang]);
+    const groups = () => footer().match(/<section class="footer-group"[\s\S]*?<\/section>/g) ?? [];
+
+    it(`/${lang}/ S12: the footer theme switch is icon-only: Monitor, Sun, Moon, each icon aria-hidden, three radios named tema`, () => {
+      const icons = footer().match(/<svg\b[^>]*data-icon="\w+"[^>]*>/g) ?? [];
+      expect(icons.map((tag) => tag.match(/data-icon="(\w+)"/)[1]), `/${lang}/: icon order`).toEqual([
+        'monitor',
+        'sun',
+        'moon',
+      ]);
+      for (const tag of icons) expect(tag, `/${lang}/: icon hidden from assistive tech`).toContain('aria-hidden="true"');
+      const radios = footer().match(/<input\b[^>]*name="tema"[^>]*>/g) ?? [];
+      expect(radios).toHaveLength(3);
+      // Each option is named by its visually hidden text inside its label.
+      const labels = footer().match(/<label\b[^>]*>[\s\S]*?<\/label>/g) ?? [];
+      const themeLabels = labels.filter((l) => l.includes('name="tema"'));
+      expect(themeLabels.map((l) => l.match(/theme-opt-text">([^<]*)<\/span>/)?.[1])).toEqual(f.theme);
+      expect(footer(), `/${lang}/: the switch is marked icon-only`).toContain('data-variant="icons"');
+    });
+
+    it(`/${lang}/ S13: the email is ${EMAIL_NEW}, as mailto, and the old address is gone`, () => {
+      expect(footer()).toContain(`<a href="mailto:${EMAIL_NEW}">${EMAIL_NEW}</a>`);
+      expect(pages[lang]).not.toContain('hola@corporevivo.com');
+      // Owner-supplied, so no longer a mock: the email leaves the mocks: key.
+      expect(copyFile(lang, '11-contact').raw).toMatch(/^mocks: \[cta\.href\]$/m);
+    });
+
+    it(`/${lang}/ S14: Reserva ahora is the styled primary button, same placeholder target`, () => {
+      expect(groups()[1], `/${lang}/: booking button in the Actúa group`).toContain(
+        `<a class="footer-cta" href="/${lang}/" target="_blank" rel="noopener">${f.reservar}</a>`,
+      );
+    });
+
+    it(`/${lang}/ S15: Instagram and YouTube are white icon links named by aria-label, marks aria-hidden`, () => {
+      const social = groups()[2] ?? '';
+      SOCIAL_LABELS.forEach((label, i) => {
+        const href = [INSTAGRAM_URL, YOUTUBE_URL][i];
+        expect(social, `/${lang}/: ${label} link`).toContain(
+          `<a class="footer-social" href="${href}" target="_blank" rel="noopener" aria-label="${label}">`,
+        );
+      });
+      const svgs = social.match(/<svg\b[^>]*>/g) ?? [];
+      expect(svgs, `/${lang}/: one mark per link`).toHaveLength(2);
+      for (const tag of svgs) expect(tag).toContain('aria-hidden="true"');
+    });
+
+  }
+
+  describe('built CSS', () => {
+    let css;
+    beforeAll(() => {
+      css = readdirSync(join(DIST, '_astro'))
+        .filter((file) => file.endsWith('.css'))
+        .map((file) => readFileSync(join(DIST, '_astro', file), 'utf8'))
+        .join('\n');
+    });
+
+    const rule = (selector) => {
+      const start = css.indexOf(`${selector}{`);
+      return start === -1 ? '' : css.slice(start, css.indexOf('}', start));
+    };
+
+    it('S11: the footer fills at least the viewport height, with svh over the vh fallback', () => {
+      const footerRule = rule('.footer');
+      expect(footerRule, 'footer min-height in vh').toMatch(/min-height:100vh/);
+      expect(css, 'footer min-height in svh, inside @supports over the vh fallback').toMatch(
+        /@supports \(min-height:100svh\)\{\.footer\{min-height:100svh\}/,
+      );
+    });
+
+    it('S10: the footer clips sideways without becoming a scroll container, so the logo row can stick', () => {
+      expect(rule('.footer'), 'overflow-x clip, not hidden').toMatch(/overflow-x:clip/);
+      expect(rule('.footer')).not.toMatch(/overflow:hidden/);
+      expect(rule('.footer-name-row'), 'logo row sticks to the bottom').toMatch(/position:sticky/);
+      expect(rule('.footer-name-row')).toMatch(/bottom:0/);
+    });
+
+    it('S14: the booking button uses the primary button colours', () => {
+      const cta = rule('.footer-cta');
+      expect(cta, 'footer-cta rule').not.toBe('');
+      expect(cta).toMatch(/background-color:var\(--bi-primary\)/);
+      expect(cta).toMatch(/color:var\(--bi-on-primary\)/);
+    });
+
+    it('S15: the social marks are white (--bi-on-ext-1) and lift on hover', () => {
+      expect(rule('.footer-social')).toMatch(/color:var\(--bi-on-ext-1\)/);
+      expect(css).toMatch(/\.footer-social:hover\{[^}]*translateY\(-2px\)/);
+    });
+
+    it('S19: the bottom bar is three columns (credit, centre block, switchers) and stacks centre, switchers, credit at 1024px and below', () => {
+      expect(rule('.footer-bottom'), 'bottom bar is a grid').toMatch(/display:grid/);
+      expect(rule('.footer-bottom'), 'three columns: credit, centre, switchers').toMatch(
+        /grid-template-columns:minmax\(0,1fr\) auto minmax\(0,1fr\)/,
+      );
+      expect(css, 'the centre block leads the stack on tablet and phone').toMatch(/\.footer-centre\{order:1\}/);
+      expect(css).toMatch(/\.footer-switches\{[^}]*order:2/);
+      // Right column: the language switcher above the theme switch (S19 refinement).
+      expect(rule('.footer-switches'), 'switchers stacked, right-aligned').toMatch(
+        /flex-direction:column[^}]*align-items:flex-end|align-items:flex-end[^}]*flex-direction:column/,
+      );
+      expect(css).toMatch(/\.footer-credit\{[^}]*order:3/);
+    });
+
+    it('S12: the theme radios stay in the DOM, visually hidden, and the selected icon shows a primary ring', () => {
+      expect(css).toMatch(/\.theme-opt:has\(input:checked\)\{[^}]*var\(--bi-primary\)/);
+      expect(css, 'the radios stay in the DOM, visually hidden').toMatch(/\.theme-opt input\{[^}]*opacity:0/);
+    });
+  });
+});
+
 // Hero subtitle (owner request, spec S8): the short "space" line replaces
 // the long first subtitle in every language; eu stays a draft pending
 // native review (its file keeps review: pending-native).
@@ -720,9 +846,11 @@ describe('theme switch in the mobile menu (issue #9, spec S8)', () => {
         'dark',
       ]);
       expect(inputs.map((input) => /\schecked[\s=>/]/.test(input))).toEqual([true, false, false]);
-      expect(panel).toContain(`<span>${labels.device}</span>`);
-      expect(panel).toContain(`<span>${labels.light}</span>`);
-      expect(panel).toContain(`<span>${labels.dark}</span>`);
+      expect(panel).toContain(`theme-opt-text">${labels.device}</span>`);
+      expect(panel).toContain(`theme-opt-text">${labels.light}</span>`);
+      expect(panel).toContain(`theme-opt-text">${labels.dark}</span>`);
+      // Mobile menu: icon + visible label (T3, S12): the three icons ship here too.
+      expect(panel.match(/data-icon="(\w+)"/g)).toEqual(['data-icon="monitor"', 'data-icon="sun"', 'data-icon="moon"']);
     });
   }
 });

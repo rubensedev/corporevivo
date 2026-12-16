@@ -674,17 +674,42 @@ html.menu-open-scroll {
    The logo row is 0.78 of the letters' box — about 75 % of their height
    visible above the page's bottom edge (owner L18 on desktop, L19 on
    mobile: «The same for the footer») — and the footer holds its content,
-   so the page ends exactly in the cut. Without min-height: the black
-   above it comes from the closing section. The pictogram ships
-   recoloured to one white ink (brightness 0 + invert + the tinta-opaca
-   alpha filter of the component).
+   so the page ends exactly in the cut. The pictogram ships recoloured to
+   one white ink (brightness 0 + invert + the tinta-opaca alpha filter of
+   the component).
+
+   Round 2 (#38, T3, spec S10–S11, owner L9): the footer fills at least the
+   viewport (min-height, svh over the vh fallback), so the page's last
+   screen is the footer itself and no closing black shows above its content;
+   the free height goes above the bottom bar. The logo row is sticky to the
+   viewport bottom (its containing block is the footer's wrapper), so the
+   logo reveal has a scroll runway of the footer's own height — about one
+   viewport (enhanceFooterName). The footer clips sideways with overflow-x
+   clip, not hidden: a hidden overflow would make it the sticky container.
 --------------------------------------------------------------------------- */
 .footer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   background: var(--bi-neutral-950);
   color: var(--bi-on-ext-1);
   padding-top: var(--padt);
   padding-bottom: 0;
-  overflow: hidden;
+  overflow-x: clip;
+}
+
+/* svh, where the browser has it: the 100vh above is the fallback (the
+   minifier would otherwise drop it). */
+@supports (min-height: 100svh) {
+  .footer {
+    min-height: 100svh;
+  }
+}
+
+.footer > .wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
 }
 
 .footer-top {
@@ -751,20 +776,99 @@ html.menu-open-scroll {
   color: var(--bi-on-ext-1);
 }
 
-/* Bottom bar (spec S5–S7): a thin divider, then the credit line, both
-   switchers and the © line with the legal labels. */
-.footer-bottom {
+/* Booking button (spec S14, owner L9): the site's primary pill (.btn-primary:
+   orange --bi-primary with the --bi-on-primary ink, hover lift), sized to be
+   the first thing the eye finds in the footer's top area. The placeholder
+   target (#16) is unchanged. Scoped under .footer so it beats the quiet link
+   rules of .footer-groups. */
+.footer .footer-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding-inline: var(--space-5);
+  border-radius: var(--r-btn);
+  background-color: var(--bi-primary);
+  color: var(--bi-on-primary);
+  font-family: var(--font-text);
+  font-size: var(--t-body);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.footer .footer-cta:hover,
+.footer .footer-cta:focus-visible {
+  background-color: var(--bi-primary-700);
+  color: var(--bi-on-primary);
+  text-decoration: none;
+}
+
+.footer .footer-cta:hover {
+  transform: translateY(-2px);
+}
+
+/* Social marks (spec S15, owner L9): the real Instagram and YouTube marks,
+   white (--bi-on-ext-1), icon-only; the link's aria-label names it. At rest
+   they sit a little dimmer, and on hover they go full white with a slight
+   lift. The tap target is 44px. */
+.footer .footer-socials {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.footer .footer-social {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--bi-on-ext-1);
+  opacity: 0.8;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.footer .footer-social:hover,
+.footer .footer-social:focus-visible {
+  opacity: 1;
+  text-decoration: none;
+}
+
+.footer .footer-social:hover {
+  transform: translateY(-2px);
+}
+
+/* Bottom bar (spec S5–S7, S19, owner): a thin divider, then three columns —
+   the credit left; the © line and the legal labels centred, one line each;
+   the language switcher above the theme switch, right-aligned. The bar sits
+   at the bottom of the footer; the free height of a tall screen opens above
+   it (S11). Tablet and phone stack the columns (site.css, 1024px block). */
+.footer-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
   gap: var(--space-4) var(--space-6);
+  margin-top: auto;
   padding-block: var(--space-5);
   border-top: 1px solid color-mix(in srgb, var(--bi-on-ext-1) 20%, transparent);
 }
 
+.footer-credit {
+  justify-self: start;
+}
+
+.footer-centre {
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  text-align: center;
+}
+
 .footer-credit,
-.footer-legal {
+.footer-legal,
+.footer-legal-links {
   margin: 0;
   font-size: var(--t-small);
   color: color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
@@ -774,11 +878,14 @@ html.menu-open-scroll {
   color: var(--bi-on-ext-1);
 }
 
+/* Right column (S19 refinement, owner): the language switcher on top, the
+   theme switch directly below it, both right-aligned. */
 .footer-switches {
+  justify-self: end;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4) var(--space-6);
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
 }
 
 /* The theme switch sits on the dark footer: its labels take the footer's
@@ -788,7 +895,7 @@ html.menu-open-scroll {
   color: color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
 }
 
-.footer .theme-opts label {
+.footer .theme-opt {
   color: var(--bi-on-ext-1);
 }
 
@@ -836,7 +943,9 @@ html.menu-open-scroll {
    sideways scrollbar. The row measures what is seen of the logo (0.63em,
    the cut) and hides the rest. */
 .footer-name-row {
-  position: relative;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
   margin-top: var(--space-8);
   display: grid;
   justify-items: center;
@@ -844,6 +953,9 @@ html.menu-open-scroll {
   margin-inline: var(--footer-bleed);
   height: calc(clamp(120px, 14.2vw, 204px) * 0.78);
   overflow: hidden;
+  /* Pinned at the viewport bottom during the reveal, the row hides the
+     footer content that scrolls beneath it: the footer's own colour. */
+  background-color: var(--bi-neutral-950);
 }
 
 /* Desktop cut (S7(d), owner L12): at least 80% of the brand name's
@@ -1829,6 +1941,38 @@ html.fx .cierre-inner {
     flex-wrap: wrap;
   }
 
+  /* Bottom bar stacked (S19, owner; tablet 768px and phone 390px): one
+     column, all centred, in this order — the centre block (© line and legal
+     labels), the switchers (language above theme), then the credit. */
+  .footer-bottom {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-4);
+    text-align: center;
+  }
+
+  .footer-centre {
+    order: 1;
+  }
+
+  .footer-switches {
+    order: 2;
+    justify-self: center;
+    align-items: center;
+  }
+
+  .footer-credit {
+    order: 3;
+    justify-self: center;
+  }
+
+  /* 44px tap targets for the language links in the stacked bar (tablet too). */
+  .footer .language-switcher a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
   /* No extra top margin on the name: the row clips at 0.78 of the
      letters, and a margin pushed the name below the clip, leaving an
      empty strip on phones. */
@@ -2129,23 +2273,10 @@ html.fx .cierre-inner {
   .footer-contact a,
   .footer-groups a,
   .footer-credit a,
-  .footer .language-switcher a,
-  .footer .theme-opts label {
+  .footer .language-switcher a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-3);
-  }
-
-  .footer-switches {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-2);
   }
 
   /* The logo fits edge to edge with a margin each side (6.79em of total

@@ -9,7 +9,7 @@ cta:
   href: "https://tidycal.com/corporevivo/valoracion-inicial"
 phone: "611 13 06 57"
 phone_href: "tel:+34611130657"
-email: "hola@corporevivo.com"
+email: "jesus@corporevivo.com"
 instagram: "https://www.instagram.com/corporevivo/"
 address: "Zarautz Kalea, 33, 20018 Donostia / San Sebastián, Gipuzkoa"
 # Footer (#pie), common to every page (#38): draft pending native review.
@@ -24,7 +24,7 @@ footer:
   copyright: "© CorporeVivo · Donostiako mugimendu estudioa."
   legal: ["Lege-oharra", "Pribatutasuna"]
   credit: "Maitasun handiz ❤️, {author}"
-mocks: [cta.href, email]
+mocks: [cta.href]
 ---
 
 Ez dago zain egon beharrik gaitasunak galtzen hasi arte haiek zaintzen hasteko. Mugimendua ariketa baino gehiago izan daiteke: ezagutzeko, aukerak zabaltzeko eta gure bizitzari zentzua ematen dionaz gozatzeko tresna.

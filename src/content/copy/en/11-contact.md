@@ -8,7 +8,7 @@ cta:
   href: "https://tidycal.com/corporevivo/valoracion-inicial"
 phone: "611 13 06 57"
 phone_href: "tel:+34611130657"
-email: "hola@corporevivo.com"
+email: "jesus@corporevivo.com"
 instagram: "https://www.instagram.com/corporevivo/"
 address: "Zarautz Kalea, 33, 20018 Donostia / San Sebastián, Gipuzkoa"
 # Footer (#pie), common to every page (#38).
@@ -23,7 +23,7 @@ footer:
   copyright: "© CorporeVivo · Movement studio in Donostia."
   legal: ["Legal notice", "Privacy"]
   credit: "Made with lots of ❤️ by {author}"
-mocks: [cta.href, email]
+mocks: [cta.href]
 ---
 
 You don't need to wait until you lose your abilities to start looking after them. Movement can be much more than exercise: a tool to know yourself, widen your possibilities and keep enjoying what gives your life meaning.
