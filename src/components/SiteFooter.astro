@@ -144,24 +144,28 @@ const GITHUB_URL = 'https://github.com/rubensedev';
 </footer>
 
 <script is:inline>
-  // The footer logo reveal (artboard kq48ltim, e9qqo8r8, mliopds4), round 2
-  // (#38, spec S10, owner L9: "more slow ... at least two or three phases of
-  // scrolling"). The logo row is sticky to the viewport bottom (site.css), so
-  // it stays on screen while the footer scrolls: the runway is the footer's own
-  // height, about one viewport. Progress pf runs 0 when the footer's top edge
-  // reaches the viewport bottom and 1 at the page end, where the logo shows
-  // whole. Three phases of that runway:
-  //   1 the pictogram and the centre letters rise and fade in;
-  //   2 the other letters rise outward from the centre, inner ones first;
-  //   3 the blur clears and the whole name settles.
-  // Without script or under reduced motion the default markup and CSS keep
-  // the static resting state — the whole logo visible — so no content is lost.
+  // The footer logo reveal (artboard kq48ltim, e9qqo8r8, mliopds4). Owner
+  // L13: "The logo footer should be attached to the bottom like before, it
+  // only sould be displayed when reached the bottom with a display
+  // transition from bottom to up with the same transition." So the row sits
+  // in normal flow at the very end of the page and the reveal runs on a
+  // clock, not on a scroll runway, when the visitor arrives at the bottom:
+  //   1 the pictogram and the centre letters rise from below in a fade and
+  //     a blur;
+  //   2 the other letters follow outward from the centre (the delay grows
+  //     with the distance to the centre, in CSS through --d);
+  //   3 the blur clears and the name settles.
+  // Scrolling back up removes the arrived class, so the reveal plays again on
+  // the next arrival; it resets below half visible, which keeps it from
+  // flickering at the edge. Without script or under reduced motion the
+  // markup and CSS keep the static resting state — the whole logo visible —
+  // so no content is lost.
   function enhanceFooterName() {
-    var pie = document.getElementById('pie');
+    var fila = document.querySelector('.footer-name-row');
     var nombre = document.getElementById('footer-name');
-    if (!pie || !nombre) return;
+    if (!fila || !nombre) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('requestAnimationFrame' in window)) return;
+    if (reduce || !('IntersectionObserver' in window)) return;
     var mark = nombre.querySelector('.footer-mark-w');
     var letras = [];
     (function () {
@@ -175,52 +179,26 @@ const GITHUB_URL = 'https://github.com/rubensedev';
         letras.push(s);
       }
     })();
-    var FASE = 1 / 3; // one of the three phases, as a share of the runway
+    // --d is the distance to the centre letter, 0 at the centre and 1 at the
+    // outermost letter; the pictogram is the outermost piece of its side.
     var centro = (letras.length - 1) / 2;
-    var clamp01 = function (v) {
-      return v < 0 ? 0 : v > 1 ? 1 : v;
-    };
-    // Each piece starts rising at `inicio` (a share of the runway) and takes
-    // one phase to arrive. d is the distance to the centre: 0 at the centre
-    // letter, 1 at the outermost letter.
-    var piezas = letras.map(function (s, i) {
-      var d = centro ? Math.abs(i - centro) / centro : 0;
-      return { el: s, inicio: d <= 0.2 ? 0 : FASE + ((FASE * 0.9) * (d - 0.2)) / 0.8 };
+    letras.forEach(function (s, i) {
+      s.style.setProperty('--d', centro ? (Math.abs(i - centro) / centro).toFixed(3) : '0');
     });
-    if (mark) piezas.push({ el: mark, inicio: 0, ink: true });
-    var update = function () {
-      var alto = pie.offsetHeight || 1;
-      var fTop = pie.getBoundingClientRect().top;
-      var pf = clamp01((window.innerHeight - fTop) / alto);
-      // Phase 3: the blur clears over the last third of the runway.
-      var nitido = clamp01((pf - 2 * FASE) / FASE);
-      piezas.forEach(function (p) {
-        var lp = clamp01((pf - p.inicio) / FASE);
-        p.el.style.opacity = lp.toFixed(3);
-        // The pictogram keeps its one white ink while it animates: the
-        // reveal's blur composes into the ink filter chain instead of
-        // replacing it (the artboard's script dropped the chain and left
-        // the watercolour inks visible over the night).
-        var ink = p.ink ? 'brightness(0) invert(1) url(#tinta-opaca) ' : '';
-        p.el.style.filter = ink + 'blur(' + ((1 - nitido) * 6).toFixed(2) + 'px)';
-        p.el.style.transform = 'translateY(' + ((1 - lp) * 14).toFixed(1) + 'px)';
-      });
-    };
-    var ticking = false;
-    var onScroll = function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        ticking = false;
-        update();
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    // The page height settles once the fonts finish loading; the first
-    // scroll already corrects it (artboard).
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(onScroll);
-    update();
+    if (mark) mark.style.setProperty('--d', '1');
+    nombre.classList.add('footer-name--armed');
+    // The row is the element that actually reaches the viewport: the name is
+    // taller than the cut. Arriving at half visible arms the clock; falling
+    // back below half visible resets it.
+    var io = new IntersectionObserver(
+      function (entries) {
+        var e = entries[0];
+        if (e.intersectionRatio >= 0.5) nombre.classList.add('is-in');
+        else if (e.intersectionRatio < 0.5) nombre.classList.remove('is-in');
+      },
+      { threshold: [0, 0.5, 1] }
+    );
+    io.observe(fila);
   }
 
   enhanceFooterName();

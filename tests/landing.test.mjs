@@ -473,11 +473,15 @@ describe('footer round 2 (T3, spec S10–S15 of odd/tasks/footer-theme.md)', () 
       );
     });
 
-    it('S10: the footer clips sideways without becoming a scroll container, so the logo row can stick', () => {
+    it('S10: the footer clips sideways without becoming a scroll container', () => {
       expect(rule('.footer'), 'overflow-x clip, not hidden').toMatch(/overflow-x:clip/);
       expect(rule('.footer')).not.toMatch(/overflow:hidden/);
-      expect(rule('.footer-name-row'), 'logo row sticks to the bottom').toMatch(/position:sticky/);
-      expect(rule('.footer-name-row')).toMatch(/bottom:0/);
+    });
+
+    it('L13 (owner): the logo row is in normal flow at the bottom, not sticky, and transparent', () => {
+      expect(rule('.footer-name-row'), 'logo row is not sticky').not.toMatch(/position:sticky/);
+      expect(rule('.footer-name-row')).not.toMatch(/bottom:0/);
+      expect(rule('.footer-name-row'), 'no solid cover over the content').not.toMatch(/background-color/);
     });
 
     it('S14: the booking button uses the primary button colours', () => {
@@ -1522,7 +1526,7 @@ describe('desktop refinements S7 (T4, owner L12)', () => {
     expect(pin, 'the pin fills the screen under the header').toContain(
       'height:calc(100vh - var(--services-stick))',
     );
-    expect(pin, 'the head no longer rides the pinned screen').not.toContain(
+    expect(pin, 'the pinned cards block is centred vertically in the screen').toContain(
       'justify-content:center',
     );
     expect(pin, 'the photos reach the viewport top when the pin starts').not.toContain(
@@ -1887,5 +1891,84 @@ describe('mobile «Casos de éxito» redesign S10 (T7, owner L22)', () => {
       staticQuote.some((d) => d.startsWith('height:')),
       'the static card height is its text, never fixed',
     ).toBe(false);
+  });
+});
+
+// Tall screens and the footer logo (T4 of odd/tasks/footer-theme.md, owner
+// L13): S16 the hero is exactly the viewport height on every screen height
+// (100svh over a 100vh fallback, no 900px cap); S17 the services pinned block
+// is centred and its cards scale with the screen height; the footer logo is
+// in normal flow and reveals on arrival at the page end (IntersectionObserver,
+// phases in CSS), static without script or under reduced motion.
+describe('tall screens and the footer logo (T4, owner L13)', () => {
+  let css;
+  let scripts;
+
+  beforeAll(() => {
+    css = readdirSync(join(DIST, '_astro'))
+      .filter((file) => file.endsWith('.css'))
+      .map((file) => readFileSync(join(DIST, '_astro', file), 'utf8'))
+      .join('\n');
+    scripts = Object.fromEntries(LANGS.map((lang) => [lang, pages[lang]]));
+  });
+
+  const ruleOf = (selector) => {
+    const start = css.indexOf(`${selector}{`);
+    return start === -1 ? '' : css.slice(start, css.indexOf('}', start));
+  };
+
+  it('S16: the hero is the viewport height: 100svh over a 100vh fallback, no 900px cap', () => {
+    expect(css, 'no capped hero height').not.toMatch(/height:min\(100svh,900px\)/);
+    expect(ruleOf('.hero'), 'hero fallback height is the viewport').toMatch(/height:100vh/);
+    expect(ruleOf('.hero')).not.toMatch(/900px/);
+    expect(css, 'hero svh height inside @supports over the vh fallback').toMatch(
+      /@supports \(height:100svh\)\{\.hero\{height:100svh\}\}/,
+    );
+  });
+
+  it('S17: the pinned services block is vertically centred, cards scale with the screen height', () => {
+    const pin = ruleOf('html.fx .services-pin');
+    expect(pin, 'pin is a centring column').toMatch(/display:flex/);
+    expect(pin).toMatch(/flex-direction:column/);
+    expect(pin).toMatch(/justify-content:center/);
+    const card = css.match(/html\.fx \.svc-card\{[^}]*\}/)?.[0] ?? '';
+    expect(card, 'the card height is a clamp of the screen height, bounded').toMatch(
+      /--svc-h:clamp\(480px, ?calc\(\(100svh ?- ?var\(--services-stick\)\) ?\* ?\.66\), ?72svh\)/,
+    );
+    expect(card, 'the card height follows the variable').toMatch(/height:var\(--svc-h\)/);
+    expect(card, 'the width keeps the 10:13 card proportion').toMatch(/calc\(var\(--svc-h\) ?\* ?10 ?\/ ?13\)/);
+  });
+
+  it('L13: the logo row has no sticky stacking and the footer content sits above it', () => {
+    expect(ruleOf('.footer-name-row')).not.toMatch(/z-index/);
+  });
+
+  it('L13: the top block is centred between the footer top and the bottom bar', () => {
+    const top = ruleOf('.footer-top');
+    // The minifier collapses `flex: 1 1 auto` to `flex: auto`.
+    expect(top, 'the top block takes the free height').toMatch(/flex:(1 ?1 ?auto|1 ?auto|auto)/);
+    expect(top, 'the block is centred in that height').toMatch(/align-content:center/);
+  });
+
+  it('L13: the reveal is time-based: armed by the script, triggered on arrival at the page end', () => {
+    for (const lang of LANGS) {
+      const page = scripts[lang];
+      expect(page, `/${lang}/: the logo reveal observes the logo row`).toContain('IntersectionObserver');
+      expect(page, `/${lang}/: the armed state is set by the script`).toContain('footer-name--armed');
+      expect(page, `/${lang}/: the trigger class toggles on arrival`).toContain("'is-in'");
+      expect(page, `/${lang}/: the reveal resets below half visible (hysteresis)`).toMatch(
+        /intersectionRatio < 0\.5/,
+      );
+    }
+  });
+
+  it('L13: without script the whole logo shows: the hidden start state is only the armed class', () => {
+    // The minifier groups the shared declarations into one selector list.
+    expect(css, 'the hidden start state is scoped to the armed logo').toMatch(
+      /\.footer-name--armed>span[^{}]*\{[^}]*opacity:0/,
+    );
+    expect(css, 'the arrived state settles the three phases').toMatch(
+      /\.footer-name--armed\.is-in>span[^{}]*\{[^}]*opacity:1[^}]*transition:[^}]*1\.2s/,
+    );
   });
 });

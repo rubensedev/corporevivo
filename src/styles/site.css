@@ -581,9 +581,18 @@ html.menu-open-scroll {
   flex-direction: column;
   overflow: hidden;
   min-height: 0;
-  height: min(100svh, 900px);
+  /* One screen on every screen height (owner L9: "hero should take always
+     the height of the screen, that is the intention"): the vh below is the
+     fallback for browsers without svh. */
+  height: 100vh;
   padding-top: var(--nav);
   padding-bottom: 0;
+}
+
+@supports (height: 100svh) {
+  .hero {
+    height: 100svh;
+  }
 }
 
 .hero .wrap {
@@ -716,6 +725,12 @@ html.menu-open-scroll {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
+  /* The free height of a tall screen goes above the bottom bar; the block
+     is centred in it, so the gaps above and below it are alike instead of
+     one big empty band (owner L9, "elements should be more spaced in the
+     space"). */
+  flex: 1 1 auto;
+  align-content: center;
   gap: var(--space-8);
   padding-bottom: var(--space-7);
 }
@@ -943,9 +958,6 @@ html.menu-open-scroll {
    sideways scrollbar. The row measures what is seen of the logo (0.63em,
    the cut) and hides the rest. */
 .footer-name-row {
-  position: sticky;
-  bottom: 0;
-  z-index: 1;
   margin-top: var(--space-8);
   display: grid;
   justify-items: center;
@@ -953,10 +965,11 @@ html.menu-open-scroll {
   margin-inline: var(--footer-bleed);
   height: calc(clamp(120px, 14.2vw, 204px) * 0.78);
   overflow: hidden;
-  /* Pinned at the viewport bottom during the reveal, the row hides the
-     footer content that scrolls beneath it: the footer's own colour. */
-  background-color: var(--bi-neutral-950);
 }
+
+/* The logo row travels with the page: the footer's own clip keeps it inside
+   the page width (site.css, .footer overflow-x), so nothing is pinned over
+   the content and no solid cover is needed. */
 
 /* Desktop cut (S7(d), owner L12): at least 80% of the brand name's
    height — and of its pictogram — stays visible above the page's bottom
@@ -999,10 +1012,53 @@ html.menu-open-scroll {
 }
 
 /* The reveal script (enhanceFooterName) animates each piece; without
-   script and under reduced motion the whole logo shows. */
+   script and under reduced motion the whole logo shows: the hidden start
+   state exists only under the armed class the script adds. */
 .footer-name span {
   display: inline-block;
   opacity: 1;
+}
+
+/* Armed (script, no reduced motion): the logo waits below in a fade and a
+   blur until the page end is reached. --d is the distance to the centre
+   piece (0 at the centre, 1 at the outermost), set by the script: it delays
+   the outer pieces, so the name rises outward from the centre. */
+.footer-name--armed > span,
+.footer-name--armed > .footer-mark-w {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.footer-name--armed > span {
+  filter: blur(6px);
+}
+
+/* The pictogram keeps its one white ink while it animates: the blur
+   composes into the ink filter chain instead of replacing it. */
+.footer-name--armed > .footer-mark-w {
+  filter: brightness(0) invert(1) url('#tinta-opaca') blur(6px);
+}
+
+/* Arrived at the page end: the three phases run on a clock — the rise and
+   the fade, the outward stagger and the blur clearing — instead of on a
+   scroll runway, because the page ends here (owner L13). */
+.footer-name--armed.is-in > span,
+.footer-name--armed.is-in > .footer-mark-w {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--d, 0) * 350ms);
+}
+
+.footer-name--armed.is-in > span {
+  filter: blur(0);
+}
+
+.footer-name--armed.is-in > .footer-mark-w {
+  filter: brightness(0) invert(1) url('#tinta-opaca') blur(0);
 }
 
 /* ---------------------------------------------------------------------------
@@ -1361,6 +1417,12 @@ html.fx .services-pin {
   top: var(--services-stick);
   height: calc(100vh - var(--services-stick));
   overflow: hidden;
+  /* On a tall screen the pinned run left a big empty band under the cards
+     (owner L9): the block is a centring column, so the heading, the intro
+     and the cards sit in the middle of the pinned screen. */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 html.fx .services-track {
@@ -1371,10 +1433,17 @@ html.fx .services-track {
   will-change: transform;
 }
 
+/* The cards take about two thirds of the pinned screen, between a readable
+   minimum and 72% of the screen, and keep the 10:13 proportion of the
+   artboard card: the heading scrolls in flow before the pin, so the pinned
+   block is the cards alone, centred in the screen; on a tall screen they
+   grow instead of leaving the band empty (owner L9). */
 html.fx .svc-card {
   flex: none;
-  width: 400px;
-  height: 520px;
+  --svc-h: clamp(480px, calc((100svh - var(--services-stick)) * 0.66), 72svh);
+
+  height: var(--svc-h);
+  width: calc(var(--svc-h) * 10 / 13);
   aspect-ratio: auto;
 }
 
