@@ -1509,11 +1509,11 @@ describe('desktop refinements S7 (T4, owner L12)', () => {
       expect(
         page,
         `/${lang}: the heading and intro sit in flow before the pin`,
-      ).toMatch(/<\/div><div class="services-pin"><div class="services-track"/);
+      ).toMatch(/<div class="services-pin"><div class="wrap"><div class="h-block services-head"><h2 id="services-title">[^<]*<\/h2>/);
       expect(
         page,
-        `/${lang}: the pin starts at the anchor's flow position`,
-      ).toMatch(/\.offsetTop/);
+        `/${lang}: the pin starts at the section's top padding (its flow position)`,
+      ).toMatch(/paddingTop/);
       expect(page, `/${lang}: the fixed horizontal run of 900px stays`).toMatch(
         /\+\s*900\s*\+/,
       );
@@ -1526,8 +1526,8 @@ describe('desktop refinements S7 (T4, owner L12)', () => {
     expect(pin, 'the pin fills the screen under the header').toContain(
       'height:calc(100vh - var(--services-stick))',
     );
-    expect(pin, 'the pinned cards block is centred vertically in the screen').toContain(
-      'justify-content:center',
+    expect(pin, 'the pinned block is a column: the title on top, the track below').toContain(
+      'flex-direction:column',
     );
     expect(pin, 'the photos reach the viewport top when the pin starts').not.toContain(
       'padding-top',
@@ -1698,7 +1698,9 @@ describe('mobile scroll effects S9 (T6, owner L19)', () => {
     expect(card, 'the mobile fx card is the photo-card of the pinned run').toBeDefined();
     expect(card, 'the card rides the track in a row').toContain('flex:none');
     expect(card, 'the card keeps the photo-card overflow shape').toContain('position:relative');
-    expect(card, 'the card height is svh-bound').toContain('height:min(64svh,520px)');
+    expect([].concat(card).join(';'), 'the card height fits under the title, 400px at least').toMatch(
+      /height:clamp\(400px,\s*min\(64svh,\s*calc\(100svh - var\(--services-stick\) - 250px\)\),\s*520px\)/,
+    );
     expect(hasDecl(tablet, 'html.fx .svc-card.svc-open .svc-panel', 'opacity:1')).toBe(true);
     expect(
       hasDecl(tablet, 'html.fx .svc-card.svc-open .svc-btn', 'background:var(--bi-background)'),
@@ -1926,17 +1928,17 @@ describe('tall screens and the footer logo (T4, owner L13)', () => {
     );
   });
 
-  it('S17: the pinned services block is vertically centred, cards scale with the screen height', () => {
+  it('S17: the pinned services block is a column, cards scale with the screen height (T6: fitted to the track)', () => {
     const pin = ruleOf('html.fx .services-pin');
-    expect(pin, 'pin is a centring column').toMatch(/display:flex/);
+    expect(pin, 'pin is a column').toMatch(/display:flex/);
     expect(pin).toMatch(/flex-direction:column/);
-    expect(pin).toMatch(/justify-content:center/);
     const card = css.match(/html\.fx \.svc-card\{[^}]*\}/)?.[0] ?? '';
-    expect(card, 'the card height is a clamp of the screen height, bounded').toMatch(
-      /--svc-h:clamp\(480px, ?calc\(\(100svh ?- ?var\(--services-stick\)\) ?\* ?\.66\), ?600px\)/,
+    expect(card, 'the card height is a clamp of the screen height, bounded, fitted to the track').toMatch(
+      /height:clamp\(480px,\s*min\(calc\(\(100svh - var\(--services-stick\)\) \* \.66\),\s*calc\(100svh - var\(--services-stick\) - 200px\)\),\s*600px\)/,
     );
-    expect(card, 'the card height follows the variable').toMatch(/height:var\(--svc-h\)/);
-    expect(card, 'the width keeps the 10:13 card proportion').toMatch(/calc\(var\(--svc-h\) ?\* ?10 ?\/ ?13\)/);
+    expect(card, 'the width follows the 10:13 card proportion through aspect-ratio').toContain(
+      'aspect-ratio:10/13',
+    );
   });
 
   it('L13: the logo row has no sticky stacking and the footer content sits above it', () => {
@@ -2038,15 +2040,13 @@ describe('tablet photo, pinned gap, mosaic edge, tick rows (T5, S20–S23)', () 
     expect(phone, 'no max-height bound on the phone photo').not.toMatch(/max-height:420px/);
   });
 
-  it('S21: the pinned services block sits close to its intro on tablet and phone', () => {
+  it('S21 (superseded by S24, owner L20): the tablet and phone pin no longer top-aligns its block', () => {
     const small = mediaBodies(SMALL).join('');
     const pin = ruleIn(small, 'html.fx .services-pin');
-    expect(pin, 'the cards are top-aligned, not centred, on tablet and phone').toContain(
+    expect(pin, 'the S21 top-alignment override is removed: the title sticks with the cards').not.toContain(
       'justify-content:flex-start',
     );
-    expect(pin, 'a small top offset keeps the cards near the intro').toContain(
-      'padding-top:var(--space-6)',
-    );
+    expect(pin, 'the S21 top offset is removed').not.toContain('padding-top:var(--space-6)');
   });
 
   it('S22: the desktop pinned mosaic has a soft top and bottom edge, only in the fx run', () => {
@@ -2087,5 +2087,192 @@ describe('tablet photo, pinned gap, mosaic edge, tick rows (T5, S20–S23)', () 
     expect(ruleIn(phone, '.fits .tick'), 'phone check follows the first line').toContain(
       'top:var(--space-3)',
     );
+  });
+});
+
+// Closing heading in the dark theme (owner L24, screenshot: «Da el primer
+// paso» was near-black on the dark page after switching theme without a
+// reload): the closing script read --cierre-tinta once at load, so a later
+// theme change kept the other theme's ink. It re-reads the tokens when the
+// theme changes (data-theme on <html>, or the device preference).
+describe('closing heading follows a theme change (owner L24)', () => {
+  it('the closing script re-reads its theme token when the theme changes', () => {
+    for (const lang of LANGS) {
+      const page = pages[lang];
+      const script = page.slice(page.indexOf('function enhanceClosing'));
+      expect(script, `/${lang}/: observes data-theme on the root`).toMatch(
+        /MutationObserver[\s\S]{0,400}data-theme/,
+      );
+      expect(script, `/${lang}/: follows the device preference too`).toContain(
+        'prefers-color-scheme',
+      );
+      expect(script, `/${lang}/: the heading ink is read by a function, not once`).toMatch(
+        /readTheme/,
+      );
+    }
+  });
+});
+
+// T6 (odd/tasks/footer-theme.md S24–S25; owner L20, L21, L23): the services
+// pin holds the heading and the intro with the card track (the title sticks,
+// the cards sweep beneath it), the T5 top-alignment rule for the pin is gone,
+// and the stacked photos at tablet widths (who-it-is-for and approach) fill
+// their column with a bounded landscape frame instead of hugging one side.
+// Read from the built HTML and CSS.
+describe('services pinned on the title, photos centred (T6, S24–S25)', () => {
+  let css;
+  let scriptSource;
+
+  beforeAll(() => {
+    css = readdirSync(join(DIST, '_astro'))
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => readFileSync(join(DIST, '_astro', f), 'utf8'))
+      .join('\n');
+    scriptSource = Object.fromEntries(LANGS.map((lang) => [lang, pages[lang]]));
+  });
+
+  // The declarations of the first top-level rule with this exact selector.
+  const ruleOf = (selector) => {
+    const start = css.indexOf(`${selector}{`);
+    return start === -1 ? '' : css.slice(start + selector.length + 1, css.indexOf('}', start));
+  };
+
+  // The bodies of every @media block whose query passes `test`.
+  const mediaBodies = (test) => {
+    const out = [];
+    let from = 0;
+    for (;;) {
+      const start = css.indexOf('@media', from);
+      if (start === -1) return out;
+      const open = css.indexOf('{', start);
+      let depth = 0;
+      let end = open;
+      for (let i = open; i < css.length; i++) {
+        if (css[i] === '{') depth++;
+        if (css[i] === '}') {
+          depth--;
+          if (depth === 0) {
+            end = i;
+            break;
+          }
+        }
+      }
+      if (test(css.slice(start, open))) out.push(css.slice(open + 1, end));
+      from = end + 1;
+    }
+  };
+  const declIn = (body, selector) => {
+    const start = body.indexOf(`${selector}{`);
+    return start === -1 ? '' : body.slice(start + selector.length + 1, body.indexOf('}', start));
+  };
+  const TABLET = (header) => header.includes('641px') && header.includes('1024px');
+  const SMALL = (header) => header.includes('1024px');
+  const PHONE = (header) => header.includes('640px');
+
+  it('S24: the heading and the intro sit inside the pin, before the card track', () => {
+    for (const lang of LANGS) {
+      const section = servicesSection(pages[lang]);
+      const pinAt = section.indexOf('<div class="services-pin">');
+      const headAt = section.indexOf(`<h2 id="services-title">${SERVICES[lang].heading}</h2>`);
+      const introAt = section.indexOf(`<p class="lead services-lead">${SERVICES[lang].intro}</p>`);
+      const trackAt = section.indexOf('data-services-track');
+      expect(pinAt, `/${lang}: the pin element renders`).toBeGreaterThan(-1);
+      expect(headAt, `/${lang}: the heading is inside the pin`).toBeGreaterThan(pinAt);
+      expect(introAt, `/${lang}: the intro is inside the pin`).toBeGreaterThan(headAt);
+      expect(trackAt, `/${lang}: the card track follows the intro in the pin`).toBeGreaterThan(introAt);
+      const openTagEnd = section.indexOf('>') + 1;
+      expect(section.slice(openTagEnd, pinAt), `/${lang}: nothing before the pin in the section`).not.toContain(
+        'services-title',
+      );
+      expect(section, `/${lang}: the section is still labelled by the heading`).toContain(
+        'aria-labelledby="services-title"',
+      );
+    }
+  });
+
+  it('S24: the pinned block is a column: the title on top, the track filling the rest', () => {
+    const pin = ruleOf('html.fx .services-pin');
+    expect(pin, 'the pin is a flex column').toMatch(/display:flex/);
+    expect(pin).toMatch(/flex-direction:column/);
+    expect(pin, 'the pin keeps one screen under the header').toContain(
+      'height:calc(100vh - var(--services-stick))',
+    );
+    expect(pin, 'the pin keeps a bottom spare below the cards').toContain(
+      'padding-bottom:var(--space-5)',
+    );
+    expect(pin, 'the title and the cards are one group, centred in the pinned screen').toMatch(
+      /justify-content:center/,
+    );
+    const track = ruleOf('html.fx .services-track');
+    expect(track, 'the track takes its natural height under the title').toMatch(/flex:none/);
+    expect(track, 'the cards sit in a row at the track centre').toContain('align-items:center');
+  });
+
+  it('S24: the cards fit under the title: 480–600px on desktop, from the screen height minus the title block', () => {
+    const card = css.match(/html\.fx \.svc-card\{[^}]*\}/)?.[0] ?? '';
+    expect(card, 'the desktop card height is bounded by the space the title leaves').toMatch(
+      /height:clamp\(480px,\s*min\(calc\(\(100svh - var\(--services-stick\)\) \* \.66\),\s*calc\(100svh - var\(--services-stick\) - 200px\)\),\s*600px\)/,
+    );
+    expect(card, 'the card keeps the 10:13 proportion through its aspect ratio').toContain(
+      'aspect-ratio:10/13',
+    );
+  });
+
+  it('S24: the phone track starts at the page gutter, the same left edge as the heading', () => {
+    const phone = mediaBodies(PHONE).join('');
+    expect(
+      declIn(phone, 'html.fx .services-track'),
+      'the fx track drops the centring margin, so its padding alone sets the left edge',
+    ).toMatch(/margin-inline:0/);
+    expect(declIn(mediaBodies(SMALL).join(''), 'html.fx .services-track')).toContain(
+      'padding-left:var(--gut)',
+    );
+  });
+
+  it('S24: the phone card height shrinks to a 400px minimum under the title', () => {
+    const small = mediaBodies(SMALL).join('');
+    expect(declIn(small, 'html.fx .svc-card'), 'the tablet/phone card is bounded by the space under the title').toMatch(
+      /height:clamp\(400px,\s*min\(64svh,\s*calc\(100svh - var\(--services-stick\) - 250px\)\),\s*520px\)/,
+    );
+  });
+
+  it('S24: the scroll script reads the pin flow position from the section padding, not a sibling', () => {
+    for (const lang of LANGS) {
+      const page = scriptSource[lang];
+      const fn = page.slice(page.indexOf('function enhanceServicesTrack'));
+      expect(fn, `/${lang}/: the pin is the first child, so its flow position is the section padding`).toContain(
+        'paddingTop',
+      );
+      expect(fn, `/${lang}/: no sibling heading is measured any more`).not.toContain(
+        'previousElementSibling',
+      );
+    }
+  });
+
+  it('S25: the tablet who-it-is-for photo fills its column (width 100%), still bounded', () => {
+    const tablet = mediaBodies(TABLET).join('');
+    const photo = declIn(tablet, '.split>.photo');
+    expect(photo, 'the frame takes the full column width').toContain('width:100%');
+    expect(photo, 'the frame stays 16:10 and capped at 420px').toContain('aspect-ratio:16/10');
+    expect(photo).toContain('max-height:420px');
+  });
+
+  it('S25: the tablet approach photo fills its column (width 100%), bounded and centred on its subject', () => {
+    const tablet = mediaBodies(TABLET).join('');
+    const photo = declIn(tablet, '.approach-photo');
+    expect(photo, 'the approach frame takes the full column width').toContain('width:100%');
+    expect(photo, 'the 480px cap no longer leaves it hugging the left edge').toContain(
+      'max-width:none',
+    );
+    expect(photo, 'the approach frame is 16:10 and capped at 420px').toContain('aspect-ratio:16/10');
+    expect(photo).toContain('max-height:420px');
+    expect(declIn(tablet, '.approach-photo img'), 'the approach subject stays in frame').toContain(
+      'object-position:50% 40%',
+    );
+  });
+
+  it('S25: the phone photos keep their frames (no tablet bound leaks below 641px)', () => {
+    const phone = mediaBodies(PHONE).join('');
+    expect(phone).not.toMatch(/max-height:420px/);
   });
 });

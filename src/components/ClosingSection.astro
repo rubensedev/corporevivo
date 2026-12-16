@@ -78,6 +78,25 @@ const homePath = `/${lang}/`;
     var tintaTitulo = token('--cierre-tinta');
     var tostado = token('--bi-primary-900');
     var crema = token('--bi-neutral-50');
+    // The heading's ink depends on the theme (--cierre-tinta), and the
+    // visitor can change the theme after load with the switch (owner L24:
+    // «Da el primer paso» stayed near-black on the dark page): re-read it
+    // whenever data-theme changes on the root or the device preference does.
+    var readTheme = function () {
+      tintaTitulo = token('--cierre-tinta');
+    };
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () {
+        readTheme();
+        update();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+    var scheme = window.matchMedia('(prefers-color-scheme: dark)');
+    var onScheme = function () {
+      readTheme();
+      update();
+    };
+    if (scheme.addEventListener) scheme.addEventListener('change', onScheme);
     var lerpColor = function (a, b, t) {
       return (
         'rgb(' +
