@@ -39,8 +39,10 @@ Wrangler is not a project dependency. Cloudflare runs `npx wrangler`, which down
 A push to any branch other than `develop` starts a preview build of that branch:
 
 1. The pull request shows the check **Workers Builds: corporevivo**. Its link opens the build log in Cloudflare.
-2. When the build passes, the preview is a full copy of the site at its own address, listed in the Cloudflare dashboard (Deployments).
+2. When the build passes, the preview is a full copy of the site at `https://<branch>-corporevivo.sedeving.workers.dev`, with the branch name in lowercase and slashes turned into hyphens (for example `feat-5-hosting-corporevivo.sedeving.workers.dev`).
 3. Production does not change. It is replaced only when a change reaches `develop`.
+
+Both workers.dev switches must be on in the dashboard (Worker → Domains → Worker URL: **Production** and **Preview**). With the Preview switch off, the build still passes but Cloudflare reports "This Preview deployment has no active URLs".
 
 A red preview check means the branch cannot be deployed, whatever the GitHub Actions checks say. The two sets of checks are independent: GitHub Actions runs build, lint and tests, Cloudflare builds and deploys.
 
