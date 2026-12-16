@@ -21,9 +21,13 @@ const NAV_LABELS = { es: 'Idioma', eu: 'Hizkuntza', en: 'Language' };
 const { lang } = Astro.props;
 
 // The equivalent page of the current path per target language (spec S5).
+// Outside the language routes (the root `/` page, #38 spec S2) switchPath has
+// no equivalent and returns null: the link goes to that language's home.
 const links = LANGUAGES.map((language) => ({
   ...language,
-  href: switchPath({ path: Astro.url.pathname, targetLang: language.code }),
+  href:
+    switchPath({ path: Astro.url.pathname, targetLang: language.code }) ??
+    `/${language.code}/`,
 }));
 ---
 

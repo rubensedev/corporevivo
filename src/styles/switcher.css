@@ -6,6 +6,7 @@
 .language-switcher ul {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--space-2);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -15,8 +16,12 @@
   margin: 0;
 }
 
+/* The separator is a margin, not spaces in the content: a flex item drops
+   the leading space of its first line, which glued the dot to the previous
+   name ("Español· Euskara"). */
 .language-switcher li + li::before {
-  content: " · ";
+  content: "·";
+  margin-inline-end: var(--space-2);
 }
 
 .language-switcher a[aria-current='page'] {

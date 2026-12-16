@@ -1,25 +1,25 @@
 ---
-// Footer #pie of the home page (#15, T3b, spec S4 of
-// odd/tasks/home-sections.md), from the chosen artboard
-// design/landing/02-bloques-limpios.html: the navigation columns, Reservar,
-// the social links, the legal line (copyright, address and the language
-// switcher) and the big logo cut by the page's bottom edge. Spanish copy
-// verbatim from the artboard; eu and en are drafts (the eu copy draft keeps
-// its pending-native marker). The copy (nav, Reservar, social, address,
-// copyright) comes from the per-language 11-contact copy draft
-// (docs/knowledge/site-copy.md).
+// Footer of every page (#38, spec S1–S7 and S9 of
+// odd/tasks/footer-theme.md), rendered by BaseLayout in the page's language.
+// The owner-approved sketch: a contact block on the left (address linked to
+// Google Maps, phone, email) and three headed groups on the right (Explora,
+// Actúa, Síguenos); a thin divider and the bottom bar (the credit line, the
+// language and theme switchers, then the © line and the legal labels as plain
+// text); and the big logo cut by the page's bottom edge (S1, kept with its
+// reveal script). The copy comes from the per-language 11-contact draft
+// (docs/knowledge/site-copy.md). The Spanish copy is the owner's; eu and en
+// are drafts (the eu draft keeps its pending-native marker).
 //
-// Placeholder links (spec S5, carried over from #12): the navigation points
-// to the current language home, same tab, until the pages of #13–#15 exist;
-// Reservar points to the language home in a new tab with rel="noopener"
-// until the TidyCal URL exists (#16). The artboard's `title` tooltips
-// («página pendiente de diseño») are dropped as design annotations, the
-// same rule as the services cards.
+// Placeholder links (spec S5 of odd/tasks/home-sections.md, carried over): every
+// section link points to the current language home, same tab, until the
+// pages of #13–#15 exist. Reserva ahora points to the language home in a new
+// tab with rel="noopener" until the TidyCal URL exists (#16). The artboard's
+// `title` tooltips are dropped as design annotations.
 //
-// Left out (spec S5, light theme only): the theme switch
-// (Automático/Claro/Oscuro) lands with #9; the legal links (aviso legal,
-// privacidad, cookies) with #19.
+// Left out: the legal links (aviso legal, privacidad) are plain text until
+// #19 (spec S6); the online services are not listed yet (spec S4).
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeSwitcher from './ThemeSwitcher.astro';
 // The pictogram is the artboard's own one-ink export (symbol-only.svg,
 // data-mode="light"), recoloured to pure white by the footer's CSS filter
 // chain exactly as the artboard does.
@@ -27,7 +27,10 @@ import footerMark from '../assets/brand/symbol-only.svg';
 
 const { copy, lang } = Astro.props;
 const footer = copy.data.footer;
+const { phone, phone_href: phoneHref, email } = copy.data;
 const homePath = `/${lang}/`;
+// The credit line's `{author}` is the linked @rubensedev (spec S5).
+const [creditBefore, creditAfter = ''] = footer.credit.split('{author}');
 
 // Accessible name of the footer navigation, in the language of the current
 // page (artboard: «Navegación del pie»; eu is a draft pending native
@@ -45,30 +48,46 @@ const SOCIAL = {
   youtube: 'https://www.youtube.com/@CORPOREVIVO-j6d/shorts',
 };
 const MAPS_URL = 'https://maps.app.goo.gl/bv62j5JbMxi23bSL8';
+const GITHUB_URL = 'https://github.com/rubensedev';
 ---
 
 <footer class="footer" id="pie">
   <div class="wrap">
-    <div class="footer-call">
-      <nav aria-label={NAV_LABELS[lang]}>
-        <div class="footer-cols">
-          <!-- Placeholder navigation (spec S5): the dedicated pages of
-               #13–#15 do not exist yet, so every link goes to the current
-               language's home, same tab. -->
+    <div class="footer-top">
+      <!-- Contact block (spec S3): the address lines open Google Maps in a
+           new tab, and no Maps resource loads until the visitor follows
+           them; the phone and the email are tel: and mailto: links. -->
+      <address class="footer-contact">
+        <a class="footer-address" href={MAPS_URL} target="_blank" rel="noopener">{footer.address}<br />{footer.city}</a>
+        <a href={phoneHref}>{phone}</a>
+        <a href={`mailto:${email}`}>{email}</a>
+      </address>
+      <!-- Site map in three headed groups (spec S4). -->
+      <nav class="footer-groups" aria-label={NAV_LABELS[lang]}>
+        <section class="footer-group">
+          <h2 class="footer-group-title">{footer.groups[0]}</h2>
           <ul>
-            <li><a href={homePath}>{footer.nav[0]}</a></li>
-            <li><a href={homePath}>{footer.nav[1]}</a></li>
+            <!-- Placeholder navigation (spec S5): the dedicated pages of
+                 #13–#15 do not exist yet, so every link goes to the current
+                 language's home, same tab. -->
+            {footer.nav.map((label) => (
+              <li><a href={homePath}>{label}</a></li>
+            ))}
           </ul>
+        </section>
+        <section class="footer-group">
+          <h2 class="footer-group-title">{footer.groups[1]}</h2>
           <ul>
-            <li><a href={homePath}>{footer.nav[2]}</a></li>
-            <li><a href={homePath}>{footer.nav[3]}</a></li>
             <!-- Booking placeholder (spec S5): the TidyCal URL does not
-                 exist yet (issue #16), so Reservar opens the language home
-                 in a new tab. -->
+                 exist yet (issue #16), so Reserva ahora opens the language
+                 home in a new tab. -->
             <li>
               <a href={homePath} target="_blank" rel="noopener">{footer.reservar}</a>
             </li>
           </ul>
+        </section>
+        <section class="footer-group">
+          <h2 class="footer-group-title">{footer.groups[2]}</h2>
           <ul>
             <li>
               <a href={SOCIAL.instagram} target="_blank" rel="noopener">{footer.instagram}</a>
@@ -77,22 +96,24 @@ const MAPS_URL = 'https://maps.app.goo.gl/bv62j5JbMxi23bSL8';
               <a href={SOCIAL.youtube} target="_blank" rel="noopener">{footer.youtube}</a>
             </li>
           </ul>
-        </div>
+        </section>
       </nav>
     </div>
-    <div class="footer-legal-row">
-      <div class="footer-legal-line">
-        <p class="footer-legal">{footer.copyright}</p>
-        <!-- Address (spec S4): linked to Google Maps; no Maps resource
-             loads on the page until the visitor follows the link. -->
-        <a class="footer-address" href={MAPS_URL} target="_blank" rel="noopener">{footer.address}</a>
+    <!-- Bottom bar (spec S5–S7): the credit line left, both switchers, then
+         the © line and the legal labels. The labels are plain text until
+         #19 adds their pages. -->
+    <div class="footer-bottom">
+      <p class="footer-credit">{creditBefore}<a href={GITHUB_URL} target="_blank" rel="noopener">@rubensedev</a>{creditAfter}</p>
+      <div class="footer-switches">
         <LanguageSwitcher lang={lang} />
+        <ThemeSwitcher lang={lang} name="tema" />
       </div>
-      <div class="footer-name-row">
+      <p class="footer-legal">{footer.copyright} · {footer.legal.join(' · ')}</p>
+    </div>
+    <div class="footer-name-row">
         <!-- One line: the reveal script splits the name's textContent into
              letters, so no whitespace may sit between the pieces. -->
         <p class="footer-name" id="footer-name" aria-hidden="true"><span class="footer-mark-w"><img class="footer-mark" src={footerMark.src} alt="" /></span>CorporeVivo</p>
-      </div>
     </div>
   </div>
   <!-- The one-ink filter of the pictogram (artboard `tinta-opaca`):

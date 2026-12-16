@@ -116,18 +116,30 @@ const copy = defineCollection({
     // links to the language home per owner decision S3, 2026-12-14; the
     // anchor ids remain the sections' own ids and the scroll targets).
     anchor: z.string().optional(),
-    // Footer (#pie) of the home page (#15, T3b, spec S4 of
-    // odd/tasks/home-sections.md): the four navigation labels, the booking
-    // label, the social labels, the address line and the copyright line of
-    // the artboard footer.
+    // Contact details of the footer (#38, spec S3 of
+    // odd/tasks/footer-theme.md): the phone as shown and its tel: href, and
+    // the email (mailto: is built from it). Only the 11-contact draft sets
+    // them; the other sections leave them out.
+    phone: z.string().optional(),
+    phone_href: z.string().optional(),
+    email: z.string().optional(),
+    // Footer of every page (#38, spec S1–S7 of odd/tasks/footer-theme.md,
+    // rendered by BaseLayout from the 11-contact draft): the three group
+    // headings, the six site-map labels, the booking label, the social
+    // labels, the two address lines, the © line, the two legal labels and
+    // the credit line (`{author}` marks the linked @rubensedev).
     footer: z
       .object({
+        groups: z.array(z.string()),
         nav: z.array(z.string()),
         reservar: z.string(),
         instagram: z.string(),
         youtube: z.string(),
         address: z.string(),
+        city: z.string(),
         copyright: z.string(),
+        legal: z.array(z.string()),
+        credit: z.string(),
       })
       .optional(),
     // 02-who-it-is-for and 03-approach structured data (rendered by #12;

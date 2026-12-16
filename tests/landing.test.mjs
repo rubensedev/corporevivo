@@ -179,116 +179,214 @@ describe('language switcher lives in the mobile menu and the footer (spec S6)', 
   });
 });
 
-// Footer #pie of #15 (T3b, spec S4 of odd/tasks/home-sections.md), from
-// the artboard design/landing/02-bloques-limpios.html: the navigation
-// columns, Reservar, the social links, the address, the copyright line and
-// the big logo cut by the page's bottom edge. The switcher test above keeps
-// the owner placement decision on #12.
-describe('footer #pie from the artboard (spec S4, T3b)', () => {
-  const NAV_LABELS = {
-    es: ['Método', 'Servicios', 'Sobre mí', 'Contacto'],
-    eu: ['Metodoa', 'Zerbitzuak', 'Niri buruz', 'Kontaktua'],
-    en: ['Method', 'Services', 'About me', 'Contact'],
-  };
-  const RESERVAR = { es: 'Reservar', eu: 'Erreserbatu', en: 'Book' };
-  const COPYRIGHT = {
-    es: '© CorporeVivo · Estudio de movimiento en Donostia.',
-    eu: '© CorporeVivo · Donostiako mugimendu estudioa.',
-    en: '© CorporeVivo · Movement studio in Donostia.',
-  };
+// Footer of every page (#38, spec S1–S7 and S9 of odd/tasks/footer-theme.md),
+// in the page's language: the contact block (address to Google Maps, phone,
+// email), the three headed groups, the bottom bar (credit, switchers, the ©
+// line and the legal labels) and the cut logo row kept from #15 (S1). The
+// placeholder rule: every section link points to the language home, same tab;
+// Reserva ahora opens it in a new tab until TidyCal (#16).
+const MAPS_URL = 'https://maps.app.goo.gl/bv62j5JbMxi23bSL8';
+const GITHUB_URL = 'https://github.com/rubensedev';
+const INSTAGRAM_URL = 'https://www.instagram.com/corporevivo/';
+const YOUTUBE_URL = 'https://www.youtube.com/@CORPOREVIVO-j6d/shorts';
+const ADDRESS_LINES = ['Zarautz Kalea, 33', '20018 Donostia / San Sebastián'];
+const PHONE = '611 13 06 57';
+const EMAIL = 'hola@corporevivo.com';
 
-  const footerOf = (lang) => pages[lang].match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+const FOOTER = {
+  es: {
+    groups: ['Explora', 'Actúa', 'Síguenos'],
+    nav: ['Inicio', 'Método', 'Servicios', 'Sobre mí', 'FAQ', 'Contacto'],
+    reservar: 'Reserva ahora',
+    copyright: '© CorporeVivo · Estudio de movimiento en Donostia.',
+    legal: ['Aviso legal', 'Privacidad'],
+    credit: 'Con mucho ❤️, de {author}',
+    theme: ['Automático', 'Claro', 'Oscuro'],
+  },
+  eu: {
+    groups: ['Arakatu', 'Hasi', 'Jarraitu gaitzazu'],
+    nav: ['Hasiera', 'Metodoa', 'Zerbitzuak', 'Niri buruz', 'FAQ', 'Kontaktua'],
+    reservar: 'Erreserbatu orain',
+    copyright: '© CorporeVivo · Donostiako mugimendu estudioa.',
+    legal: ['Lege-oharra', 'Pribatutasuna'],
+    credit: 'Maitasun handiz ❤️, {author}',
+    theme: ['Automatikoa', 'Argia', 'Iluna'],
+  },
+  en: {
+    groups: ['Explore', 'Get started', 'Follow us'],
+    nav: ['Home', 'Method', 'Services', 'About me', 'FAQ', 'Contact'],
+    reservar: 'Book now',
+    copyright: '© CorporeVivo · Movement studio in Donostia.',
+    legal: ['Legal notice', 'Privacy'],
+    credit: 'Made with lots of ❤️ by {author}',
+    theme: ['Automatic', 'Light', 'Dark'],
+  },
+};
 
-  // Minimal reader of the `footer:` block of the 11-contact draft (the
-  // footer copy lives in the per-language Markdown drafts, rule L6 of
-  // odd/tasks/home-sections.md).
-  function footerCopy(lang) {
-    const raw = readFileSync(join('src', 'content', 'copy', lang, '11-contact.md'), 'utf8');
-    const fm = raw.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
-    const block = fm.match(/^footer:\n([\s\S]*?)(?=\n[a-z#]|\n---)/m)?.[1] ?? '';
-    const scalar = (key) => block.match(new RegExp(`^  ${key}: "(.*)"$`, 'm'))?.[1];
-    return {
-      nav: block
-        .match(/^  nav: \[(.*)\]$/m)?.[1]
-        ?.match(/"([^"]*)"/g)
-        ?.map((s) => s.slice(1, -1)),
-      reservar: scalar('reservar'),
-      address: scalar('address'),
-      copyright: scalar('copyright'),
-    };
-  }
+const footerOf = (html) => html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
 
+// Every <a> of an HTML fragment: its href, target, rel and visible text.
+function footerLinks(html) {
+  const attr = (attrs, name) => attrs.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+  return [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map((m) => ({
+    href: attr(m[1], 'href'),
+    target: attr(m[1], 'target'),
+    rel: attr(m[1], 'rel'),
+    text: m[2].replace(/<[^>]+>/g, '').trim(),
+  }));
+}
+
+describe('footer on every page (#38, spec S1–S7 of odd/tasks/footer-theme.md)', () => {
   for (const lang of LANGS) {
-    it(`/${lang}/: the footer navigation columns point to the language home (spec S5)`, () => {
-      const footer = footerOf(lang);
-      expect(footer, '/lang: the page has the artboard footer').not.toBe('');
-      expect(footer, '/lang: id pie (the closing CTA exit phase reads it)').toContain(
-        'id="pie"',
+    const f = FOOTER[lang];
+    const footer = () => footerOf(pages[lang]);
+    const bottom = () =>
+      footer().slice(footer().indexOf('class="footer-bottom"'), footer().indexOf('class="footer-name-row"'));
+    const groups = () => footer().match(/<section class="footer-group"[\s\S]*?<\/section>/g) ?? [];
+
+    it(`/${lang}/ S3: address lines open Google Maps in a new tab; phone is tel:, email is mailto:`, () => {
+      const links = footerLinks(footer());
+      // One Maps link spans both address lines, so assistive technology
+      // announces a single link, not two links to the same place.
+      const addressLink = `<a class="footer-address" href="${MAPS_URL}" target="_blank" rel="noopener">${ADDRESS_LINES.join('<br>')}</a>`;
+      expect(
+        footer().split(addressLink).length - 1,
+        `/${lang}/: one Maps link holding both address lines`,
+      ).toBe(1);
+      expect(
+        footer().split(`href="${MAPS_URL}"`).length - 1,
+        `/${lang}/: no second link to Maps`,
+      ).toBe(1);
+      expect(links.filter((link) => link.text === PHONE)).toEqual([
+        { href: 'tel:+34611130657', text: PHONE },
+      ]);
+      expect(links.filter((link) => link.text === EMAIL)).toEqual([
+        { href: `mailto:${EMAIL}`, text: EMAIL },
+      ]);
+    });
+
+    it(`/${lang}/ S3: the contact block sits before the link groups`, () => {
+      expect(footer().indexOf(`>${ADDRESS_LINES[0]}<br>`)).toBeLessThan(
+        footer().indexOf('<section class="footer-group"'),
       );
-      for (const label of NAV_LABELS[lang]) {
-        expect(footer, `/lang: nav link ${label} to the language home, same tab`).toContain(
-          `<a href="/${lang}/">${label}</a>`,
+    });
+
+    it(`/${lang}/ S4: three headed groups, the site map in the first, Reserva in the second, social in the third`, () => {
+      const sections = groups();
+      expect(sections, `/${lang}/: three groups`).toHaveLength(3);
+      sections.forEach((section, i) => {
+        expect(section.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/)?.[1], `/${lang}/: heading ${i}`).toBe(
+          f.groups[i],
         );
-      }
+      });
+      expect(footerLinks(sections[0]), `/${lang}/: site map links`).toEqual(
+        f.nav.map((text) => ({ href: `/${lang}/`, text })),
+      );
+      expect(footerLinks(sections[1]), `/${lang}/: booking placeholder`).toEqual([
+        { href: `/${lang}/`, target: '_blank', rel: 'noopener', text: f.reservar },
+      ]);
+      expect(footerLinks(sections[2]), `/${lang}/: social links`).toEqual([
+        { href: INSTAGRAM_URL, target: '_blank', rel: 'noopener', text: 'Instagram' },
+        { href: YOUTUBE_URL, target: '_blank', rel: 'noopener', text: 'YouTube' },
+      ]);
     });
 
-    it(`/${lang}/: Reservar is the booking placeholder (#16, spec S5)`, () => {
-      const footer = footerOf(lang);
-      expect(footer, '/lang: Reservar to the language home in a new tab').toContain(
-        `<a href="/${lang}/" target="_blank" rel="noopener">${RESERVAR[lang]}</a>`,
+    it(`/${lang}/ S5: the credit line links @rubensedev to GitHub in a new tab`, () => {
+      const [before] = f.credit.split('{author}');
+      expect(bottom(), `/${lang}/: credit line`).toContain(
+        `${before}<a href="${GITHUB_URL}" target="_blank" rel="noopener">@rubensedev</a>`,
       );
-      expect(pages[lang], '/lang: the TidyCal URL does not ship until #16').not.toContain(
-        'tidycal',
+      expect(footerLinks(footer()).filter((link) => link.href === GITHUB_URL)).toHaveLength(1);
+    });
+
+    it(`/${lang}/ S6: © line and the two legal labels as plain text, no link`, () => {
+      expect(bottom(), `/${lang}/: © line then the legal labels`).toContain(
+        `${f.copyright} · ${f.legal[0]} · ${f.legal[1]}`,
+      );
+      const texts = footerLinks(footer()).map((link) => link.text);
+      for (const label of f.legal) expect(texts).not.toContain(label);
+    });
+
+    it(`/${lang}/ S7: the language switcher and the theme switch (name tema, three options) sit in the bottom bar`, () => {
+      expect(bottom()).toContain('<nav class="language-switcher"');
+      expect(bottom()).toContain('class="theme-switch"');
+      const inputs = footer().match(/<input\b[^>]*name="tema"[^>]*>/g) ?? [];
+      expect(inputs.map((input) => input.match(/value="([^"]*)"/)[1])).toEqual([
+        'device',
+        'light',
+        'dark',
+      ]);
+      expect(inputs.map((input) => /\schecked[\s=>/]/.test(input))).toEqual([true, false, false]);
+      for (const label of f.theme) expect(footer()).toContain(`<span>${label}</span>`);
+    });
+
+    it(`/${lang}/ bottom bar order: credit, switchers, then the © line`, () => {
+      const order = [
+        bottom().indexOf('@rubensedev'),
+        bottom().indexOf('language-switcher'),
+        bottom().indexOf('theme-switch'),
+        bottom().indexOf(f.copyright),
+      ];
+      expect(order).toEqual([...order].sort((a, b) => a - b));
+      expect(order.every((index) => index >= 0)).toBe(true);
+    });
+
+    it(`/${lang}/ S1: the cut logo row closes the footer, the id and the pictogram filter kept`, () => {
+      expect(footer(), `/${lang}/: id pie (the closing CTA exit phase reads it)`).toContain('id="pie"');
+      expect(footer()).toContain('id="footer-name"');
+      expect(footer()).toContain('class="footer-mark"');
+      expect(footer()).toContain('id="tinta-opaca"');
+      expect(footer()).toContain('CorporeVivo</p>');
+      expect(footer().indexOf('class="footer-name-row"')).toBeGreaterThan(
+        footer().indexOf('class="footer-bottom"'),
       );
     });
 
-    it(`/${lang}/: Instagram, YouTube and the address open in a new tab`, () => {
-      const footer = footerOf(lang);
-      expect(footer, '/lang: Instagram link').toContain(
-        '<a href="https://www.instagram.com/corporevivo/" target="_blank" rel="noopener">Instagram</a>',
-      );
-      expect(footer, '/lang: YouTube link').toContain(
-        '<a href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts" target="_blank" rel="noopener">YouTube</a>',
-      );
-      expect(footer, '/lang: address linked to Google Maps').toContain(
-        '<a class="footer-address" href="https://maps.app.goo.gl/bv62j5JbMxi23bSL8" target="_blank" rel="noopener">Zarautz Kalea, 33</a>',
-      );
-    });
-
-    it(`/${lang}/: nothing loads from Google Maps on the page (spec S4)`, () => {
+    it(`/${lang}/: nothing loads from Google Maps on the page (spec S3)`, () => {
       expect(pages[lang]).not.toMatch(/<iframe|maps\.googleapis\.com|google\.com\/maps/);
     });
 
-    it(`/${lang}/: no theme switch and no legal links (spec S5: #9 and #19 own them)`, () => {
-      const footer = footerOf(lang);
-      expect(footer, '/lang: the theme switch lands with #9').not.toContain('theme-switch');
-      expect(footer, '/lang: no theme radios').not.toContain('name="tema"');
-      expect(footer, '/lang: the legal links land with #19').not.toMatch(
-        /aviso legal|privacidad|cookies/i,
-      );
-    });
-
-    it(`/${lang}/: the big cut logo row closes the footer`, () => {
-      const footer = footerOf(lang);
-      expect(footer, '/lang: the name row (the page ends in the logo cut)').toContain(
-        'footer-name-row',
-      );
-      expect(footer, '/lang: the brand name of the artboard').toContain('CorporeVivo');
+    it(`/${lang}/: one footer, and no TidyCal URL before #16`, () => {
+      expect(pages[lang].match(/<footer\b/g) ?? []).toHaveLength(1);
+      expect(pages[lang]).not.toContain('tidycal');
     });
   }
 
-  it('the es footer strings are the artboard copy, verbatim', () => {
-    const draft = footerCopy('es');
-    expect(draft.nav, 'the four artboard nav labels, in order').toEqual(NAV_LABELS.es);
-    expect(draft.reservar).toBe('Reservar');
-    expect(draft.address).toBe('Zarautz Kalea, 33');
-    expect(draft.copyright).toBe('© CorporeVivo · Estudio de movimiento en Donostia.');
-    expect(pages.es, 'the copyright line as the artboard renders it').toContain(
-      `<p class="footer-legal">${COPYRIGHT.es}</p>`,
-    );
+  it('the es footer copy is the owner-approved text, verbatim', () => {
+    expect(footerOf(pages.es)).toContain(`${FOOTER.es.copyright} · Aviso legal · Privacidad`);
   });
 });
 
+describe('footer on the root page too (spec S2)', () => {
+  const root = readFileSync(join(DIST, 'index.html'), 'utf8');
+
+  it('the root page renders the footer in es, with the switches and the logo row', () => {
+    const footer = footerOf(root);
+    expect(footer, 'root: the footer exists').not.toBe('');
+    expect(footer).toContain('id="pie"');
+    expect(footer).toContain('Reserva ahora');
+    expect(footer.match(/<input\b[^>]*name="tema"[^>]*>/g) ?? []).toHaveLength(3);
+    expect(footer).toContain('language-switcher');
+    expect(footer).toContain('class="footer-name-row"');
+  });
+
+  it('the root page language switcher links to each language home, not to an empty href', () => {
+    const footer = footerOf(root);
+    expect(footerLinks(footer).filter((link) => ['Español', 'Euskara', 'English'].includes(link.text)).map((link) => link.href)).toEqual(['/es/', '/eu/', '/en/']);
+  });
+
+  it('the root page loads the footer styles and the footer logo reveal', () => {
+    const hrefs = [...root.matchAll(/<link\b[^>]*>/g)]
+      .map((m) => m[0])
+      .filter((tag) => /rel="stylesheet"/.test(tag))
+      .map((tag) => tag.match(/href="([^"]+)"/)[1]);
+    expect(hrefs.length, 'root: stylesheets linked').toBeGreaterThan(0);
+    const css = hrefs.map((href) => readFileSync(join(DIST, href), 'utf8')).join('\n');
+    expect(css, 'root: the footer rules reach the root page').toContain('.footer-name-row');
+    expect(css).toContain('.footer-bottom');
+    expect(root).toContain('enhanceFooterName');
+  });
+});
 // Hero subtitle (owner request, spec S8): the short "space" line replaces
 // the long first subtitle in every language; eu stays a draft pending
 // native review (its file keeps review: pending-native).

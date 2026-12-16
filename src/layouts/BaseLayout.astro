@@ -1,11 +1,16 @@
 ---
 import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import '@fontsource-variable/source-sans-3';
+import { getCollection } from 'astro:content';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/switcher.css';
 import '../styles/theme-switcher.css';
+// The page styles (sections and footer, #38 spec S2): the footer renders on
+// every page, the root `/` page included, so its CSS loads here too.
+import '../styles/site.css';
 import themeSource from '../theme/theme.mjs?raw';
+import SiteFooter from '../components/SiteFooter.astro';
 
 interface Props {
   title: string;
@@ -14,6 +19,16 @@ interface Props {
 }
 
 const { title, description, lang = 'es' } = Astro.props;
+
+// The footer copy of the page's language (#38, spec S2): every page renders
+// the footer from the 11-contact draft, so the layout loads it itself.
+const [contact] = await getCollection(
+  'copy',
+  (entry) => entry.data.section === 'contact' && entry.data.lang === lang,
+);
+if (!contact?.data.footer || !contact.data.phone || !contact.data.phone_href || !contact.data.email) {
+  throw new Error(`footer copy incomplete for ${lang}: 11-contact footer, phone, phone_href, email`);
+}
 
 // Theme head script (issue #9, spec S8): the applied choice (the remembered
 // light or dark, else the device setting) is set on <html> before the first
@@ -48,5 +63,6 @@ const themeScript = `${themeBody}\napplyStoredTheme();\ndocument.addEventListene
   </head>
   <body>
     <slot />
+    <SiteFooter copy={contact} lang={lang} />
   </body>
 </html>

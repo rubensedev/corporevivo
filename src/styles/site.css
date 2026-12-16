@@ -667,9 +667,10 @@ html.menu-open-scroll {
 }
 
 /* ---------------------------------------------------------------------------
-   Footer #pie of #15 (T3b, spec S4), from the artboard: dark footer, three
-   navigation columns, the legal line (copyright, address, language
-   switcher) and the big logo cut by the page's bottom edge (kq48ltim).
+   Footer #pie (#15, T3b; redesigned in #38, spec S1–S9 of
+   odd/tasks/footer-theme.md): dark footer on every page, a contact block
+   and three headed groups, the bottom bar (credit, switchers, © and the
+   legal labels) and the big logo cut by the page's bottom edge (kq48ltim).
    The logo row is 0.78 of the letters' box — about 75 % of their height
    visible above the page's bottom edge (owner L18 on desktop, L19 on
    mobile: «The same for the footer») — and the footer holds its content,
@@ -686,54 +687,112 @@ html.menu-open-scroll {
   overflow: hidden;
 }
 
-.footer-call {
+.footer-top {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
-  padding-bottom: var(--space-6);
+  gap: var(--space-8);
+  padding-bottom: var(--space-7);
 }
 
-.footer-cols {
+/* Contact block (spec S3): the address lines, the phone and the email, one
+   per line, on the footer's muted ink. */
+.footer-contact {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  font-style: normal;
+  font-size: var(--t-small);
+}
+
+.footer-contact a {
+  color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
+}
+
+.footer-contact a:hover {
+  color: var(--bi-on-ext-1);
+}
+
+/* Site map in three headed groups (spec S4). */
+.footer-groups {
   display: flex;
   gap: var(--space-8);
   justify-content: flex-end;
 }
 
-.footer-cols ul {
+.footer-group {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.footer-group-title {
+  margin: 0;
+  font-size: var(--t-label);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--bi-on-ext-1) 60%, transparent);
+}
+
+.footer-group ul {
   list-style: none;
   display: grid;
   gap: var(--space-2);
   font-size: 15px;
   align-content: start;
+  margin: 0;
+  padding: 0;
 }
 
-.footer-cols a {
+.footer-groups a {
   color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
 }
 
-.footer-cols a:hover {
+.footer-groups a:hover {
   color: var(--bi-on-ext-1);
 }
 
-.footer-legal {
-  color: color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
-  font-size: var(--t-small);
-  max-width: 62ch;
-  display: grid;
-  gap: var(--space-2);
-}
-
-/* The legal line: copyright, address and the language switcher in a row
-   (the switcher lives in the footer, owner decision on #12). */
-.footer-legal-line {
+/* Bottom bar (spec S5–S7): a thin divider, then the credit line, both
+   switchers and the © line with the legal labels. */
+.footer-bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2) var(--space-6);
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  padding-block: var(--space-5);
+  border-top: 1px solid color-mix(in srgb, var(--bi-on-ext-1) 20%, transparent);
+}
+
+.footer-credit,
+.footer-legal {
+  margin: 0;
+  font-size: var(--t-small);
+  color: color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
+}
+
+.footer-credit a {
+  color: var(--bi-on-ext-1);
+}
+
+.footer-switches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+/* The theme switch sits on the dark footer: its labels take the footer's
+   inks, since theme-switcher.css uses the page's text inks (dark in the
+   light theme). */
+.footer .theme-switch-label {
+  color: color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
+}
+
+.footer .theme-opts label {
+  color: var(--bi-on-ext-1);
 }
 
 .footer-address {
-  font-size: var(--t-small);
   color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
 }
 
@@ -742,8 +801,30 @@ html.menu-open-scroll {
 }
 
 /* The switcher inherits the footer's inks: light on the dark footer. */
+.footer .language-switcher {
+  font-size: var(--t-small);
+}
+
 .footer .language-switcher a {
   color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
+}
+
+/* Quiet link lists (the owner's references): the contact, site map and
+   language links show no underline at rest and one on hover or focus; the
+   credit link in running text keeps its underline. */
+.footer-contact a,
+.footer-groups a,
+.footer .language-switcher a {
+  text-decoration: none;
+}
+
+.footer-contact a:hover,
+.footer-contact a:focus-visible,
+.footer-groups a:hover,
+.footer-groups a:focus-visible,
+.footer .language-switcher a:hover,
+.footer .language-switcher a:focus-visible {
+  text-decoration: underline;
 }
 
 .footer .language-switcher a[aria-current='page'] {
@@ -1737,13 +1818,13 @@ html.fx .cierre-inner {
     font-size: 13px;
   }
 
-  /* Footer (artboard ≤1024px): single-column call, the columns wrap from
-     the left and the logo drops closer to the legal line. */
-  .footer-call {
+  /* Footer (≤1024px, #38 spec S9): the contact block stacks above the
+     groups, and the groups wrap from the left. */
+  .footer-top {
     grid-template-columns: 1fr;
   }
 
-  .footer-cols {
+  .footer-groups {
     justify-content: flex-start;
     flex-wrap: wrap;
   }
@@ -1808,6 +1889,12 @@ html.fx .cierre-inner {
 
   .menu-list a:focus-visible {
     outline-offset: -2px;
+  }
+
+  /* The theme switch sits below the last menu divider with the same
+     breathing room as the language switcher below it. */
+  .mobile-menu .menu-theme {
+    margin-top: var(--space-6);
   }
 
   .mobile-menu .language-switcher {
@@ -2025,29 +2112,40 @@ html.fx .cierre-inner {
     text-underline-offset: 8px;
   }
 
-  /* Footer (artboard phone): stacked columns with 44px touch targets, the
-     legal line as a column and the logo fitted to the screen width — the
-     cut only by the bottom edge, never by the sides. */
-  .footer-cols {
+  /* Footer (phone, #38 spec S9): one column — the contact block, the groups,
+     the bottom bar — with 44px touch targets, and the logo fitted to the
+     screen width: the cut only by the bottom edge, never by the sides. */
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+
+  .footer-groups {
     flex-direction: column;
     gap: var(--space-6);
+    justify-content: flex-start;
   }
 
-  .footer-cols a {
-    display: inline-block;
-    padding: var(--space-3) 0;
+  .footer-contact a,
+  .footer-groups a,
+  .footer-credit a,
+  .footer .language-switcher a,
+  .footer .theme-opts label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
-  .footer-legal-line {
+  .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-3);
   }
 
-  .footer-address,
-  .footer .language-switcher a {
-    display: inline-block;
-    padding: var(--space-3) 0;
+  .footer-switches {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
   }
 
   /* The logo fits edge to edge with a margin each side (6.79em of total

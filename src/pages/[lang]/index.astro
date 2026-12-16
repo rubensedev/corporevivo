@@ -10,11 +10,6 @@ import WhoItIsFor from '../../components/WhoItIsFor.astro';
 import { LANGUAGE_PATHS } from '../../i18n/language.mjs';
 import languageSource from '../../i18n/language.mjs?raw';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SiteFooter from '../../components/SiteFooter.astro';
-
-// The home's section styles (site.css) load on the language pages only; the
-// root language-detection page keeps the scaffold styles of #8.
-import '../../styles/site.css';
 
 // One full static page per language at /es/, /eu/ and /en/ (spec S2). The
 // language routes come from LANGUAGE_PATHS — the same source the sitemap
@@ -25,8 +20,8 @@ import '../../styles/site.css';
 // collection data file, src/content/sessions.yaml); the testimonials
 // section is #14 (its quotes in the testimonials collection data file,
 // src/content/testimonials.yaml); the closing section «Da el primer paso»
-// (T3a) and the footer #pie (T3b) are #15, their copy in the 11-contact
-// copy draft.
+// (T3a) is #15, its copy in the 11-contact copy draft. The footer (#pie, #38)
+// comes from BaseLayout on every page.
 export function getStaticPaths() {
   return Object.entries(LANGUAGE_PATHS).map(([lang]) => ({ params: { lang } }));
 }
@@ -122,6 +117,5 @@ const sessionCards = (await getCollection('sessions'))
     <TestimonialsSection copy={testimonialsCopy} testimonials={testimonials} lang={lang} />
     <ClosingSection copy={closingCopy} lang={lang} />
   </main>
-  <SiteFooter copy={closingCopy} lang={lang} />
   <script is:inline set:html={switcherScript}></script>
 </BaseLayout>
