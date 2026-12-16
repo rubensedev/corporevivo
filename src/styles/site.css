@@ -1,7 +1,7 @@
 /* Site layout styles (ADR 0003: own CSS on the brand tokens).
    Built from the chosen artboard design/landing/02-bloques-limpios.html
-   (issue #12, light theme only per owner decision S5 of
-   odd/tasks/landing-header-hero.md — no theme switch, no dark styles).
+   (issue #12; the dark theme of #9 uses the theme roles below, spec S8 of
+   odd/tasks/footer-theme.md).
    Tokens are imported from src/styles/tokens.css; this file adds the
    spacing, type and motion tokens of the kit's rhythm (design/system.md,
    as dealt in the artboard) and consumes them everywhere: stylelint
@@ -19,8 +19,8 @@
   --t-closing-cta: clamp(48px, 6.4vw, 92px);
   --lh-closing-cta: 1.1;
   /* The closing heading's ink before the bubble arrives (brush black in
-     the light theme, the only theme the site ships; the script reads it
-     for its colour mix). */
+     the light theme, muted text in the dark one; the script reads it for
+     its colour mix). */
   --cierre-tinta: var(--bi-neutral-950);
   --t-h3: 28px;
   --lh-h3: 1.2;
@@ -68,9 +68,17 @@
   --step-line-start: 26px;
   --step-dot-top: 18px;
 
+  /* Theme roles of the artboard (design/system.md "Dark theme", #9): the
+     pieces that use a light-scale ink in the light theme and need another
+     token in the dark one; the dark values are set below the :root block. */
+  --accent-ink: var(--bi-primary-700);
+  --note-ink: var(--bi-neutral-700);
+  --logo-light-ink: none;
+  --logo-colour: block;
+
   /* Inks and insets of the services cards (#13, artboard #servicios): the
-     photo-card button ink of the artboard, theme-independent in the light
-     theme (dark themes are #9), and the track's left line in the fx run —
+     photo-card button ink of the artboard (a theme role, see above), and
+     the track's left line in the fx run —
      the wrap's own left edge, kept a custom property because raw lengths
      cannot enter padding declarations. */
   --photo-btn-ink: var(--bi-on-primary);
@@ -100,6 +108,31 @@
   --dur: 250ms;
   --dur-slow: 400ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark values of the theme roles (#9), from the artboard: the explicit
+   choice (data-theme, set by the head script), the device preference unless
+   light was chosen, and the no-script dark radio of the footer switch — the
+   same three conditions as the palette in tokens.css. */
+[data-theme="dark"],
+html:has(input[name="tema"][value="dark"]:checked) {
+  --accent-ink: var(--bi-primary);
+  --note-ink: var(--bi-text-muted);
+  --photo-btn-ink: var(--bi-text);
+  --cierre-tinta: var(--bi-text-muted);
+  --logo-light-ink: block;
+  --logo-colour: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(:has(input[name="tema"][value="light"]:checked)) {
+    --accent-ink: var(--bi-primary);
+    --note-ink: var(--bi-text-muted);
+    --photo-btn-ink: var(--bi-text);
+    --cierre-tinta: var(--bi-text-muted);
+    --logo-light-ink: block;
+    --logo-colour: none;
+  }
 }
 
 * {
@@ -382,9 +415,14 @@ main > section.alt {
   display: block;
 }
 
-/* Colour logo on the opaque bar; one-ink light logo over the hero. */
+/* Opaque bar: the colour logo in the light theme, the one-ink light logo
+   in the dark one; the one-ink light logo over the hero in both. */
 .site-logo .logo-light {
-  display: none;
+  display: var(--logo-light-ink);
+}
+
+.site-logo .logo-colour {
+  display: var(--logo-colour);
 }
 
 .nav--hero .site-logo .logo-light {
@@ -489,11 +527,11 @@ main > section.alt {
 }
 
 .nav.menu-open .site-logo .logo-light {
-  display: none;
+  display: var(--logo-light-ink);
 }
 
 .nav.menu-open .site-logo .logo-colour {
-  display: block;
+  display: var(--logo-colour);
 }
 
 .nav.menu-open .menu-btn {
@@ -543,9 +581,18 @@ html.menu-open-scroll {
   flex-direction: column;
   overflow: hidden;
   min-height: 0;
-  height: min(100svh, 900px);
+  /* One screen on every screen height (owner L9: "hero should take always
+     the height of the screen, that is the intention"): the vh below is the
+     fallback for browsers without svh. */
+  height: 100vh;
   padding-top: var(--nav);
   padding-bottom: 0;
+}
+
+@supports (height: 100svh) {
+  .hero {
+    height: 100svh;
+  }
 }
 
 .hero .wrap {
@@ -629,73 +676,248 @@ html.menu-open-scroll {
 }
 
 /* ---------------------------------------------------------------------------
-   Footer #pie of #15 (T3b, spec S4), from the artboard: dark footer, three
-   navigation columns, the legal line (copyright, address, language
-   switcher) and the big logo cut by the page's bottom edge (kq48ltim).
+   Footer #pie (#15, T3b; redesigned in #38, spec S1–S9 of
+   odd/tasks/footer-theme.md): dark footer on every page, a contact block
+   and three headed groups, the bottom bar (credit, switchers, © and the
+   legal labels) and the big logo cut by the page's bottom edge (kq48ltim).
    The logo row is 0.78 of the letters' box — about 75 % of their height
    visible above the page's bottom edge (owner L18 on desktop, L19 on
    mobile: «The same for the footer») — and the footer holds its content,
-   so the page ends exactly in the cut. Without min-height: the black
-   above it comes from the closing section. The pictogram ships
-   recoloured to one white ink (brightness 0 + invert + the tinta-opaca
-   alpha filter of the component).
+   so the page ends exactly in the cut. The pictogram ships recoloured to
+   one white ink (brightness 0 + invert + the tinta-opaca alpha filter of
+   the component).
+
+   Round 2 (#38, T3/T4, spec S10-S11, owner L9 and L13): the footer fills at
+   least the viewport (min-height, svh over the vh fallback), so the page's
+   last screen is the footer itself, and its top block is centred in the free
+   height. The logo row sits in normal flow at the very end of the page; its
+   reveal runs on a clock when the page end is reached (enhanceFooterName),
+   not on a scroll runway. The footer clips sideways with overflow-x clip.
 --------------------------------------------------------------------------- */
 .footer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   background: var(--bi-neutral-950);
   color: var(--bi-on-ext-1);
   padding-top: var(--padt);
   padding-bottom: 0;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
-.footer-call {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: start;
-  padding-bottom: var(--space-6);
+/* svh, where the browser has it: the 100vh above is the fallback (the
+   minifier would otherwise drop it). */
+@supports (min-height: 100svh) {
+  .footer {
+    min-height: 100svh;
+  }
 }
 
-.footer-cols {
+.footer > .wrap {
   display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.footer-top {
+  display: grid;
+  /* The contact block keeps its own width and the groups take the rest and
+     wrap inside their column, so the two columns stay side by side while the
+     screen gets thinner (owner: "keep both columns separate as much as you
+     can"); they stack only in the phone layout (640px). */
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  /* The free height of a tall screen goes above the bottom bar; the block
+     is centred in it, so the gaps above and below it are alike instead of
+     one big empty band (owner L9, "elements should be more spaced in the
+     space"). */
+  flex: 1 1 auto;
+  align-content: center;
   gap: var(--space-8);
+  padding-bottom: var(--space-7);
+}
+
+/* Contact block (spec S3): the address lines, the phone and the email, one
+   per line, on the footer's muted ink. */
+.footer-contact {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  font-style: normal;
+  font-size: var(--t-small);
+}
+
+.footer-contact a {
+  color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
+}
+
+.footer-contact a:hover {
+  color: var(--bi-on-ext-1);
+}
+
+/* Site map in three headed groups (spec S4). */
+.footer-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-8);
   justify-content: flex-end;
 }
 
-.footer-cols ul {
+.footer-group {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.footer-group-title {
+  margin: 0;
+  font-size: var(--t-label);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--bi-on-ext-1) 60%, transparent);
+}
+
+.footer-group ul {
   list-style: none;
   display: grid;
   gap: var(--space-2);
   font-size: 15px;
   align-content: start;
+  margin: 0;
+  padding: 0;
 }
 
-.footer-cols a {
+.footer-groups a {
   color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
 }
 
-.footer-cols a:hover {
+.footer-groups a:hover {
   color: var(--bi-on-ext-1);
 }
 
-.footer-legal {
-  color: color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
-  font-size: var(--t-small);
-  max-width: 62ch;
-  display: grid;
+/* Booking button (spec S14, owner L9): the site's primary pill (.btn-primary:
+   orange --bi-primary with the --bi-on-primary ink, hover lift), sized to be
+   the first thing the eye finds in the footer's top area. The placeholder
+   target (#16) is unchanged. Scoped under .footer so it beats the quiet link
+   rules of .footer-groups. */
+.footer .footer-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding-inline: var(--space-5);
+  border-radius: var(--r-btn);
+  background-color: var(--bi-primary);
+  color: var(--bi-on-primary);
+  font-family: var(--font-text);
+  font-size: var(--t-body);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.footer .footer-cta:hover,
+.footer .footer-cta:focus-visible {
+  background-color: var(--bi-primary-700);
+  color: var(--bi-on-primary);
+  text-decoration: none;
+}
+
+.footer .footer-cta:hover {
+  transform: translateY(-2px);
+}
+
+/* Social marks (spec S15, owner L9): the real Instagram and YouTube marks,
+   white (--bi-on-ext-1), icon-only; the link's aria-label names it. At rest
+   they sit a little dimmer, and on hover they go full white with a slight
+   lift. The tap target is 44px. */
+.footer .footer-socials {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 
-/* The legal line: copyright, address and the language switcher in a row
-   (the switcher lives in the footer, owner decision on #12). */
-.footer-legal-line {
-  display: flex;
-  flex-wrap: wrap;
+.footer .footer-social {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-2) var(--space-6);
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--bi-on-ext-1);
+  opacity: 0.8;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.footer .footer-social:hover,
+.footer .footer-social:focus-visible {
+  opacity: 1;
+  text-decoration: none;
+}
+
+.footer .footer-social:hover {
+  transform: translateY(-2px);
+}
+
+/* Bottom bar (spec S5–S7, S19, owner): a thin divider, then three columns —
+   the credit left; the © line and the legal labels centred, one line each;
+   the language switcher above the theme switch, right-aligned. The bar sits
+   at the bottom of the footer; the free height of a tall screen opens above
+   it (S11). Tablet and phone stack the columns (site.css, 1024px block). */
+.footer-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-top: auto;
+  padding-block: var(--space-5);
+  border-top: 1px solid color-mix(in srgb, var(--bi-on-ext-1) 20%, transparent);
+}
+
+.footer-credit {
+  justify-self: start;
+}
+
+.footer-centre {
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.footer-credit,
+.footer-legal,
+.footer-legal-links {
+  margin: 0;
+  font-size: var(--t-small);
+  color: color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
+}
+
+.footer-credit a {
+  color: var(--bi-on-ext-1);
+}
+
+/* Right column (S19 refinement, owner): the language switcher on top, the
+   theme switch directly below it, both right-aligned. */
+.footer-switches {
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+/* The theme switch sits on the dark footer: its labels take the footer's
+   inks, since theme-switcher.css uses the page's text inks (dark in the
+   light theme). */
+.footer .theme-switch-label {
+  color: color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
+}
+
+.footer .theme-opt {
+  color: var(--bi-on-ext-1);
 }
 
 .footer-address {
-  font-size: var(--t-small);
   color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
 }
 
@@ -704,8 +926,30 @@ html.menu-open-scroll {
 }
 
 /* The switcher inherits the footer's inks: light on the dark footer. */
+.footer .language-switcher {
+  font-size: var(--t-small);
+}
+
 .footer .language-switcher a {
   color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
+}
+
+/* Quiet link lists (the owner's references): the contact, site map and
+   language links show no underline at rest and one on hover or focus; the
+   credit link in running text keeps its underline. */
+.footer-contact a,
+.footer-groups a,
+.footer .language-switcher a {
+  text-decoration: none;
+}
+
+.footer-contact a:hover,
+.footer-contact a:focus-visible,
+.footer-groups a:hover,
+.footer-groups a:focus-visible,
+.footer .language-switcher a:hover,
+.footer .language-switcher a:focus-visible {
+  text-decoration: underline;
 }
 
 .footer .language-switcher a[aria-current='page'] {
@@ -717,7 +961,6 @@ html.menu-open-scroll {
    sideways scrollbar. The row measures what is seen of the logo (0.63em,
    the cut) and hides the rest. */
 .footer-name-row {
-  position: relative;
   margin-top: var(--space-8);
   display: grid;
   justify-items: center;
@@ -726,6 +969,10 @@ html.menu-open-scroll {
   height: calc(clamp(120px, 14.2vw, 204px) * 0.78);
   overflow: hidden;
 }
+
+/* The logo row travels with the page: the footer's own clip keeps it inside
+   the page width (site.css, .footer overflow-x), so nothing is pinned over
+   the content and no solid cover is needed. */
 
 /* Desktop cut (S7(d), owner L12): at least 80% of the brand name's
    height — and of its pictogram — stays visible above the page's bottom
@@ -768,10 +1015,53 @@ html.menu-open-scroll {
 }
 
 /* The reveal script (enhanceFooterName) animates each piece; without
-   script and under reduced motion the whole logo shows. */
+   script and under reduced motion the whole logo shows: the hidden start
+   state exists only under the armed class the script adds. */
 .footer-name span {
   display: inline-block;
   opacity: 1;
+}
+
+/* Armed (script, no reduced motion): the logo waits below in a fade and a
+   blur until the page end is reached. --d is the distance to the centre
+   piece (0 at the centre, 1 at the outermost), set by the script: it delays
+   the outer pieces, so the name rises outward from the centre. */
+.footer-name--armed > span,
+.footer-name--armed > .footer-mark-w {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.footer-name--armed > span {
+  filter: blur(6px);
+}
+
+/* The pictogram keeps its one white ink while it animates: the blur
+   composes into the ink filter chain instead of replacing it. */
+.footer-name--armed > .footer-mark-w {
+  filter: brightness(0) invert(1) url('#tinta-opaca') blur(6px);
+}
+
+/* Arrived at the page end: the three phases run on a clock — the rise and
+   the fade, the outward stagger and the blur clearing — instead of on a
+   scroll runway, because the page ends here (owner L13). */
+.footer-name--armed.is-in > span,
+.footer-name--armed.is-in > .footer-mark-w {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--d, 0) * 350ms);
+}
+
+.footer-name--armed.is-in > span {
+  filter: blur(0);
+}
+
+.footer-name--armed.is-in > .footer-mark-w {
+  filter: brightness(0) invert(1) url('#tinta-opaca') blur(0);
 }
 
 /* ---------------------------------------------------------------------------
@@ -787,7 +1077,7 @@ html.menu-open-scroll {
 .fits-kicker {
   font-size: var(--t-label);
   font-weight: 600;
-  color: var(--bi-primary-700);
+  color: var(--accent-ink);
   margin-top: var(--space-5);
   margin-bottom: var(--space-3);
 }
@@ -838,7 +1128,7 @@ html.menu-open-scroll {
 }
 
 .not-for p {
-  color: var(--bi-neutral-700);
+  color: var(--note-ink);
 }
 
 /* ---------------------------------------------------------------------------
@@ -934,10 +1224,10 @@ html.menu-open-scroll {
     box-shadow var(--dur-fast) var(--ease-out);
 }
 
-/* The active dot is not colour alone: primary-700 ink plus an inner mark;
+/* The active dot is not colour alone: the accent ink plus an inner mark;
    the halo stays. */
 .step.active::after {
-  background-color: var(--bi-primary-700);
+  background-color: var(--accent-ink);
   box-shadow: inset 0 0 0 3px var(--bi-background), 0 0 0 4px var(--bi-background),
     0 0 0 6px color-mix(in srgb, var(--bi-primary) 22%, transparent);
 }
@@ -945,7 +1235,7 @@ html.menu-open-scroll {
 .step .idx {
   font-size: var(--t-label);
   font-weight: 500;
-  color: var(--bi-primary-700);
+  color: var(--accent-ink);
   font-variant-numeric: tabular-nums lining-nums;
   letter-spacing: 0.04em;
   display: block;
@@ -1108,13 +1398,12 @@ html.menu-open-scroll {
 
 /* The pinned run (artboard .fx #servicios): the script-only fx class on
    <html> switches these on; without it the static grid above shows.
-   S7(b) (owner L12): the heading and intro sit in flow before the pin
-   and scroll away first; the pin starts when the card photos' top
-   reaches the viewport top, so the whole card height (photo bottom and
-   label) stays visible during the run. The section's height is measured
-   by the script — the pin's flow position plus the same fixed 900px run
-   plus one pinned screen; position:relative makes pin.offsetTop that
-   flow position. */
+   S24 (owner L20): the pin holds the heading, the intro and the card
+   track, so the title sticks with the cards and the cards sweep sideways
+   beneath it over the same run. The pin starts at the section's top
+   padding and the script measures that padding as the pin's flow position;
+   the section's height is that padding plus the fixed 900px run plus one
+   pinned screen. */
 html.fx [data-services] {
   position: relative;
   min-height: 0;
@@ -1123,28 +1412,59 @@ html.fx [data-services] {
 
 html.fx .services-pin {
   /* Pinned just below the header (owner, 2026-12-15): the header stays
-     visible over the services run, so the cards stick under it. */
+     visible over the services run, so the title and the cards stick under
+     it, with the space of --space-5 between them. */
   --services-stick: calc(var(--nav) + var(--space-5));
 
   position: sticky;
   top: var(--services-stick);
   height: calc(100vh - var(--services-stick));
+  /* A bottom spare keeps the cards clear of the pin's lower edge. */
+  padding-bottom: var(--space-5);
   overflow: hidden;
+  /* A column: the heading block and the card track form one group, centred
+     in the pinned screen (owner L24/L9: the title sticks with the cards and
+     a tall screen shows no big gap between them). */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+html.fx .services-pin > .wrap {
+  flex: none;
+}
+
+html.fx .services-head {
+  margin-bottom: var(--space-5);
 }
 
 html.fx .services-track {
+  flex: none;
   display: flex;
+  align-items: center;
   gap: var(--space-5);
   grid-template-columns: none;
   padding-left: var(--services-inset);
   will-change: transform;
 }
 
+/* The cards fill the track height (the free space under the title) between
+   a readable minimum and the 600px cap (owner: "very very big" on a tall
+   window, twice), capped at two thirds of the pinned screen, and keep the
+   10:13 proportion of the artboard card through their aspect ratio. They
+   are centred vertically in the track (owner L9: no empty band). */
 html.fx .svc-card {
   flex: none;
-  width: 400px;
-  height: 520px;
-  aspect-ratio: auto;
+  height: clamp(
+    480px,
+    min(
+      calc((100svh - var(--services-stick)) * 0.66),
+      calc(100svh - var(--services-stick) - 200px)
+    ),
+    600px
+  );
+  width: auto;
+  aspect-ratio: 10 / 13;
 }
 
 /* ---------------------------------------------------------------------------
@@ -1361,6 +1681,23 @@ html.fx .m-rev.in {
   transition: transform var(--dur-slow) var(--ease-out);
 }
 
+/* S22 (owner L17, "I think this section has broken on desktop"): the pinned
+   mosaic's clip softens its top and bottom edges with a 28px fade, so the
+   quotes do not end in a hard line under the intro. Only in the fx run, so
+   the static layout is unchanged. The mosaic takes 32px of padding inside
+   the moving column: its first card stays fully opaque at scroll 0 and its
+   last card stops clear of the bottom fade. */
+@media (min-width: 1025px) {
+  html.fx .testi-reel {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 28px, black calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, black 28px, black calc(100% - 28px), transparent 100%);
+  }
+
+  html.fx .mosaic {
+    padding-block: var(--space-6);
+  }
+}
+
 /* -------------------------------------------------------------------------
    Closing section «Da el primer paso» (#15, artboard #cierre): one booking
    action on the orange floor. Resting state (no script, reduced motion): the
@@ -1487,7 +1824,8 @@ html.fx .cierre-inner {
 --------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
   /* Services (S9a): the same pinned run — one screen under the header,
-     the cards entering from the right. */
+     the cards entering from the right. S24 (owner L20): the title and the
+     intro stick with the track; the T5 top alignment is gone. */
   html.fx .services-pin {
     height: calc(100svh - var(--services-stick));
   }
@@ -1500,7 +1838,9 @@ html.fx .cierre-inner {
     position: relative;
     flex: none;
     width: min(78vw, 400px);
-    height: min(64svh, 520px);
+    /* S24: the card fills the track under the title, 400px at least on a
+       phone (the heading block is taller there). */
+    height: clamp(400px, min(64svh, calc(100svh - var(--services-stick) - 250px)), 520px);
     aspect-ratio: auto;
     border: 0;
     background-color: var(--bi-surface-alt);
@@ -1699,15 +2039,47 @@ html.fx .cierre-inner {
     font-size: 13px;
   }
 
-  /* Footer (artboard ≤1024px): single-column call, the columns wrap from
-     the left and the logo drops closer to the legal line. */
-  .footer-call {
-    grid-template-columns: 1fr;
+  /* Footer (≤1024px, #38 spec S9, owner: "keep both columns separate as
+     much as you can"): the contact block and the groups stay side by side
+     with tighter gaps; the groups wrap inside their own column. */
+  .footer-top {
+    gap: var(--space-6);
   }
 
-  .footer-cols {
-    justify-content: flex-start;
-    flex-wrap: wrap;
+  .footer-groups {
+    gap: var(--space-5) var(--space-6);
+  }
+
+  /* Bottom bar stacked (S19, owner; tablet 768px and phone 390px): one
+     column, all centred, in this order — the centre block (© line and legal
+     labels), the switchers (language above theme), then the credit. */
+  .footer-bottom {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-4);
+    text-align: center;
+  }
+
+  .footer-centre {
+    order: 1;
+  }
+
+  .footer-switches {
+    order: 2;
+    justify-self: center;
+    align-items: center;
+  }
+
+  .footer-credit {
+    order: 3;
+    justify-self: center;
+  }
+
+  /* 44px tap targets for the language links in the stacked bar (tablet too). */
+  .footer .language-switcher a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   /* No extra top margin on the name: the row clips at 0.78 of the
@@ -1770,6 +2142,12 @@ html.fx .cierre-inner {
 
   .menu-list a:focus-visible {
     outline-offset: -2px;
+  }
+
+  /* The theme switch sits below the last menu divider with the same
+     breathing room as the language switcher below it. */
+  .mobile-menu .menu-theme {
+    margin-top: var(--space-6);
   }
 
   .mobile-menu .language-switcher {
@@ -1842,6 +2220,53 @@ html.fx .cierre-inner {
   .quote + .quote {
     margin-top: var(--space-4);
   }
+
+  /* S23 (owner, tablet screenshot): the one-column tick rows get air. 16px
+     above and below each row, and the text clears the check by 20px; the
+     check follows the first line. The desktop two-column grid is unchanged. */
+  .fits li {
+    padding-block: var(--space-4);
+    padding-left: calc(var(--tick-clear) + var(--space-2));
+  }
+
+  .fits .tick {
+    top: var(--space-4);
+  }
+}
+
+/* S20 (owner L18, "on tablet this section picture is too big"): the stacked
+   who-it-is-for photo is a landscape frame at tablet widths, full column
+   width but at most 420px tall (3:4 at 720px wide was 960px tall at 768).
+   object-position keeps the face in frame. The phone keeps its 3:4 frame
+   (456px at 390 wide, under 70% of the screen). */
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* S25 (owner L21): the stacked photo fills its column. Its aspect-ratio
+     alone derived the width from the 420px cap (672px of a 720px column,
+     hugging the left edge), so the width is set to the column. */
+  .split > .photo {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-height: 420px;
+  }
+
+  .split > .photo img {
+    object-position: 50% 25%;
+  }
+
+  /* S25 (owner L23): the approach photo fills its column too, in the same
+     bounded landscape frame; the 480px cap of the stacked layout left it
+     hugging the left edge. object-position keeps both seated people in
+     frame. */
+  .approach-photo {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 16 / 10;
+    max-height: 420px;
+  }
+
+  .approach-photo img {
+    object-position: 50% 40%;
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -1896,6 +2321,15 @@ html.fx .cierre-inner {
     margin-inline: auto;
     grid-template-columns: 1fr;
     gap: var(--space-4);
+  }
+
+  /* S24 (owner L20, phone screenshot): the pinned track is the full width
+     with its padding as the only inset, so the first card starts at the
+     gutter, the heading's left edge (the static block above keeps its
+     centred width). */
+  html.fx .services-track {
+    width: auto;
+    margin-inline: 0;
   }
 
   .svc-card {
@@ -1961,6 +2395,16 @@ html.fx .cierre-inner {
     columns: 1;
   }
 
+  /* S23: phone tick rows, 12px above and below each row; the check follows
+     the first line. */
+  .fits li {
+    padding-block: var(--space-3);
+  }
+
+  .fits .tick {
+    top: var(--space-3);
+  }
+
   /* Touch targets of 44px on standalone links outside running text. */
   .channel-cta a,
   .hero-address a {
@@ -1987,29 +2431,27 @@ html.fx .cierre-inner {
     text-underline-offset: 8px;
   }
 
-  /* Footer (artboard phone): stacked columns with 44px touch targets, the
-     legal line as a column and the logo fitted to the screen width — the
-     cut only by the bottom edge, never by the sides. */
-  .footer-cols {
+  /* Footer (phone, #38 spec S9): one column — the contact block, the groups,
+     the bottom bar — with 44px touch targets, and the logo fitted to the
+     screen width: the cut only by the bottom edge, never by the sides. */
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+
+  .footer-groups {
     flex-direction: column;
     gap: var(--space-6);
+    justify-content: flex-start;
   }
 
-  .footer-cols a {
-    display: inline-block;
-    padding: var(--space-3) 0;
-  }
-
-  .footer-legal-line {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-3);
-  }
-
-  .footer-address,
+  .footer-contact a,
+  .footer-groups a,
+  .footer-credit a,
   .footer .language-switcher a {
-    display: inline-block;
-    padding: var(--space-3) 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   /* The logo fits edge to edge with a margin each side (6.79em of total

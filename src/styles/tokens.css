@@ -134,6 +134,58 @@
   --bi-on-ext-1: #ffffff;
 }
 
-/* Automatic dark mode (prefers-color-scheme) is deferred to #9: the site
-   renders light whatever the device preference until then. The explicit
-   [data-theme="dark"] block above stays, ready for #9 to reuse. */
+/* Automatic dark mode (issue #9, spec S8 of odd/tasks/footer-theme.md): the
+   device's dark preference applies the kit's dark palette (brand-identity kit
+   A, tokens.css, the same values as the block above) unless the visitor chose
+   light. The light exclusion is the artboard's (design/landing/02-bloques-
+   limpios.html): the head script's data-theme attribute, and the checked light
+   radio of the no-script switch (name "tema", the footer copy). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(:has(input[name="tema"][value="light"]:checked)) {
+    color-scheme: dark;
+    --bi-background: #160d08;
+    --bi-surface: #241912;
+    --bi-surface-alt: #342922;
+    --bi-border: #4b3e36;
+    --bi-text: #f5f2f1;
+    --bi-text-muted: #a89f9a;
+    --bi-primary: #ef7c13;
+    --bi-on-primary: #160d08;
+    --bi-accent: #f9b217;
+    --bi-on-accent: #160d08;
+    --bi-link: #ef7c13;
+    --bi-focus: #ef7c13;
+    --bi-success: #3fc6a0;
+    --bi-warning: #c9aa37;
+    --bi-danger: #fe8477;
+    --bi-info: #66b2fd;
+    --bi-ext-1: #777777;
+    --bi-on-ext-1: #ffffff;
+  }
+}
+
+/* No-script dark choice (issue #9): with no script the checked dark radio of
+   the footer switch (name "tema", by name and value so each copy of the group
+   matches) applies the dark palette for the visit; the choice is not
+   remembered without script. */
+html:has(input[name="tema"][value="dark"]:checked) {
+  color-scheme: dark;
+  --bi-background: #160d08;
+  --bi-surface: #241912;
+  --bi-surface-alt: #342922;
+  --bi-border: #4b3e36;
+  --bi-text: #f5f2f1;
+  --bi-text-muted: #a89f9a;
+  --bi-primary: #ef7c13;
+  --bi-on-primary: #160d08;
+  --bi-accent: #f9b217;
+  --bi-on-accent: #160d08;
+  --bi-link: #ef7c13;
+  --bi-focus: #ef7c13;
+  --bi-success: #3fc6a0;
+  --bi-warning: #c9aa37;
+  --bi-danger: #fe8477;
+  --bi-info: #66b2fd;
+  --bi-ext-1: #777777;
+  --bi-on-ext-1: #ffffff;
+}

@@ -56,6 +56,18 @@ const ALLOWED_SCRIPTS = [
   { file: join('es', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
   { file: join('eu', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
   { file: join('en', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
+  // Issue #38 (spec S2 of odd/tasks/footer-theme.md) renders the footer from
+  // BaseLayout, so the root `/` page carries the same footer logo reveal.
+  { file: 'index.html', description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
+  // Issue #9 (spec S8 of odd/tasks/footer-theme.md) adds the theme head script
+  // on every page, the root `/` included: one inline script in <head> that
+  // applies the remembered light/dark choice before the first paint and wires
+  // the theme radios (mobile menu, and the footer when it lands). Inlined from
+  // src/theme/theme.mjs, the tested module body.
+  { file: 'index.html', description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
+  { file: join('es', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
+  { file: join('eu', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
+  { file: join('en', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
 ];
 
 let htmlFiles;

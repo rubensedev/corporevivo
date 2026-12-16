@@ -8,8 +8,11 @@
 // to the current language's home as a placeholder until the dedicated
 // pages of #13–#15 exist. The language switcher is not in the bar (owner
 // decision S6: mobile menu and footer only).
-// Light theme only (spec S5): no theme switch, no dark styles.
+// Theme (issue #9, spec S8): the mobile menu carries the three-way theme
+// switch (name "tema-menu"); the footer's copy is T2's (#38). The dark roles
+// and the logo swap live in site.css and tokens.css.
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeSwitcher from './ThemeSwitcher.astro';
 import logoColour from '../assets/brand/master-lockup-horizontal.svg';
 import logoLight from '../assets/brand/one-color-light.svg';
 
@@ -89,9 +92,9 @@ const homePath = `/${lang}/`;
       <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
     </button>
   </div>
-  <!-- Mobile menu (artboard): the same four links as the desktop bar plus
-       the language switcher (owner decision S6). No theme switch: light
-       theme only (spec S5). -->
+  <!-- Mobile menu (artboard): the same four links as the desktop bar, the
+       theme switch (artboard S11, issue #9) and the language switcher (owner
+       decision S6). -->
   <nav id="mobile-menu" class="mobile-menu" aria-label={label.menu}>
     <ul class="menu-list">
       <li><a href={homePath}>{label.approach}</a></li>
@@ -99,6 +102,9 @@ const homePath = `/${lang}/`;
       <li><a href={homePath}>{label.about}</a></li>
       <li><a href={homePath}>{label.contact}</a></li>
     </ul>
+    <div class="menu-theme">
+      <ThemeSwitcher lang={lang} name="tema-menu" />
+    </div>
     <LanguageSwitcher lang={lang} />
   </nav>
 </header>

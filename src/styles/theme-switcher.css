@@ -1,0 +1,98 @@
+/* Theme switch (issue #9, spec S8; round 2 #38 spec S12): minimal styling on
+   the brand tokens (ADR 0003), kept in the component's own stylesheet like
+   switcher.css so the switch can be restyled in one place. The radios stay in
+   the DOM, visually hidden but focusable, so the keyboard, the checked state
+   and the no-script :has() rules in site.css keep working. Colours follow the
+   page's text inks; the footer copy (icon-only) takes the footer's inks from
+   its own rules in site.css. */
+
+.theme-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.theme-switch-label {
+  font-size: var(--t-label);
+  color: var(--bi-text-muted);
+}
+
+.theme-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* One option: an icon and its name. The label is the touch target (at least
+   44px, the mobile tap size) and carries the selected look. */
+.theme-opt {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: var(--r-btn);
+  font-size: var(--t-label);
+  color: var(--bi-text);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.theme-opt:hover {
+  border-color: currentColor;
+}
+
+/* The native radio: hidden from sight, kept focusable (its label shows the
+   focus ring below). */
+.theme-opt input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.theme-opt .lucide-icon {
+  flex: none;
+}
+
+/* The selected option: the primary colour ring and background (owner L9). */
+.theme-opt:has(input:checked) {
+  background-color: var(--bi-primary);
+  border-color: var(--bi-primary);
+  color: var(--bi-on-primary);
+}
+
+.theme-opt:has(input:focus-visible) {
+  outline: 2px solid var(--bi-focus);
+  outline-offset: 2px;
+}
+
+/* Icon-only (the footer's copy): the visible words go, the name stays for
+   assistive technology as visually hidden text. The group label is hidden
+   the same way; the radiogroup keeps its name through aria-labelledby. */
+.theme-switch[data-variant='icons'] .theme-opt-text,
+.theme-switch[data-variant='icons'] > .theme-switch-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.theme-switch[data-variant='icons'] .theme-opts {
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+}
+
+.theme-switch[data-variant='icons'] .theme-opt {
+  width: 44px;
+  padding-inline: 0;
+}

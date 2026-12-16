@@ -179,113 +179,341 @@ describe('language switcher lives in the mobile menu and the footer (spec S6)', 
   });
 });
 
-// Footer #pie of #15 (T3b, spec S4 of odd/tasks/home-sections.md), from
-// the artboard design/landing/02-bloques-limpios.html: the navigation
-// columns, Reservar, the social links, the address, the copyright line and
-// the big logo cut by the page's bottom edge. The switcher test above keeps
-// the owner placement decision on #12.
-describe('footer #pie from the artboard (spec S4, T3b)', () => {
-  const NAV_LABELS = {
-    es: ['Método', 'Servicios', 'Sobre mí', 'Contacto'],
-    eu: ['Metodoa', 'Zerbitzuak', 'Niri buruz', 'Kontaktua'],
-    en: ['Method', 'Services', 'About me', 'Contact'],
-  };
-  const RESERVAR = { es: 'Reservar', eu: 'Erreserbatu', en: 'Book' };
-  const COPYRIGHT = {
-    es: '© CorporeVivo · Estudio de movimiento en Donostia.',
-    eu: '© CorporeVivo · Donostiako mugimendu estudioa.',
-    en: '© CorporeVivo · Movement studio in Donostia.',
-  };
+// Footer of every page (#38, spec S1–S7 and S9 of odd/tasks/footer-theme.md),
+// in the page's language: the contact block (address to Google Maps, phone,
+// email), the three headed groups, the bottom bar (credit, switchers, the ©
+// line and the legal labels) and the cut logo row kept from #15 (S1). The
+// placeholder rule: every section link points to the language home, same tab;
+// Reserva ahora opens it in a new tab until TidyCal (#16).
+const MAPS_URL = 'https://maps.app.goo.gl/bv62j5JbMxi23bSL8';
+const GITHUB_URL = 'https://github.com/rubensedev';
+const INSTAGRAM_URL = 'https://www.instagram.com/corporevivo/';
+const YOUTUBE_URL = 'https://www.youtube.com/@CORPOREVIVO-j6d/shorts';
+const ADDRESS_LINES = ['Zarautz Kalea, 33', '20018 Donostia / San Sebastián'];
+const PHONE = '611 13 06 57';
+const EMAIL = 'jesus@corporevivo.com';
 
-  const footerOf = (lang) => pages[lang].match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+const FOOTER = {
+  es: {
+    groups: ['Explora', 'Actúa', 'Síguenos'],
+    nav: ['Inicio', 'Método', 'Servicios', 'Sobre mí', 'FAQ', 'Contacto'],
+    reservar: 'Reserva ahora',
+    copyright: '© CorporeVivo · Estudio de movimiento en Donostia.',
+    legal: ['Aviso legal', 'Privacidad'],
+    credit: 'Con mucho ❤️, de {author}',
+    theme: ['Automático', 'Claro', 'Oscuro'],
+  },
+  eu: {
+    groups: ['Arakatu', 'Hasi', 'Jarraitu gaitzazu'],
+    nav: ['Hasiera', 'Metodoa', 'Zerbitzuak', 'Niri buruz', 'FAQ', 'Kontaktua'],
+    reservar: 'Erreserbatu orain',
+    copyright: '© CorporeVivo · Donostiako mugimendu estudioa.',
+    legal: ['Lege-oharra', 'Pribatutasuna'],
+    credit: 'Maitasun handiz ❤️, {author}',
+    theme: ['Automatikoa', 'Argia', 'Iluna'],
+  },
+  en: {
+    groups: ['Explore', 'Get started', 'Follow us'],
+    nav: ['Home', 'Method', 'Services', 'About me', 'FAQ', 'Contact'],
+    reservar: 'Book now',
+    copyright: '© CorporeVivo · Movement studio in Donostia.',
+    legal: ['Legal notice', 'Privacy'],
+    credit: 'Made with lots of ❤️ by {author}',
+    theme: ['Automatic', 'Light', 'Dark'],
+  },
+};
 
-  // Minimal reader of the `footer:` block of the 11-contact draft (the
-  // footer copy lives in the per-language Markdown drafts, rule L6 of
-  // odd/tasks/home-sections.md).
-  function footerCopy(lang) {
-    const raw = readFileSync(join('src', 'content', 'copy', lang, '11-contact.md'), 'utf8');
-    const fm = raw.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
-    const block = fm.match(/^footer:\n([\s\S]*?)(?=\n[a-z#]|\n---)/m)?.[1] ?? '';
-    const scalar = (key) => block.match(new RegExp(`^  ${key}: "(.*)"$`, 'm'))?.[1];
-    return {
-      nav: block
-        .match(/^  nav: \[(.*)\]$/m)?.[1]
-        ?.match(/"([^"]*)"/g)
-        ?.map((s) => s.slice(1, -1)),
-      reservar: scalar('reservar'),
-      address: scalar('address'),
-      copyright: scalar('copyright'),
-    };
-  }
+const footerOf = (html) => html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
 
+// Every <a> of an HTML fragment: its href, target, rel and visible text.
+function footerLinks(html) {
+  const attr = (attrs, name) => attrs.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+  return [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map((m) => ({
+    href: attr(m[1], 'href'),
+    target: attr(m[1], 'target'),
+    rel: attr(m[1], 'rel'),
+    text: m[2].replace(/<[^>]+>/g, '').trim(),
+  }));
+}
+
+describe('footer on every page (#38, spec S1–S7 of odd/tasks/footer-theme.md)', () => {
   for (const lang of LANGS) {
-    it(`/${lang}/: the footer navigation columns point to the language home (spec S5)`, () => {
-      const footer = footerOf(lang);
-      expect(footer, '/lang: the page has the artboard footer').not.toBe('');
-      expect(footer, '/lang: id pie (the closing CTA exit phase reads it)').toContain(
-        'id="pie"',
+    const f = FOOTER[lang];
+    const footer = () => footerOf(pages[lang]);
+    const bottom = () =>
+      footer().slice(footer().indexOf('class="footer-bottom"'), footer().indexOf('class="footer-name-row"'));
+    const groups = () => footer().match(/<section class="footer-group"[\s\S]*?<\/section>/g) ?? [];
+
+    it(`/${lang}/ S3: address lines open Google Maps in a new tab; phone is tel:, email is mailto:`, () => {
+      const links = footerLinks(footer());
+      // One Maps link spans both address lines, so assistive technology
+      // announces a single link, not two links to the same place.
+      const addressLink = `<a class="footer-address" href="${MAPS_URL}" target="_blank" rel="noopener">${ADDRESS_LINES.join('<br>')}</a>`;
+      expect(
+        footer().split(addressLink).length - 1,
+        `/${lang}/: one Maps link holding both address lines`,
+      ).toBe(1);
+      expect(
+        footer().split(`href="${MAPS_URL}"`).length - 1,
+        `/${lang}/: no second link to Maps`,
+      ).toBe(1);
+      expect(links.filter((link) => link.text === PHONE)).toEqual([
+        { href: 'tel:+34611130657', text: PHONE },
+      ]);
+      expect(links.filter((link) => link.text === EMAIL)).toEqual([
+        { href: `mailto:${EMAIL}`, text: EMAIL },
+      ]);
+    });
+
+    it(`/${lang}/ S3: the contact block sits before the link groups`, () => {
+      expect(footer().indexOf(`>${ADDRESS_LINES[0]}<br>`)).toBeLessThan(
+        footer().indexOf('<section class="footer-group"'),
       );
-      for (const label of NAV_LABELS[lang]) {
-        expect(footer, `/lang: nav link ${label} to the language home, same tab`).toContain(
-          `<a href="/${lang}/">${label}</a>`,
+    });
+
+    it(`/${lang}/ S4: three headed groups, the site map in the first, Reserva in the second, social in the third`, () => {
+      const sections = groups();
+      expect(sections, `/${lang}/: three groups`).toHaveLength(3);
+      sections.forEach((section, i) => {
+        expect(section.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/)?.[1], `/${lang}/: heading ${i}`).toBe(
+          f.groups[i],
         );
-      }
+      });
+      expect(footerLinks(sections[0]), `/${lang}/: site map links`).toEqual(
+        f.nav.map((text) => ({ href: `/${lang}/`, text })),
+      );
+      expect(footerLinks(sections[1]), `/${lang}/: booking placeholder`).toEqual([
+        { href: `/${lang}/`, target: '_blank', rel: 'noopener', text: f.reservar },
+      ]);
+      // Social links are icon-only (S15, T3): named by aria-label, not text.
+      expect(footerLinks(sections[2]), `/${lang}/: social links`).toEqual([
+        { href: INSTAGRAM_URL, target: '_blank', rel: 'noopener', text: '' },
+        { href: YOUTUBE_URL, target: '_blank', rel: 'noopener', text: '' },
+      ]);
     });
 
-    it(`/${lang}/: Reservar is the booking placeholder (#16, spec S5)`, () => {
-      const footer = footerOf(lang);
-      expect(footer, '/lang: Reservar to the language home in a new tab').toContain(
-        `<a href="/${lang}/" target="_blank" rel="noopener">${RESERVAR[lang]}</a>`,
+    it(`/${lang}/ S5: the credit line links @rubensedev to GitHub in a new tab`, () => {
+      const [before] = f.credit.split('{author}');
+      expect(bottom(), `/${lang}/: credit line`).toContain(
+        `${before}<a href="${GITHUB_URL}" target="_blank" rel="noopener">@rubensedev</a>`,
       );
-      expect(pages[lang], '/lang: the TidyCal URL does not ship until #16').not.toContain(
-        'tidycal',
+      expect(footerLinks(footer()).filter((link) => link.href === GITHUB_URL)).toHaveLength(1);
+    });
+
+    it(`/${lang}/ S6: © line and the two legal labels as plain text, no link`, () => {
+      // Two lines in the centre block (S19, owner): the © line, then the legal
+      // labels on their own line, both plain text.
+      expect(bottom(), `/${lang}/: © line as its own paragraph`).toContain(
+        `<p class="footer-legal">${f.copyright}</p>`,
+      );
+      expect(bottom(), `/${lang}/: legal labels on their own line`).toContain(
+        `<p class="footer-legal-links">${f.legal[0]} · ${f.legal[1]}</p>`,
+      );
+      const texts = footerLinks(footer()).map((link) => link.text);
+      for (const label of f.legal) expect(texts).not.toContain(label);
+    });
+
+    it(`/${lang}/ S7: the language switcher and the theme switch (name tema, three options) sit in the bottom bar`, () => {
+      expect(bottom()).toContain('<nav class="language-switcher"');
+      expect(bottom()).toContain('class="theme-switch"');
+      const inputs = footer().match(/<input\b[^>]*name="tema"[^>]*>/g) ?? [];
+      expect(inputs.map((input) => input.match(/value="([^"]*)"/)[1])).toEqual([
+        'device',
+        'light',
+        'dark',
+      ]);
+      expect(inputs.map((input) => /\schecked[\s=>/]/.test(input))).toEqual([true, false, false]);
+      for (const label of f.theme) expect(footer()).toContain(`theme-opt-text">${label}</span>`);
+    });
+
+    it(`/${lang}/ bottom bar order (desktop reading order): credit left, centre block, then the switchers right`, () => {
+      const order = [
+        bottom().indexOf('@rubensedev'),
+        bottom().indexOf('class="footer-legal"'),
+        bottom().indexOf('language-switcher'),
+        bottom().indexOf('theme-switch'),
+      ];
+      expect(order).toEqual([...order].sort((a, b) => a - b));
+      expect(order.every((index) => index >= 0)).toBe(true);
+    });
+
+    it(`/${lang}/ S1: the cut logo row closes the footer, the id and the pictogram filter kept`, () => {
+      expect(footer(), `/${lang}/: id pie (the closing CTA exit phase reads it)`).toContain('id="pie"');
+      expect(footer()).toContain('id="footer-name"');
+      expect(footer()).toContain('class="footer-mark"');
+      expect(footer()).toContain('id="tinta-opaca"');
+      expect(footer()).toContain('CorporeVivo</p>');
+      expect(footer().indexOf('class="footer-name-row"')).toBeGreaterThan(
+        footer().indexOf('class="footer-bottom"'),
       );
     });
 
-    it(`/${lang}/: Instagram, YouTube and the address open in a new tab`, () => {
-      const footer = footerOf(lang);
-      expect(footer, '/lang: Instagram link').toContain(
-        '<a href="https://www.instagram.com/corporevivo/" target="_blank" rel="noopener">Instagram</a>',
-      );
-      expect(footer, '/lang: YouTube link').toContain(
-        '<a href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts" target="_blank" rel="noopener">YouTube</a>',
-      );
-      expect(footer, '/lang: address linked to Google Maps').toContain(
-        '<a class="footer-address" href="https://maps.app.goo.gl/bv62j5JbMxi23bSL8" target="_blank" rel="noopener">Zarautz Kalea, 33</a>',
-      );
-    });
-
-    it(`/${lang}/: nothing loads from Google Maps on the page (spec S4)`, () => {
+    it(`/${lang}/: nothing loads from Google Maps on the page (spec S3)`, () => {
       expect(pages[lang]).not.toMatch(/<iframe|maps\.googleapis\.com|google\.com\/maps/);
     });
 
-    it(`/${lang}/: no theme switch and no legal links (spec S5: #9 and #19 own them)`, () => {
-      const footer = footerOf(lang);
-      expect(footer, '/lang: the theme switch lands with #9').not.toContain('theme-switch');
-      expect(footer, '/lang: no theme radios').not.toContain('name="tema"');
-      expect(footer, '/lang: the legal links land with #19').not.toMatch(
-        /aviso legal|privacidad|cookies/i,
-      );
-    });
-
-    it(`/${lang}/: the big cut logo row closes the footer`, () => {
-      const footer = footerOf(lang);
-      expect(footer, '/lang: the name row (the page ends in the logo cut)').toContain(
-        'footer-name-row',
-      );
-      expect(footer, '/lang: the brand name of the artboard').toContain('CorporeVivo');
+    it(`/${lang}/: one footer, and no TidyCal URL before #16`, () => {
+      expect(pages[lang].match(/<footer\b/g) ?? []).toHaveLength(1);
+      expect(pages[lang]).not.toContain('tidycal');
     });
   }
 
-  it('the es footer strings are the artboard copy, verbatim', () => {
-    const draft = footerCopy('es');
-    expect(draft.nav, 'the four artboard nav labels, in order').toEqual(NAV_LABELS.es);
-    expect(draft.reservar).toBe('Reservar');
-    expect(draft.address).toBe('Zarautz Kalea, 33');
-    expect(draft.copyright).toBe('© CorporeVivo · Estudio de movimiento en Donostia.');
-    expect(pages.es, 'the copyright line as the artboard renders it').toContain(
-      `<p class="footer-legal">${COPYRIGHT.es}</p>`,
-    );
+  it('the es footer copy is the owner-approved text, verbatim', () => {
+    expect(footerOf(pages.es)).toContain(`<p class="footer-legal">${FOOTER.es.copyright}</p>`);
+    expect(footerOf(pages.es)).toContain('<p class="footer-legal-links">Aviso legal · Privacidad</p>');
+  });
+});
+
+describe('footer on the root page too (spec S2)', () => {
+  const root = readFileSync(join(DIST, 'index.html'), 'utf8');
+
+  it('the root page renders the footer in es, with the switches and the logo row', () => {
+    const footer = footerOf(root);
+    expect(footer, 'root: the footer exists').not.toBe('');
+    expect(footer).toContain('id="pie"');
+    expect(footer).toContain('Reserva ahora');
+    expect(footer.match(/<input\b[^>]*name="tema"[^>]*>/g) ?? []).toHaveLength(3);
+    expect(footer).toContain('language-switcher');
+    expect(footer).toContain('class="footer-name-row"');
+  });
+
+  it('the root page language switcher links to each language home, not to an empty href', () => {
+    const footer = footerOf(root);
+    expect(footerLinks(footer).filter((link) => ['Español', 'Euskara', 'English'].includes(link.text)).map((link) => link.href)).toEqual(['/es/', '/eu/', '/en/']);
+  });
+
+  it('the root page loads the footer styles and the footer logo reveal', () => {
+    const hrefs = [...root.matchAll(/<link\b[^>]*>/g)]
+      .map((m) => m[0])
+      .filter((tag) => /rel="stylesheet"/.test(tag))
+      .map((tag) => tag.match(/href="([^"]+)"/)[1]);
+    expect(hrefs.length, 'root: stylesheets linked').toBeGreaterThan(0);
+    const css = hrefs.map((href) => readFileSync(join(DIST, href), 'utf8')).join('\n');
+    expect(css, 'root: the footer rules reach the root page').toContain('.footer-name-row');
+    expect(css).toContain('.footer-bottom');
+    expect(root).toContain('enhanceFooterName');
+  });
+});
+// Footer round 2 (T3 of odd/tasks/footer-theme.md, owner L9): spec S11 tall
+// screens, S12 Lucide theme icons, S13 the new email, S14 the booking button
+// and S15 the white social marks, S10 the reveal runway.
+describe('footer round 2 (T3, spec S10–S15 of odd/tasks/footer-theme.md)', () => {
+  const SOCIAL_LABELS = ['Instagram', 'YouTube'];
+  const EMAIL_NEW = 'jesus@corporevivo.com';
+
+  for (const lang of LANGS) {
+    const f = FOOTER[lang];
+    const footer = () => footerOf(pages[lang]);
+    const groups = () => footer().match(/<section class="footer-group"[\s\S]*?<\/section>/g) ?? [];
+
+    it(`/${lang}/ S12: the footer theme switch is icon-only: Monitor, Sun, Moon, each icon aria-hidden, three radios named tema`, () => {
+      const icons = footer().match(/<svg\b[^>]*data-icon="\w+"[^>]*>/g) ?? [];
+      expect(icons.map((tag) => tag.match(/data-icon="(\w+)"/)[1]), `/${lang}/: icon order`).toEqual([
+        'monitor',
+        'sun',
+        'moon',
+      ]);
+      for (const tag of icons) expect(tag, `/${lang}/: icon hidden from assistive tech`).toContain('aria-hidden="true"');
+      const radios = footer().match(/<input\b[^>]*name="tema"[^>]*>/g) ?? [];
+      expect(radios).toHaveLength(3);
+      // Each option is named by its visually hidden text inside its label.
+      const labels = footer().match(/<label\b[^>]*>[\s\S]*?<\/label>/g) ?? [];
+      const themeLabels = labels.filter((l) => l.includes('name="tema"'));
+      expect(themeLabels.map((l) => l.match(/theme-opt-text">([^<]*)<\/span>/)?.[1])).toEqual(f.theme);
+      expect(footer(), `/${lang}/: the switch is marked icon-only`).toContain('data-variant="icons"');
+    });
+
+    it(`/${lang}/ S13: the email is ${EMAIL_NEW}, as mailto, and the old address is gone`, () => {
+      expect(footer()).toContain(`<a href="mailto:${EMAIL_NEW}">${EMAIL_NEW}</a>`);
+      expect(pages[lang]).not.toContain('hola@corporevivo.com');
+      // Owner-supplied, so no longer a mock: the email leaves the mocks: key.
+      expect(copyFile(lang, '11-contact').raw).toMatch(/^mocks: \[cta\.href\]$/m);
+    });
+
+    it(`/${lang}/ S14: Reserva ahora is the styled primary button, same placeholder target`, () => {
+      expect(groups()[1], `/${lang}/: booking button in the Actúa group`).toContain(
+        `<a class="footer-cta" href="/${lang}/" target="_blank" rel="noopener">${f.reservar}</a>`,
+      );
+    });
+
+    it(`/${lang}/ S15: Instagram and YouTube are white icon links named by aria-label, marks aria-hidden`, () => {
+      const social = groups()[2] ?? '';
+      SOCIAL_LABELS.forEach((label, i) => {
+        const href = [INSTAGRAM_URL, YOUTUBE_URL][i];
+        expect(social, `/${lang}/: ${label} link`).toContain(
+          `<a class="footer-social" href="${href}" target="_blank" rel="noopener" aria-label="${label}">`,
+        );
+      });
+      const svgs = social.match(/<svg\b[^>]*>/g) ?? [];
+      expect(svgs, `/${lang}/: one mark per link`).toHaveLength(2);
+      for (const tag of svgs) expect(tag).toContain('aria-hidden="true"');
+    });
+
+  }
+
+  describe('built CSS', () => {
+    let css;
+    beforeAll(() => {
+      css = readdirSync(join(DIST, '_astro'))
+        .filter((file) => file.endsWith('.css'))
+        .map((file) => readFileSync(join(DIST, '_astro', file), 'utf8'))
+        .join('\n');
+    });
+
+    const rule = (selector) => {
+      const start = css.indexOf(`${selector}{`);
+      return start === -1 ? '' : css.slice(start, css.indexOf('}', start));
+    };
+
+    it('S11: the footer fills at least the viewport height, with svh over the vh fallback', () => {
+      const footerRule = rule('.footer');
+      expect(footerRule, 'footer min-height in vh').toMatch(/min-height:100vh/);
+      expect(css, 'footer min-height in svh, inside @supports over the vh fallback').toMatch(
+        /@supports \(min-height:100svh\)\{\.footer\{min-height:100svh\}/,
+      );
+    });
+
+    it('S10: the footer clips sideways without becoming a scroll container', () => {
+      expect(rule('.footer'), 'overflow-x clip, not hidden').toMatch(/overflow-x:clip/);
+      expect(rule('.footer')).not.toMatch(/overflow:hidden/);
+    });
+
+    it('L13 (owner): the logo row is in normal flow at the bottom, not sticky, and transparent', () => {
+      expect(rule('.footer-name-row'), 'logo row is not sticky').not.toMatch(/position:sticky/);
+      expect(rule('.footer-name-row')).not.toMatch(/bottom:0/);
+      expect(rule('.footer-name-row'), 'no solid cover over the content').not.toMatch(/background-color/);
+    });
+
+    it('S14: the booking button uses the primary button colours', () => {
+      const cta = rule('.footer-cta');
+      expect(cta, 'footer-cta rule').not.toBe('');
+      expect(cta).toMatch(/background-color:var\(--bi-primary\)/);
+      expect(cta).toMatch(/color:var\(--bi-on-primary\)/);
+    });
+
+    it('S15: the social marks are white (--bi-on-ext-1) and lift on hover', () => {
+      expect(rule('.footer-social')).toMatch(/color:var\(--bi-on-ext-1\)/);
+      expect(css).toMatch(/\.footer-social:hover\{[^}]*translateY\(-2px\)/);
+    });
+
+    it('S19: the bottom bar is three columns (credit, centre block, switchers) and stacks centre, switchers, credit at 1024px and below', () => {
+      expect(rule('.footer-bottom'), 'bottom bar is a grid').toMatch(/display:grid/);
+      expect(rule('.footer-bottom'), 'three columns: credit, centre, switchers').toMatch(
+        /grid-template-columns:minmax\(0,1fr\) auto minmax\(0,1fr\)/,
+      );
+      expect(css, 'the centre block leads the stack on tablet and phone').toMatch(/\.footer-centre\{order:1\}/);
+      expect(css).toMatch(/\.footer-switches\{[^}]*order:2/);
+      // Right column: the language switcher above the theme switch (S19 refinement).
+      expect(rule('.footer-switches'), 'switchers stacked, right-aligned').toMatch(
+        /flex-direction:column[^}]*align-items:flex-end|align-items:flex-end[^}]*flex-direction:column/,
+      );
+      expect(css).toMatch(/\.footer-credit\{[^}]*order:3/);
+    });
+
+    it('S12: the theme radios stay in the DOM, visually hidden, and the selected icon shows a primary ring', () => {
+      expect(css).toMatch(/\.theme-opt:has\(input:checked\)\{[^}]*var\(--bi-primary\)/);
+      expect(css, 'the radios stay in the DOM, visually hidden').toMatch(/\.theme-opt input\{[^}]*opacity:0/);
+    });
   });
 });
 
@@ -586,26 +814,117 @@ describe('booking CTA is a home-link placeholder, new tab (spec S4)', () => {
   });
 });
 
-describe('light theme only (spec S5)', () => {
-  it('the pages ship no theme switch and no dark-theme markup', () => {
-    for (const lang of LANGS) {
-      expect(pages[lang]).not.toMatch(/name="tema|cv-theme|data-theme="dark"/);
-      expect(pages[lang]).not.toMatch(/theme-switch/);
+// Issue #9 (spec S8 of odd/tasks/footer-theme.md): light, dark and automatic
+// theme. The artboard's dark roles (design/landing/02-bloques-limpios.html)
+// ship in tokens.css and site.css; the three-way switch sits in the mobile
+// menu (name "tema-menu"); a head script applies the remembered choice
+// before first paint. The footer copy of the switch is T2's (#38).
+const THEME_LABELS = {
+  es: { group: 'Tema', device: 'Automático', light: 'Claro', dark: 'Oscuro' },
+  eu: { group: 'Gaia', device: 'Automatikoa', light: 'Argia', dark: 'Iluna' },
+  en: { group: 'Theme', device: 'Automatic', light: 'Light', dark: 'Dark' },
+};
+
+function menuOf(html) {
+  return html.match(/<nav id="mobile-menu"[\s\S]*?<\/nav>/)?.[0] ?? '';
+}
+
+function builtCss() {
+  return readdirSync(DIST, { recursive: true })
+    .filter((f) => f.endsWith('.css'))
+    .map((f) => readFileSync(join(DIST, f), 'utf8'))
+    .join('\n');
+}
+
+describe('theme switch in the mobile menu (issue #9, spec S8)', () => {
+  for (const lang of LANGS) {
+    it(`/${lang}/: the mobile menu offers Automático, Claro and Oscuro in that order, Automático checked`, () => {
+      const panel = menuOf(pages[lang]);
+      const labels = THEME_LABELS[lang];
+      expect(panel, `/${lang}/: theme group label`).toContain(`<span class="theme-switch-label"`);
+      expect(panel).toContain(`>${labels.group}</span>`);
+      const inputs = panel.match(/<input\b[^>]*name="tema-menu"[^>]*>/g) ?? [];
+      expect(inputs.map((input) => input.match(/value="([^"]*)"/)[1])).toEqual([
+        'device',
+        'light',
+        'dark',
+      ]);
+      expect(inputs.map((input) => /\schecked[\s=>/]/.test(input))).toEqual([true, false, false]);
+      expect(panel).toContain(`theme-opt-text">${labels.device}</span>`);
+      expect(panel).toContain(`theme-opt-text">${labels.light}</span>`);
+      expect(panel).toContain(`theme-opt-text">${labels.dark}</span>`);
+      // Mobile menu: icon + visible label (T3, S12): the three icons ship here too.
+      expect(panel.match(/data-icon="(\w+)"/g)).toEqual(['data-icon="monitor"', 'data-icon="sun"', 'data-icon="moon"']);
+    });
+  }
+});
+
+describe('dark theme roles (issue #9, spec S8)', () => {
+  it('automatic mode: the device dark preference applies the dark roles unless the visitor chose light', () => {
+    const css = builtCss();
+    expect(css, 'built CSS has a prefers-color-scheme: dark rule').toMatch(
+      /prefers-color-scheme:\s*dark[\s\S]{0,60}?:root:not\(\[data-theme=["']?light["']?\]\)/,
+    );
+    expect(css, 'the device rule leaves out a light choice made in the page').toMatch(
+      /:not\(:has\(input\[name=["']?tema["']?\]\[value=["']?light["']?\]:checked\)\)/,
+    );
+  });
+
+  it('explicit choice: [data-theme="dark"] and the no-script :has rule carry the dark roles', () => {
+    const css = builtCss();
+    expect(css).toMatch(/\[data-theme=["']?dark["']?\]\s*\{/);
+    expect(css).toMatch(/html:has\(input\[name=["']?tema["']?\]\[value=["']?dark["']?\]:checked\)/);
+  });
+
+  it('the artboard role aliases are set in the light root and in all three dark contexts', () => {
+    const css = builtCss();
+    // The declaration block of every rule whose selector matches `test`.
+    const blocks = (test) =>
+      [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+        .filter(([, selector]) => test(selector))
+        .map(([, , body]) => body);
+    const explicitDark = blocks((s) => /\[data-theme="?dark"?\]/.test(s));
+    const noScriptDark = blocks((s) => /html:has\(input\[name="?tema"?\]\[value="?dark"?\]:checked\)/.test(s));
+    const deviceDark = blocks((s) => /:root:not\(\[data-theme="?light"?\]\)/.test(s));
+    const lightRoot = blocks((s) => s.trim() === ':root');
+    const contexts = { ':root': lightRoot, '[data-theme=dark]': explicitDark, 'the :has rule': noScriptDark, 'the device rule': deviceDark };
+    for (const alias of [
+      '--accent-ink',
+      '--note-ink',
+      '--photo-btn-ink',
+      '--cierre-tinta',
+      '--logo-light-ink',
+      '--logo-colour',
+    ]) {
+      for (const [name, bodies] of Object.entries(contexts)) {
+        expect(
+          bodies.some((body) => body.includes(`${alias}:`)),
+          `${alias} is set in ${name}`,
+        ).toBe(true);
+      }
     }
   });
 
-  // Automatic dark mode is deferred to #9: until then the site renders light
-  // even on dark-preference devices, so no built CSS may swap the tokens.
-  it('the built CSS contains no automatic dark-mode rule', () => {
-    const cssFiles = readdirSync(DIST, { recursive: true }).filter((f) =>
-      f.endsWith('.css'),
-    );
-    expect(cssFiles.length, 'the build emits CSS files').toBeGreaterThan(0);
-    for (const file of cssFiles) {
-      expect(
-        readFileSync(join(DIST, file), 'utf8'),
-        `${file} must not switch tokens on prefers-color-scheme: dark`,
-      ).not.toMatch(/prefers-color-scheme\s*:\s*dark/);
+  it('the header bar swaps its logo through the role tokens, and the artboard rules consume the aliases', () => {
+    const css = builtCss();
+    expect(css).toMatch(/display:\s*var\(--logo-light-ink\)/);
+    expect(css).toMatch(/display:\s*var\(--logo-colour\)/);
+    expect(css).toMatch(/color:\s*var\(--note-ink\)/);
+    expect(css).toMatch(/color:\s*var\(--accent-ink\)/);
+  });
+
+  it('the footer background stays the theme-independent brand ink', () => {
+    expect(builtCss()).toMatch(/\.footer\{background:var\(--bi-neutral-950\)/);
+  });
+});
+
+describe('theme head script (issue #9, spec S8)', () => {
+  it('every page applies the remembered theme from its <head>, before the first paint', () => {
+    for (const file of [...LANGS.map((lang) => join(lang, 'index.html')), 'index.html']) {
+      const html = readFileSync(join(DIST, file), 'utf8');
+      const head = html.slice(0, html.indexOf('</head>'));
+      expect(head, `${file} applies the stored theme in <head>`).toContain('applyStoredTheme');
+      expect(head, `${file} reads the corporevivo:theme key`).toContain('corporevivo:theme');
     }
   });
 });
@@ -1190,11 +1509,11 @@ describe('desktop refinements S7 (T4, owner L12)', () => {
       expect(
         page,
         `/${lang}: the heading and intro sit in flow before the pin`,
-      ).toMatch(/<\/div><div class="services-pin"><div class="services-track"/);
+      ).toMatch(/<div class="services-pin"><div class="wrap"><div class="h-block services-head"><h2 id="services-title">[^<]*<\/h2>/);
       expect(
         page,
-        `/${lang}: the pin starts at the anchor's flow position`,
-      ).toMatch(/\.offsetTop/);
+        `/${lang}: the pin starts at the section's top padding (its flow position)`,
+      ).toMatch(/paddingTop/);
       expect(page, `/${lang}: the fixed horizontal run of 900px stays`).toMatch(
         /\+\s*900\s*\+/,
       );
@@ -1207,8 +1526,8 @@ describe('desktop refinements S7 (T4, owner L12)', () => {
     expect(pin, 'the pin fills the screen under the header').toContain(
       'height:calc(100vh - var(--services-stick))',
     );
-    expect(pin, 'the head no longer rides the pinned screen').not.toContain(
-      'justify-content:center',
+    expect(pin, 'the pinned block is a column: the title on top, the track below').toContain(
+      'flex-direction:column',
     );
     expect(pin, 'the photos reach the viewport top when the pin starts').not.toContain(
       'padding-top',
@@ -1379,7 +1698,9 @@ describe('mobile scroll effects S9 (T6, owner L19)', () => {
     expect(card, 'the mobile fx card is the photo-card of the pinned run').toBeDefined();
     expect(card, 'the card rides the track in a row').toContain('flex:none');
     expect(card, 'the card keeps the photo-card overflow shape').toContain('position:relative');
-    expect(card, 'the card height is svh-bound').toContain('height:min(64svh,520px)');
+    expect([].concat(card).join(';'), 'the card height fits under the title, 400px at least').toMatch(
+      /height:clamp\(400px,\s*min\(64svh,\s*calc\(100svh - var\(--services-stick\) - 250px\)\),\s*520px\)/,
+    );
     expect(hasDecl(tablet, 'html.fx .svc-card.svc-open .svc-panel', 'opacity:1')).toBe(true);
     expect(
       hasDecl(tablet, 'html.fx .svc-card.svc-open .svc-btn', 'background:var(--bi-background)'),
@@ -1572,5 +1893,386 @@ describe('mobile «Casos de éxito» redesign S10 (T7, owner L22)', () => {
       staticQuote.some((d) => d.startsWith('height:')),
       'the static card height is its text, never fixed',
     ).toBe(false);
+  });
+});
+
+// Tall screens and the footer logo (T4 of odd/tasks/footer-theme.md, owner
+// L13): S16 the hero is exactly the viewport height on every screen height
+// (100svh over a 100vh fallback, no 900px cap); S17 the services pinned block
+// is centred and its cards scale with the screen height; the footer logo is
+// in normal flow and reveals on arrival at the page end (IntersectionObserver,
+// phases in CSS), static without script or under reduced motion.
+describe('tall screens and the footer logo (T4, owner L13)', () => {
+  let css;
+  let scripts;
+
+  beforeAll(() => {
+    css = readdirSync(join(DIST, '_astro'))
+      .filter((file) => file.endsWith('.css'))
+      .map((file) => readFileSync(join(DIST, '_astro', file), 'utf8'))
+      .join('\n');
+    scripts = Object.fromEntries(LANGS.map((lang) => [lang, pages[lang]]));
+  });
+
+  const ruleOf = (selector) => {
+    const start = css.indexOf(`${selector}{`);
+    return start === -1 ? '' : css.slice(start, css.indexOf('}', start));
+  };
+
+  it('S16: the hero is the viewport height: 100svh over a 100vh fallback, no 900px cap', () => {
+    expect(css, 'no capped hero height').not.toMatch(/height:min\(100svh,900px\)/);
+    expect(ruleOf('.hero'), 'hero fallback height is the viewport').toMatch(/height:100vh/);
+    expect(ruleOf('.hero')).not.toMatch(/900px/);
+    expect(css, 'hero svh height inside @supports over the vh fallback').toMatch(
+      /@supports \(height:100svh\)\{\.hero\{height:100svh\}\}/,
+    );
+  });
+
+  it('S17: the pinned services block is a column, cards scale with the screen height (T6: fitted to the track)', () => {
+    const pin = ruleOf('html.fx .services-pin');
+    expect(pin, 'pin is a column').toMatch(/display:flex/);
+    expect(pin).toMatch(/flex-direction:column/);
+    const card = css.match(/html\.fx \.svc-card\{[^}]*\}/)?.[0] ?? '';
+    expect(card, 'the card height is a clamp of the screen height, bounded, fitted to the track').toMatch(
+      /height:clamp\(480px,\s*min\(calc\(\(100svh - var\(--services-stick\)\) \* \.66\),\s*calc\(100svh - var\(--services-stick\) - 200px\)\),\s*600px\)/,
+    );
+    expect(card, 'the width follows the 10:13 card proportion through aspect-ratio').toContain(
+      'aspect-ratio:10/13',
+    );
+  });
+
+  it('L13: the logo row has no sticky stacking and the footer content sits above it', () => {
+    expect(ruleOf('.footer-name-row')).not.toMatch(/z-index/);
+  });
+
+  it('L13: the top block is centred between the footer top and the bottom bar', () => {
+    const top = ruleOf('.footer-top');
+    // The minifier collapses `flex: 1 1 auto` to `flex: auto`.
+    expect(top, 'the top block takes the free height').toMatch(/flex:(1 ?1 ?auto|1 ?auto|auto)/);
+    expect(top, 'the block is centred in that height').toMatch(/align-content:center/);
+  });
+
+  it('L13: the reveal is time-based: armed by the script, triggered on arrival at the page end', () => {
+    for (const lang of LANGS) {
+      const page = scripts[lang];
+      expect(page, `/${lang}/: the logo reveal observes the logo row`).toContain('IntersectionObserver');
+      expect(page, `/${lang}/: the armed state is set by the script`).toContain('footer-name--armed');
+      expect(page, `/${lang}/: the trigger class toggles on arrival`).toContain("'is-in'");
+      expect(page, `/${lang}/: the reveal resets only when the row is mostly out of view (hysteresis)`).toMatch(
+        /intersectionRatio < 0\.15/,
+      );
+    }
+  });
+
+  it('L13: without script the whole logo shows: the hidden start state is only the armed class', () => {
+    // The minifier groups the shared declarations into one selector list.
+    expect(css, 'the hidden start state is scoped to the armed logo').toMatch(
+      /\.footer-name--armed>span[^{}]*\{[^}]*opacity:0/,
+    );
+    expect(css, 'the arrived state settles the three phases').toMatch(
+      /\.footer-name--armed\.is-in>span[^{}]*\{[^}]*opacity:1[^}]*transition:[^}]*1\.2s/,
+    );
+  });
+});
+
+// T5 (odd/tasks/footer-theme.md S20–S23; owner L18, L17 and the S23 tick
+// rows): the tablet who-it-is-for photo is bounded, the pinned services block
+// sits close to its intro on tablet and phone, the desktop testimonials
+// mosaic has a soft edge, and the tick rows have air. Read from the built CSS.
+describe('tablet photo, pinned gap, mosaic edge, tick rows (T5, S20–S23)', () => {
+  let css;
+
+  beforeAll(() => {
+    css = readdirSync(join(DIST, '_astro'))
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => readFileSync(join(DIST, '_astro', f), 'utf8'))
+      .join('\n');
+  });
+
+  // The bodies of every @media block whose query passes `test`.
+  function mediaBodies(test) {
+    const out = [];
+    let from = 0;
+    for (;;) {
+      const start = css.indexOf('@media', from);
+      if (start === -1) return out;
+      const open = css.indexOf('{', start);
+      let depth = 0;
+      let end = open;
+      for (let i = open; i < css.length; i++) {
+        if (css[i] === '{') depth++;
+        if (css[i] === '}') {
+          depth--;
+          if (depth === 0) {
+            end = i;
+            break;
+          }
+        }
+      }
+      if (test(css.slice(start, open))) out.push(css.slice(open + 1, end));
+      from = end + 1;
+    }
+  }
+
+  // The declarations of one selector inside a block (first match).
+  function ruleIn(body, selector) {
+    const start = body.indexOf(`${selector}{`);
+    return start === -1 ? '' : body.slice(start + selector.length + 1, body.indexOf('}', start));
+  }
+
+  const TABLET = (header) => header.includes('641px') && header.includes('1024px');
+  const SMALL = (header) => header.includes('1024px');
+  const PHONE = (header) => header.includes('640px');
+  const DESKTOP = (header) => header.includes('1025px');
+
+  it('S20: the stacked who-it-is-for photo is a bounded landscape frame at tablet widths', () => {
+    const tablet = mediaBodies(TABLET).join('');
+    const photo = ruleIn(tablet, '.split>.photo');
+    expect(photo, 'tablet frame is 16:10').toContain('aspect-ratio:16/10');
+    expect(photo, 'tablet frame is capped at about 420px').toContain('max-height:420px');
+    expect(ruleIn(tablet, '.split>.photo img'), 'the face stays in frame').toContain(
+      'object-position:50% 25%',
+    );
+  });
+
+  it('S20: the phone photo keeps its frame (no tablet bound leaks below 641px)', () => {
+    const phone = mediaBodies(PHONE).join('');
+    expect(phone, 'no max-height bound on the phone photo').not.toMatch(/max-height:420px/);
+  });
+
+  it('S21 (superseded by S24, owner L20): the tablet and phone pin no longer top-aligns its block', () => {
+    const small = mediaBodies(SMALL).join('');
+    const pin = ruleIn(small, 'html.fx .services-pin');
+    expect(pin, 'the S21 top-alignment override is removed: the title sticks with the cards').not.toContain(
+      'justify-content:flex-start',
+    );
+    expect(pin, 'the S21 top offset is removed').not.toContain('padding-top:var(--space-6)');
+  });
+
+  it('S22: the desktop pinned mosaic has a soft top and bottom edge, only in the fx run', () => {
+    const desktop = mediaBodies(DESKTOP).join('');
+    const clip = ruleIn(desktop, 'html.fx .testi-reel');
+    // The minifier writes transparent as #0000 and folds the default direction.
+    const gradient = 'linear-gradient(#0000 0,#000 28px calc(100% - 28px),#0000 100%)';
+    expect(clip, 'the clip fades its top and bottom edge').toContain(`mask-image:${gradient}`);
+    expect(clip, 'the prefixed mask for the same fade').toContain(`-webkit-mask-image:${gradient}`);
+    const maskSelectors = [...css.matchAll(/([^{}@]+)\{([^{}]*mask-image[^{}]*)\}/g)].map(([, sel]) => sel.trim());
+    expect(maskSelectors.length, 'the mask is set somewhere').toBeGreaterThan(0);
+    expect(
+      maskSelectors.every((sel) => sel.includes('html.fx')),
+      'every mask-image rule is scoped to the fx run',
+    ).toBe(true);
+  });
+
+  it('S22: the mosaic keeps its first and last card clear of the fade', () => {
+    const desktop = mediaBodies(DESKTOP).join('');
+    expect(ruleIn(desktop, 'html.fx .mosaic'), 'padding inside the moving mosaic').toContain(
+      'padding-block:var(--space-6)',
+    );
+  });
+
+  it('S23: the tick rows have air on tablet and phone, with the check clear of the text', () => {
+    const small = mediaBodies(SMALL).join('');
+    expect(ruleIn(small, '.fits li'), 'tablet rows: 16px above and below').toContain(
+      'padding-block:var(--space-4)',
+    );
+    expect(ruleIn(small, '.fits li')).toContain('padding-left:calc(var(--tick-clear) + var(--space-2))');
+    expect(ruleIn(small, '.fits .tick'), 'the check follows the first line').toContain(
+      'top:var(--space-4)',
+    );
+    const phone = mediaBodies(PHONE).join('');
+    expect(ruleIn(phone, '.fits li'), 'phone rows: 12px above and below').toContain(
+      'padding-block:var(--space-3)',
+    );
+    expect(ruleIn(phone, '.fits .tick'), 'phone check follows the first line').toContain(
+      'top:var(--space-3)',
+    );
+  });
+});
+
+// Closing heading in the dark theme (owner L24, screenshot: «Da el primer
+// paso» was near-black on the dark page after switching theme without a
+// reload): the closing script read --cierre-tinta once at load, so a later
+// theme change kept the other theme's ink. It re-reads the tokens when the
+// theme changes (data-theme on <html>, or the device preference).
+describe('closing heading follows a theme change (owner L24)', () => {
+  it('the closing script re-reads its theme token when the theme changes', () => {
+    for (const lang of LANGS) {
+      const page = pages[lang];
+      const script = page.slice(page.indexOf('function enhanceClosing'));
+      expect(script, `/${lang}/: observes data-theme on the root`).toMatch(
+        /MutationObserver[\s\S]{0,400}data-theme/,
+      );
+      expect(script, `/${lang}/: follows the device preference too`).toContain(
+        'prefers-color-scheme',
+      );
+      expect(script, `/${lang}/: the heading ink is read by a function, not once`).toMatch(
+        /readTheme/,
+      );
+    }
+  });
+});
+
+// T6 (odd/tasks/footer-theme.md S24–S25; owner L20, L21, L23): the services
+// pin holds the heading and the intro with the card track (the title sticks,
+// the cards sweep beneath it), the T5 top-alignment rule for the pin is gone,
+// and the stacked photos at tablet widths (who-it-is-for and approach) fill
+// their column with a bounded landscape frame instead of hugging one side.
+// Read from the built HTML and CSS.
+describe('services pinned on the title, photos centred (T6, S24–S25)', () => {
+  let css;
+  let scriptSource;
+
+  beforeAll(() => {
+    css = readdirSync(join(DIST, '_astro'))
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => readFileSync(join(DIST, '_astro', f), 'utf8'))
+      .join('\n');
+    scriptSource = Object.fromEntries(LANGS.map((lang) => [lang, pages[lang]]));
+  });
+
+  // The declarations of the first top-level rule with this exact selector.
+  const ruleOf = (selector) => {
+    const start = css.indexOf(`${selector}{`);
+    return start === -1 ? '' : css.slice(start + selector.length + 1, css.indexOf('}', start));
+  };
+
+  // The bodies of every @media block whose query passes `test`.
+  const mediaBodies = (test) => {
+    const out = [];
+    let from = 0;
+    for (;;) {
+      const start = css.indexOf('@media', from);
+      if (start === -1) return out;
+      const open = css.indexOf('{', start);
+      let depth = 0;
+      let end = open;
+      for (let i = open; i < css.length; i++) {
+        if (css[i] === '{') depth++;
+        if (css[i] === '}') {
+          depth--;
+          if (depth === 0) {
+            end = i;
+            break;
+          }
+        }
+      }
+      if (test(css.slice(start, open))) out.push(css.slice(open + 1, end));
+      from = end + 1;
+    }
+  };
+  const declIn = (body, selector) => {
+    const start = body.indexOf(`${selector}{`);
+    return start === -1 ? '' : body.slice(start + selector.length + 1, body.indexOf('}', start));
+  };
+  const TABLET = (header) => header.includes('641px') && header.includes('1024px');
+  const SMALL = (header) => header.includes('1024px');
+  const PHONE = (header) => header.includes('640px');
+
+  it('S24: the heading and the intro sit inside the pin, before the card track', () => {
+    for (const lang of LANGS) {
+      const section = servicesSection(pages[lang]);
+      const pinAt = section.indexOf('<div class="services-pin">');
+      const headAt = section.indexOf(`<h2 id="services-title">${SERVICES[lang].heading}</h2>`);
+      const introAt = section.indexOf(`<p class="lead services-lead">${SERVICES[lang].intro}</p>`);
+      const trackAt = section.indexOf('data-services-track');
+      expect(pinAt, `/${lang}: the pin element renders`).toBeGreaterThan(-1);
+      expect(headAt, `/${lang}: the heading is inside the pin`).toBeGreaterThan(pinAt);
+      expect(introAt, `/${lang}: the intro is inside the pin`).toBeGreaterThan(headAt);
+      expect(trackAt, `/${lang}: the card track follows the intro in the pin`).toBeGreaterThan(introAt);
+      const openTagEnd = section.indexOf('>') + 1;
+      expect(section.slice(openTagEnd, pinAt), `/${lang}: nothing before the pin in the section`).not.toContain(
+        'services-title',
+      );
+      expect(section, `/${lang}: the section is still labelled by the heading`).toContain(
+        'aria-labelledby="services-title"',
+      );
+    }
+  });
+
+  it('S24: the pinned block is a column: the title on top, the track filling the rest', () => {
+    const pin = ruleOf('html.fx .services-pin');
+    expect(pin, 'the pin is a flex column').toMatch(/display:flex/);
+    expect(pin).toMatch(/flex-direction:column/);
+    expect(pin, 'the pin keeps one screen under the header').toContain(
+      'height:calc(100vh - var(--services-stick))',
+    );
+    expect(pin, 'the pin keeps a bottom spare below the cards').toContain(
+      'padding-bottom:var(--space-5)',
+    );
+    expect(pin, 'the title and the cards are one group, centred in the pinned screen').toMatch(
+      /justify-content:center/,
+    );
+    const track = ruleOf('html.fx .services-track');
+    expect(track, 'the track takes its natural height under the title').toMatch(/flex:none/);
+    expect(track, 'the cards sit in a row at the track centre').toContain('align-items:center');
+  });
+
+  it('S24: the cards fit under the title: 480–600px on desktop, from the screen height minus the title block', () => {
+    const card = css.match(/html\.fx \.svc-card\{[^}]*\}/)?.[0] ?? '';
+    expect(card, 'the desktop card height is bounded by the space the title leaves').toMatch(
+      /height:clamp\(480px,\s*min\(calc\(\(100svh - var\(--services-stick\)\) \* \.66\),\s*calc\(100svh - var\(--services-stick\) - 200px\)\),\s*600px\)/,
+    );
+    expect(card, 'the card keeps the 10:13 proportion through its aspect ratio').toContain(
+      'aspect-ratio:10/13',
+    );
+  });
+
+  it('S24: the phone track starts at the page gutter, the same left edge as the heading', () => {
+    const phone = mediaBodies(PHONE).join('');
+    expect(
+      declIn(phone, 'html.fx .services-track'),
+      'the fx track drops the centring margin, so its padding alone sets the left edge',
+    ).toMatch(/margin-inline:0/);
+    expect(declIn(mediaBodies(SMALL).join(''), 'html.fx .services-track')).toContain(
+      'padding-left:var(--gut)',
+    );
+  });
+
+  it('S24: the phone card height shrinks to a 400px minimum under the title', () => {
+    const small = mediaBodies(SMALL).join('');
+    expect(declIn(small, 'html.fx .svc-card'), 'the tablet/phone card is bounded by the space under the title').toMatch(
+      /height:clamp\(400px,\s*min\(64svh,\s*calc\(100svh - var\(--services-stick\) - 250px\)\),\s*520px\)/,
+    );
+  });
+
+  it('S24: the scroll script reads the pin flow position from the section padding, not a sibling', () => {
+    for (const lang of LANGS) {
+      const page = scriptSource[lang];
+      const fn = page.slice(page.indexOf('function enhanceServicesTrack'));
+      expect(fn, `/${lang}/: the pin is the first child, so its flow position is the section padding`).toContain(
+        'paddingTop',
+      );
+      expect(fn, `/${lang}/: no sibling heading is measured any more`).not.toContain(
+        'previousElementSibling',
+      );
+    }
+  });
+
+  it('S25: the tablet who-it-is-for photo fills its column (width 100%), still bounded', () => {
+    const tablet = mediaBodies(TABLET).join('');
+    const photo = declIn(tablet, '.split>.photo');
+    expect(photo, 'the frame takes the full column width').toContain('width:100%');
+    expect(photo, 'the frame stays 16:10 and capped at 420px').toContain('aspect-ratio:16/10');
+    expect(photo).toContain('max-height:420px');
+  });
+
+  it('S25: the tablet approach photo fills its column (width 100%), bounded and centred on its subject', () => {
+    const tablet = mediaBodies(TABLET).join('');
+    const photo = declIn(tablet, '.approach-photo');
+    expect(photo, 'the approach frame takes the full column width').toContain('width:100%');
+    expect(photo, 'the 480px cap no longer leaves it hugging the left edge').toContain(
+      'max-width:none',
+    );
+    expect(photo, 'the approach frame is 16:10 and capped at 420px').toContain('aspect-ratio:16/10');
+    expect(photo).toContain('max-height:420px');
+    expect(declIn(tablet, '.approach-photo img'), 'the approach subject stays in frame').toContain(
+      'object-position:50% 40%',
+    );
+  });
+
+  it('S25: the phone photos keep their frames (no tablet bound leaks below 641px)', () => {
+    const phone = mediaBodies(PHONE).join('');
+    expect(phone).not.toMatch(/max-height:420px/);
   });
 });

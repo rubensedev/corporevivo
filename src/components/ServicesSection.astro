@@ -13,10 +13,10 @@
 // Card links (spec S5, carried over from #12): placeholder to the current
 // language home, same tab, until the Servicios page exists.
 // Scroll effect (artboard .fx, S7(b) of odd/tasks/home-sections.md; mobile
-// S9(a), owner L19, T6): without reduced motion, at every width, the section
-// pins once the card photos' top reaches the viewport top — the heading and
-// intro scroll away first — and the vertical scroll drives the card track
-// horizontally over the same fixed run. Below the desktop breakpoint the
+// S9(a), owner L19; S24, owner L20): without reduced motion, at every width,
+// the section pins with its heading and intro at the top (just under the
+// header) and the card track below them; the vertical scroll drives the card
+// track horizontally over the same fixed run. Below the desktop breakpoint the
 // cards show only photo and name (no hover on touch): a tap reveals the
 // panel the desktop hover shows, tapping it again or another card closes
 // it, and the revealed «Ver …» button follows its link; the first tap on a
@@ -40,17 +40,17 @@ const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
 ---
 
 <section id={sessions.data.anchor} data-services aria-labelledby="services-title">
-  <!-- S7(b) (owner L12): the heading and intro sit in flow before the
-       pin — they scroll away first — and the pin starts when the card
-       photos' top reaches the viewport top, so the whole card height
-       stays visible during the horizontal run. -->
-  <div class="wrap">
-    <div class="h-block services-head">
-      <h2 id="services-title">{sessions.data.title}</h2>
-      <p class="lead services-lead">{sessions.data.intro}</p>
-    </div>
-  </div>
+  <!-- S24 (owner L20): the heading and the intro sit inside the pin, with
+       the card track below them, so the title sticks with the cards and
+       the cards sweep sideways under it. Without script the pin is a plain
+       block: the heading, then the grid of cards. -->
   <div class="services-pin">
+    <div class="wrap">
+      <div class="h-block services-head">
+        <h2 id="services-title">{sessions.data.title}</h2>
+        <p class="lead services-lead">{sessions.data.intro}</p>
+      </div>
+    </div>
     <div class="services-track" data-services-track>
       <!-- Placeholder card links (spec S5, carried over from #12): the
            Servicios page does not exist yet, so the four service cards
@@ -152,22 +152,15 @@ const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
     }
     var pin = section.querySelector('.services-pin');
     var update = function () {
-      // S7(b) (owner L12): the pin starts when its top — the card
-      // photos' top, the heading and intro having scrolled away —
-      // reaches the viewport top, and the horizontal run keeps its
-      // fixed 900px. The section measures the pin's flow position plus
-      // the run plus one pinned screen, as the artboard's testimonial
-      // mosaic measures its own height; pin.offsetTop is that flow
-      // position. While the pin is stuck, its own offsetTop includes the
-      // stick offset, which made the section grow on every frame; the
-      // heading block above it never sticks, so the pin's flow position
-      // is read from there (sibling margins collapse to the larger one).
-      var head = pin.previousElementSibling;
-      var pinTop = head
-        ? head.offsetTop + head.offsetHeight + Math.max(
-            parseFloat(getComputedStyle(head).marginBottom) || 0,
-            parseFloat(getComputedStyle(pin).marginTop) || 0)
-        : 0;
+      // S24 (owner L20): the pin holds the heading, so it is the first
+      // child of the section and its flow position is the section's top
+      // padding. The pin starts when its top — the heading's top — reaches
+      // the header line, and the horizontal run keeps its fixed 900px. The
+      // section measures that flow position plus the run plus one pinned
+      // screen, as the artboard's testimonial mosaic measures its own
+      // height. pin.offsetTop is not used: while the pin is stuck it
+      // includes the stick offset, which made the section grow every frame.
+      var pinTop = parseFloat(getComputedStyle(section).paddingTop) || 0;
       // The pin sticks below the header (its CSS top), so the run starts
       // when its flow position reaches that line and the section holds
       // the run plus the pin's own height.
