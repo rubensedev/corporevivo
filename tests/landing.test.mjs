@@ -586,26 +586,115 @@ describe('booking CTA is a home-link placeholder, new tab (spec S4)', () => {
   });
 });
 
-describe('light theme only (spec S5)', () => {
-  it('the pages ship no theme switch and no dark-theme markup', () => {
-    for (const lang of LANGS) {
-      expect(pages[lang]).not.toMatch(/name="tema|cv-theme|data-theme="dark"/);
-      expect(pages[lang]).not.toMatch(/theme-switch/);
+// Issue #9 (spec S8 of odd/tasks/footer-theme.md): light, dark and automatic
+// theme. The artboard's dark roles (design/landing/02-bloques-limpios.html)
+// ship in tokens.css and site.css; the three-way switch sits in the mobile
+// menu (name "tema-menu"); a head script applies the remembered choice
+// before first paint. The footer copy of the switch is T2's (#38).
+const THEME_LABELS = {
+  es: { group: 'Tema', device: 'Automático', light: 'Claro', dark: 'Oscuro' },
+  eu: { group: 'Gaia', device: 'Automatikoa', light: 'Argia', dark: 'Iluna' },
+  en: { group: 'Theme', device: 'Automatic', light: 'Light', dark: 'Dark' },
+};
+
+function menuOf(html) {
+  return html.match(/<nav id="mobile-menu"[\s\S]*?<\/nav>/)?.[0] ?? '';
+}
+
+function builtCss() {
+  return readdirSync(DIST, { recursive: true })
+    .filter((f) => f.endsWith('.css'))
+    .map((f) => readFileSync(join(DIST, f), 'utf8'))
+    .join('\n');
+}
+
+describe('theme switch in the mobile menu (issue #9, spec S8)', () => {
+  for (const lang of LANGS) {
+    it(`/${lang}/: the mobile menu offers Automático, Claro and Oscuro in that order, Automático checked`, () => {
+      const panel = menuOf(pages[lang]);
+      const labels = THEME_LABELS[lang];
+      expect(panel, `/${lang}/: theme group label`).toContain(`<span class="theme-switch-label"`);
+      expect(panel).toContain(`>${labels.group}</span>`);
+      const inputs = panel.match(/<input\b[^>]*name="tema-menu"[^>]*>/g) ?? [];
+      expect(inputs.map((input) => input.match(/value="([^"]*)"/)[1])).toEqual([
+        'device',
+        'light',
+        'dark',
+      ]);
+      expect(inputs.map((input) => /\schecked[\s=>/]/.test(input))).toEqual([true, false, false]);
+      expect(panel).toContain(`<span>${labels.device}</span>`);
+      expect(panel).toContain(`<span>${labels.light}</span>`);
+      expect(panel).toContain(`<span>${labels.dark}</span>`);
+    });
+  }
+});
+
+describe('dark theme roles (issue #9, spec S8)', () => {
+  it('automatic mode: the device dark preference applies the dark roles unless the visitor chose light', () => {
+    const css = builtCss();
+    expect(css, 'built CSS has a prefers-color-scheme: dark rule').toMatch(
+      /prefers-color-scheme:\s*dark[\s\S]{0,60}?:root:not\(\[data-theme=["']?light["']?\]\)/,
+    );
+    expect(css, 'the device rule leaves out a light choice made in the page').toMatch(
+      /:not\(:has\(input\[name=["']?tema["']?\]\[value=["']?light["']?\]:checked\)\)/,
+    );
+  });
+
+  it('explicit choice: [data-theme="dark"] and the no-script :has rule carry the dark roles', () => {
+    const css = builtCss();
+    expect(css).toMatch(/\[data-theme=["']?dark["']?\]\s*\{/);
+    expect(css).toMatch(/html:has\(input\[name=["']?tema["']?\]\[value=["']?dark["']?\]:checked\)/);
+  });
+
+  it('the artboard role aliases are set in the light root and in all three dark contexts', () => {
+    const css = builtCss();
+    // The declaration block of every rule whose selector matches `test`.
+    const blocks = (test) =>
+      [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+        .filter(([, selector]) => test(selector))
+        .map(([, , body]) => body);
+    const explicitDark = blocks((s) => /\[data-theme="?dark"?\]/.test(s));
+    const noScriptDark = blocks((s) => /html:has\(input\[name="?tema"?\]\[value="?dark"?\]:checked\)/.test(s));
+    const deviceDark = blocks((s) => /:root:not\(\[data-theme="?light"?\]\)/.test(s));
+    const lightRoot = blocks((s) => s.trim() === ':root');
+    const contexts = { ':root': lightRoot, '[data-theme=dark]': explicitDark, 'the :has rule': noScriptDark, 'the device rule': deviceDark };
+    for (const alias of [
+      '--accent-ink',
+      '--note-ink',
+      '--photo-btn-ink',
+      '--cierre-tinta',
+      '--logo-light-ink',
+      '--logo-colour',
+    ]) {
+      for (const [name, bodies] of Object.entries(contexts)) {
+        expect(
+          bodies.some((body) => body.includes(`${alias}:`)),
+          `${alias} is set in ${name}`,
+        ).toBe(true);
+      }
     }
   });
 
-  // Automatic dark mode is deferred to #9: until then the site renders light
-  // even on dark-preference devices, so no built CSS may swap the tokens.
-  it('the built CSS contains no automatic dark-mode rule', () => {
-    const cssFiles = readdirSync(DIST, { recursive: true }).filter((f) =>
-      f.endsWith('.css'),
-    );
-    expect(cssFiles.length, 'the build emits CSS files').toBeGreaterThan(0);
-    for (const file of cssFiles) {
-      expect(
-        readFileSync(join(DIST, file), 'utf8'),
-        `${file} must not switch tokens on prefers-color-scheme: dark`,
-      ).not.toMatch(/prefers-color-scheme\s*:\s*dark/);
+  it('the header bar swaps its logo through the role tokens, and the artboard rules consume the aliases', () => {
+    const css = builtCss();
+    expect(css).toMatch(/display:\s*var\(--logo-light-ink\)/);
+    expect(css).toMatch(/display:\s*var\(--logo-colour\)/);
+    expect(css).toMatch(/color:\s*var\(--note-ink\)/);
+    expect(css).toMatch(/color:\s*var\(--accent-ink\)/);
+  });
+
+  it('the footer background stays the theme-independent brand ink', () => {
+    expect(builtCss()).toMatch(/\.footer\{background:var\(--bi-neutral-950\)/);
+  });
+});
+
+describe('theme head script (issue #9, spec S8)', () => {
+  it('every page applies the remembered theme from its <head>, before the first paint', () => {
+    for (const file of [...LANGS.map((lang) => join(lang, 'index.html')), 'index.html']) {
+      const html = readFileSync(join(DIST, file), 'utf8');
+      const head = html.slice(0, html.indexOf('</head>'));
+      expect(head, `${file} applies the stored theme in <head>`).toContain('applyStoredTheme');
+      expect(head, `${file} reads the corporevivo:theme key`).toContain('corporevivo:theme');
     }
   });
 });

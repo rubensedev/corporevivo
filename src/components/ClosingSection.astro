@@ -65,8 +65,8 @@ const homePath = `/${lang}/`;
     // The colour mixes read the system tokens, not loose numbers. The
     // scene floor (orange bubble, footer night) does not change with the
     // theme, so its inks come from the scale; the heading's initial ink is
-    // --cierre-tinta (brush black in the light theme, the only theme the
-    // site ships).
+    // --cierre-tinta (brush black in the light theme, muted text in the
+    // dark one, #9).
     var token = function (name) {
       var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
       var m = /^#([0-9a-f]{6})$/i.exec(v);

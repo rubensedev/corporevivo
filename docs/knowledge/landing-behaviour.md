@@ -20,3 +20,14 @@ Every effect is additive. The default markup and CSS are the complete resting st
 | Footer name cut | Static CSS | The logo row shows a cut of the big brand name and its pictogram at the page's bottom edge: about 75 % of their height (`0.78` of the letters' box) at every width, so the phone strip is no longer empty. | All viewports | Identical — CSS only. | `SiteFooter.astro`, `site.css` |
 | Footer letter reveal | The last stretch of scroll | The letters of «CorporeVivo» and the pictogram rise 14 px, fade and blur (up to 6 px), from the centre outward with a delay that grows with the distance to the centre (the pictogram is the outermost piece of its side); the reveal completes at the end of the page, where the logo shows whole. | All viewports | The whole logo is visible. | `SiteFooter.astro` |
 | Smooth scroll and the logo link | Anchor navigation | `html { scroll-behavior: smooth; scroll-padding-top: nav + 8px }`; the centred logo links to the hero (`#top`), so «Inicio» scrolls back to the top. | All viewports | Reduced motion: `scroll-behavior: auto`. | `site.css`, `SiteHeader.astro` |
+
+## Theme
+
+Light and dark theme (issue #9, spec S8 of [footer-theme](../../odd/tasks/footer-theme.md)). The switch offers **Automático / Claro / Oscuro** (eu: Automatikoa / Argia / Iluna, a draft; en: Automatic / Light / Dark) in the mobile menu and in the footer's bottom bar; Automático is the default and follows the device setting (`prefers-color-scheme`).
+
+| Piece | Where | Behaviour |
+| --- | --- | --- |
+| Dark palette | `src/styles/tokens.css` | The kit's `[data-theme="dark"]` values apply in three cases: the visitor chose Oscuro (`data-theme="dark"` on `<html>`), the device prefers dark and the visitor did not choose Claro, or — without script — the Oscuro radio of the footer switch is checked. |
+| Theme roles | `src/styles/site.css` | The artboard's role aliases for the pieces that use a light-scale ink in the light theme: `--accent-ink`, `--note-ink`, `--photo-btn-ink`, `--cierre-tinta` and the header logo swap (`--logo-light-ink`, `--logo-colour`). Their dark values follow the same three cases. The footer background, the photo veils and the closing section's orange and night scene are the same in both themes. |
+| Remembered choice | `src/theme/theme.mjs`, inlined in the `<head>` of every page by `BaseLayout.astro` | The choice is stored in `localStorage` under `corporevivo:theme` and applied before the first paint, so a dark page never flashes light. Automático removes the stored choice. Every copy of the switch on the page stays in step. |
+| No script | — | The page follows the device setting; the footer radios still switch the theme for the visit through CSS `:has()`, without remembering it. |

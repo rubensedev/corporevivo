@@ -1,0 +1,44 @@
+/* Theme switch (issue #9, spec S8): minimal styling on the brand tokens
+   (ADR 0003), kept in the component's own stylesheet like switcher.css so the
+   switch can be restyled in one place. Its colours are the page's text inks;
+   the footer copy (#38) overrides them for the dark footer in its own rules. */
+
+.theme-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.theme-switch-label {
+  font-size: var(--t-label);
+  color: var(--bi-text-muted);
+}
+
+.theme-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.theme-opts label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--t-label);
+  color: var(--bi-text);
+  cursor: pointer;
+}
+
+.theme-opts input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--bi-primary);
+  cursor: pointer;
+}
+
+.theme-opts input:focus-visible {
+  outline: 2px solid var(--bi-focus);
+  outline-offset: 2px;
+}

@@ -4,6 +4,8 @@ import '@fontsource-variable/source-sans-3';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/switcher.css';
+import '../styles/theme-switcher.css';
+import themeSource from '../theme/theme.mjs?raw';
 
 interface Props {
   title: string;
@@ -12,6 +14,14 @@ interface Props {
 }
 
 const { title, description, lang = 'es' } = Astro.props;
+
+// Theme head script (issue #9, spec S8): the applied choice (the remembered
+// light or dark, else the device setting) is set on <html> before the first
+// paint, and the theme radios are wired once the DOM is parsed. The tested
+// module itself is inlined here, its trailing export statement stripped, the
+// same single-source approach as the language scripts (src/i18n/language.mjs).
+const themeBody = themeSource.replace(/^export \{[\s\S]*?\};\s*$/m, '').trim();
+const themeScript = `${themeBody}\napplyStoredTheme();\ndocument.addEventListener('DOMContentLoaded', enhanceThemeSwitches);`;
 ---
 
 <!doctype html>
@@ -19,6 +29,7 @@ const { title, description, lang = 'es' } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline set:html={themeScript}></script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Announces the build-time sitemap (issue #8 spec S6); a link element
          adds no script, so the zero-client-JS rule (D1) still holds. -->
@@ -26,7 +37,7 @@ const { title, description, lang = 'es' } = Astro.props;
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <!-- Page kind of a local movement studio (design-taste-frontend: a
-         place). The site ships light styles only (#9 owns the theme). -->
+         place). -->
     <meta name="site-kind" content="other" />
     <meta name="page-type" content="place" />
     <meta name="page-kind" content="place" />
