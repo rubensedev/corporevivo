@@ -17,3 +17,5 @@ design/*/.screenshots/
 design/*/.taste-skill/
 # gentle-design canvas partial-implementation queue (local state, not part of the design)
 design/*/parts.json
+# Wrangler local state (created by `wrangler dev` and dry runs)
+.wrangler/
