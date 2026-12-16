@@ -1664,6 +1664,23 @@ html.fx .m-rev.in {
   transition: transform var(--dur-slow) var(--ease-out);
 }
 
+/* S22 (owner L17, "I think this section has broken on desktop"): the pinned
+   mosaic's clip softens its top and bottom edges with a 28px fade, so the
+   quotes do not end in a hard line under the intro. Only in the fx run, so
+   the static layout is unchanged. The mosaic takes 32px of padding inside
+   the moving column: its first card stays fully opaque at scroll 0 and its
+   last card stops clear of the bottom fade. */
+@media (min-width: 1025px) {
+  html.fx .testi-reel {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 28px, black calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, black 28px, black calc(100% - 28px), transparent 100%);
+  }
+
+  html.fx .mosaic {
+    padding-block: var(--space-6);
+  }
+}
+
 /* -------------------------------------------------------------------------
    Closing section «Da el primer paso» (#15, artboard #cierre): one booking
    action on the orange floor. Resting state (no script, reduced motion): the
@@ -1793,6 +1810,11 @@ html.fx .cierre-inner {
      the cards entering from the right. */
   html.fx .services-pin {
     height: calc(100svh - var(--services-stick));
+    /* S21 (owner L17): on tablet and phone the cards sit close under the
+       intro, top-aligned with a small offset, instead of centred in the
+       screen (the centred band left 150-250px between intro and cards). */
+    justify-content: flex-start;
+    padding-top: var(--space-6);
   }
 
   html.fx .services-track {
@@ -2183,6 +2205,34 @@ html.fx .cierre-inner {
   .quote + .quote {
     margin-top: var(--space-4);
   }
+
+  /* S23 (owner, tablet screenshot): the one-column tick rows get air. 16px
+     above and below each row, and the text clears the check by 20px; the
+     check follows the first line. The desktop two-column grid is unchanged. */
+  .fits li {
+    padding-block: var(--space-4);
+    padding-left: calc(var(--tick-clear) + var(--space-2));
+  }
+
+  .fits .tick {
+    top: var(--space-4);
+  }
+}
+
+/* S20 (owner L18, "on tablet this section picture is too big"): the stacked
+   who-it-is-for photo is a landscape frame at tablet widths, full column
+   width but at most 420px tall (3:4 at 720px wide was 960px tall at 768).
+   object-position keeps the face in frame. The phone keeps its 3:4 frame
+   (456px at 390 wide, under 70% of the screen). */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .split > .photo {
+    aspect-ratio: 16 / 10;
+    max-height: 420px;
+  }
+
+  .split > .photo img {
+    object-position: 50% 25%;
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -2300,6 +2350,16 @@ html.fx .cierre-inner {
 
   .mosaic {
     columns: 1;
+  }
+
+  /* S23: phone tick rows, 12px above and below each row; the check follows
+     the first line. */
+  .fits li {
+    padding-block: var(--space-3);
+  }
+
+  .fits .tick {
+    top: var(--space-3);
   }
 
   /* Touch targets of 44px on standalone links outside running text. */

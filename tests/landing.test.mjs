@@ -1972,3 +1972,120 @@ describe('tall screens and the footer logo (T4, owner L13)', () => {
     );
   });
 });
+
+// T5 (odd/tasks/footer-theme.md S20–S23; owner L18, L17 and the S23 tick
+// rows): the tablet who-it-is-for photo is bounded, the pinned services block
+// sits close to its intro on tablet and phone, the desktop testimonials
+// mosaic has a soft edge, and the tick rows have air. Read from the built CSS.
+describe('tablet photo, pinned gap, mosaic edge, tick rows (T5, S20–S23)', () => {
+  let css;
+
+  beforeAll(() => {
+    css = readdirSync(join(DIST, '_astro'))
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => readFileSync(join(DIST, '_astro', f), 'utf8'))
+      .join('\n');
+  });
+
+  // The bodies of every @media block whose query passes `test`.
+  function mediaBodies(test) {
+    const out = [];
+    let from = 0;
+    for (;;) {
+      const start = css.indexOf('@media', from);
+      if (start === -1) return out;
+      const open = css.indexOf('{', start);
+      let depth = 0;
+      let end = open;
+      for (let i = open; i < css.length; i++) {
+        if (css[i] === '{') depth++;
+        if (css[i] === '}') {
+          depth--;
+          if (depth === 0) {
+            end = i;
+            break;
+          }
+        }
+      }
+      if (test(css.slice(start, open))) out.push(css.slice(open + 1, end));
+      from = end + 1;
+    }
+  }
+
+  // The declarations of one selector inside a block (first match).
+  function ruleIn(body, selector) {
+    const start = body.indexOf(`${selector}{`);
+    return start === -1 ? '' : body.slice(start + selector.length + 1, body.indexOf('}', start));
+  }
+
+  const TABLET = (header) => header.includes('641px') && header.includes('1024px');
+  const SMALL = (header) => header.includes('1024px');
+  const PHONE = (header) => header.includes('640px');
+  const DESKTOP = (header) => header.includes('1025px');
+
+  it('S20: the stacked who-it-is-for photo is a bounded landscape frame at tablet widths', () => {
+    const tablet = mediaBodies(TABLET).join('');
+    const photo = ruleIn(tablet, '.split>.photo');
+    expect(photo, 'tablet frame is 16:10').toContain('aspect-ratio:16/10');
+    expect(photo, 'tablet frame is capped at about 420px').toContain('max-height:420px');
+    expect(ruleIn(tablet, '.split>.photo img'), 'the face stays in frame').toContain(
+      'object-position:50% 25%',
+    );
+  });
+
+  it('S20: the phone photo keeps its frame (no tablet bound leaks below 641px)', () => {
+    const phone = mediaBodies(PHONE).join('');
+    expect(phone, 'no max-height bound on the phone photo').not.toMatch(/max-height:420px/);
+  });
+
+  it('S21: the pinned services block sits close to its intro on tablet and phone', () => {
+    const small = mediaBodies(SMALL).join('');
+    const pin = ruleIn(small, 'html.fx .services-pin');
+    expect(pin, 'the cards are top-aligned, not centred, on tablet and phone').toContain(
+      'justify-content:flex-start',
+    );
+    expect(pin, 'a small top offset keeps the cards near the intro').toContain(
+      'padding-top:var(--space-6)',
+    );
+  });
+
+  it('S22: the desktop pinned mosaic has a soft top and bottom edge, only in the fx run', () => {
+    const desktop = mediaBodies(DESKTOP).join('');
+    const clip = ruleIn(desktop, 'html.fx .testi-reel');
+    // The minifier writes transparent as #0000 and folds the default direction.
+    const gradient = 'linear-gradient(#0000 0,#000 28px calc(100% - 28px),#0000 100%)';
+    expect(clip, 'the clip fades its top and bottom edge').toContain(`mask-image:${gradient}`);
+    expect(clip, 'the prefixed mask for the same fade').toContain(`-webkit-mask-image:${gradient}`);
+    const maskSelectors = [...css.matchAll(/([^{}@]+)\{([^{}]*mask-image[^{}]*)\}/g)].map(([, sel]) => sel.trim());
+    expect(maskSelectors.length, 'the mask is set somewhere').toBeGreaterThan(0);
+    expect(
+      maskSelectors.every((sel) => sel.includes('html.fx')),
+      'every mask-image rule is scoped to the fx run',
+    ).toBe(true);
+  });
+
+  it('S22: the mosaic keeps its first and last card clear of the fade', () => {
+    const desktop = mediaBodies(DESKTOP).join('');
+    expect(ruleIn(desktop, 'html.fx .mosaic'), 'padding inside the moving mosaic').toContain(
+      'padding-block:var(--space-6)',
+    );
+  });
+
+  it('S23: the tick rows have air on tablet and phone, with the check clear of the text', () => {
+    const small = mediaBodies(SMALL).join('');
+    expect(ruleIn(small, '.fits li'), 'tablet rows: 16px above and below').toContain(
+      'padding-block:var(--space-4)',
+    );
+    expect(ruleIn(small, '.fits li')).toContain('padding-left:calc(var(--tick-clear) + var(--space-2))');
+    expect(ruleIn(small, '.fits .tick'), 'the check follows the first line').toContain(
+      'top:var(--space-4)',
+    );
+    const phone = mediaBodies(PHONE).join('');
+    expect(ruleIn(phone, '.fits li'), 'phone rows: 12px above and below').toContain(
+      'padding-block:var(--space-3)',
+    );
+    expect(ruleIn(phone, '.fits .tick'), 'phone check follows the first line').toContain(
+      'top:var(--space-3)',
+    );
+  });
+});
