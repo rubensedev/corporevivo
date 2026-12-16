@@ -1933,7 +1933,7 @@ describe('tall screens and the footer logo (T4, owner L13)', () => {
     expect(pin).toMatch(/justify-content:center/);
     const card = css.match(/html\.fx \.svc-card\{[^}]*\}/)?.[0] ?? '';
     expect(card, 'the card height is a clamp of the screen height, bounded').toMatch(
-      /--svc-h:clamp\(480px, ?calc\(\(100svh ?- ?var\(--services-stick\)\) ?\* ?\.66\), ?760px\)/,
+      /--svc-h:clamp\(480px, ?calc\(\(100svh ?- ?var\(--services-stick\)\) ?\* ?\.66\), ?600px\)/,
     );
     expect(card, 'the card height follows the variable').toMatch(/height:var\(--svc-h\)/);
     expect(card, 'the width keeps the 10:13 card proportion').toMatch(/calc\(var\(--svc-h\) ?\* ?10 ?\/ ?13\)/);

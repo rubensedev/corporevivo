@@ -721,7 +721,11 @@ html.menu-open-scroll {
 
 .footer-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  /* The contact block keeps its own width and the groups take the rest and
+     wrap inside their column, so the two columns stay side by side while the
+     screen gets thinner (owner: "keep both columns separate as much as you
+     can"); they stack only in the phone layout (640px). */
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   /* The free height of a tall screen goes above the bottom bar; the block
      is centred in it, so the gaps above and below it are alike instead of
@@ -754,7 +758,8 @@ html.menu-open-scroll {
 /* Site map in three headed groups (spec S4). */
 .footer-groups {
   display: flex;
-  gap: var(--space-8);
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-8);
   justify-content: flex-end;
 }
 
@@ -1432,13 +1437,13 @@ html.fx .services-track {
 }
 
 /* The cards take about two thirds of the pinned screen, between a readable
-   minimum and a 760px cap (owner: "it is huge" on a very tall window), and keep the 10:13 proportion of the
+   minimum and a 600px cap (owner: "very very big" on a tall window, twice), and keep the 10:13 proportion of the
    artboard card: the heading scrolls in flow before the pin, so the pinned
    block is the cards alone, centred in the screen; on a tall screen they
    grow instead of leaving the band empty (owner L9). */
 html.fx .svc-card {
   flex: none;
-  --svc-h: clamp(480px, calc((100svh - var(--services-stick)) * 0.66), 760px);
+  --svc-h: clamp(480px, calc((100svh - var(--services-stick)) * 0.66), 600px);
 
   height: var(--svc-h);
   width: calc(var(--svc-h) * 10 / 13);
@@ -1997,15 +2002,15 @@ html.fx .cierre-inner {
     font-size: 13px;
   }
 
-  /* Footer (≤1024px, #38 spec S9): the contact block stacks above the
-     groups, and the groups wrap from the left. */
+  /* Footer (≤1024px, #38 spec S9, owner: "keep both columns separate as
+     much as you can"): the contact block and the groups stay side by side
+     with tighter gaps; the groups wrap inside their own column. */
   .footer-top {
-    grid-template-columns: 1fr;
+    gap: var(--space-6);
   }
 
   .footer-groups {
-    justify-content: flex-start;
-    flex-wrap: wrap;
+    gap: var(--space-5) var(--space-6);
   }
 
   /* Bottom bar stacked (S19, owner; tablet 768px and phone 390px): one
