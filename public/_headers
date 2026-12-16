@@ -1,0 +1,9 @@
+# Cloudflare static-assets headers (copied to dist/_headers by the build).
+# Docs: https://developers.cloudflare.com/workers/static-assets/headers/
+#
+# Test versions are public but must not appear in search results: every
+# workers.dev address (production, version and preview URLs, which all have
+# the form <label>.<account>.workers.dev) sends noindex. The future custom
+# domain (#36) does not match this rule and stays indexable.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex

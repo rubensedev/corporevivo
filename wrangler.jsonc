@@ -1,0 +1,27 @@
+{
+  // Cloudflare Workers configuration for the static CorporeVivo site (ADR 0004).
+  // Workers Builds (the Git integration of the Cloudflare Worker "corporevivo")
+  // reads this file on every deploy; see docs/knowledge/deployment.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // Must match the name of the Worker in the Cloudflare dashboard.
+  "name": "corporevivo",
+  "compatibility_date": "2026-12-16",
+
+  // The site is the static output of `npm run build`: no Worker script, only
+  // assets. Astro copies public/_headers into dist/.
+  "assets": {
+    "directory": "./dist"
+  },
+
+  // Test versions are public, reachable on the workers.dev address and on the
+  // per-branch preview addresses. They are kept out of search results by
+  // public/_headers, not by hiding them.
+  "workers_dev": true,
+  "preview_urls": true,
+
+  // Required by `wrangler preview`, the command Workers Builds runs for every
+  // branch that is not the production branch. Empty: previews use the same
+  // settings as production (the site has no bindings or variables).
+  "previews": {}
+}

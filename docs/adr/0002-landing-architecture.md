@@ -47,7 +47,7 @@ On top of that base:
 
 - **Budget.** The domain only; everything else free.
 
-**Hosting is only proposed.** Cloudflare Pages is the candidate, but the decision — like the domain and the corporate email — stays open in #5. A later ADR will record the hosting decision and supersede this section of ADR 0002.
+**Hosting is decided.** Cloudflare hosts the site (ADR 0004, which supersedes the proposal below). The domain and corporate email stay open in #5/#36.
 
 ## Consequences
 
