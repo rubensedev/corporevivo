@@ -20,8 +20,8 @@ The owner chose Cloudflare on 2026-12-15: "Cloudflare (Recomendado)".
 
 CorporeVivo is hosted on **Cloudflare**, using Workers static assets (Cloudflare's current replacement for Pages).
 
-- The first test build ships on the Cloudflare subdomain (`.workers.dev` or `.pages.dev`) as a public link, with `X-Robots-Tag: noindex` on the subdomain only, so the future custom domain stays indexable.
-- The build runs from the GitHub repository. The preferred path is Cloudflare's own Git integration with nub installed in the build command; if that fails, the build and deploy run from GitHub Actions (#21) and Cloudflare only serves `dist/`.
+- The first test build ships on the Cloudflare `workers.dev` address as a public link, with `X-Robots-Tag: noindex` on those addresses only, so the future custom domain stays indexable.
+- Cloudflare builds from the GitHub repository with its own Git integration (Workers Builds), using npm and `package-lock.json`: `npm run build`, then `npx wrangler deploy` on the production branch and `npx wrangler preview` on every other branch. nub is not used in Cloudflare (owner, 2026-12-16: "No uses o instales nub en los ajustes de compilación, usa el que tenga mayor compatibilidad"). While the site is a test version the production branch is `develop`. The settings and the repository files that configure the Worker are described in [deployment.md](../knowledge/deployment.md) (#21).
 - The custom domain, its DNS and the Google Workspace mail records stay in issue #36. When that lands, the DNS moves to Cloudflare, with a no-email-downtime plan written first (the Workspace MX/SPF/DKIM/DMARC records are recreated in Cloudflare DNS before the nameservers change).
 
 ## Consequences

@@ -12,6 +12,7 @@ Read this before searching anything else. Every question has exactly one owning 
 | Which stack and architecture does the site use? | [0002-landing-architecture.md](adr/0002-landing-architecture.md) |
 | Why own CSS instead of Tailwind? | [0003-styling-approach.md](adr/0003-styling-approach.md) |
 | Where is the site hosted, and why? | [0004-hosting-cloudflare.md](adr/0004-hosting-cloudflare.md) |
+| How is the site built, deployed and previewed on Cloudflare? | [deployment.md](knowledge/deployment.md) |
 | What must the landing contain? | [landing-product.md](knowledge/landing-product.md) |
 | Which pages does the site have, and where does each section live? | [landing-product.md](knowledge/landing-product.md) |
 | How does the landing move (scroll and load effects)? | [landing-behaviour.md](knowledge/landing-behaviour.md) |
