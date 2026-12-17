@@ -9,11 +9,11 @@ beforeAll(() => {
   css = builtCss();
 });
 
-// Desktop refinements S7 (T4, owner words in L12 of odd/tasks/home-sections.md),
-// checked statically through the built output. Every rule applies above the
-// 1024px breakpoint only; phones and tablets keep the previous behaviour.
-describe('desktop refinements S7 (T4, owner L12)', () => {
-  it('(a) the header hides on scroll down once the closing section is reached, desktop only', () => {
+// Desktop-only scroll refinements, checked statically through the built output.
+// Every rule applies above the 1024px breakpoint only; phones and tablets keep
+// the previous behaviour.
+describe('desktop scroll refinements', () => {
+  it('the header hides on scroll down once the closing section is reached, desktop only', () => {
     for (const lang of LANGS) {
       const page = pages[lang];
       expect(page, `/${lang}: the hide threshold is the closing section`).toContain("getElementById('cierre')");
@@ -27,7 +27,7 @@ describe('desktop refinements S7 (T4, owner L12)', () => {
     expect(hasDecl(css, '.nav:focus-within', 'transform', /^none$/), 'keyboard focus inside the header shows it').toBe(true);
   });
 
-  it('(b) the services pin holds the cards just below the header', () => {
+  it('the services pin holds the cards just below the header', () => {
     for (const lang of LANGS) {
       const page = pages[lang];
       expect(page, `/${lang}: the heading and intro sit in flow before the pin`).toMatch(
@@ -40,7 +40,7 @@ describe('desktop refinements S7 (T4, owner L12)', () => {
     expect(hasDecl(css, 'html.fx .services-pin', 'top', /services-stick/), 'the pin sticks below the header').toBe(true);
   });
 
-  it('(c) the closing CTA rises to the vertical centre and stays fully visible', () => {
+  it('the closing CTA rises to the vertical centre and stays fully visible', () => {
     for (const lang of LANGS) {
       const page = pages[lang];
       expect(
@@ -58,17 +58,17 @@ describe('desktop refinements S7 (T4, owner L12)', () => {
     }
   });
 
-  it('(d) the old CTA exit tied to the footer is gone (it leaves with the page)', () => {
+  it('the old CTA exit tied to the footer is gone (it leaves with the page)', () => {
     for (const lang of LANGS) {
       expect(pages[lang], `/${lang}: no footer-entry fade`).not.toContain('pieSale');
     }
   });
 });
 
-// Mobile scroll effects S9 (T6, owner L19): below 1025px the sections get the
-// desktop effects. The four effect scripts keep their behaviour at every width
-// and only the reduced-motion guard stops them (no desktop-width gate).
-describe('mobile scroll effects: the four effect scripts run at every width (S9 gate)', () => {
+// Below 1025px the sections get the desktop effects. The four effect scripts
+// keep their behaviour at every width and only the reduced-motion guard stops
+// them (no desktop-width gate).
+describe('mobile scroll effects: the four effect scripts run at every width', () => {
   it('(gate) the four fx scripts no longer gate on the 1025px breakpoint', () => {
     for (const lang of LANGS) {
       for (const fn of [

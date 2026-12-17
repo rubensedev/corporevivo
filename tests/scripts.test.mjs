@@ -1,11 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { describe, expect, it } from 'vitest';
 
-// Issue #31: the documented command set must expose a way to serve the site
-// (`nub run dev`, `nub run preview`) instead of calling
-// `node_modules/.bin/astro dev` behind the project's back. The assertions go
-// through the public artefacts: package.json scripts and the command rows in
-// README.md, CONTRIBUTING.md and AGENTS.md.
+// The documented command set must expose a way to serve the site (`nub run dev`,
+// `nub run preview`) instead of calling `node_modules/.bin/astro dev` behind the
+// project's back. The assertions go through the public artefacts: package.json
+// scripts and the command rows in README.md, CONTRIBUTING.md and AGENTS.md.
 
 const DOCS = ['README.md', 'CONTRIBUTING.md', 'AGENTS.md'];
 

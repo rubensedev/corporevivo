@@ -9,18 +9,16 @@ beforeAll(() => {
   pages = readPages();
 });
 
-// Issue #9 (spec S8 of odd/tasks/footer-theme.md): light, dark and automatic
-// theme. The artboard's dark roles (design/landing/02-bloques-limpios.html)
-// ship in tokens.css and site.css; the three-way switch sits in the mobile
-// menu (name "tema-menu"); a head script applies the remembered choice
-// before first paint. The footer copy of the switch is T2's (#38).
+// Light, dark and automatic theme. The dark roles ship in tokens.css and
+// site.css; the three-way switch sits in the mobile menu (name "tema-menu"); a
+// head script applies the remembered choice before first paint.
 const THEME_LABELS = {
   es: { group: 'Tema', device: 'Automático', light: 'Claro', dark: 'Oscuro' },
   eu: { group: 'Gaia', device: 'Automatikoa', light: 'Argia', dark: 'Iluna' },
   en: { group: 'Theme', device: 'Automatic', light: 'Light', dark: 'Dark' },
 };
 
-describe('theme switch in the mobile menu (issue #9, spec S8)', () => {
+describe('theme switch in the mobile menu', () => {
   for (const lang of LANGS) {
     it(`/${lang}/: the mobile menu offers Automático, Claro and Oscuro in that order, Automático checked`, () => {
       const panel = menuOf(pages[lang]);
@@ -37,13 +35,13 @@ describe('theme switch in the mobile menu (issue #9, spec S8)', () => {
       expect(panel).toContain(`theme-opt-text">${labels.device}</span>`);
       expect(panel).toContain(`theme-opt-text">${labels.light}</span>`);
       expect(panel).toContain(`theme-opt-text">${labels.dark}</span>`);
-      // Mobile menu: icon + visible label (T3, S12): the three icons ship here too.
+      // Mobile menu: icon + visible label, so the three icons ship here too.
       expect(panel.match(/data-icon="(\w+)"/g)).toEqual(['data-icon="monitor"', 'data-icon="sun"', 'data-icon="moon"']);
     });
   }
 });
 
-describe('dark theme roles (issue #9, spec S8)', () => {
+describe('dark theme roles', () => {
   it('automatic mode: the device dark preference applies the dark roles unless the visitor chose light', () => {
     const css = builtCss();
     expect(css, 'built CSS has a prefers-color-scheme: dark rule').toMatch(
@@ -60,7 +58,7 @@ describe('dark theme roles (issue #9, spec S8)', () => {
     expect(css).toMatch(/html:has\(input\[name=["']?tema["']?\]\[value=["']?dark["']?\]:checked\)/);
   });
 
-  it('the artboard role aliases are set in the light root and in all three dark contexts', () => {
+  it('the role aliases are set in the light root and in all three dark contexts', () => {
     const css = builtCss();
     // The declaration block of every rule whose selector matches `test`.
     const blocks = (test) =>
@@ -89,7 +87,7 @@ describe('dark theme roles (issue #9, spec S8)', () => {
     }
   });
 
-  it('the header logo swaps through the logo role tokens, and the artboard rules consume the aliases', () => {
+  it('the header logo swaps through the logo role tokens, and the rules consume the aliases', () => {
     const css = builtCss();
     for (const alias of ['--accent-ink', '--note-ink', '--logo-light-ink', '--logo-colour']) {
       expect(css, `${alias} is consumed by a rule`).toContain(`var(${alias})`);
@@ -97,7 +95,7 @@ describe('dark theme roles (issue #9, spec S8)', () => {
   });
 });
 
-describe('theme head script (issue #9, spec S8)', () => {
+describe('theme head script', () => {
   it('every page applies the remembered theme from its <head>, before the first paint', () => {
     for (const file of [...LANGS.map((lang) => join(lang, 'index.html')), 'index.html']) {
       const html = readFileSync(join(DIST, file), 'utf8');

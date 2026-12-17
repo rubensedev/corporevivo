@@ -7,12 +7,10 @@ beforeAll(() => {
   pages = readPages();
 });
 
-// Closing section «Da el primer paso» (spec S4 of
-// odd/tasks/home-sections.md, T3a): the artboard's #cierre — one booking
-// action on the orange floor: heading and CTA. Spanish copy verbatim from
-// design/landing/02-bloques-limpios.html; eu and en are drafts (the eu
-// copy draft keeps its pending-native marker). The copy (title, CTA
-// label) comes from the per-language 11-contact copy draft.
+// Closing section «Da el primer paso»: one booking action on the orange floor,
+// heading and CTA. Spanish copy is verbatim; eu and en are drafts (the eu copy
+// draft keeps its pending-native marker). The copy (title, CTA label) comes from
+// the per-language 11-contact copy draft.
 const CLOSING = {
   es: { title: 'Da el primer paso', cta: 'Reserva tu valoración inicial' },
 };
@@ -24,14 +22,13 @@ function closingSection(html) {
 }
 
 
-describe('closing section «Da el primer paso» (spec S4)', () => {
+describe('closing section «Da el primer paso»', () => {
   it('every language renders the section after the testimonials section', () => {
     for (const lang of LANGS) {
       const html = pages[lang];
       const section = closingSection(html);
       expect(section, `/${lang}: the closing section renders`).not.toBe('');
-      // Placed after the testimonials section (the previous home section
-      // of the artboard).
+      // Placed after the testimonials section.
       expect(
         html.indexOf('data-closing'),
         `/${lang}: the closing section follows the testimonials section`,
@@ -39,7 +36,7 @@ describe('closing section «Da el primer paso» (spec S4)', () => {
     }
   });
 
-  it('renders the artboard heading and CTA label, es verbatim, eu/en from the drafts', () => {
+  it('renders the heading and CTA label, es verbatim, eu/en from the drafts', () => {
     for (const lang of LANGS) {
       const section = closingSection(pages[lang]);
       const copy = copyFile(lang, '11-contact');
@@ -47,10 +44,10 @@ describe('closing section «Da el primer paso» (spec S4)', () => {
         `<h2 id="closing-title">${copy.title}</h2>`,
       );
       if (lang in CLOSING) {
-        expect(copy.title, 'the es heading is the artboard copy verbatim').toBe(
+        expect(copy.title, 'the es heading is the Spanish copy verbatim').toBe(
           CLOSING[lang].title,
         );
-        expect(copy.ctaLabel, 'the es CTA label is the artboard copy verbatim').toBe(
+        expect(copy.ctaLabel, 'the es CTA label is the Spanish copy verbatim').toBe(
           CLOSING[lang].cta,
         );
       }
@@ -59,7 +56,7 @@ describe('closing section «Da el primer paso» (spec S4)', () => {
     }
   });
 
-  it('the CTA is the booking placeholder: language home, new tab, rel=noopener, no TidyCal (spec S5)', () => {
+  it('the CTA is the booking placeholder: language home, new tab, rel=noopener, no TidyCal', () => {
     for (const lang of LANGS) {
       const section = closingSection(pages[lang]);
       const copy = copyFile(lang, '11-contact');
@@ -74,11 +71,10 @@ describe('closing section «Da el primer paso» (spec S4)', () => {
     }
   });
 
-  it('carries the artboard layers with the no-JS resting state intact', () => {
+  it('carries the pin, night and bubble layers with the no-JS resting state intact', () => {
     for (const lang of LANGS) {
       const section = closingSection(pages[lang]);
-      // The artboard's pin, night and bubble layers, with the bubble and
-      // night hidden from assistive tech (artboard aria-hidden).
+      // The bubble and night layers are hidden from assistive tech.
       expect(section, `/${lang}: the pin wrapper renders`).toContain('class="cierre-pin"');
       expect(section, `/${lang}: the night layer renders`).toContain(
         '<div class="cierre-night" aria-hidden="true"></div>',
@@ -86,9 +82,8 @@ describe('closing section «Da el primer paso» (spec S4)', () => {
       expect(section, `/${lang}: the bubble layer renders`).toContain(
         '<div class="cierre-bubble" aria-hidden="true"></div>',
       );
-      // Without script the layers stay hidden by CSS (the resting state is
-      // the artboard's peak: orange floor, heading and CTA visible); the
-      // effect script must be present in the page.
+      // Without script the layers stay hidden by CSS (the resting state shows the
+      // orange floor, heading and CTA); the effect script must ship.
       expect(pages[lang], `/${lang}: the closing effect script ships`).toContain(
         'enhanceClosing',
       );
@@ -96,10 +91,10 @@ describe('closing section «Da el primer paso» (spec S4)', () => {
   });
 });
 
-// S9 (d), owner L19: on mobile the closing screen is pinned in svh units, so
-// the mobile URL bar cannot break the pinned run.
-describe('closing screen on mobile (S9 (d), owner L19)', () => {
-  it('(d) the fx closing run is one small-viewport screen, pinned at the top', () => {
+// On mobile the closing screen is pinned in svh units, so the mobile URL bar
+// cannot break the pinned run.
+describe('closing screen on mobile', () => {
+  it('the fx closing run is one small-viewport screen, pinned at the top', () => {
     const tablet = mediaCss(builtCss(), (header) => header.includes('1024px'));
     expect(hasDecl(tablet, 'html.fx #cierre', 'height', /svh/), 'the closing run is measured in svh').toBe(true);
     expect(hasDecl(tablet, 'html.fx .cierre-pin', 'height', /svh/), 'the closing pin is one small-viewport screen').toBe(true);
@@ -108,12 +103,10 @@ describe('closing screen on mobile (S9 (d), owner L19)', () => {
   });
 });
 
-// Closing heading in the dark theme (owner L24, screenshot: «Da el primer
-// paso» was near-black on the dark page after switching theme without a
-// reload): the closing script read --cierre-tinta once at load, so a later
-// theme change kept the other theme's ink. It re-reads the tokens when the
-// theme changes (data-theme on <html>, or the device preference).
-describe('closing heading follows a theme change (owner L24)', () => {
+// The closing heading must follow a theme change without a reload: the script
+// reads --cierre-tinta on each change, not once at load. It observes data-theme
+// on <html> and the device preference.
+describe('closing heading follows a theme change', () => {
   it('the closing script re-reads its theme token when the theme changes', () => {
     for (const lang of LANGS) {
       const page = pages[lang];

@@ -9,12 +9,11 @@ beforeAll(() => {
   pages = readPages();
 });
 
-// Footer of every page (#38, spec S1–S7 and S9 of odd/tasks/footer-theme.md),
-// in the page's language: the contact block (address to Google Maps, phone,
-// email), the three headed groups, the bottom bar (credit, switchers, the ©
-// line and the legal labels) and the cut logo row kept from #15 (S1). The
+// Footer of every page, in the page's language: the contact block (address to
+// Google Maps, phone, email), the three headed groups, the bottom bar (credit,
+// switchers, the © line and the legal labels) and the cut logo row. The
 // placeholder rule: every section link points to the language home, same tab;
-// Reserva ahora opens it in a new tab until TidyCal (#16).
+// Reserva ahora opens it in a new tab until TidyCal is wired in.
 const MAPS_URL = 'https://maps.app.goo.gl/bv62j5JbMxi23bSL8';
 const GITHUB_URL = 'https://github.com/rubensedev';
 const INSTAGRAM_URL = 'https://www.instagram.com/corporevivo/';
@@ -54,7 +53,7 @@ const FOOTER = {
 };
 
 
-describe('footer on every page (#38, spec S1–S7 of odd/tasks/footer-theme.md)', () => {
+describe('footer on every page', () => {
   for (const lang of LANGS) {
     const f = FOOTER[lang];
     const footer = () => footerOf(pages[lang]);
@@ -62,7 +61,7 @@ describe('footer on every page (#38, spec S1–S7 of odd/tasks/footer-theme.md)'
       footer().slice(footer().indexOf('class="footer-bottom"'), footer().indexOf('class="footer-name-row"'));
     const groups = () => footer().match(/<section class="footer-group"[\s\S]*?<\/section>/g) ?? [];
 
-    it(`/${lang}/ S3: address lines open Google Maps in a new tab; phone is tel:, email is mailto:`, () => {
+    it(`/${lang}/: address lines open Google Maps in a new tab; phone is tel:, email is mailto:`, () => {
       const links = footerLinks(footer());
       // One Maps link spans both address lines, so assistive technology
       // announces a single link, not two links to the same place.
@@ -83,13 +82,13 @@ describe('footer on every page (#38, spec S1–S7 of odd/tasks/footer-theme.md)'
       ]);
     });
 
-    it(`/${lang}/ S3: the contact block sits before the link groups`, () => {
+    it(`/${lang}/: the contact block sits before the link groups`, () => {
       expect(footer().indexOf(`>${ADDRESS_LINES[0]}<br>`)).toBeLessThan(
         footer().indexOf('<section class="footer-group"'),
       );
     });
 
-    it(`/${lang}/ S4: three headed groups, the site map in the first, Reserva in the second, social in the third`, () => {
+    it(`/${lang}/: three headed groups, the site map in the first, Reserva in the second, social in the third`, () => {
       const sections = groups();
       expect(sections, `/${lang}/: three groups`).toHaveLength(3);
       sections.forEach((section, i) => {
@@ -103,14 +102,14 @@ describe('footer on every page (#38, spec S1–S7 of odd/tasks/footer-theme.md)'
       expect(footerLinks(sections[1]), `/${lang}/: booking placeholder`).toEqual([
         { href: `/${lang}/`, target: '_blank', rel: 'noopener', text: f.reservar },
       ]);
-      // Social links are icon-only (S15, T3): named by aria-label, not text.
+      // Social links are icon-only: named by aria-label, not text.
       expect(footerLinks(sections[2]), `/${lang}/: social links`).toEqual([
         { href: INSTAGRAM_URL, target: '_blank', rel: 'noopener', text: '' },
         { href: YOUTUBE_URL, target: '_blank', rel: 'noopener', text: '' },
       ]);
     });
 
-    it(`/${lang}/ S5: the credit line links @rubensedev to GitHub in a new tab`, () => {
+    it(`/${lang}/: the credit line links @rubensedev to GitHub in a new tab`, () => {
       const [before] = f.credit.split('{author}');
       expect(bottom(), `/${lang}/: credit line`).toContain(
         `${before}<a href="${GITHUB_URL}" target="_blank" rel="noopener">@rubensedev</a>`,
@@ -118,8 +117,8 @@ describe('footer on every page (#38, spec S1–S7 of odd/tasks/footer-theme.md)'
       expect(footerLinks(footer()).filter((link) => link.href === GITHUB_URL)).toHaveLength(1);
     });
 
-    it(`/${lang}/ S6: © line and the two legal labels as plain text, no link`, () => {
-      // Two lines in the centre block (S19, owner): the © line, then the legal
+    it(`/${lang}/: © line and the two legal labels as plain text, no link`, () => {
+      // Two lines in the centre block: the © line, then the legal
       // labels on their own line, both plain text.
       expect(bottom(), `/${lang}/: © line as its own paragraph`).toContain(
         `<p class="footer-legal">${f.copyright}</p>`,
@@ -131,7 +130,7 @@ describe('footer on every page (#38, spec S1–S7 of odd/tasks/footer-theme.md)'
       for (const label of f.legal) expect(texts).not.toContain(label);
     });
 
-    it(`/${lang}/ S7: the language switcher and the theme switch (name tema, three options) sit in the bottom bar`, () => {
+    it(`/${lang}/: the language switcher and the theme switch (name tema, three options) sit in the bottom bar`, () => {
       expect(bottom()).toContain('<nav class="language-switcher"');
       expect(bottom()).toContain('class="theme-switch"');
       const inputs = footer().match(/<input\b[^>]*name="tema"[^>]*>/g) ?? [];
@@ -155,7 +154,7 @@ describe('footer on every page (#38, spec S1–S7 of odd/tasks/footer-theme.md)'
       expect(order.every((index) => index >= 0)).toBe(true);
     });
 
-    it(`/${lang}/ S1: the cut logo row closes the footer, the id and the pictogram filter kept`, () => {
+    it(`/${lang}/: the cut logo row closes the footer, the id and the pictogram filter kept`, () => {
       expect(footer(), `/${lang}/: id pie (the closing CTA exit phase reads it)`).toContain('id="pie"');
       expect(footer()).toContain('id="footer-name"');
       expect(footer()).toContain('class="footer-mark"');
@@ -166,23 +165,23 @@ describe('footer on every page (#38, spec S1–S7 of odd/tasks/footer-theme.md)'
       );
     });
 
-    it(`/${lang}/: nothing loads from Google Maps on the page (spec S3)`, () => {
+    it(`/${lang}/: nothing loads from Google Maps on the page`, () => {
       expect(pages[lang]).not.toMatch(/<iframe|maps\.googleapis\.com|google\.com\/maps/);
     });
 
-    it(`/${lang}/: one footer, and no TidyCal URL before #16`, () => {
+    it(`/${lang}/: one footer, and no TidyCal URL ships`, () => {
       expect(pages[lang].match(/<footer\b/g) ?? []).toHaveLength(1);
       expect(pages[lang]).not.toContain('tidycal');
     });
   }
 
-  it('the es footer copy is the owner-approved text, verbatim', () => {
+  it('the es footer copy is the approved text, verbatim', () => {
     expect(footerOf(pages.es)).toContain(`<p class="footer-legal">${FOOTER.es.copyright}</p>`);
     expect(footerOf(pages.es)).toContain('<p class="footer-legal-links">Aviso legal · Privacidad</p>');
   });
 });
 
-describe('footer on the root page too (spec S2)', () => {
+describe('footer on the root page too', () => {
   const root = readFileSync(join(DIST, 'index.html'), 'utf8');
 
   it('the root page renders the footer in es, with the switches and the logo row', () => {
@@ -213,10 +212,9 @@ describe('footer on the root page too (spec S2)', () => {
   });
 });
 
-// Footer round 2 (T3 of odd/tasks/footer-theme.md, owner L9): spec S11 tall
-// screens, S12 Lucide theme icons, S13 the new email, S14 the booking button
-// and S15 the white social marks, S10 the reveal runway.
-describe('footer round 2 (T3, spec S10–S15 of odd/tasks/footer-theme.md)', () => {
+// The footer's icon theme switch, the email, the booking button and the white
+// social marks.
+describe('footer icons, email, booking button and social marks', () => {
   const SOCIAL_LABELS = ['Instagram', 'YouTube'];
   const EMAIL_NEW = 'jesus@corporevivo.com';
 
@@ -225,7 +223,7 @@ describe('footer round 2 (T3, spec S10–S15 of odd/tasks/footer-theme.md)', () 
     const footer = () => footerOf(pages[lang]);
     const groups = () => footer().match(/<section class="footer-group"[\s\S]*?<\/section>/g) ?? [];
 
-    it(`/${lang}/ S12: the footer theme switch is icon-only: Monitor, Sun, Moon, each icon aria-hidden, three radios named tema`, () => {
+    it(`/${lang}/: the footer theme switch is icon-only: Monitor, Sun, Moon, each icon aria-hidden, three radios named tema`, () => {
       const icons = footer().match(/<svg\b[^>]*data-icon="\w+"[^>]*>/g) ?? [];
       expect(icons.map((tag) => tag.match(/data-icon="(\w+)"/)[1]), `/${lang}/: icon order`).toEqual([
         'monitor',
@@ -242,20 +240,20 @@ describe('footer round 2 (T3, spec S10–S15 of odd/tasks/footer-theme.md)', () 
       expect(footer(), `/${lang}/: the switch is marked icon-only`).toContain('data-variant="icons"');
     });
 
-    it(`/${lang}/ S13: the email is ${EMAIL_NEW}, as mailto, and the old address is gone`, () => {
+    it(`/${lang}/: the email is ${EMAIL_NEW}, as mailto, and the old address is gone`, () => {
       expect(footer()).toContain(`<a href="mailto:${EMAIL_NEW}">${EMAIL_NEW}</a>`);
       expect(pages[lang]).not.toContain('hola@corporevivo.com');
-      // Owner-supplied, so no longer a mock: the email leaves the mocks: key.
+      // The email is real, not a mock, so the mocks: key lists only cta.href.
       expect(copyFile(lang, '11-contact').raw).toMatch(/^mocks: \[cta\.href\]$/m);
     });
 
-    it(`/${lang}/ S14: Reserva ahora is the styled primary button, same placeholder target`, () => {
+    it(`/${lang}/: Reserva ahora is the styled primary button, same placeholder target`, () => {
       expect(groups()[1], `/${lang}/: booking button in the Actúa group`).toContain(
         `<a class="footer-cta" href="/${lang}/" target="_blank" rel="noopener">${f.reservar}</a>`,
       );
     });
 
-    it(`/${lang}/ S15: Instagram and YouTube are white icon links named by aria-label, marks aria-hidden`, () => {
+    it(`/${lang}/: Instagram and YouTube are white icon links named by aria-label, marks aria-hidden`, () => {
       const social = groups()[2] ?? '';
       SOCIAL_LABELS.forEach((label, i) => {
         const href = [INSTAGRAM_URL, YOUTUBE_URL][i];

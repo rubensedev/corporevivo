@@ -6,8 +6,8 @@ import { LANGUAGE_PATHS } from '../src/i18n/language.mjs';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 
-// Provisional site origin (decision D2 of odd/tasks/i18n.md, ADR 0002): the
-// same value astro.config.mjs sets; #5 decides the final domain.
+// Provisional site origin: the same value astro.config.mjs sets, until the final
+// domain is decided.
 const SITE = 'https://corporevivo.com';
 
 let xml;
@@ -27,10 +27,10 @@ function urlBlocks(text) {
   return text.match(/<url>[\s\S]*?<\/url>/g) ?? [];
 }
 
-// Spec S6 of odd/tasks/i18n.md: crawlers are never trapped by the root
-// redirect — every language URL is reachable and listed in the sitemap, built
-// at build time from the same language source as the pages (LANGUAGE_PATHS).
-describe('built sitemap.xml (issue #8 spec S6)', () => {
+// Crawlers are never trapped by the root redirect: every language URL is
+// reachable and listed in the sitemap, built from the same language source as
+// the pages (LANGUAGE_PATHS).
+describe('built sitemap.xml', () => {
   it('is a well-formed sitemap document with a urlset root', () => {
     expect(xml.trimStart().startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
     expect(xml).toContain(

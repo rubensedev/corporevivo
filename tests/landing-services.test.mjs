@@ -22,16 +22,13 @@ beforeAll(() => {
   css = builtCss();
 });
 
-// Services section «Un enfoque diferente del movimiento» (#13, spec S2 of
-// odd/tasks/home-sections.md): intro and five photo cards (Ground,
-// Functional+ (PNM), trabajo restaurativo y postural, K-Stretch and the
-// booking card «Valoración inicial», owner decision L3), Spanish
-// verbatim from the artboard (design/landing/02-bloques-limpios.html,
-// #servicios). Card content (name, blurb, link label, photo and alt) comes
-// from the `sessions` data file (src/content/sessions.yaml), each item
-// holding es, eu and en side by side, so changing a service text is a
-// content-only change. eu and en are drafts (the eu strings carry the
-// pending-native marker in the data file).
+// Services section «Un enfoque diferente del movimiento»: intro and five photo
+// cards (Ground, Functional+ (PNM), trabajo restaurativo y postural, K-Stretch
+// and the booking card «Valoración inicial»), Spanish verbatim. Card content
+// (name, blurb, link label, photo and alt) comes from the `sessions` data file
+// (src/content/sessions.yaml), each item holding es, eu and en side by side, so
+// changing a service text is a content-only change. eu and en are drafts (the eu
+// strings carry the pending-native marker in the data file).
 const SERVICES = {
   es: {
     heading: 'Un enfoque diferente del movimiento',
@@ -80,7 +77,7 @@ function servicesCards(block) {
 }
 
 
-describe('services section «Un enfoque diferente del movimiento» (spec S2)', () => {
+describe('services section «Un enfoque diferente del movimiento»', () => {
   it('every language renders the section after the approach section, at its own anchor', () => {
     for (const lang of LANGS) {
       const html = pages[lang];
@@ -91,8 +88,7 @@ describe('services section «Un enfoque diferente del movimiento» (spec S2)', (
       expect(section, `/${lang}: the section id comes from the copy anchor`).toContain(
         `<section id="${copy.anchor}" data-services`,
       );
-      // Placed after the approach section (the next home section of the
-      // artboard; the sections of #14–#15 follow it later).
+      // Placed after the approach section.
       expect(
         html.indexOf('data-services'),
         `/${lang}: the services section follows the approach section`,
@@ -100,7 +96,7 @@ describe('services section «Un enfoque diferente del movimiento» (spec S2)', (
     }
   });
 
-  it('every language renders the artboard heading and its intro as the section lead', () => {
+  it('every language renders the heading and its intro as the section lead', () => {
     for (const lang of LANGS) {
       const section = servicesSection(pages[lang]);
       expect(section, `/${lang}: the heading renders`).toContain(
@@ -112,7 +108,7 @@ describe('services section «Un enfoque diferente del movimiento» (spec S2)', (
     }
   });
 
-  it('every language renders exactly five cards, each with name, blurb, link label and photo, in the artboard order', () => {
+  it('every language renders exactly five cards, each with name, blurb, link label and photo, in display order', () => {
     for (const lang of LANGS) {
       const cards = servicesCards(servicesSection(pages[lang]));
       expect(cards, `/${lang}: five cards render`).toHaveLength(5);
@@ -124,12 +120,12 @@ describe('services section «Un enfoque diferente del movimiento» (spec S2)', (
         expect(cards[i], `/${lang}: card ${i + 1} shows the link label`).toContain(
           `<span class="svc-btn">${label}</span>`,
         );
-        expect(cards[i], `/${lang}: card ${i + 1} shows the artboard photo`).toContain(photo);
+        expect(cards[i], `/${lang}: card ${i + 1} shows the photo`).toContain(photo);
       });
     }
   });
 
-  it('/es/ carries the artboard copy verbatim: heading, intro, card names and blurbs', () => {
+  it('/es/ carries the Spanish copy verbatim: heading, intro, card names and blurbs', () => {
     const section = servicesSection(pages.es);
     expect(section).toContain(`<h2 id="services-title">${SERVICES.es.heading}</h2>`);
     expect(section).toContain(SERVICES.es.intro);
@@ -139,7 +135,7 @@ describe('services section «Un enfoque diferente del movimiento» (spec S2)', (
     }
   });
 
-  it('the four service cards link to the current language home, same tab (spec S5 placeholder)', () => {
+  it('the four service cards link to the current language home, same tab', () => {
     for (const lang of LANGS) {
       const cards = servicesCards(servicesSection(pages[lang]));
       expect(cards.length, `/${lang}: cards render`).toBe(5);
@@ -156,7 +152,7 @@ describe('services section «Un enfoque diferente del movimiento» (spec S2)', (
     }
   });
 
-  it('the fifth card is the booking action: language home in a new tab with rel noopener and no TidyCal (spec S5)', () => {
+  it('the fifth card is the booking action: language home in a new tab with rel noopener and no TidyCal', () => {
     for (const lang of LANGS) {
       const fifth = servicesCards(servicesSection(pages[lang]))[4];
       expect(fifth, `/${lang}: the booking card renders`).toBeTruthy();
@@ -165,7 +161,7 @@ describe('services section «Un enfoque diferente del movimiento» (spec S2)', (
       );
       expect(fifth, `/${lang}: the booking card opens a new tab`).toContain('target="_blank"');
       expect(fifth, `/${lang}: the booking card is rel noopener`).toContain('rel="noopener"');
-      expect(fifth, `/${lang}: no TidyCal URL before #16`).not.toContain(TIDYCAL);
+      expect(fifth, `/${lang}: no TidyCal URL ships`).not.toContain(TIDYCAL);
     }
   });
 
@@ -197,11 +193,10 @@ describe('services section «Un enfoque diferente del movimiento» (spec S2)', (
   });
 });
 
-// T6 (odd/tasks/footer-theme.md S24, owner L20): the services pin holds the
-// heading and the intro with the card track, so the title stays while the
-// cards sweep beneath it. Read from the built HTML and CSS.
-describe('services pinned on the title (T6, S24)', () => {
-  it('S24: the heading and the intro sit inside the pin, before the card track', () => {
+// The services pin holds the heading and the intro with the card track, so the
+// title stays while the cards sweep beneath it. Read from the built HTML and CSS.
+describe('services pinned on the title', () => {
+  it('the heading and the intro sit inside the pin, before the card track', () => {
     for (const lang of LANGS) {
       const section = servicesSection(pages[lang]);
       const pinAt = section.indexOf('<div class="services-pin">');
@@ -222,7 +217,7 @@ describe('services pinned on the title (T6, S24)', () => {
     }
   });
 
-  it('S24: the pinned block is a column: the title on top, the track below it, the cards centred', () => {
+  it('the pinned block is a column: the title on top, the track below it, the cards centred', () => {
     expect(hasDecl(css, 'html.fx .services-pin', 'display', /^flex$/), 'the pin is a flex box').toBe(true);
     expect(hasDecl(css, 'html.fx .services-pin', 'flex-direction', /^column$/), 'the pin stacks its title and track').toBe(true);
     expect(hasDecl(css, 'html.fx .services-pin', 'justify-content', /^center$/), 'the title and cards are centred in the pinned screen').toBe(true);
@@ -230,15 +225,15 @@ describe('services pinned on the title (T6, S24)', () => {
   });
 
   // The card height follows the screen height and is bounded (a clamp), on
-  // desktop and on the tablet/phone pinned run (T4 and T6 merged).
-  it('S17/S24: the pinned cards scale with the screen height, bounded by a clamp, on desktop and tablet', () => {
+  // desktop and on the tablet/phone pinned run.
+  it('the pinned cards scale with the screen height, bounded by a clamp, on desktop and tablet', () => {
     const tablet = mediaCss(css, (header) => header.includes('1024px'));
     expect(hasDecl(css, 'html.fx .svc-card', 'height', /^clamp\(.*svh/), 'desktop: bounded by the screen height').toBe(true);
     expect(hasDecl(tablet, 'html.fx .svc-card', 'height', /^clamp\(.*svh/), 'tablet and phone: bounded by the screen height').toBe(true);
     expect(hasDecl(css, 'html.fx .svc-card', 'aspect-ratio', /./), 'the card keeps its photo proportion').toBe(true);
   });
 
-  it('S24: the scroll script reads the pin flow position from the section padding, not a sibling', () => {
+  it('the scroll script reads the pin flow position from the section padding, not a sibling', () => {
     for (const lang of LANGS) {
       const page = pages[lang];
       const fn = page.slice(page.indexOf('function enhanceServicesTrack'));
@@ -250,10 +245,10 @@ describe('services pinned on the title (T6, S24)', () => {
   });
 });
 
-// Owner, 2026-12-15 / S9 (a), owner L19: on touch a card shows only photo and
-// name; a tap reveals its blurb and button (aria-expanded for screen readers).
-describe('services cards on touch (S9 (a), owner L19)', () => {
-  it('(a) the services cards carry the tap-reveal state and aria-expanded', () => {
+// On touch a card shows only photo and name; a tap reveals its blurb and button
+// (aria-expanded for screen readers).
+describe('services cards on touch', () => {
+  it('the services cards carry the tap-reveal state and aria-expanded', () => {
     for (const lang of LANGS) {
       const section = servicesSection(pages[lang]);
       // Every card names its hidden panel; the panel carries the id.
@@ -273,7 +268,7 @@ describe('services cards on touch (S9 (a), owner L19)', () => {
     }
   });
 
-  it('(a) the touch CSS: one svh pin under the header, the cards ride the track in a row, an open card shows its blurb', () => {
+  it('the touch CSS: one svh pin under the header, the cards ride the track in a row, an open card shows its blurb', () => {
     const tablet = mediaCss(css, (header) => header.includes('1024px'));
     expect(hasDecl(tablet, 'html.fx .services-pin', 'height', /svh/), 'the mobile pin holds one small-viewport screen').toBe(true);
     expect(declValue(tablet, 'html.fx .svc-card', 'flex'), 'the card rides the track').toBeDefined();

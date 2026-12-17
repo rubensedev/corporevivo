@@ -7,11 +7,9 @@ beforeAll(() => {
   pages = readPages();
 });
 
-// The navigation rework (2026-12-14 owner decision, spec S3 of
-// odd/tasks/landing-header-hero.md): the header shows all four artboard
-// links and every one redirects to the current language's home — a
-// placeholder until the dedicated pages exist (#13–#15).
-describe('navigation to the language home, all four artboard links (spec S3)', () => {
+// The header shows four nav links, and each one goes to the current language's
+// home: a placeholder until the dedicated pages exist.
+describe('navigation to the language home, all four nav links', () => {
   const NAV = {
     es: ['Método', 'Servicios', 'Sobre mí', 'Contacto'],
     eu: ['Metodoa', 'Zerbitzuak', 'Niri buruz', 'Kontaktua'],
@@ -45,7 +43,7 @@ describe('navigation to the language home, all four artboard links (spec S3)', (
     }
   });
 
-  it('the desktop bar marks the links as placeholders for #13–#15', () => {
+  it('the header marks the nav links as placeholders', () => {
     for (const lang of LANGS) {
       const header = pages[lang].match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
       expect(header).toContain('#13–#15');
@@ -65,18 +63,16 @@ describe('navigation to the language home, all four artboard links (spec S3)', (
     }
   });
 
-  it('no nav entry points at the not-yet-built pages of #13–#15', () => {
+  it('no nav entry points at the not-yet-built pages', () => {
     for (const lang of LANGS) {
       expect(pages[lang]).not.toMatch(/metodo\/|servicios\/|sobre-mi\/|contacto\//);
     }
   });
 });
 
-// Language switcher placement (2026-12-14 owner decision, spec S6):
-// removed from the desktop header bar, kept in the mobile menu panel and
-// in the footer (owner decision on #12: "Inside the mobile menu and the
-// footer").
-describe('language switcher lives in the mobile menu and the footer (spec S6)', () => {
+// The language switcher is in the mobile menu panel and in the footer, not in
+// the desktop header bar.
+describe('language switcher lives in the mobile menu and the footer', () => {
   it('the desktop header bar carries no language switcher', () => {
     for (const lang of LANGS) {
       const header = pages[lang].match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
@@ -101,12 +97,11 @@ describe('language switcher lives in the mobile menu and the footer (spec S6)', 
   });
 });
 
-// Header over the hero (spec S7): transparent bar, one-ink light logo and
-// light links while the hero crosses the bar. The header's inline script
-// ships inside the header element, before the hero markup — a call at
-// parse time sees no #hero and the bar would stay opaque for ever
-// (the owner's white-bar screenshot); the read must wait for the DOM.
-describe('header over the hero (spec S7)', () => {
+// Header over the hero: transparent bar, one-ink light logo and light links
+// while the hero crosses the bar. The header's inline script ships before the
+// hero markup, so a call at parse time sees no #hero and the bar would stay
+// opaque; the read must wait for the DOM.
+describe('header over the hero', () => {
   it('the header script reads the hero only after the DOM is complete', () => {
     for (const lang of LANGS) {
       const script = pages[lang].match(
@@ -119,14 +114,12 @@ describe('header over the hero (spec S7)', () => {
     }
   });
 
-  // Hero photo (owner decision, 2026-12-14, superseding "keep the licensed
-  // stock photo"): the artboard's own reference photo, a third-party
-  // unlicensed image for the test build only — it must be replaced before
-  // any public launch.
-  it('the hero bg photo is the artboard reference photo, full-bleed behind the bar', () => {
+  // The hero photo is a third-party image used for the test build only; it must
+  // be replaced before any public launch.
+  it('the hero bg photo is the reference photo, full-bleed behind the bar', () => {
     for (const lang of LANGS) {
       const hero = pages[lang].match(/<section class="hero"[\s\S]*?<\/section>/)?.[0] ?? '';
-      expect(hero, '/lang: the hero carries the artboard reference photo').toContain(
+      expect(hero, '/lang: the hero carries the reference photo').toContain(
         'mock-hero-reference',
       );
       expect(hero).not.toContain('provisional-hero-adults-studio-stretch');
@@ -134,10 +127,9 @@ describe('header over the hero (spec S7)', () => {
   });
 });
 
-// The hero is exactly the viewport height on every screen height (owner L13,
-// spec S16 of odd/tasks/footer-theme.md): svh where the browser knows it, vh
-// as the fallback, and no pixel cap.
-describe('hero height follows the screen (S16, owner L13)', () => {
+// The hero is exactly the viewport height on every screen height: svh where the
+// browser knows it, vh as the fallback, and no pixel cap.
+describe('hero height follows the screen', () => {
   it('the hero is the viewport height: svh where supported over a vh fallback, never capped in px', () => {
     const css = builtCss();
     expect(css, 'no capped hero height').not.toMatch(/height:min\(100svh,900px\)/);
@@ -150,13 +142,9 @@ describe('hero height follows the screen (S16, owner L13)', () => {
   });
 });
 
-// Owner, 2026-12-15: clicking the logo goes to the hero, which is the page
-// top: the logo links to #top, the hero section carries id="top", and the
-// page scrolls smoothly (reduced motion turns that off in site.css).
-// Owner, 2026-12-15: clicking the logo goes to the hero, which is the page
-// top: the logo links to #top, the hero section carries id="top", and the
-// page scrolls smoothly (reduced motion turns that off in site.css).
-describe('logo returns to the top (owner request)', () => {
+// The logo links to #top, the hero section is the #top target, and the page
+// scrolls smoothly (reduced motion turns that off in site.css).
+describe('logo returns to the top', () => {
   it('the logo links to #top and the hero section is the #top target', () => {
     for (const lang of LANGS) {
       const logo = pages[lang].match(/<a class="site-logo"[^>]*>/)?.[0] ?? '';

@@ -7,7 +7,7 @@ beforeAll(() => {
   pages = readPages();
 });
 
-describe('home sections from the copy drafts, per language (spec S6)', () => {
+describe('home sections from the copy drafts, per language', () => {
   for (const lang of LANGS) {
     it(`/es/, /eu/ and /en/: /${lang}/ renders hero, who-it-is-for and approach`, () => {
       const hero = copyFile(lang, '01-hero');
@@ -42,10 +42,9 @@ describe('in-page anchor integrity', () => {
   });
 });
 
-// Hero subtitle (owner request, spec S8): the short "space" line replaces
-// the long first subtitle in every language; eu stays a draft pending
-// native review (its file keeps review: pending-native).
-describe('hero subtitle, short space line (spec S8)', () => {
+// The hero subtitle is the short "space" line in every language; eu stays a
+// draft pending native review (its file keeps review: pending-native).
+describe('hero subtitle, short space line', () => {
   const SUBTITLES = {
     es: 'Un espacio donde el movimiento, la fuerza y la conciencia se unen para que te muevas mejor.',
     en: 'A space where movement, strength and awareness come together to help you move better.',
@@ -72,7 +71,7 @@ describe('hero subtitle, short space line (spec S8)', () => {
   });
 });
 
-describe('booking CTA is a home-link placeholder, new tab (spec S4)', () => {
+describe('booking CTA is a home-link placeholder, new tab', () => {
   for (const lang of LANGS) {
     it(`on /${lang}/ the hero CTA links to the language home, target=_blank, rel=noopener`, () => {
       const hero = copyFile(lang, '01-hero');
@@ -89,7 +88,7 @@ describe('booking CTA is a home-link placeholder, new tab (spec S4)', () => {
     });
   }
 
-  it('no built link points at the TidyCal URL before #16 exists', () => {
+  it('no built link points at the TidyCal URL', () => {
     for (const lang of LANGS) {
       expect(pages[lang]).not.toContain(TIDYCAL);
     }

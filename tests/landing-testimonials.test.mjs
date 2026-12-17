@@ -19,16 +19,12 @@ beforeAll(() => {
   pages = readPages();
 });
 
-// Testimonials section «Casos de éxito» (#14, spec S3 of
-// odd/tasks/home-sections.md): a mosaic of written testimonials (quote,
-// first name, age and context) and the link «Ver más testimonios en el
-// canal →», from the chosen artboard design/landing/02-bloques-limpios.html
-// (#testimonios). The es strings below are verbatim from the artboard's
-// mosaic; eu and en are drafts. The quotes come from the `testimonials`
-// data file (src/content/testimonials.yaml), each item holding es, eu and
-// en side by side, so adding a testimonial is a content-only change. No
-// video embed ships (#33): the
-// artboard's three 9:16 video slots keep their provisional stills only.
+// Testimonials section «Casos de éxito»: a mosaic of written testimonials (quote,
+// first name, age and context) and the link «Ver más testimonios en el canal →».
+// The es strings below are verbatim; eu and en are drafts. The quotes come from
+// the `testimonials` data file (src/content/testimonials.yaml), each item holding
+// es, eu and en side by side, so adding a testimonial is a content-only change.
+// No video embed ships: the three 9:16 video slots keep their provisional stills.
 const TESTIMONIALS = {
   es: {
     heading: 'Casos de éxito',
@@ -93,7 +89,7 @@ function testimonialCards(block) {
 }
 
 
-describe('testimonials section «Casos de éxito» (spec S3)', () => {
+describe('testimonials section «Casos de éxito»', () => {
   it('every language renders the section after the services section, at its own anchor', () => {
     for (const lang of LANGS) {
       const html = pages[lang];
@@ -103,8 +99,7 @@ describe('testimonials section «Casos de éxito» (spec S3)', () => {
       expect(section, `/${lang}: the section id comes from the copy anchor`).toContain(
         `id="${copy.anchor}" data-testimonials`,
       );
-      // Placed after the services section (the previous home section of
-      // the artboard; the closing section of #15 follows it later).
+      // Placed after the services section.
       expect(
         html.indexOf('data-testimonials'),
         `/${lang}: the testimonials section follows the services section`,
@@ -112,7 +107,7 @@ describe('testimonials section «Casos de éxito» (spec S3)', () => {
     }
   });
 
-  it('every language renders the artboard heading and its intro as the section lead', () => {
+  it('every language renders the heading and its intro as the section lead', () => {
     for (const lang of LANGS) {
       const section = testimonialsSection(pages[lang]);
       expect(section, `/${lang}: the heading renders`).toContain(
@@ -122,7 +117,7 @@ describe('testimonials section «Casos de éxito» (spec S3)', () => {
     }
   });
 
-  it('every language renders ten written testimonials, each with quote, name, age and context, in the artboard order', () => {
+  it('every language renders ten written testimonials, each with quote, name, age and context, in display order', () => {
     for (const lang of LANGS) {
       const cards = testimonialCards(testimonialsSection(pages[lang]));
       expect(cards, `/${lang}: ten testimonials render`).toHaveLength(10);
@@ -137,7 +132,7 @@ describe('testimonials section «Casos de éxito» (spec S3)', () => {
     }
   });
 
-  it('/es/ carries the artboard copy verbatim: heading, intro and every mosaic quote', () => {
+  it('/es/ carries the Spanish copy verbatim: heading, intro and every mosaic quote', () => {
     const section = testimonialsSection(pages.es);
     expect(section).toContain(`<h2 id="testimonials-title">${TESTIMONIALS.es.heading}</h2>`);
     expect(section).toContain(TESTIMONIALS.es.intro);
@@ -146,7 +141,7 @@ describe('testimonials section «Casos de éxito» (spec S3)', () => {
     }
   });
 
-  it('the two larger feature quotes of the artboard mosaic render wide', () => {
+  it('the two larger feature quotes of the mosaic render wide', () => {
     for (const lang of LANGS) {
       const cards = testimonialCards(testimonialsSection(pages[lang]));
       expect(cards[2], `/${lang}: the third quote is the wide feature`).toContain(
@@ -167,7 +162,7 @@ describe('testimonials section «Casos de éxito» (spec S3)', () => {
     }
   });
 
-  it('the section ships no video embed and no play control (#33 tracks the embeds)', () => {
+  it('the section ships no video embed and no play control', () => {
     for (const lang of LANGS) {
       const section = testimonialsSection(pages[lang]);
       expect(section, `/${lang}: no iframe embed`).not.toContain('<iframe');
@@ -176,7 +171,7 @@ describe('testimonials section «Casos de éxito» (spec S3)', () => {
     }
   });
 
-  it('the video rail keeps the artboard three provisional stills as previews', () => {
+  it('the video rail keeps the three provisional stills as previews', () => {
     const PHOTOS = [
       'provisional-testimonials-background',
       'provisional-session-small-group',
@@ -213,10 +208,10 @@ describe('testimonials section «Casos de éxito» (spec S3)', () => {
   });
 });
 
-// Owner, 2026-12-15 / L19 / L22: below 1025px the quotes run as a horizontal
-// rail, and the mobile «Casos de éxito» section is shorts first, then the
-// quote strip, then the channel link. Static without script or reduced motion.
-describe('mobile «Casos de éxito» (S9 (b), S10, owner L19, L22)', () => {
+// Below 1025px the quotes run as a horizontal rail, and the mobile «Casos de
+// éxito» section is shorts first, then the quote strip, then the channel link.
+// Static without script or reduced motion.
+describe('mobile «Casos de éxito»', () => {
   let css;
   let tablet;
 
@@ -225,7 +220,7 @@ describe('mobile «Casos de éxito» (S9 (b), S10, owner L19, L22)', () => {
     tablet = mediaCss(css, (header) => header.includes('1024px'));
   });
 
-  it('(b,c) the testimonials script sweeps the quotes horizontally below 1025px', () => {
+  it('the testimonials script sweeps the quotes horizontally below 1025px', () => {
     for (const lang of LANGS) {
       const script = effectScript(pages[lang], 'enhanceTestimonials');
       expect(script, `/${lang}: the mosaic sweeps horizontally in its mobile mode`).toMatch(
@@ -237,17 +232,17 @@ describe('mobile «Casos de éxito» (S9 (b), S10, owner L19, L22)', () => {
     }
   });
 
-  it('(b) the written quotes run as one horizontal rail in the fx run, pinned at the top', () => {
+  it('the written quotes run as one horizontal rail in the fx run, pinned at the top', () => {
     expect(hasDecl(tablet, 'html.fx .mosaic', 'display', /^flex$/), 'the mosaic is a one-row flex rail').toBe(true);
     expect(hasDecl(tablet, 'html.fx .testi-pin', 'position', /^sticky$/), 'the pin is sticky').toBe(true);
     expect(hasDecl(tablet, 'html.fx .testi-pin', 'height', /svh/), 'the pin is one small-viewport screen').toBe(true);
   });
 
-  it('(a) the heading block keeps the normal section top spacing in flow', () => {
+  it('the heading block keeps the normal section top spacing in flow', () => {
     expect(hasDecl(tablet, 'html.fx [data-testimonials]', 'padding-top', /./), 'the section keeps its top spacing').toBe(true);
   });
 
-  it('(b,c,d) the mobile order is shorts, then quotes, then the channel link, fx and static', () => {
+  it('the mobile order is shorts, then quotes, then the channel link, fx and static', () => {
     const order = (selector) => Number(declValue(tablet, selector, 'order'));
     expect(order('html.fx .videos-rail'), 'the shorts lead the pinned screen').toBeLessThan(order('html.fx .testi-reel'));
     expect(order('html.fx .testi-reel'), 'the quotes strip follows the shorts').toBeLessThan(order('html.fx .channel-cta'));
@@ -262,7 +257,7 @@ describe('mobile «Casos de éxito» (S9 (b), S10, owner L19, L22)', () => {
     );
   });
 
-  it('(b) the stills are svh-sized 9:16 cards bounded to fit the pinned screen', () => {
+  it('the stills are svh-sized 9:16 cards bounded to fit the pinned screen', () => {
     expect(
       hasDecl(tablet, 'html.fx .video-slot', 'height', /^min\(460px.*svh/),
       'the still height is bounded by the small viewport height',
@@ -270,7 +265,7 @@ describe('mobile «Casos de éxito» (S9 (b), S10, owner L19, L22)', () => {
     expect(declValue(tablet, 'html.fx .video-slot', 'width'), 'the width follows the 9:16 ratio, not a fixed size').toBe('auto');
   });
 
-  it('(c) the strip cards size to their text: no fixed height, fx and static, and they do not stretch', () => {
+  it('the strip cards size to their text: no fixed height, fx and static, and they do not stretch', () => {
     const fixedHeight = (selector) => {
       const h = declValue(tablet, selector, 'height');
       return h !== undefined && h !== 'auto';
@@ -286,9 +281,9 @@ describe('mobile «Casos de éxito» (S9 (b), S10, owner L19, L22)', () => {
   });
 });
 
-// S22 (owner L17, desktop only, fx run): the pinned quote mosaic has a soft top
-// and bottom edge, so the quotes do not end in a hard line under the intro.
-describe('desktop mosaic soft edge (S22, owner L17)', () => {
+// Desktop fx run only: the pinned quote mosaic has a soft top and bottom edge,
+// so the quotes do not end in a hard line under the intro.
+describe('desktop mosaic soft edge', () => {
   const css = builtCss();
   const desktop = mediaCss(css, (header) => header.includes('1025px'));
 
