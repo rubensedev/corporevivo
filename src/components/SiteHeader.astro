@@ -1,26 +1,22 @@
 ---
-// Site header, from the chosen artboard design/landing/02-bloques-limpios.html
-// (issue #12): nav-split with the centred logo as Inicio, the artboard's four
-// links — Método, Servicios left; Sobre mí, Contacto right — and a mobile
-// menu panel at ≤1024px.
-// Navigation (owner decision S3, 2026-12-14: "Show all links, but they
-// should redirect to the home page, not an internal link"): every link goes
-// to the current language's home as a placeholder until the dedicated
-// pages of #13–#15 exist. The language switcher is not in the bar (owner
-// decision S6: mobile menu and footer only).
-// Theme (issue #9, spec S8): the mobile menu carries the three-way theme
-// switch (name "tema-menu"); the footer's copy is T2's (#38). The dark roles
-// and the logo swap live in site.css and tokens.css.
+// Site header, from the artboard design/landing/02-bloques-limpios.html: a
+// nav-split bar with the centred logo as Inicio, the four links (Método and
+// Servicios left; Sobre mí and Contacto right) and a mobile menu panel at ≤1024px.
+// Every link goes to the current language's home until the dedicated pages
+// exist. The language switcher is not in the bar: it is in the mobile menu and the
+// footer. The mobile menu carries the three-way theme switch (name "tema-menu");
+// the dark roles and the logo swap live in site.css and tokens.css.
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import ThemeSwitcher from './ThemeSwitcher.astro';
 import logoColour from '../assets/brand/master-lockup-horizontal.svg';
 import logoLight from '../assets/brand/one-color-light.svg';
+import siteHeaderSource from '../scripts/site-header.mjs?raw';
+import { inlineScript } from '../scripts/inline-module.ts';
 
 const { lang } = Astro.props;
 
-// UI strings in the language of the current page, following the owner's
-// navigation rework (docs/knowledge/landing-product.md): Método, Servicios,
-// Sobre mí, Contacto. The eu labels are drafts pending native review.
+// UI strings in the language of the current page: Método, Servicios, Sobre mí,
+// Contacto. The eu labels are drafts pending native review.
 const LABELS = {
   es: {
     skip: 'Saltar al contenido',
@@ -52,27 +48,34 @@ const LABELS = {
 };
 const label = LABELS[lang];
 
-// Placeholder destination (owner decision S3): the dedicated pages of
-// #13–#15 do not exist yet, so every nav link redirects to the current
-// language's home.
+// Placeholder destination: every nav link goes to the current language's home.
 const homePath = `/${lang}/`;
+
+// The script ships inside the header element, before the hero markup: called at parse
+// time it would find no #top, and the bar would stay opaque over the photo. Without
+// script the bar stays opaque and the links keep working.
+const headerScript = inlineScript(
+  [{ name: 'site-header.mjs', source: siteHeaderSource }],
+  [
+    "if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhanceSiteHeader);",
+    'else enhanceSiteHeader();',
+  ],
+);
 ---
 
 <header class="nav">
   <a class="skip" href="#contenido">{label.skip}</a>
   <div class="wrap">
-    <!-- Placeholder navigation (owner decision S3): every link redirects to
-         the current language's home until the dedicated pages of #13–#15
-         exist (Servicios, Sobre mí, Contacto; Método's page is not built
-         either). -->
+    <!-- Placeholder navigation: every link goes to the current language's home
+         until the dedicated pages exist (Servicios, Sobre mí, Contacto; Método's
+         page is not built either). -->
     <ul class="site-nav-group site-nav-group--start">
       <li><a href={homePath}>{label.approach}</a></li>
       <li><a href={homePath}>{label.services}</a></li>
     </ul>
     <a class="site-logo" href="#top" aria-label={label.home} aria-current="page">
-      <!-- Colour logo on the opaque bar; one-ink light logo over the hero
-           (artboard G05: where the colour logo does not reach 3:1 against a
-           photo, the kit's one-ink version is used). -->
+      <!-- Colour logo on the opaque bar; one-ink light logo over the hero, where the
+           colour logo does not reach 3:1 against a photo. -->
       <img class="logo-light" src={logoLight.src} alt="" width="1005" height="136" />
       <img class="logo-colour" src={logoColour.src} alt="" aria-hidden="true" width="1005" height="136" />
     </a>
@@ -92,9 +95,8 @@ const homePath = `/${lang}/`;
       <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
     </button>
   </div>
-  <!-- Mobile menu (artboard): the same four links as the desktop bar, the
-       theme switch (artboard S11, issue #9) and the language switcher (owner
-       decision S6). -->
+  <!-- Mobile menu: the same four links as the desktop bar, the theme switch and the
+       language switcher. -->
   <nav id="mobile-menu" class="mobile-menu" aria-label={label.menu}>
     <ul class="menu-list">
       <li><a href={homePath}>{label.approach}</a></li>
@@ -109,128 +111,4 @@ const homePath = `/${lang}/`;
   </nav>
 </header>
 
-<script is:inline>
-  // Header behaviour from the artboard, shipped as one inline script per
-  // language page (zero-JS-by-default exception: the mobile menu and the
-  // over-hero state need script; without it the opaque default state and the
-  // plain anchor links keep working — decision D1 of odd/tasks/i18n.md, #8).
-  function enhanceSiteHeader() {
-    var header = document.querySelector('.nav');
-    var hero = document.getElementById('top');
-
-    // Transparent over the hero (artboard): opaque by default; with an
-    // IntersectionObserver the bar goes transparent while the hero crosses
-    // the bar's line and solid again after it. The initial state is set once,
-    // synchronously, so nothing flashes on load.
-    if (header && hero && 'IntersectionObserver' in window) {
-      var heroIo = new IntersectionObserver(function (entries) {
-        header.classList.toggle('nav--hero', entries[0].isIntersecting);
-      }, { rootMargin: -header.offsetHeight + 'px 0px 0px 0px', threshold: 0 });
-      header.classList.toggle(
-        'nav--hero',
-        hero.getBoundingClientRect().bottom > header.offsetHeight
-      );
-      heroIo.observe(hero);
-    }
-
-    // Hide on scroll down once the closing section is reached (owner,
-    // 2026-12-15: "hide header when scrolling down when 'da el primer
-    // paso' section is reached"): once the top of «Da el primer paso»
-    // (cierre) reaches the viewport top, scrolling down hides the bar and
-    // any scroll up shows it again; above that point it always shows. An open mobile menu and a focused header link keep it
-    // visible (CSS :focus-within enforces the focus case). Desktop only:
-    // below the 1025px breakpoint the bar never hides, so phones and
-    // tablets keep the always-visible behaviour. Without script the
-    // class never exists and the bar never hides. Reduced motion hides
-    // and shows without animation (the global rule kills the
-    // transition). The class is re-checked per scroll frame, as the
-    // artboard does (an intersection observer misses the exact crossing).
-    var closing = document.getElementById('cierre');
-    if (header && closing && 'requestAnimationFrame' in window) {
-      var desktop = window.matchMedia('(min-width: 1025px)');
-      var hideTicking = false;
-      var lastY = window.pageYOffset;
-      var goingDown = false;
-      var aplicar = function () {
-        hideTicking = false;
-        if (!desktop.matches) {
-          header.classList.remove('nav--hidden');
-          return;
-        }
-        var passed = closing.getBoundingClientRect().top <= 0;
-        var focused = header.contains(document.activeElement);
-        var menuOpen = header.classList.contains('menu-open');
-        header.classList.toggle('nav--hidden', passed && goingDown && !focused && !menuOpen);
-      };
-      var onHideScroll = function () {
-        var y = window.pageYOffset;
-        if (y > lastY) goingDown = true;
-        else if (y < lastY) goingDown = false;
-        lastY = y;
-        if (hideTicking) return;
-        hideTicking = true;
-        requestAnimationFrame(aplicar);
-      };
-      window.addEventListener('scroll', onHideScroll, { passive: true });
-      window.addEventListener('resize', onHideScroll);
-      aplicar();
-    }
-
-    // Mobile menu: reveal with aria-expanded; a link click, Escape or a
-    // desktop viewport closes it; Tab stays between the button and the
-    // panel; no scrolling behind the open panel.
-    var btn = document.getElementById('menu-btn');
-    var panel = document.getElementById('mobile-menu');
-    if (!header || !btn || !panel) return;
-    var open = false;
-    var set = function (next) {
-      if (next === open) return;
-      open = next;
-      btn.setAttribute('aria-expanded', String(open));
-      header.classList.toggle('menu-open', open);
-      document.documentElement.classList.toggle('menu-open-scroll', open);
-    };
-    btn.addEventListener('click', function () {
-      set(!open);
-    });
-    panel.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('a') : null;
-      if (a) set(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (!open) return;
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        set(false);
-        btn.focus();
-        return;
-      }
-      if (e.key !== 'Tab') return;
-      var group = [btn].concat(
-        Array.prototype.slice.call(panel.querySelectorAll('a, input'))
-      );
-      var i = group.indexOf(document.activeElement);
-      if (e.shiftKey && i <= 0) {
-        group[group.length - 1].focus();
-        e.preventDefault();
-      } else if (!e.shiftKey && (i === group.length - 1 || i === -1)) {
-        group[0].focus();
-        e.preventDefault();
-      }
-    });
-    var mq = window.matchMedia('(min-width: 1025px)');
-    var onViewportChange = function () {
-      if (mq.matches && open) set(false);
-    };
-    if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
-  }
-
-  // This script ships inside the header element, before the hero markup:
-  // called at parse time it would find no #top and the bar would stay
-  // opaque over the photo for ever. Run it once the DOM is complete.
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', enhanceSiteHeader);
-  } else {
-    enhanceSiteHeader();
-  }
-</script>
+<script is:inline set:html={headerScript}></script>

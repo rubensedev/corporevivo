@@ -99,7 +99,7 @@ describe('footer logo reveal', () => {
       expect(page, `/${lang}/: the armed state is set by the script`).toContain('footer-name--armed');
       expect(page, `/${lang}/: the trigger class toggles on arrival`).toContain("'is-in'");
       expect(page, `/${lang}/: the reveal resets only when the row is mostly out of view (hysteresis)`).toMatch(
-        /intersectionRatio < 0\.15/,
+        /ratio < 0\.15/,
       );
     }
   });

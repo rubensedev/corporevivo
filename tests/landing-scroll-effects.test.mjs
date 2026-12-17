@@ -17,7 +17,7 @@ describe('desktop scroll refinements', () => {
     for (const lang of LANGS) {
       const page = pages[lang];
       expect(page, `/${lang}: the hide threshold is the closing section`).toContain("getElementById('cierre')");
-      expect(page, `/${lang}: hidden once its top reaches the viewport top`).toMatch(/getBoundingClientRect\(\)\.top\s*<=\s*0/);
+      expect(page, `/${lang}: hidden once its top reaches the viewport top`).toMatch(/closingTop\s*<=\s*0/);
       expect(page, `/${lang}: the direction tracks the scroll offset`).toMatch(/lastY/);
       expect(page, `/${lang}: scroll down hides and any scroll up shows`).toMatch(/\bgoingDown\b/);
       expect(page, `/${lang}: an open mobile menu is never hidden`).toMatch(/menu-open/);
@@ -34,7 +34,8 @@ describe('desktop scroll refinements', () => {
         /<div class="services-pin"><div class="wrap"><div class="h-block services-head"><h2 id="services-title">[^<]*<\/h2>/,
       );
       expect(page, `/${lang}: the pin starts at the section's top padding (its flow position)`).toMatch(/paddingTop/);
-      expect(page, `/${lang}: the fixed horizontal run of 900px stays`).toMatch(/\+\s*900\s*\+/);
+      expect(page, `/${lang}: the fixed horizontal run of 900px stays`).toMatch(/PIN_RUN_PX\s*=\s*900;/);
+      expect(page, `/${lang}: the section height adds the run`).toMatch(/\+\s*PIN_RUN_PX\s*\+/);
     }
     expect(hasDecl(css, 'html.fx .services-pin', 'position', /^sticky$/), 'the pin keeps its sticky anchor').toBe(true);
     expect(hasDecl(css, 'html.fx .services-pin', 'top', /services-stick/), 'the pin sticks below the header').toBe(true);

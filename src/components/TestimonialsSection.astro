@@ -1,50 +1,40 @@
 ---
-// Testimonials section «Casos de éxito» (#14, spec S3 of
-// odd/tasks/home-sections.md), from the chosen artboard
-// design/landing/02-bloques-limpios.html (#testimonios): a mosaic of
-// written testimonials (quote, first name, age and context) and the link
-// «Ver más testimonios en el canal →», Spanish verbatim from the artboard;
-// eu and en are drafts. The heading, intro and channel link come from the
-// 08-testimonials copy draft; the quotes come from the `testimonials`
-// collection data file (src/content/testimonials.yaml), with the page
-// language resolved by the page from the item's es/eu/en fields, so adding
-// a testimonial is a content-only change.
-// The artboard's three 9:16 video slots keep their provisional stills as
-// previews of the channel's video testimonials; the video embeds are #33
-// (spec S3: no video embed in this section), so the stills carry no play
-// control — a control with nothing to play would be a fake control — and
-// the artboard's «Vídeo provisional» chips are dropped as design
-// annotations.
-// Channel link: the site's external-link convention (the hero address
-// link) opens external links in a new tab with rel="noopener"; the
-// artboard's own link is same-tab.
-// Scroll effect (artboard .fx .testi-pin): on desktop, without reduced
-// motion, the section pins and the vertical scroll drives the quote mosaic
-// vertically and the video rail horizontally, revealing the quotes. On
-// mobile (S10, owner L22, T7) the heading and intro move into the flow
-// before the pin — with the normal section top spacing — and the pinned
-// screen holds the shorts (9:16 stills bounded by the small viewport
-// height), the quote strip below them and the channel link, all sweeping
-// in from the right as the scroll runs: the shorts lead, the quotes follow
-// in the same run, the link closes the screen. Without script or under
-// reduced motion the static resting state shows the same order and sizing —
-// the whole mosaic visible, the rail scrollable — the default state of
-// this markup and of site.css.
+// Testimonials section «Casos de éxito»: a mosaic of written testimonials (quote,
+// first name, age and context) and the channel link «Ver más testimonios en el
+// canal →». The heading, intro and channel link come from the 08-testimonials copy
+// draft; the quotes come from the `testimonials` collection data file
+// (src/content/testimonials.yaml), with the page language resolved by the page from
+// the item's es/eu/en fields, so adding a testimonial is a content-only change.
+// The three video slots keep their provisional stills as previews of the channel's
+// video testimonials. The video embeds are not in this section, so the stills carry
+// no play control: a control with nothing to play would be a fake control. The
+// «Vídeo provisional» chips of the design are not shipped.
+// Channel link: an external link opens in a new tab with rel="noopener".
+// Scroll effect: on desktop, without reduced motion, the section pins and the
+// vertical scroll drives the quote mosaic vertically and the video rail
+// horizontally, revealing the quotes. Below the desktop breakpoint the heading and
+// intro move into the flow before the pin, and the pinned screen holds the shorts,
+// the quote strip below them and the channel link, all sweeping in from the right
+// as the scroll runs: the shorts lead, the quotes follow in the same run, the link
+// closes the screen. Without script or under reduced motion the static resting state
+// shows the same order and sizing (the whole mosaic visible, the rail scrollable),
+// the default state of this markup and of site.css.
+import scrollProgressSource from '../scripts/scroll-progress.mjs?raw';
+import testimonialsTrackSource from '../scripts/testimonials-track.mjs?raw';
+import { inlineScript } from '../scripts/inline-module.ts';
+
 const { copy, testimonials, lang } = Astro.props;
 
-// The provisional stills of the artboard's video slots
-// (docs/knowledge/photography.md), resolved at build time from
-// src/assets/photos/provisional/: the alt texts are the photography draft
-// table's, in the file's language (the eu draft keeps its
-// pending-native-review status like the rest of the eu copy). For the
-// third slot the artboard's alt differs from the draft table and the table
-// wins, as with the K-Stretch card of #13.
-const photoFiles = import.meta.glob('../assets/photos/provisional/*.jpg', {
+// The provisional stills of the video slots (docs/knowledge/photography.md), resolved
+// at build time from src/assets/photos/provisional/. The alt texts are the photography
+// draft table's, in the file's language; the eu draft keeps its pending-native-review
+// status like the rest of the eu copy.
+const photoFiles = import.meta.glob<string>('../assets/photos/provisional/*.jpg', {
   query: '?url',
   import: 'default',
   eager: true,
 });
-const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
+const photoUrl = (file: string): string => photoFiles[`../assets/photos/provisional/${file}`];
 
 const VIDEO_SLOTS = [
   {
@@ -72,6 +62,16 @@ const VIDEO_SLOTS = [
     },
   },
 ];
+
+// The testimonials script: the shared scroll helper, then the component module, composed
+// by the build helper (src/scripts/inline-module.ts), then the entry call.
+const testimonialsScript = inlineScript(
+  [
+    { name: 'scroll-progress.mjs', source: scrollProgressSource },
+    { name: 'testimonials-track.mjs', source: testimonialsTrackSource },
+  ],
+  ['enhanceTestimonials();'],
+);
 ---
 
 <section class="alt" id={copy.data.anchor} data-testimonials aria-labelledby="testimonials-title">
@@ -85,7 +85,7 @@ const VIDEO_SLOTS = [
         <div class="testi-reel">
           <div class="mosaic" data-testimonials-mosaic>
             {
-              testimonials.map((t) => (
+              testimonials.map((t: { quote: string; author: string; wide?: boolean }) => (
                 <article class:list={['quote', 'm-rev', { wide: t.wide }]}>
                   <blockquote>«{t.quote}»</blockquote>
                   <cite>{t.author}</cite>
@@ -98,7 +98,7 @@ const VIDEO_SLOTS = [
       <div class="testi-right col-b">
         <div class="videos-rail" data-testimonials-rail>
           {
-            VIDEO_SLOTS.map((slot) => (
+            VIDEO_SLOTS.map((slot: { photo: string; alt: Record<string, string> }) => (
               <div class="video-slot">
                 <img src={photoUrl(slot.photo)} alt={slot.alt[lang]} loading="lazy" />
               </div>
@@ -113,132 +113,4 @@ const VIDEO_SLOTS = [
   </div>
 </section>
 
-<script is:inline>
-  // The testimonials scroll (artboard .fx #testimonios): the section pins
-  // and the vertical scroll drives the quote mosaic vertically and the
-  // video rail horizontally, revealing the quotes as they enter. The fx
-  // class on <html> switches the pinned CSS on; the default markup and CSS
-  // keep the static resting state — the whole mosaic visible and the rail
-  // scrollable — so no script and reduced motion lose no content.
-  function enhanceTestimonials() {
-    var section = document.querySelector('[data-testimonials]');
-    if (!section) return;
-    var rail = section.querySelector('[data-testimonials-rail]');
-    var mosaic = section.querySelector('[data-testimonials-mosaic]');
-    var reel = section.querySelector('.testi-reel');
-    var pin = section.querySelector('.testi-pin');
-    var cta = section.querySelector('.channel-cta');
-    if (!rail || !mosaic || !reel || !pin || !cta) return;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var desktop = window.matchMedia('(min-width: 1025px)').matches;
-    if (reduce || !('requestAnimationFrame' in window)) return;
-    document.documentElement.classList.add('fx');
-    // S10 (owner L22): below the desktop breakpoint the pinned screen
-    // holds the shorts, the quote strip and the channel link; the heading
-    // and intro move into the flow before the pin — inside their own
-    // wrap, with the normal section top spacing — and scroll away first,
-    // as the services section's head does.
-    var mobile = !desktop;
-    var head = null;
-    if (mobile) {
-      head = section.querySelector('.testi-head');
-      if (head) {
-        var flow = document.createElement('div');
-        flow.className = 'wrap';
-        head.parentNode.insertBefore(flow, head);
-        flow.appendChild(head);
-        section.insertBefore(flow, section.firstElementChild);
-      }
-    }
-    var quotes = Array.prototype.slice.call(section.querySelectorAll('.quote'));
-    var clamp01 = function (v) {
-      return v < 0 ? 0 : v > 1 ? 1 : v;
-    };
-    var update = function () {
-      // The pinned run is as long as its content asks — the larger of the
-      // rail's horizontal overflow and the mosaic's overflow — so no empty
-      // ground sits between the last resting content and the closing
-      // section (artboard). The section height in site.css is the fallback
-      // before the script's first frame. On mobile (S10, owner L22) the
-      // mosaic overflows horizontally: the quotes enter from the right,
-      // in the same run as the video rail.
-      var maxV = Math.max(rail.scrollWidth - rail.clientWidth, 0);
-      var maxM = mobile
-        ? Math.max(mosaic.scrollWidth - reel.clientWidth, 0)
-        : Math.max(mosaic.offsetHeight - reel.clientHeight, 0);
-      var travel = Math.max(maxV, maxM);
-      var wantH;
-      var total;
-      var pinTop = 0;
-      var settled;
-      if (mobile) {
-        // S10(a): the heading block keeps the normal section top spacing
-        // in flow before the pin, so the run starts when the pin — not
-        // the section — reaches the viewport top. The pin's flow position
-        // is read from the head block above it, which never sticks: a
-        // stuck pin's own offsetTop includes the stick offset and would
-        // grow the section on every frame (the services lesson, L14).
-        var headMb = head ? parseFloat(getComputedStyle(head).marginBottom) || 0 : 0;
-        var pinMt = parseFloat(getComputedStyle(pin).marginTop) || 0;
-        pinTop = head
-          ? head.offsetTop + head.offsetHeight + Math.max(headMb, pinMt)
-          : 0;
-        // S10(b): the still height leaves room for the strip and the
-        // link. The reserve is the strip's tallest card plus the pin's
-        // gaps and the channel link — box sizes of elements whose layout
-        // the slot height cannot change, so setting it never feeds back
-        // into the measure (the transforms move the rails, they do not
-        // resize them).
-        var gaps = (parseFloat(getComputedStyle(pin).rowGap) || 0) * 2;
-        // The link's own top margin counts too (it overflowed the pin
-        // by exactly that much before).
-        var ctaMt = parseFloat(getComputedStyle(cta).marginTop) || 0;
-        var fit = Math.round(mosaic.offsetHeight + cta.offsetHeight + ctaMt + gaps);
-        if (
-          Math.abs((parseFloat(section.style.getPropertyValue('--testi-fit')) || 0) - fit) > 1
-        ) {
-          section.style.setProperty('--testi-fit', fit + 'px');
-        }
-        wantH = Math.round(pinTop + pin.offsetHeight + travel);
-        total = pinTop + travel;
-        settled = travel <= 0;
-      } else {
-        wantH = Math.round(window.innerHeight + travel);
-        total = section.offsetHeight - window.innerHeight;
-        settled = total <= 0;
-      }
-      if (Math.abs(section.offsetHeight - wantH) > 1) section.style.height = wantH + 'px';
-      var top = -section.getBoundingClientRect().top;
-      var pt =
-        settled
-          ? 0
-          : mobile
-            ? clamp01((top - pinTop) / travel)
-            : clamp01(top / total);
-      rail.style.transform = 'translateX(' + -pt * maxV + 'px)';
-      if (mobile) {
-        mosaic.style.transform = settled ? '' : 'translateX(' + (-pt * maxM).toFixed(2) + 'px)';
-      } else {
-        mosaic.style.transform = settled ? '' : 'translateY(' + (-pt * maxM).toFixed(2) + 'px)';
-      }
-      var revStep = 0.7 / quotes.length;
-      quotes.forEach(function (el, i) {
-        el.classList.toggle('in', settled || pt > 0.06 + i * revStep);
-      });
-    };
-    var ticking = false;
-    var onScroll = function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        ticking = false;
-        update();
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
-  }
-
-  enhanceTestimonials();
-</script>
+<script is:inline set:html={testimonialsScript}></script>

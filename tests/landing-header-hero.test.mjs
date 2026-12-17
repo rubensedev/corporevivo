@@ -43,13 +43,6 @@ describe('navigation to the language home, all four nav links', () => {
     }
   });
 
-  it('the header marks the nav links as placeholders', () => {
-    for (const lang of LANGS) {
-      const header = pages[lang].match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
-      expect(header).toContain('#13–#15');
-    }
-  });
-
   it('the mobile menu shows the same four links to the language home', () => {
     for (const lang of LANGS) {
       const panel = menuPanel(pages[lang]);
