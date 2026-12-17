@@ -478,9 +478,12 @@ describe('testimonials section «Casos de éxito»', () => {
   });
 });
 
-// Below 1025px the quotes run as a horizontal rail, and the mobile «Casos de
-// éxito» section is shorts first, then the quote strip, then the reviews link
-// and the channel link. Static without script or reduced motion.
+// Below 1025px the pinned stage keeps the heading and intro fixed at the top,
+// then the shorts rail (9:16 cards about 75vw wide bounded by the small
+// viewport height) and the channel link directly below it; the written quote
+// strip and the Google aggregate/link follow in flow. Static without script or
+// reduced motion keeps the same order: title, videos, channel link, reviews,
+// aggregate/link.
 describe('mobile «Casos de éxito»', () => {
   let css;
   let tablet;
@@ -490,56 +493,102 @@ describe('mobile «Casos de éxito»', () => {
     tablet = mediaCss(css, (header) => header.includes('1024px'));
   });
 
-  it('the testimonials script sweeps the quotes horizontally below 1025px', () => {
+  it('the testimonials script builds the mobile run, pinned stage and reviews below it', () => {
     for (const lang of LANGS) {
       const script = effectScript(pages[lang], 'enhanceTestimonials');
-      expect(script, `/${lang}: the mosaic sweeps horizontally in its mobile mode`).toMatch(
-        /mosaic\.style\.transform[^;\n]*translateX/,
+      expect(script, `/${lang}: builds the mobile run`).toContain("className = 'testi-run'");
+      expect(script, `/${lang}: builds the pinned stage`).toContain("className = 'testi-stage'");
+      expect(script, `/${lang}: builds the reviews wrapper`).toContain("className = 'testi-reviews'");
+      // The heading stays inside the pinned stage, not moved into the flow above the pin.
+      expect(script, `/${lang}: keeps the head in the stage`).toContain('stage.appendChild(headWrap)');
+      expect(script, `/${lang}: does not move the head into the flow above the pin`).not.toContain(
+        'section.insertBefore(flow, section.firstElementChild)',
       );
-      expect(script, `/${lang}: the rail keeps its horizontal sweep`).toContain(
-        "rail.style.transform = 'translateX('",
+      // Order inside the stage: title, videos, channel link.
+      const headAt = script.indexOf('stage.appendChild(headWrap)');
+      const railAt = script.indexOf('stage.appendChild(rail)');
+      const ctaAt = script.indexOf('stage.appendChild(cta)');
+      expect(headAt, `/${lang}: the title comes first in the stage`).toBeGreaterThan(-1);
+      expect(railAt, `/${lang}: the shorts follow the title in the stage`).toBeGreaterThan(headAt);
+      expect(ctaAt, `/${lang}: the channel link follows the shorts in the stage`).toBeGreaterThan(railAt);
+      // Reviews follow the run: quote strip, then the aggregate and Google link.
+      const reviewsAt = script.indexOf('section.appendChild(reviewsWrap)');
+      expect(reviewsAt, `/${lang}: the reviews come after the run`).toBeGreaterThan(ctaAt);
+      expect(script.indexOf('reviewsWrap.appendChild(reel)'), `/${lang}: the quote strip leads the reviews`).toBeLessThan(
+        script.indexOf('reviewsWrap.appendChild(reviews)'),
       );
     }
   });
 
-  it('the written quotes run as one horizontal rail in the fx run, pinned at the top', () => {
-    expect(hasDecl(tablet, 'html.fx .mosaic', 'display', /^flex$/), 'the mosaic is a one-row flex rail').toBe(true);
-    expect(hasDecl(tablet, 'html.fx .testi-pin', 'position', /^sticky$/), 'the pin is sticky').toBe(true);
-    expect(hasDecl(tablet, 'html.fx .testi-pin', 'height', /svh/), 'the pin is one small-viewport screen').toBe(true);
-  });
-
-  it('the heading block keeps the normal section top spacing in flow', () => {
+  it('the mobile stage pins the title at the top and the run carries the scroll travel', () => {
+    expect(hasDecl(tablet, 'html.fx .testi-stage', 'position', /^sticky$/), 'the stage is sticky').toBe(true);
+    expect(hasDecl(tablet, 'html.fx .testi-stage', 'top', /^0(px)?$/), 'the stage sticks at the viewport top').toBe(true);
+    expect(hasDecl(tablet, 'html.fx .testi-stage', 'height', /svh/), 'the stage is one small-viewport screen').toBe(true);
+    expect(declValue(tablet, 'html.fx .testi-run', 'position'), 'the run anchors the sticky stage').toBe('relative');
+    expect(hasDecl(tablet, 'html.fx .testi-run', 'height', /svh/), 'the run is the stage plus its travel').toBe(true);
     expect(hasDecl(tablet, 'html.fx [data-testimonials]', 'padding-top', /./), 'the section keeps its top spacing').toBe(true);
   });
 
-  it('the mobile order is shorts, then quotes, then the reviews link, then the channel link, fx and static', () => {
-    const order = (selector) => Number(declValue(tablet, selector, 'order'));
-    expect(order('html.fx .videos-rail'), 'the shorts lead the pinned screen').toBeLessThan(order('html.fx .testi-reel'));
-    expect(order('html.fx .testi-reel'), 'the quotes strip follows the shorts').toBeLessThan(order('html.fx .reviews-link'));
-    expect(order('html.fx .reviews-link'), 'the reviews link follows the quotes').toBeLessThan(order('html.fx .channel-cta'));
-    expect(order('[data-testimonials] .testi-head'), 'the heading block stays first (static)').toBeLessThan(
-      order('[data-testimonials] .videos-rail'),
-    );
-    expect(order('[data-testimonials] .videos-rail'), 'the static shorts lead').toBeLessThan(
-      order('[data-testimonials] .testi-reel'),
-    );
-    expect(order('[data-testimonials] .testi-reel'), 'the static quotes follow the shorts').toBeLessThan(
-      order('[data-testimonials] .reviews-link'),
-    );
-    expect(order('[data-testimonials] .reviews-link'), 'the static reviews link follows the quotes').toBeLessThan(
-      order('[data-testimonials] .channel-cta'),
-    );
+  it('the video rail sweeps horizontally below 1025px and the quote strip is not scroll-transformed', () => {
+    for (const lang of LANGS) {
+      const script = effectScript(pages[lang], 'enhanceTestimonials');
+      expect(script, `/${lang}: the rail keeps its horizontal sweep`).toContain(
+        "rail.style.transform = 'translateX('",
+      );
+      expect(script, `/${lang}: the quote strip is no longer scroll-transformed on mobile`).not.toMatch(
+        /mosaic\.style\.transform[^;\n]*translateX/,
+      );
+    }
   });
 
-  it('the video slots are svh-sized 9:16 cards bounded to fit the pinned screen with the reviews link', () => {
+  it('title, videos, channel link, reviews and aggregate stay aligned to the same page gutter', () => {
+    expect(hasDecl(tablet, 'html.fx .testi-stage > .wrap', 'flex', /^none$/), 'the title sits in the page wrap').toBe(true);
+    expect(hasDecl(tablet, 'html.fx .videos-rail', 'padding-inline', /var\(--gut\)/), 'the short rail starts at the page gutter').toBe(true);
+    expect(hasDecl(tablet, 'html.fx .channel-cta', 'padding-inline', /var\(--gut\)/), 'the channel link keeps the gutter').toBe(true);
+    expect(hasDecl(tablet, 'html.fx .testi-reviews .testi-reel', 'padding-inline', /var\(--gut\)/), 'the quote strip starts at the gutter').toBe(true);
+    expect(hasDecl(tablet, 'html.fx .testi-reviews .reviews-link', 'padding-inline', /var\(--gut\)/), 'the reviews link keeps the gutter').toBe(true);
+  });
+
+  it('the mobile order is title, videos, channel link, reviews, aggregate/link, static and fx', () => {
+    const order = (selector) => Number(declValue(tablet, selector, 'order'));
+    expect(order('[data-testimonials] .testi-head'), 'the heading block leads the static section').toBeLessThan(
+      order('[data-testimonials] .videos-rail'),
+    );
+    expect(order('[data-testimonials] .videos-rail'), 'the static shorts follow the heading').toBeLessThan(
+      order('[data-testimonials] .channel-cta'),
+    );
+    expect(order('[data-testimonials] .channel-cta'), 'the static channel link sits directly below the videos').toBeLessThan(
+      order('[data-testimonials] .testi-reel'),
+    );
+    expect(order('[data-testimonials] .testi-reel'), 'the static quotes follow the channel link').toBeLessThan(
+      order('[data-testimonials] .reviews-link'),
+    );
+    const script = effectScript(pages.es, 'enhanceTestimonials');
+    expect(script.indexOf('stage.appendChild(headWrap)')).toBeLessThan(script.indexOf('stage.appendChild(rail)'));
+    expect(script.indexOf('stage.appendChild(rail)')).toBeLessThan(script.indexOf('stage.appendChild(cta)'));
+    expect(script.indexOf('section.appendChild(reviewsWrap)')).toBeGreaterThan(script.indexOf('stage.appendChild(cta)'));
+    expect(script.indexOf('reviewsWrap.appendChild(reel)')).toBeLessThan(script.indexOf('reviewsWrap.appendChild(reviews)'));
+  });
+
+  it('the video slots are big 75vw 9:16 shorts bounded by the small viewport height', () => {
     expect(
-      hasDecl(tablet, 'html.fx .video-slot', 'height', /^min\(460px.*svh/),
+      hasDecl(tablet, 'html.fx .video-slot', 'height', /75vw/),
+      'the mobile slot targets about 75vw wide through the 9:16 ratio',
+    ).toBe(true);
+    expect(
+      hasDecl(tablet, 'html.fx .video-slot', 'height', /svh/),
       'the slot height is bounded by the small viewport height',
     ).toBe(true);
     expect(declValue(tablet, 'html.fx .video-slot', 'width'), 'the width follows the 9:16 ratio, not a fixed size').toBe('auto');
+    expect(
+      hasDecl(tablet, '[data-testimonials] .video-slot', 'height', /75vw/),
+      'the static mobile slot is the same big short',
+    ).toBe(true);
     const script = effectScript(pages.es, 'enhanceTestimonials');
-    expect(script, 'the mobile fit measures the reviews link too').toContain('.reviews-link');
-    expect(script, 'the mobile fit counts the reviews link height').toContain('reviews.offsetHeight');
+    expect(script, 'the mobile fit measures the pinned stage heading and channel link').toContain('--testi-fit');
+    expect(script, 'the mobile fit counts the heading height').toContain('headWrap.offsetHeight');
+    expect(script, 'the mobile fit counts the channel link height').toContain('cta.offsetHeight');
+    expect(script, 'the mobile fit no longer reserves the reviews below the pin').not.toContain('reviews.offsetHeight');
   });
 
   it('the strip cards size to their text: no fixed height, fx and static, and they do not stretch', () => {
@@ -547,13 +596,17 @@ describe('mobile «Casos de éxito»', () => {
       const h = declValue(tablet, selector, 'height');
       return h !== undefined && h !== 'auto';
     };
-    expect(declRules(tablet, 'html.fx .quote').length, 'the fx strip card rule exists').toBeGreaterThan(0);
-    expect(fixedHeight('html.fx .quote'), 'the card height is its text, never fixed').toBe(false);
+    expect(declRules(tablet, 'html.fx .testi-reviews .quote').length, 'the fx strip card rule exists').toBeGreaterThan(0);
+    expect(fixedHeight('html.fx .testi-reviews .quote'), 'the card height is its text, never fixed').toBe(false);
     expect(declRules(tablet, '[data-testimonials] .quote').length, 'the static strip card rule exists').toBeGreaterThan(0);
     expect(fixedHeight('[data-testimonials] .quote'), 'the static card height is its text').toBe(false);
     expect(
-      hasDecl(tablet, 'html.fx .mosaic', 'align-items', /^(flex-start|start)$/),
+      hasDecl(tablet, 'html.fx .testi-reviews .mosaic', 'align-items', /^(flex-start|start)$/),
       'the cards do not stretch to the strip tallest',
+    ).toBe(true);
+    expect(
+      hasDecl(tablet, 'html.fx .testi-reviews .testi-reel', 'overflow-x', /^auto$/),
+      'the quote strip scrolls horizontally below the pinned run',
     ).toBe(true);
   });
 });

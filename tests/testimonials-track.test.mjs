@@ -18,7 +18,7 @@ const { quoteRevealed, testimonialProgress, videoEmbedUrl } = new Function(
 
 describe('testimonialProgress', () => {
   it('desktop: the run is the section top over the scroll total, clamped to 0..1', () => {
-    const at = (top) => testimonialProgress({ mobile: false, settled: false, top, pinTop: 0, total: 900, travel: 0 });
+    const at = (top) => testimonialProgress({ settled: false, top, total: 900 });
     expect(at(-10)).toBe(0);
     expect(at(0)).toBe(0);
     expect(at(450)).toBe(0.5);
@@ -26,21 +26,18 @@ describe('testimonialProgress', () => {
     expect(at(2000)).toBe(1);
   });
 
-  it('mobile: the run starts when the pin reaches the viewport top, pinTop below the section top', () => {
-    const at = (top) => testimonialProgress({ mobile: true, settled: false, top, pinTop: 100, total: 0, travel: 400 });
-    expect(at(50)).toBe(0);
-    expect(at(100)).toBe(0);
-    expect(at(300)).toBe(0.5);
+  it('mobile: the run starts when the pinned stage reaches the viewport top and ends after its travel', () => {
+    const at = (top) => testimonialProgress({ settled: false, top, total: 400 });
+    expect(at(-50)).toBe(0);
+    expect(at(0)).toBe(0);
+    expect(at(200)).toBe(0.5);
+    expect(at(400)).toBe(1);
     expect(at(900)).toBe(1);
   });
 
   it('a settled run (nothing to travel) is 0 whatever the scroll position', () => {
-    expect(
-      testimonialProgress({ mobile: true, settled: true, top: 5000, pinTop: 100, total: 0, travel: 0 }),
-    ).toBe(0);
-    expect(
-      testimonialProgress({ mobile: false, settled: true, top: 5000, pinTop: 0, total: -200, travel: 0 }),
-    ).toBe(0);
+    expect(testimonialProgress({ settled: true, top: 5000, total: 0 })).toBe(0);
+    expect(testimonialProgress({ settled: true, top: 5000, total: -200 })).toBe(0);
   });
 });
 

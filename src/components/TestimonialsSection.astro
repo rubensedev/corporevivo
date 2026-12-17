@@ -18,13 +18,14 @@
 // Channel and Google reviews links open in a new tab with rel="noopener".
 // Scroll effect: on desktop, without reduced motion, the section pins and the
 // vertical scroll drives the quote mosaic vertically and the video rail
-// horizontally, revealing the quotes. Below the desktop breakpoint the heading
-// and intro move into the flow before the pin, and the pinned screen holds the
-// shorts, the quote strip below them, the reviews link and the channel link,
-// all sweeping in from the right as the scroll runs. Without script or under
-// reduced motion the static resting state shows the same order and sizing (the
-// whole mosaic visible, the rail scrollable), the default state of this markup
-// and of site.css.
+// horizontally, revealing the quotes. Below the desktop breakpoint the pinned
+// stage keeps the heading and intro fixed at the top, with the big 9:16 shorts
+// rail and the channel link directly below it, sweeping in from the right as
+// the scroll runs; the written reviews strip and the Google aggregate/link
+// follow below the run. Without script or under reduced motion the static
+// resting state keeps the same order (title, videos, channel link, reviews,
+// aggregate/link) with the same compact sizing, the default state of this
+// markup and of site.css.
 import StarIcon from './icons/StarIcon.astro';
 import GoogleG from './icons/GoogleG.astro';
 import scrollProgressSource from '../scripts/scroll-progress.mjs?raw';

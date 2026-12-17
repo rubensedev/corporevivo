@@ -88,4 +88,23 @@ describe('mobile scroll effects: the four effect scripts run at every width', ()
       }
     }
   });
+
+  it('(testimonials) the mobile stage pins the title with the shorts and the reviews follow below', () => {
+    for (const lang of LANGS) {
+      const script = effectScript(pages[lang], 'enhanceTestimonials');
+      expect(script, `/${lang}: the mobile stage is built by the script`).toContain(
+        "className = 'testi-stage'",
+      );
+      expect(script, `/${lang}: the heading stays in the pinned stage`).toContain(
+        'stage.appendChild(headWrap)',
+      );
+      expect(script, `/${lang}: the reviews are placed after the pinned run`).toContain(
+        'section.appendChild(reviewsWrap)',
+      );
+    }
+    expect(
+      hasDecl(css, 'html.fx .testi-stage', 'position', /^sticky$/),
+      'the title stage sticks while the run scrolls',
+    ).toBe(true);
+  });
 });
