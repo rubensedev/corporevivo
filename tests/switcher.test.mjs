@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 
-// Language names are written in their own language (spec S5).
+// Language names are written in their own language.
 const LANGUAGES = [
   { code: 'es', name: 'Español' },
   { code: 'eu', name: 'Euskara' },
@@ -25,7 +25,7 @@ beforeAll(() => {
 
 // Extract the <a> elements of the switcher nav from the built page. The
 // switcher links are plain anchors (they work with JS disabled); the inline
-// script of decision D1 only enhances them.
+// script only enhances them.
 function switcherLinks(html) {
   const nav = html.match(/<nav[^>]*class="[^"]*language-switcher[^"]*"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
   return [...nav.matchAll(/<a\b([^>]*)>([^<]*)<\/a>/g)].map((match) => ({
@@ -39,7 +39,7 @@ function switcherLinks(html) {
   }));
 }
 
-describe('language switcher on every language page (spec S5)', () => {
+describe('language switcher on every language page', () => {
   it('renders a named, accessible switcher nav', () => {
     for (const { code } of LANGUAGES) {
       expect(pages[code]).toMatch(

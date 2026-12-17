@@ -12,19 +12,14 @@ function walk(dir) {
   });
 }
 
-// Client-JS allowlist, decision D1 of odd/tasks/i18n.md (issue #8): the root
-// `/` language-detection script and, on every language page, the language
-// switcher script — both inlined at build time from src/i18n/language.mjs, the
-// same tested module body with a different entry call. Issue #12 adds two
-// artboard behaviours that need script (the transparent-over-hero header and
-// the mobile navigation menu of design/landing/02-bloques-limpios.html, plus
-// the enfoque step markers): the header script and the approach script,
-// inlined from their components, plus the artboard's hero-entrance head
-// line (one synchronous line that sets html.m-enter before the first paint).
-// Issue #13 adds the services track scroll (the pinned .fx run of the
-// artboard's #servicios section), also inlined from its component. Issue
-// #14 adds the testimonials scroll the same way (the pinned .fx run of
-// the artboard's #testimonios section).
+// Client-JS allowlist: the root `/` language-detection script and, on every
+// language page, the language switcher script, both inlined at build time from
+// src/i18n/language.mjs (the same tested module body with a different entry
+// call). Also allowed, each inlined from its component: the site header script
+// (transparent-over-hero header and mobile menu), the approach step markers, the
+// hero-entrance head line (one synchronous line that sets html.m-enter before
+// the first paint), and the services, testimonials, closing and footer-logo
+// scripts (the pinned .fx runs).
 // The markers identify each script.
 const ALLOWED_SCRIPTS = [
   { file: 'index.html', description: 'root language detection', marker: 'detectRedirect', count: 1 },
@@ -46,24 +41,17 @@ const ALLOWED_SCRIPTS = [
   { file: join('es', 'index.html'), description: 'testimonials scroll', marker: 'enhanceTestimonials', count: 1 },
   { file: join('eu', 'index.html'), description: 'testimonials scroll', marker: 'enhanceTestimonials', count: 1 },
   { file: join('en', 'index.html'), description: 'testimonials scroll', marker: 'enhanceTestimonials', count: 1 },
-  // Issue #15 (T3a) adds the closing scroll the same way (the pinned .fx
-  // run of the artboard's #cierre section: bubble, night, heading and CTA).
   { file: join('es', 'index.html'), description: 'closing scroll', marker: 'enhanceClosing', count: 1 },
   { file: join('eu', 'index.html'), description: 'closing scroll', marker: 'enhanceClosing', count: 1 },
   { file: join('en', 'index.html'), description: 'closing scroll', marker: 'enhanceClosing', count: 1 },
-  // T3b adds the footer logo reveal the same way (the artboard's
-  // letter-by-letter rise of the cut #pie logo, kq48ltim/mliopds4).
   { file: join('es', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
   { file: join('eu', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
   { file: join('en', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
-  // Issue #38 (spec S2 of odd/tasks/footer-theme.md) renders the footer from
-  // BaseLayout, so the root `/` page carries the same footer logo reveal.
+  // The root page shares the footer, so it carries the logo reveal too.
   { file: 'index.html', description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
-  // Issue #9 (spec S8 of odd/tasks/footer-theme.md) adds the theme head script
-  // on every page, the root `/` included: one inline script in <head> that
-  // applies the remembered light/dark choice before the first paint and wires
-  // the theme radios (mobile menu, and the footer when it lands). Inlined from
-  // src/theme/theme.mjs, the tested module body.
+  // One inline script in <head> on every page, the root `/` included: it applies
+  // the remembered light/dark choice before the first paint and wires the theme
+  // radios. Inlined from src/theme/theme.mjs, the tested module body.
   { file: 'index.html', description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
   { file: join('es', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
   { file: join('eu', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
@@ -84,7 +72,7 @@ describe('built public output', () => {
   });
 
   it(
-    'ships zero client JS outside the D1 allowlist: no <script> on any built page',
+    'ships zero client JS outside the allowlist: no <script> on any built page',
     () => {
       for (const file of htmlFiles) {
         const html = readFileSync(file, 'utf8');

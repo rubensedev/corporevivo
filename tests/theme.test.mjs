@@ -9,7 +9,7 @@ import {
 } from '../src/theme/theme.mjs';
 import themeSource from '../src/theme/theme.mjs?raw';
 
-// Theme choice (issue #9, spec S8 of odd/tasks/footer-theme.md). The module
+// Theme choice. The module
 // is the one body the build inlines into every page's <head> (its trailing
 // export statement stripped), so these tests cover the browser's logic.
 
@@ -71,7 +71,7 @@ function fakeRadio(choice, checked = false) {
   };
 }
 
-describe('theme storage key and choices (issue #9, spec S8)', () => {
+describe('theme storage key and choices', () => {
   it('stores the choice under the corporevivo:theme key', () => {
     expect(THEME_STORAGE_KEY).toBe('corporevivo:theme');
   });
@@ -87,7 +87,7 @@ describe('theme storage key and choices (issue #9, spec S8)', () => {
   });
 });
 
-describe('remembered choice (issue #9, spec S8)', () => {
+describe('remembered choice', () => {
   it('reads a stored light or dark choice', () => {
     expect(readStoredTheme(fakeStorage({ 'corporevivo:theme': 'dark' }))).toBe('dark');
     expect(readStoredTheme(fakeStorage({ 'corporevivo:theme': 'light' }))).toBe('light');
@@ -114,7 +114,7 @@ describe('remembered choice (issue #9, spec S8)', () => {
   });
 });
 
-describe('applying the choice to <html> (issue #9, spec S8)', () => {
+describe('applying the choice to <html>', () => {
   it('light and dark set data-theme; device and invalid values remove it (the CSS follows the device)', () => {
     const root = fakeRoot('dark');
     applyThemeChoice(root, 'light');
@@ -128,7 +128,7 @@ describe('applying the choice to <html> (issue #9, spec S8)', () => {
   });
 });
 
-describe('the switch: one copy or two, one choice (issue #9, spec S8)', () => {
+describe('the switch: one copy or two, one choice', () => {
   it('a single copy shows the applied choice, then applies, remembers and re-checks each pick', () => {
     const root = fakeRoot('dark'); // the head script already applied the stored dark choice
     const storage = fakeStorage({ 'corporevivo:theme': 'dark' });
@@ -182,7 +182,7 @@ describe('the switch: one copy or two, one choice (issue #9, spec S8)', () => {
   });
 });
 
-describe('inlined body (issue #9, spec S8)', () => {
+describe('inlined body', () => {
   it('the module body, without its export statement, compiles as a classic inline script', () => {
     const body = themeSource.replace(/^export \{[\s\S]*?\};\s*$/m, '').trim();
     expect(body).not.toMatch(/^export\b/m);

@@ -8,10 +8,10 @@ import {
   switchPath,
 } from '../src/i18n/language.mjs';
 
-// Fallback table of issue #8 (spec S7, ADR 0002): one row per case the
-// acceptance criteria name, plus missing input. Input is an ordered list of
-// device language tags, in navigator.languages / Accept-Language order.
-describe('language fallback table (issue #8 spec S7)', () => {
+// Fallback table (ADR 0002): one row per case, plus missing input. Input is an
+// ordered list of device language tags, in navigator.languages / Accept-Language
+// order.
+describe('language fallback table', () => {
   const table = [
     { input: ['eu'], expected: 'eu' },
     { input: ['eu-ES'], expected: 'eu' },
@@ -21,7 +21,7 @@ describe('language fallback table (issue #8 spec S7)', () => {
     { input: ['fr'], expected: 'en' },
     { input: ['de'], expected: 'en' },
     { input: ['en-GB'], expected: 'en' },
-    { input: [], expected: 'es' }, // empty header → es (spec S4)
+    { input: [], expected: 'es' }, // empty header → es
   ];
 
   for (const { input, expected } of table) {
@@ -30,7 +30,7 @@ describe('language fallback table (issue #8 spec S7)', () => {
     });
   }
 
-  it('resolves missing input to es (spec S4)', () => {
+  it('resolves missing input to es', () => {
     expect(resolveLanguage(undefined)).toBe('es');
     expect(resolveLanguage(null)).toBe('es');
   });
@@ -42,8 +42,8 @@ describe('language fallback table (issue #8 spec S7)', () => {
   });
 });
 
-// The root `/` redirect (T1): a remembered manual choice (the localStorage key
-// T2's switcher writes) always wins over device detection.
+// The root `/` redirect: a remembered manual choice (the localStorage key the
+// switcher writes) always wins over device detection.
 describe('root redirect choice', () => {
   it('a remembered manual choice wins over detection', () => {
     expect(pickRedirectPath({ manualChoice: 'eu', languages: ['es-ES'] })).toBe('/eu/');
@@ -74,7 +74,7 @@ describe('root redirect choice', () => {
   });
 });
 
-// The switcher's path mapping (spec S5): the equivalent page of the current
+// The switcher's path mapping: the equivalent page of the current
 // path in the target language. The language is the first path segment, and
 // inner pages keep the same slug in every language, so only that segment
 // changes and future inner pages keep working without changes here.
@@ -103,7 +103,7 @@ describe('switcher path mapping', () => {
   });
 });
 
-// Switching keeps the same section (spec S5): the link carries the current
+// Switching keeps the same section: the link carries the current
 // section anchor; without a hash it stays the plain equivalent link.
 describe('switcher links keep the section', () => {
   it('appends the section anchor to the equivalent path', () => {
