@@ -17,14 +17,14 @@ const languageText = z.record(z.enum(['es', 'eu', 'en']), z.string());
 const euPendingNative = z.object({ eu: z.literal('pending-native') }).optional();
 
 // Sessions of the services section (#13, spec S2 of
-// odd/tasks/home-sections.md): one item per card in the single data file
+// odd/tasks/home-sections.md; six owner-photo services per spec S5 of
+// odd/tasks/home-real-content.md): one item per card in the single data file
 // src/content/sessions.yaml, read with Astro's `file()` loader. es is the
 // source (docs/knowledge/site-copy.md). `order` is the card order of the
-// section (the old file numbers 01-, 02-, …); the photo names a provisional
-// file of src/assets/photos/provisional/ (docs/knowledge/photography.md)
-// and alt carries its draft alt text in each language. `review` keeps the
-// eu pending-native marker; the scaffold placeholder of #6 is retired with
-// the per-item files.
+// section (the old file numbers 01-, 02-, …); the photo names an owner photo
+// of src/assets/photos/provisional/ (docs/knowledge/photography.md) and alt
+// carries its alt text in each language. `review` keeps the eu pending-native
+// marker; the scaffold placeholder of #6 is retired with the per-item files.
 const sessions = defineCollection({
   // Note: the `file()` loader resolves its fileName from the project root
   // (astro/loaders file.js), whatever its doc comment says, hence the full
@@ -34,7 +34,6 @@ const sessions = defineCollection({
     id: z.string(),
     order: z.number(),
     photo: z.string(),
-    booking: z.boolean().optional(),
     review: euPendingNative,
     name: languageText,
     blurb: languageText,

@@ -1,7 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import {
+  DIST,
   LANGS,
   TIDYCAL,
   builtCss,
@@ -22,24 +23,63 @@ beforeAll(() => {
   css = builtCss();
 });
 
-// Services section «Un enfoque diferente del movimiento»: intro and five photo
-// cards (Ground, Functional+ (PNM), trabajo restaurativo y postural, K-Stretch
-// and the booking card «Valoración inicial»), Spanish verbatim. Card content
-// (name, blurb, link label, photo and alt) comes from the `sessions` data file
-// (src/content/sessions.yaml), each item holding es, eu and en side by side, so
-// changing a service text is a content-only change. eu and en are drafts (the eu
-// strings carry the pending-native marker in the data file).
+// Services section «Un enfoque diferente del movimiento»: intro and six photo
+// cards (Ground, Entrenamiento bodyweight, Functional+, Clubbells, Yoga
+// restaurativo and K-Stretch), Spanish verbatim from the owner's list (spec S5
+// of odd/tasks/home-real-content.md). Card content (name, blurb, link label,
+// photo and alt) comes from the `sessions` data file (src/content/sessions.yaml),
+// each item holding es, eu and en side by side, so changing a service text is a
+// content-only change. eu and en are drafts (the eu strings carry the
+// pending-native marker in the data file). The photos are the owner's real
+// photos from src/assets/photos/provisional/ (spec S6).
 const SERVICES = {
   es: {
     heading: 'Un enfoque diferente del movimiento',
     intro:
       'Propuestas distintas que se complementan y comparten una misma filosofía: el movimiento como herramienta de conocimiento, desarrollo y cuidado personal.',
     cards: [
-      ['Ground', 'Suelo y peso corporal para explorar patrones básicos de movimiento: movilidad, coordinación, estabilidad y fuerza.', 'Ver Ground', 'provisional-hero-adults-studio-stretch'],
-      ['Functional+ (PNM)', 'Fuerza y capacidades físicas desde la Programación Neuromotriz, con kettlebells, clubbells y el propio peso corporal.', 'Ver Functional+', 'provisional-session-kettlebells-pair'],
-      ['Trabajo restaurativo y postural', 'Un espacio para bajar el ritmo, atender la respiración y reorganizar el cuerpo con calma.', 'Ver trabajo restaurativo', 'provisional-contact-breathing'],
-      ['K-Stretch', 'Trabajo de las cadenas musculares en posiciones específicas, para una mayor conciencia corporal y un trabajo postural adaptado.', 'Ver K-Stretch', 'provisional-session-stretching-mat'],
-      ['Valoración inicial', 'El primer paso: conversar, conocer tu historia y explorar tu punto de partida.', 'Reserva tu valoración inicial', 'provisional-session-one-to-one-assessment'],
+      [
+        'Ground',
+        'Organización neuromotriz y aprendizaje del movimiento.',
+        'Ver Ground',
+        'ground',
+        'Tres personas en un estudio de movimiento: un hombre en cuclillas sobre una colchoneta con los brazos extendidos y dos mujeres de pie con los brazos abiertos',
+      ],
+      [
+        'Entrenamiento bodyweight',
+        'Movilidad, fuerza, coordinación y control a través del propio peso corporal.',
+        'Ver Entrenamiento bodyweight',
+        'bodyweight',
+        'Hombre en equilibrio sobre las manos en postura de cuervo sobre una colchoneta, en un estudio con pared de piedra y kettlebells',
+      ],
+      [
+        'Functional+',
+        'Fuerza, estabilidad y transferencia a la vida cotidiana.',
+        'Ver Functional+',
+        'functional+',
+        'Dos mujeres entrenando con kettlebells en un estudio de movimiento',
+      ],
+      [
+        'Clubbells',
+        'Integramos distintas herramientas y metodologías para desarrollar una capacidad corporal más completa.',
+        'Ver Clubbells',
+        'clubbells',
+        'Hombre de pie sobre una colchoneta sosteniendo un clubbell con ambas manos en un estudio de movimiento',
+      ],
+      [
+        'Yoga restaurativo',
+        'Respiración, regulación y alineación.',
+        'Ver Yoga restaurativo',
+        'yoga',
+        'Tres personas en postura de triángulo sobre esterillas de yoga con bloques, en un estudio luminoso',
+      ],
+      [
+        'K-Stretch',
+        'Entrenamiento postural y liberación miofascial.',
+        'Ver K-Stretch',
+        'kstretch',
+        'Mujer tumbada en una tabla inclinada de madera con los brazos extendidos, acompañada por un entrenador en un estudio de movimiento',
+      ],
     ],
   },
   eu: {
@@ -47,11 +87,48 @@ const SERVICES = {
     intro:
       'Elkar osatzen duten praktikak, filosofia berarekin: mugimendua ezagutzeko, garatzeko eta zaintzeko tresna gisa.',
     cards: [
-      ['Ground', 'Lurra eta gorputz-pisuak oinarritzat hartuta mugimendu-eredu basikoak lantzea: mugikortasuna, koordinazioa, egonkortasuna eta indarra.', 'Ground ikusi', 'provisional-hero-adults-studio-stretch'],
-      ['Functional+ (PNM)', 'Programazio Neuromotorrean oinarritutako indarra eta gaitasun fisikoak, kettlebell, clubbell eta gorputz-pisuarekin.', 'Functional+ (PNM) ikusi', 'provisional-session-kettlebells-pair'],
-      ['Lan restauratibo eta posturala', 'Doadiago egoteko espazioa: arreta, arnasketa eta gorputza lasaitasunez berrantolatzea.', 'Lan restauratiboa ikusi', 'provisional-contact-breathing'],
-      ['K-Stretch', 'Kate muskularrak posizio espezifikoen bidez lantzea, gorputz-kontzientzia handiagoa lortzeko eta lan posturala egokituz.', 'K-Stretch ikusi', 'provisional-session-stretching-mat'],
-      ['Hasierako ebaluazioa', 'Lehen urratsa: hitz egin, zure historia ezagutu eta zure abiapuntua aztertzea.', 'Erreserbatu hasierako ebaluazioa', 'provisional-session-one-to-one-assessment'],
+      [
+        'Ground',
+        'Antolakuntza neuromotorea eta mugimenduaren ikaskuntza.',
+        'Ground ikusi',
+        'ground',
+        'Hiru pertsona mugimendu-estudio batean: gizon bat kukubilkatuta mat batean besoak luzatuta, eta bi emakume zutik besoak zabalik',
+      ],
+      [
+        'Gorputz-pisuko entrenamendua',
+        'Mugikortasuna, indarra, koordinazioa eta kontrola gorputz-pisuaren bidez.',
+        'Gorputz-pisuko entrenamendua ikusi',
+        'bodyweight',
+        'Gizon bat eskuekin orekan, bele-jarreran, mat batean, harrizko horma eta kettlebell-ak dituen estudio batean',
+      ],
+      [
+        'Functional+',
+        'Indarra, egonkortasuna eta eguneroko bizitzara transferentzia.',
+        'Functional+ ikusi',
+        'functional+',
+        'Bi emakume kettlebell-ekin entrenatzen mugimendu-estudio batean',
+      ],
+      [
+        'Clubbells',
+        'Tresna eta metodologia desberdinak elkartzen ditugu gorputz-gaitasun osoagoa garatzeko.',
+        'Clubbells ikusi',
+        'clubbells',
+        'Gizon bat zutik mat batean, clubbell bat bi eskuekin eusten, mugimendu-estudio batean',
+      ],
+      [
+        'Yoga restauratiboa',
+        'Arnasketa, erregulazioa eta lerrokatzea.',
+        'Yoga restauratiboa ikusi',
+        'yoga',
+        'Hiru pertsona triangelu-jarreran yoga-esterilla eta blokeekin, estudio argitsu batean',
+      ],
+      [
+        'K-Stretch',
+        'Entrenamendu posturala eta liberazio miofasziala.',
+        'K-Stretch ikusi',
+        'kstretch',
+        'Emakume bat egurrezko ohol makurtu batean etzanda, besoak luzatuta, entrenatzaile batekin batera mugimendu-estudio batean',
+      ],
     ],
   },
   en: {
@@ -59,11 +136,48 @@ const SERVICES = {
     intro:
       'Different practices that complement each other and share one philosophy: movement as a tool for knowing, developing and caring for yourself.',
     cards: [
-      ['Ground', 'Floor and bodyweight work to explore basic movement patterns: mobility, coordination, stability and strength.', 'See Ground', 'provisional-hero-adults-studio-stretch'],
-      ['Functional+ (PNM)', 'Strength and physical abilities built on Neuromotor Programming, using kettlebells, clubbells and your own bodyweight.', 'See Functional+ (PNM)', 'provisional-session-kettlebells-pair'],
-      ['Restorative and postural work', 'A space to slow down, pay attention to breathing and reorganise the body with calm.', 'See restorative work', 'provisional-contact-breathing'],
-      ['K-Stretch', 'Work on the muscular chains through specific positions, for greater body awareness and adapted postural work.', 'See K-Stretch', 'provisional-session-stretching-mat'],
-      ['Initial assessment', 'The first step: talk, get to know your story and explore your starting point.', 'Book your initial assessment', 'provisional-session-one-to-one-assessment'],
+      [
+        'Ground',
+        'Neuromotor organisation and movement learning.',
+        'See Ground',
+        'ground',
+        'Three people in a movement studio: a man squatting on a mat with his arms outstretched and two women standing with their arms open',
+      ],
+      [
+        'Bodyweight training',
+        'Mobility, strength, coordination and control through your own bodyweight.',
+        'See Bodyweight training',
+        'bodyweight',
+        'A man balancing on his hands in a crow pose on a mat in a studio with a stone wall and kettlebells',
+      ],
+      [
+        'Functional+',
+        'Strength, stability and transfer to everyday life.',
+        'See Functional+',
+        'functional+',
+        'Two women training with kettlebells in a movement studio',
+      ],
+      [
+        'Clubbells',
+        'We bring together different tools and methodologies to develop a more complete physical capacity.',
+        'See Clubbells',
+        'clubbells',
+        'A man standing on a mat holding a clubbell with both hands in a movement studio',
+      ],
+      [
+        'Restorative yoga',
+        'Breathing, regulation and alignment.',
+        'See Restorative yoga',
+        'yoga',
+        'Three people in a triangle pose on yoga mats with blocks in a bright studio',
+      ],
+      [
+        'K-Stretch',
+        'Postural training and myofascial release.',
+        'See K-Stretch',
+        'kstretch',
+        'A woman lying on an inclined wooden stretch board with her arms extended, accompanied by a trainer in a movement studio',
+      ],
     ],
   },
 };
@@ -108,11 +222,11 @@ describe('services section «Un enfoque diferente del movimiento»', () => {
     }
   });
 
-  it('every language renders exactly five cards, each with name, blurb, link label and photo, in display order', () => {
+  it('every language renders exactly six cards, each with name, blurb, link label, photo and alt, in display order', () => {
     for (const lang of LANGS) {
       const cards = servicesCards(servicesSection(pages[lang]));
-      expect(cards, `/${lang}: five cards render`).toHaveLength(5);
-      SERVICES[lang].cards.forEach(([name, blurb, label, photo], i) => {
+      expect(cards, `/${lang}: six cards render`).toHaveLength(6);
+      SERVICES[lang].cards.forEach(([name, blurb, label, photo, alt], i) => {
         expect(cards[i], `/${lang}: card ${i + 1} shows the service name`).toContain(
           `<span class="svc-name">${name}</span>`,
         );
@@ -120,7 +234,26 @@ describe('services section «Un enfoque diferente del movimiento»', () => {
         expect(cards[i], `/${lang}: card ${i + 1} shows the link label`).toContain(
           `<span class="svc-btn">${label}</span>`,
         );
-        expect(cards[i], `/${lang}: card ${i + 1} shows the photo`).toContain(photo);
+        // Vite sanitises the `+` of functional+.webp in the built file name,
+        // so the emitted URL keeps the base name with a +, - or _ separator.
+        expect(cards[i], `/${lang}: card ${i + 1} shows the owner photo`).toMatch(
+          new RegExp(`src="[^"]*${photo.replace('+', '[+_-]?')}[^"]*\\.webp`),
+        );
+        expect(cards[i], `/${lang}: card ${i + 1} carries the real alt text`).toContain(
+          `alt="${alt}"`,
+        );
+      });
+    }
+  });
+
+  it('every card photo URL resolves to a built asset, including functional+.webp', () => {
+    for (const lang of LANGS) {
+      const cards = servicesCards(servicesSection(pages[lang]));
+      expect(cards, `/${lang}: six cards render`).toHaveLength(6);
+      cards.forEach((card, i) => {
+        const src = card.match(/<img src="([^"]+)"/)?.[1];
+        expect(src, `/${lang}: card ${i + 1} has an image src`).toBeTruthy();
+        expect(existsSync(join(DIST, src)), `/${lang}: card ${i + 1} photo ${src} is built`).toBe(true);
       });
     }
   });
@@ -135,33 +268,41 @@ describe('services section «Un enfoque diferente del movimiento»', () => {
     }
   });
 
-  it('the four service cards link to the current language home, same tab', () => {
+  it('the «Valoración inicial» booking card is gone from the section, data and schema', () => {
+    const REMOVED = {
+      es: 'Valoración inicial',
+      eu: 'Hasierako ebaluazioa',
+      en: 'Initial assessment',
+    };
+    for (const lang of LANGS) {
+      const section = servicesSection(pages[lang]);
+      expect(section, `/${lang}: no booking card name`).not.toContain(REMOVED[lang]);
+      expect(section, `/${lang}: no booking CTA label`).not.toContain('svc-btn">Reserva');
+      expect(section, `/${lang}: no booking placeholder new-tab link`).not.toContain('target=');
+    }
+    const raw = readFileSync(join('src', 'content', 'sessions.yaml'), 'utf8');
+    expect(raw, 'sessions.yaml: no booking flag').not.toContain('booking:');
+    expect(raw, 'sessions.yaml: no initial-assessment item').not.toContain('initial-assessment');
+    const schema = readFileSync(join('src', 'content.config.ts'), 'utf8');
+    expect(schema, 'content schema: no booking field on sessions').not.toContain(
+      'booking: z.boolean()',
+    );
+  });
+
+  it('every service card links to the current language home, same tab', () => {
     for (const lang of LANGS) {
       const cards = servicesCards(servicesSection(pages[lang]));
-      expect(cards.length, `/${lang}: cards render`).toBe(5);
-      // The four service placeholders open in the same tab; the fifth card
-      // (the booking action) has its own new-tab test below.
-      for (const card of cards.slice(0, 4)) {
+      expect(cards.length, `/${lang}: six cards render`).toBe(6);
+      for (const card of cards) {
         expect(card, `/${lang}: card links to the language home`).toContain(
           `href="/${lang}/"`,
         );
         expect(card, `/${lang}: the placeholder opens in the same tab`).not.toContain(
           'target=',
         );
+        expect(card, `/${lang}: the placeholder has no rel`).not.toContain('rel=');
+        expect(card, `/${lang}: no TidyCal URL ships`).not.toContain(TIDYCAL);
       }
-    }
-  });
-
-  it('the fifth card is the booking action: language home in a new tab with rel noopener and no TidyCal', () => {
-    for (const lang of LANGS) {
-      const fifth = servicesCards(servicesSection(pages[lang]))[4];
-      expect(fifth, `/${lang}: the booking card renders`).toBeTruthy();
-      expect(fifth, `/${lang}: the booking card links to the language home`).toContain(
-        `href="/${lang}/"`,
-      );
-      expect(fifth, `/${lang}: the booking card opens a new tab`).toContain('target="_blank"');
-      expect(fifth, `/${lang}: the booking card is rel noopener`).toContain('rel="noopener"');
-      expect(fifth, `/${lang}: no TidyCal URL ships`).not.toContain(TIDYCAL);
     }
   });
 
@@ -183,12 +324,22 @@ describe('services section «Un enfoque diferente del movimiento»', () => {
 
   it('card content comes from the sessions data file, languages side by side', () => {
     const raw = readFileSync(join('src', 'content', 'sessions.yaml'), 'utf8');
-    expect(raw.match(/^- id:/gm), 'five session items').toHaveLength(5);
+    expect(raw.match(/^- id:/gm), 'six session items').toHaveLength(6);
     for (const lang of LANGS) {
       for (const [name, blurb] of SERVICES[lang].cards) {
         expect(raw, `sessions.yaml: ${lang} card name ${name}`).toContain(`"${name}"`);
         expect(raw, `sessions.yaml: ${lang} blurb of ${name}`).toContain(blurb);
       }
+    }
+  });
+
+  it('every photo named by sessions.yaml exists as an owner webp in the photos folder', () => {
+    const raw = readFileSync(join('src', 'content', 'sessions.yaml'), 'utf8');
+    const photos = [...raw.matchAll(/^\s*photo:\s*(\S+)\s*$/gm)].map((m) => m[1]);
+    expect(photos, 'six photo references').toHaveLength(6);
+    for (const photo of photos) {
+      expect(photo, 'the photo is a webp').toMatch(/\.webp$/);
+      expect(existsSync(join('src', 'assets', 'photos', 'provisional', photo)), photo).toBe(true);
     }
   });
 });
@@ -247,6 +398,12 @@ describe('services pinned on the title', () => {
     expect(hasDecl(css, 'html.fx .svc-card', 'aspect-ratio', /./), 'the card keeps its photo proportion').toBe(true);
   });
 
+  it('the static grid is three columns on desktop (six cards, 3+3), one column below 1025px', () => {
+    expect(hasDecl(css, '.services-track', 'grid-template-columns', /repeat\(3,\s*1fr\)/), 'desktop static grid: three columns').toBe(true);
+    const tablet = mediaCss(css, (header) => header.includes('1024px'));
+    expect(hasDecl(tablet, '.services-track', 'grid-template-columns', /^1fr$/), '≤1024px static grid: one column').toBe(true);
+  });
+
   it('the scroll script reads the pin flow position from the section padding, not a sibling', () => {
     for (const lang of LANGS) {
       const page = pages[lang];
@@ -255,6 +412,7 @@ describe('services pinned on the title', () => {
         'paddingTop',
       );
       expect(fn, `/${lang}/: no sibling heading is measured any more`).not.toContain('previousElementSibling');
+      expect(fn, `/${lang}/: the track measures its own overflow, not a fixed card count`).toContain('track.scrollWidth');
     }
   });
 });
@@ -262,12 +420,12 @@ describe('services pinned on the title', () => {
 // On touch a card shows only photo and name; a tap reveals its blurb and button
 // (aria-expanded for screen readers).
 describe('services cards on touch', () => {
-  it('the services cards carry the tap-reveal state and aria-expanded', () => {
+  it('the six services cards carry the tap-reveal state and aria-expanded', () => {
     for (const lang of LANGS) {
       const section = servicesSection(pages[lang]);
       // Every card names its hidden panel; the panel carries the id.
-      expect(section.match(/aria-controls="svc-panel-/g) ?? [], `/${lang}: five aria-controls`).toHaveLength(5);
-      expect(section.match(/id="svc-panel-/g) ?? [], `/${lang}: five panel ids`).toHaveLength(5);
+      expect(section.match(/aria-controls="svc-panel-/g) ?? [], `/${lang}: six aria-controls`).toHaveLength(6);
+      expect(section.match(/id="svc-panel-/g) ?? [], `/${lang}: six panel ids`).toHaveLength(6);
       const script = effectScript(pages[lang], 'enhanceServicesTrack');
       expect(script, `/${lang}: the tap state is announced to screen readers`).toContain(
         "setAttribute('aria-expanded'",

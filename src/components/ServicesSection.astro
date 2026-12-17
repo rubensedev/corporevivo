@@ -1,10 +1,9 @@
 ---
 // Services section «Un enfoque diferente del movimiento» (#13, spec S2 of
-// odd/tasks/home-sections.md), from the chosen artboard
-// design/landing/02-bloques-limpios.html (#servicios): an intro and five
-// photo cards (Ground, Functional+ (PNM), trabajo restaurativo y postural,
-// K-Stretch, and the booking card «Valoración inicial», owner decision L3),
-// Spanish verbatim from the artboard; eu and en are drafts. The
+// odd/tasks/home-sections.md; six owner services and photos per spec S5/S6 of
+// odd/tasks/home-real-content.md): an intro and six photo cards (Ground,
+// Entrenamiento bodyweight, Functional+, Clubbells, Yoga restaurativo and
+// K-Stretch), Spanish verbatim from the owner; eu and en are drafts. The
 // heading and intro come from the 04-sessions copy draft; the card content
 // (name, blurb, link label, photo and alt) comes from the `sessions`
 // collection data file (src/content/sessions.yaml), with the page language
@@ -32,10 +31,11 @@ const { sessions, cards, lang } = Astro.props;
 
 const homePath = `/${lang}/`;
 
-// The provisional photos of the artboard (docs/knowledge/photography.md),
-// resolved at build time from src/assets/photos/provisional/: the session
-// content names its photo file, so a photo swap stays a content-only change.
-const photoFiles = import.meta.glob<string>('../assets/photos/provisional/*.jpg', {
+// The owner photos (docs/knowledge/photography.md), resolved at build time
+// from src/assets/photos/provisional/: the session content names its photo
+// file, so a photo swap stays a content-only change. The glob covers both the
+// webp owner photos and the older jpg stand-ins still in the folder.
+const photoFiles = import.meta.glob<string>('../assets/photos/provisional/*.{jpg,webp}', {
   query: '?url',
   import: 'default',
   eager: true,
@@ -67,18 +67,13 @@ const servicesScript = inlineScript(
     </div>
     <div class="services-track" data-services-track>
       <!-- Placeholder card links (spec S5, carried over from #12): the
-           Servicios page does not exist yet, so the four service cards
-           point to the current language home, same tab. The booking card
-           («Valoración inicial», the artboard's fifth) is a booking
-           action: until the TidyCal URL exists (#16) it points to the
-           current language home in a new tab with rel="noopener". -->
+           Servicios page does not exist yet, so the six service cards
+           point to the current language home, same tab. -->
       {
-        cards.map((card: { name: string; blurb: string; link_label: string; alt: string; photo: string; booking?: boolean }, i: number) => (
+        cards.map((card: { name: string; blurb: string; link_label: string; alt: string; photo: string }, i: number) => (
           <a
             class="svc-card"
             href={homePath}
-            target={card.booking ? "_blank" : null}
-            rel={card.booking ? "noopener" : null}
             aria-controls={`svc-panel-${i}`}
           >
             <img src={photoUrl(card.photo)} alt={card.alt} loading="lazy" />
