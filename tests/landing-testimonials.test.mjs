@@ -89,7 +89,7 @@ const ES_REVIEWS = [
     'Entrenamiento de movimiento corporal que dá un estímulo diferente a esas partes del cuerpo que de por sí los deportistas ya entrenamos pero de forma más mecánica. Se pone mucho foco al apoyo de pies (descalzos) y manos, y buena alineación de rodillas, cadera y columna. En resumen, consciencia corporal.',
   ],
   [
-    'maria jose martin',
+    'María José Martín',
     5,
     'Cuando se comprende e integra el ejercicio físico no como deporte sino como salud integral. Un paso más elevado con gratitud hacia Jesús y todo su amor y dedicación al proceso',
   ],
@@ -163,9 +163,9 @@ const HEADING = {
   en: 'Success stories',
 };
 const INTRO = {
-  es: 'Historias reales, con el permiso de quien las cuenta.',
-  eu: 'Benetako istorioak, haiek kontatzen dutenen baimenarekin.',
-  en: 'Real stories, shared with the permission of the people behind them.',
+  es: 'Historias contadas por sus protagonistas. Escucha en sus propias palabras cómo empezaron y qué ha cambiado, o lee las reseñas que han dejado en Google.',
+  eu: 'Beren protagonistek kontatutako istorioak. Entzun beren hitzetan nola hasi ziren eta zer aldatu den, edo irakurri Google-n utzi dituzten iritziak.',
+  en: 'Stories told by the people who lived them. Hear in their own words how they started and what has changed, or read the reviews they have left on Google.',
 };
 const CHANNEL_CTA = {
   es: 'Ver más testimonios en el canal →',

@@ -3,7 +3,7 @@ section: testimonials
 lang: en
 title: "Success stories"
 anchor: testimonios
-intro: "Real stories, shared with the permission of the people behind them."
+intro: "Stories told by the people who lived them. Hear in their own words how they started and what has changed, or read the reviews they have left on Google."
 video_cta: "More testimonials on the channel →"
 video_url: "https://www.youtube.com/@CORPOREVIVO-j6d/shorts"
 reviews_cta: "See all reviews on Google"

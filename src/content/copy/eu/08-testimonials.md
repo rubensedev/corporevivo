@@ -4,7 +4,7 @@ lang: eu
 review: pending-native
 title: "Arrakasta kasuak"
 anchor: testimonios
-intro: "Benetako istorioak, haiek kontatzen dutenen baimenarekin."
+intro: "Beren protagonistek kontatutako istorioak. Entzun beren hitzetan nola hasi ziren eta zer aldatu den, edo irakurri Google-n utzi dituzten iritziak."
 video_cta: "Kanalean testigantza gehiago ikusi →"
 video_url: "https://www.youtube.com/@CORPOREVIVO-j6d/shorts"
 reviews_cta: "Ikusi iritzi guztiak Google-n"
