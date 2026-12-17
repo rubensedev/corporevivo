@@ -5,9 +5,9 @@
 # source and stays verbatim except for obvious spacing/punctuation fixes
 # (Andone's doubled comma); eu and en are faithful drafts, with the eu
 # pending-native marker kept in `review`. `original: es` marks that the
-# original review is Spanish. `order` is the display order; `age` is the
-# relative age shown by Google in each language. The Google reviews link and
-# aggregate copy live in the 08-testimonials copy drafts (docs/knowledge/site-copy.md).
+# original review is Spanish. `order` is the display order. The Google reviews
+# link and aggregate copy live in the 08-testimonials copy drafts
+# (docs/knowledge/site-copy.md).
 - id: gabriel-malcorra
   order: 1
   rating: 5
@@ -19,10 +19,6 @@
     eu: "Duela bi hilabete Corporevivon hasi nintzen eta esperientzia oso argigarria izaten ari da. Pixkanaka, nire gorputzaren kontzientzia handiagoa hartzen ari naiz, nola mugitzen naizen eta hura modu globalean indartzearen garrantziaz. Hau beste kiroletan ere islatzen ari da: nire mugimenduez eta keinu bakoitza nola egikaritzen dudan kontzienteago naiz, eta horrek balizko lesioak saihesten laguntzen dit. Baina, batez ere, jarduera bakoitza gehiago disfrutatzen ari naiz eta gero eta seguruago eta konfiantzazkoago sentitzen naiz nire gaitasunetan."
     en: "Two months ago I started at Corporevivo and the experience is proving very revealing. Little by little, I am becoming more aware of my body, of how I move and of the importance of strengthening it as a whole. This is also showing in the practice of other sports: I am more aware of my movements and of how I execute each gesture, which helps me prevent possible injuries. But, above all, I am enjoying each activity more and feeling increasingly sure and confident in my abilities."
   author: "Gabriel Malcorra"
-  age:
-    es: "hace un mes"
-    eu: "duela hilabete bat"
-    en: "a month ago"
 - id: luis-gorospe
   order: 2
   rating: 4
@@ -34,10 +30,6 @@
     eu: "Mugimendu korporaleko entrenamendua, kirolariek jada entrenatzen ditugun gorputz-atal horiei estimulu desberdina ematen diena, baina modu mekanikoagoan. Oso foku handia jartzen zaie oinen (oinezkoak) eta eskuen euskarriari, eta belaun, aldaka eta bizkarrezurraren lerrokatze onari. Laburbilduz, kontzientzia korporala."
     en: "Body movement training that gives a different stimulus to those parts of the body that we athletes already train, but in a more mechanical way. Much focus is placed on the support of the feet (barefoot) and hands, and on good alignment of the knees, hips and spine. In short, body awareness."
   author: "Luis Gorospe"
-  age:
-    es: "hace 2 meses"
-    eu: "duela 2 hilabete"
-    en: "2 months ago"
 - id: maria-jose-martin
   order: 3
   rating: 5
@@ -49,10 +41,6 @@
     eu: "Ariketa fisikoa kiroi gisa baino osasun integral gisa ulertzen eta integratzen denean. Urrats altuago bat, Jesús-i eta prozesuarekiko duen maitasun eta dedikazio guztiari esker onak emanez"
     en: "When physical exercise is understood and integrated not as sport but as integral health. A higher step with gratitude towards Jesús and all his love and dedication to the process"
   author: "maria jose martin"
-  age:
-    es: "hace un mes"
-    eu: "duela hilabete bat"
-    en: "a month ago"
 - id: carlos-vazquez-sierra
   order: 4
   rating: 5
@@ -64,10 +52,6 @@
     eu: "Jesús erreferente nazionala da giza mugimenduaren artean eta entrenamenduaren periodizazioan tresna desberdinekin. Ez da bakarrik gaitasun fisikoen hobekuntzan zentratzen, pertsonaren kontrol osoa ere badu: haren mentalitatea, zirkunstantziak eta testuinguru orokorra. Corporevivo ondoan bizi diren pertsonek zorte handia dute kalitate horretako zentro bat izateagatik."
     en: "Jesús is a national reference in the art of human movement and in the periodisation of training with different tools. He focuses not only on improving physical capacities but also has total control over the person: their mentality, their circumstances and their general context. The people who live near Corporevivo are lucky to have a centre of this quality."
   author: "Carlos Vázquez Sierra"
-  age:
-    es: "hace 3 meses"
-    eu: "duela 3 hilabete"
-    en: "3 months ago"
 - id: ainara-roman
   order: 5
   rating: 5
@@ -79,10 +63,6 @@
     eu: "Zaintza eta arretarako espazio segurua da. Jesus zure bidaiarekin maitasunez joaten da. Eskerrik asko!"
     en: "It is a safe space of care and attention. Jesus accompanies your journey with love. Eskerrik asko!"
   author: "Ainara Roman"
-  age:
-    es: "hace un mes"
-    eu: "duela hilabete bat"
-    en: "a month ago"
 - id: andone-nm
   order: 6
   rating: 5
@@ -94,10 +74,6 @@
     eu: "Aurkikuntza oso bat. Sasoian mantentzeko beste modu bat. Aldaketa barrutik kanpora jaiotzen zait, bitxia da. Modu desberdin bat arnasketa, oreka, egonkortasuna irabazteko, nire energia berritzen du eta sendotasuna ematen dit. Eskerrik asko altxor honengatik"
     en: "A whole discovery. Another way to keep fit. The change comes from inside out, it's curious. A different way to gain in breathing, balance, stability, it renews my energy and gives me firmness. Thank you for this treasure"
   author: "Andone Nm"
-  age:
-    es: "hace 11 meses"
-    eu: "duela 11 hilabete"
-    en: "11 months ago"
 - id: marta
   order: 7
   rating: 5
@@ -109,10 +85,6 @@
     eu: "Zentro kirolaria, saio indibidualekin edo talde txikietan, jarduera mota desberdinekin. Kargarik gabeko edo oso pisu gutxiko ariketak dira, indartzeko, bizkortasuna, oreka eta lesioen prebentzioa lortzeko egokiak. Oso pozik nago zentroarekin eta haren entrenatzaileekin!!"
     en: "Sports centre with individual sessions or small groups of different kinds of activities. They are exercises without loads or with very little weight, ideal for strengthening, gaining agility, balance and injury prevention. I am delighted with the centre and its trainers!!"
   author: "Marta"
-  age:
-    es: "hace un año"
-    eu: "duela urte bat"
-    en: "a year ago"
 - id: carlo-bindoni
   order: 8
   rating: 5
@@ -124,10 +96,6 @@
     eu: "Leku batzuk daude izerditzen duzun eta lesionatzen zaren. Google Maps horrelakoz beteta dago. Gero Corpore Vivo dago. Izerditzen duzun eta inoiz baino hobeto sentiarazten zaituzten leku gutxi horietako bat. Zure bertsiorik onena ateratzen dute eta ONGIZATEA hitza eskuz ukitzen laguntzen dizute. Eskerrik asko!"
     en: "There are places where you sweat and get injured. Google Maps is full of those. Then there is Corpore Vivo. One of those few places where you sweat and they make you feel better than ever. They bring out your best version and help you touch with your hand the word WELLBEING. Thank you!"
   author: "Carlo Bindoni"
-  age:
-    es: "hace un año"
-    eu: "duela urte bat"
-    en: "a year ago"
 - id: jesus
   order: 9
   rating: 5
@@ -139,7 +107,3 @@
     eu: "Aspalditik medikuek eta fisioterapeutek tratatutako lesio batetik nator, ezer egin gabe; hemen egon naizenetik ez dit gehiago buruko minik ematen. Oso gomendagarria."
     en: "I come from an injury that has been treated by doctors and physios for years, unable to do anything; since I've been here it no longer gives me trouble. Highly recommended."
   author: "Jesús"
-  age:
-    es: "hace un año"
-    eu: "duela urte bat"
-    en: "a year ago"

@@ -74,8 +74,8 @@ const faq = defineCollection({
 // `file()` loader. es is the source (docs/knowledge/site-copy.md) and the
 // original of every review (`original: es`); eu and en are drafts, with the
 // eu pending-native marker kept in `review`. `rating` is the real Google
-// rating (never rounded up), `age` the relative age Google shows, and
-// `order` the display order. No item is a mock: the Google reviews are real.
+// rating (never rounded up) and `order` the display order. No item is a mock:
+// the Google reviews are real.
 const testimonials = defineCollection({
   loader: file('src/content/testimonials.yaml'),
   schema: z.object({
@@ -86,7 +86,6 @@ const testimonials = defineCollection({
     review: euPendingNative,
     quote: languageText,
     author: z.string(),
-    age: languageText,
   }),
 });
 
@@ -129,10 +128,9 @@ const copy = defineCollection({
     // of the «Ver más testimonios en el canal →» link.
     video_cta: z.string().optional(),
     video_url: z.string().optional(),
-    // 08-testimonials Google reviews copy (#49, spec S8): the small card
-    // label, the link to the Google reviews, its URL and the aggregate
-    // rating shown as plain text near the link.
-    reviews_label: z.string().optional(),
+    // 08-testimonials Google reviews copy (#49, spec S8): the link to the
+    // Google reviews, its URL and the aggregate rating shown as plain text
+    // near the link.
     reviews_cta: z.string().optional(),
     reviews_url: z.string().optional(),
     rating_summary: z.string().optional(),

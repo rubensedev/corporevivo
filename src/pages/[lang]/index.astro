@@ -77,13 +77,12 @@ if (!hero || !who || !approach || !sessions || !testimonialsCopy || !closingCopy
 // (src/content/testimonials.yaml), each item holding es, eu and en side by
 // side: the page language is resolved from the item's language fields and
 // the display order is the item `order`. Those are the real Google reviews
-// (#49, spec S8), with their real ratings and relative age.
+// (#49, spec S8), with their real ratings.
 const testimonials = (await getCollection('testimonials'))
   .sort((a, b) => a.data.order - b.data.order)
   .map((entry) => ({
     quote: entry.data.quote[lang],
     author: entry.data.author,
-    age: entry.data.age[lang],
     rating: entry.data.rating,
   }));
 // The video testimonials come from the videos collection data file

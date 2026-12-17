@@ -81,78 +81,80 @@ const ES_REVIEWS = [
   [
     'Gabriel Malcorra',
     5,
-    'hace un mes',
     'Hace dos meses que comencé en Corporevivo y la experiencia está siendo muy reveladora. Poco a poco, voy tomando mayor conciencia de mi cuerpo, de cómo me muevo y de la importancia de fortalecerlo de manera global. Esto también se está reflejando en la práctica de otros deportes: soy más consciente de mis movimientos y de cómo ejecuto cada gesto, lo que me ayuda a prevenir posibles lesiones. Pero, sobre todo, estoy disfrutando más de cada actividad y sintiéndome cada vez más seguro y confiado en mis capacidades.',
   ],
   [
     'Luis Gorospe',
     4,
-    'hace 2 meses',
     'Entrenamiento de movimiento corporal que dá un estímulo diferente a esas partes del cuerpo que de por sí los deportistas ya entrenamos pero de forma más mecánica. Se pone mucho foco al apoyo de pies (descalzos) y manos, y buena alineación de rodillas, cadera y columna. En resumen, consciencia corporal.',
   ],
   [
     'maria jose martin',
     5,
-    'hace un mes',
     'Cuando se comprende e integra el ejercicio físico no como deporte sino como salud integral. Un paso más elevado con gratitud hacia Jesús y todo su amor y dedicación al proceso',
   ],
   [
     'Carlos Vázquez Sierra',
     5,
-    'hace 3 meses',
     'Jesús es un referente nacional en el arte del movimiento humano y en la periodización del entrenamiento con diferentes herramientas. No solo se centra en la mejora de capacidades físicas sino que tiene un control total sobre la persona: su mentalidad, sus circunstancias y su contexto general. La gente que viva cerca de Corporevivo tiene suerte de contar con un centro de esta calidad.',
   ],
   [
     'Ainara Roman',
     5,
-    'hace un mes',
     'Es un espacio seguro de atención y cuidado. Jesus acompaña tu viaje con amor. Eskerrik asko!',
   ],
   [
     'Andone Nm',
     5,
-    'hace 11 meses',
     'Todo un descubrimiento. Otro modo de mantenerte en forma. El cambio me nace de dentro para fuera, es curioso. Un modo diferente para ganar en respiracion, equilibrio, estabilidad, renueva mi energia y me da firmeza. Gracias por este tesoro',
   ],
   [
     'Marta',
     5,
-    'hace un año',
     'Centro deportivo con sesiones individuales o en grupos reducidos de distintas modalidades de actividades. Son ejercicios sin cargas o con muy poquito peso, ideales para el fortalecimiento, ganar agilidad, equilibrio y prevención de lesiones. Estoy encantada con el centro y sus entrenadores!!',
   ],
   [
     'Carlo Bindoni',
     5,
-    'hace un año',
     'Hay sitios en los que sudas y te lesionas. De esos google maps está lleno. Luego está Corpore Vivo. Uno de esos pocos sitios en los que sudas y te hacen sentir mejor que nunca. Que sacan tu mejor versión y te hacen tocar con mano la palabra BIENESTAR. ¡Gracias!',
   ],
   [
     'Jesús',
     5,
-    'hace un año',
     'Vengo de una lesión desde hace años tratada por médicos y fisios sin poder hacer nada desde que estoy aquí ya no me da guerra. Muy recomendable.',
   ],
 ];
 
 const REVIEW_COPY = {
   es: {
-    label: 'Reseña de Google',
     cta: 'Ver todas las reseñas en Google',
     summary: '4,9 · 21 valoraciones en Google',
     stars: (n) => `${n} de 5 estrellas`,
   },
   eu: {
-    label: 'Googleko iritzia',
     cta: 'Ikusi iritzi guztiak Google-n',
     summary: '4,9 · 21 balorazio Google-n',
     stars: (n) => `5etik ${n} izar`,
   },
   en: {
-    label: 'Google review',
     cta: 'See all reviews on Google',
     summary: '4.9 · 21 ratings on Google',
     stars: (n) => `${n} out of 5 stars`,
   },
+};
+
+// The parts the owner removed from every review card (Log L7 of
+// odd/tasks/home-real-content.md): the relative age Google shows and the
+// uppercase «Reseña de Google» label, in every language.
+const REMOVED_LABELS = {
+  es: 'Reseña de Google',
+  eu: 'Googleko iritzia',
+  en: 'Google review',
+};
+const REMOVED_AGES = {
+  es: ['hace un mes', 'hace 2 meses', 'hace 3 meses', 'hace 11 meses', 'hace un año'],
+  eu: ['duela hilabete bat', 'duela 2 hilabete', 'duela 3 hilabete', 'duela 11 hilabete', 'duela urte bat'],
+  en: ['a month ago', '2 months ago', '3 months ago', '11 months ago', 'a year ago'],
 };
 
 const HEADING = {
@@ -213,7 +215,6 @@ function readDataFile(path) {
         original: scalar('original'),
         review: block.match(/^  review:\n    eu: pending-native$/m)?.[0],
         quote: texts('quote'),
-        age: texts('age'),
         title: texts('title'),
         play_label: texts('play_label'),
       };
@@ -255,20 +256,36 @@ describe('testimonials section «Casos de éxito»', () => {
       cards.forEach((card, i) => {
         expect(card, `/${lang}: review ${i + 1} has five star icons`).toMatch(/class="star-icon /g);
         expect((card.match(/class="star-icon /g) ?? []).length, `/${lang}: review ${i + 1} has five stars`).toBe(5);
-        expect(card, `/${lang}: review ${i + 1} shows the small Google label`).toContain(
-          `<span class="quote-source">${REVIEW_COPY[lang].label}</span>`,
-        );
       });
+    }
+  });
+
+  it('neither the relative age nor the «Reseña de Google» label renders in any language', () => {
+    for (const lang of LANGS) {
+      const cards = testimonialCards(testimonialsSection(pages[lang]));
+      expect(cards, `/${lang}: nine review cards`).toHaveLength(9);
+      for (const [i, card] of cards.entries()) {
+        expect(card, `/${lang}: review ${i + 1} has no age markup`).not.toContain('quote-age');
+        expect(card, `/${lang}: review ${i + 1} has no label markup`).not.toContain('quote-source');
+        expect(card, `/${lang}: review ${i + 1} has no meta row`).not.toContain('quote-meta');
+        expect(card, `/${lang}: review ${i + 1} does not show the Google label`).not.toContain(
+          REMOVED_LABELS[lang],
+        );
+        for (const age of REMOVED_AGES[lang]) {
+          expect(card, `/${lang}: review ${i + 1} does not show the relative age «${age}»`).not.toContain(
+            age,
+          );
+        }
+      }
     }
   });
 
   it('/es/ carries the nine Spanish reviews of Log L3 verbatim with their real Google ratings', () => {
     const cards = testimonialCards(testimonialsSection(pages.es));
-    ES_REVIEWS.forEach(([author, rating, age, quote], i) => {
+    ES_REVIEWS.forEach(([author, rating, quote], i) => {
       const card = cards[i];
       expect(card, `es review ${i + 1}: quote verbatim`).toContain(`<blockquote>«${quote}»</blockquote>`);
       expect(card, `es review ${i + 1}: author verbatim`).toContain(`<cite>${author}</cite>`);
-      expect(card, `es review ${i + 1}: Google relative age`).toContain(age);
       expect(card, `es review ${i + 1}: accessible star text`).toContain(
         `role="img" aria-label="${rating} de 5 estrellas"`,
       );
@@ -285,17 +302,16 @@ describe('testimonials section «Casos de éxito»', () => {
     const data = readDataFile('src/content/testimonials.yaml');
     expect(data.raw, 'no mock values remain in testimonials.yaml').not.toMatch(/^\s*mocks:/m);
     expect(data.items, 'nine review items').toHaveLength(9);
-    ES_REVIEWS.forEach(([author, rating, age, quote], i) => {
+    expect(data.raw, 'the removed age field is gone from testimonials.yaml').not.toMatch(/^\s*age:/m);
+    ES_REVIEWS.forEach(([author, rating, quote], i) => {
       const item = data.items[i];
       expect(item.author, `item ${i + 1}: author`).toBe(author);
       expect(item.rating, `item ${i + 1}: real rating`).toBe(rating);
       expect(item.original, `item ${i + 1}: the original language is Spanish`).toBe('es');
       expect(item.review, `item ${i + 1}: eu draft keeps its pending-native marker`).toBeTruthy();
       expect(item.quote.es, `item ${i + 1}: Spanish quote verbatim`).toBe(quote);
-      expect(item.age.es, `item ${i + 1}: Spanish relative age`).toBe(age);
       for (const lang of LANGS) {
         expect(item.quote[lang], `item ${i + 1}: ${lang} quote draft`).toBeTruthy();
-        expect(item.age[lang], `item ${i + 1}: ${lang} age draft`).toBeTruthy();
       }
     });
     expect(data.items[4].quote.es, 'Ainara keeps «Eskerrik asko!» as written').toContain('Eskerrik asko!');
@@ -311,9 +327,6 @@ describe('testimonials section «Casos de éxito»', () => {
         );
         expect(cards[i], `/${lang}: review ${i + 1} renders the accessible star text`).toContain(
           `role="img" aria-label="${REVIEW_COPY[lang].stars(item.rating)}"`,
-        );
-        expect(cards[i], `/${lang}: review ${i + 1} renders the Google label`).toContain(
-          `<span class="quote-source">${REVIEW_COPY[lang].label}</span>`,
         );
       });
     }
@@ -341,10 +354,10 @@ describe('testimonials section «Casos de éxito»', () => {
     }
   });
 
-  it('the review copy lives in each 08-testimonials draft', () => {
+  it('the review copy lives in each 08-testimonials draft, without the removed label', () => {
     for (const lang of LANGS) {
       const raw = copyFile(lang, '08-testimonials').raw;
-      expect(raw, `/${lang}: reviews label`).toContain(`reviews_label: "${REVIEW_COPY[lang].label}"`);
+      expect(raw, `/${lang}: no removed reviews label`).not.toContain('reviews_label');
       expect(raw, `/${lang}: reviews call to action`).toContain(`reviews_cta: "${REVIEW_COPY[lang].cta}"`);
       expect(raw, `/${lang}: aggregate summary`).toContain(`rating_summary: "${REVIEW_COPY[lang].summary}"`);
       expect(raw, `/${lang}: Google reviews URL`).toContain(`reviews_url: "${GOOGLE_REVIEWS_URL}"`);
@@ -451,10 +464,12 @@ describe('testimonials section «Casos de éxito»', () => {
     }
   });
 
-  it('the review cards are italic with a small uppercase Google label, and the play button has a focus ring', () => {
+  it('the review cards are italic with stars and no label or age rules, and the play button has a focus ring', () => {
     const css = builtCss();
     expect(hasDecl(css, '.quote blockquote', 'font-style', /^italic$/), 'the quote is italic').toBe(true);
-    expect(hasDecl(css, '.quote-source', 'text-transform', /^uppercase$/), 'the label is uppercase').toBe(true);
+    expect(declRules(css, '.quote-source').length, 'the removed label rule is gone').toBe(0);
+    expect(declRules(css, '.quote-age').length, 'the removed age rule is gone').toBe(0);
+    expect(declRules(css, '.quote-meta').length, 'the removed meta row rule is gone').toBe(0);
     expect(hasDecl(css, '.stars', 'display', /^flex$/), 'the stars are an inline icon row').toBe(true);
     expect(hasDecl(css, '.video-facade:focus-visible', 'outline', /var\(--bi-focus\)/), 'the facade has a focus ring').toBe(true);
     expect(hasDecl(css, '.video-slot img', 'object-fit', /^cover$/), 'the thumbnail crops to the 9:16 slot').toBe(true);

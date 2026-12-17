@@ -34,12 +34,11 @@ import { inlineScript } from '../scripts/inline-module.ts';
 const { copy, testimonials, videos, lang } = Astro.props;
 
 const {
-  reviews_label: reviewsLabel,
   reviews_cta: reviewsCta,
   reviews_url: reviewsUrl,
   rating_summary: ratingSummary,
 } = copy.data;
-if (!reviewsLabel || !reviewsCta || !reviewsUrl || !ratingSummary) {
+if (!reviewsCta || !reviewsUrl || !ratingSummary) {
   throw new Error(`testimonials copy for ${lang} is missing its Google reviews fields`);
 }
 
@@ -93,7 +92,7 @@ const testimonialsScript = inlineScript(
           <div class="mosaic" data-testimonials-mosaic>
             {
               testimonials.map(
-                (t: { quote: string; author: string; age: string; rating: number }) => (
+                (t: { quote: string; author: string; rating: number }) => (
                   <article class="quote m-rev">
                     <span class="stars" role="img" aria-label={starsLabel(lang, t.rating)}>
                       {[1, 2, 3, 4, 5].map((n) => (
@@ -102,10 +101,6 @@ const testimonialsScript = inlineScript(
                     </span>
                     <blockquote>«{t.quote}»</blockquote>
                     <cite>{t.author}</cite>
-                    <p class="quote-meta">
-                      <span class="quote-age">{t.age}</span>
-                      <span class="quote-source">{reviewsLabel}</span>
-                    </p>
                   </article>
                 ),
               )
