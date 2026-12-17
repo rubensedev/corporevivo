@@ -4,8 +4,9 @@
 // home's pre-filled personal message, email, phone, both Instagram accounts in
 // circles like the other channels), the booking card with the free initial
 // assessment copy and its home-placeholder CTA, and the visit column with the
-// street/district address, the landmark note, the static studio-location map
-// facade (T2 adds the click-to-load behaviour) and the opening-hours card.
+// street/district address, the landmark note, the click-to-load studio-location
+// map facade (T2: nothing loads from Google until «Cargar mapa») and the
+// opening-hours card.
 //
 // All visible copy comes from the per-language contact (11-contact) and
 // location (10-location) drafts. Phone, WhatsApp number, email, address note
@@ -14,6 +15,9 @@
 import LucideIcon from './icons/LucideIcon.astro';
 import InstagramMark from './icons/InstagramMark.astro';
 import WhatsAppMark from './icons/WhatsAppMark.astro';
+import contactoMapSource from '../scripts/contacto-map.mjs?raw';
+import { mapEmbedUrl } from '../scripts/contacto-map.mjs';
+import { inlineScript } from '../scripts/inline-module.ts';
 import type { CollectionEntry } from 'astro:content';
 import type { Language } from '../i18n/language.ts';
 
@@ -47,8 +51,12 @@ const {
   title: visitTitle,
   street,
   district,
+  address,
   maps_url: mapsUrl,
   map_link: mapLink,
+  map_embed: mapEmbed,
+  map_load: mapLoad,
+  map_iframe_title: mapIframeTitle,
   map,
   hours_title: hoursTitle,
   hours,
@@ -75,8 +83,12 @@ if (
   !visitTitle ||
   !street ||
   !district ||
+  !address ||
   !mapsUrl ||
   !mapLink ||
+  !mapEmbed ||
+  !mapLoad ||
+  !mapIframeTitle ||
   !map ||
   !hoursTitle ||
   !hours
@@ -85,6 +97,23 @@ if (
     `contact page copy for ${lang} is incomplete: page, channels, booking, contact, visit, map or hours fields`,
   );
 }
+
+// The embed URL is owned by the published address (10-location.md): a
+// maps.app.goo.gl short link cannot be embedded. The draft's map_embed must
+// carry the same URL the click-to-load script builds; a drift fails the build.
+if (mapEmbed !== mapEmbedUrl(address)) {
+  throw new Error(
+    `contact location copy for ${lang}: map_embed must equal the embed URL built from address`,
+  );
+}
+
+// The studio map click-to-load script, inlined by the build helper
+// (src/scripts/inline-module.ts), the same single-source approach as the
+// other component scripts.
+const contactoMapScript = inlineScript(
+  [{ name: 'contacto-map.mjs', source: contactoMapSource }],
+  ['enhanceContactoMap();'],
+);
 
 // WhatsApp links carry the same personal pre-filled message as the footer,
 // built from the same copy fields (phone_href digits + whatsapp_message).
@@ -174,11 +203,12 @@ const homePath = `/${lang}/`;
           <p>{district}</p>
           <p class="visit-note">{footer.address_note}</p>
         </address>
-        <figure class="map">
-          <!-- T1: static studio-location facade, nothing loads from Google.
-               T2 mounts the click-to-load «Cargar mapa» control and iframe swap
-               inside [data-contacto-map]; keep this seam. -->
-          <div class="map-frame" data-contacto-map>
+        <figure class="map" data-contacto-map>
+          <!-- T1/T2: static studio-location facade; nothing loads from Google.
+               The T2 native «Cargar mapa» button swaps the SVG facade for a
+               lazy Google Maps iframe of the studio; the Google Maps link is
+               only a link and stays without script. -->
+          <div class="map-frame">
             <div class="map-facade">
               <svg
                 class="map-art"
@@ -221,10 +251,17 @@ const homePath = `/${lang}/`;
                   <text class="map-label map-label-pin" x="190" y="254" text-anchor="middle">{map.studio}</text>
                 </g>
               </svg>
-              <div class="map-actions">
-                <a class="btn btn-secondary map-open" href={mapsUrl} target="_blank" rel="noopener">{mapLink}</a>
-              </div>
             </div>
+          </div>
+          <div class="map-actions">
+            <button
+              type="button"
+              class="btn btn-secondary map-load"
+              data-map-load
+              data-map-address={address}
+              data-map-title={mapIframeTitle}
+            >{mapLoad}</button>
+            <a class="btn btn-secondary map-open" href={mapsUrl} target="_blank" rel="noopener">{mapLink}</a>
           </div>
         </figure>
         <div class="contacto-card contacto-card--hours">
@@ -244,3 +281,5 @@ const homePath = `/${lang}/`;
     </div>
   </div>
 </section>
+
+<script is:inline set:html={contactoMapScript}></script>

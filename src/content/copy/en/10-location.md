@@ -26,8 +26,12 @@ hours:
     hours: "Closed"
   - day: "Sunday"
     hours: "Closed"
-map_embed: "https://maps.app.goo.gl/bv62j5JbMxi23bSL8"
-mocks: [map_embed]
+# Click-to-load studio map (#56, T2): the button label and iframe title,
+# localized, and the embed URL built from the published address above (the
+# maps.app.goo.gl short link cannot be embedded; no coordinates are added).
+map_load: "Load map"
+map_iframe_title: "Google map: the CorporeVivo studio on Zarautz Kalea, opposite the Benta Berri sports centre"
+map_embed: "https://www.google.com/maps?q=Zarautz%20Kalea%2C%2033%2C%2020018%20Donostia%20%2F%20San%20Sebasti%C3%A1n%2C%20Gipuzkoa&output=embed"
 ---
 
 The studio is in the Antiguo–Benta Berri neighbourhood of Donostia / San Sebastián: **Zarautz Kalea, 33, 20018 Donostia / San Sebastián**.

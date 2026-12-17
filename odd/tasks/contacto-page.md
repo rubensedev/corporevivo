@@ -19,7 +19,7 @@ Read until `## Log`; the Log records the owner's words and decisions.
 
 ## Tasks
 
-- T1 — S1,S2,S5,S6,S7,S8: content in src/content (es source, eu/en drafts) + route src/pages/[lang]/contacto.astro with contact, booking and hours cards, FAQ; tests; route: gentle-ai-worker. Commit:
+- T1 — S1,S2,S5,S6,S7,S8: content in src/content (es source, eu/en drafts) + route src/pages/[lang]/contacto.astro with contact, booking and hours cards, FAQ; tests; route: gentle-ai-worker. Commit: 21b3201
 - T2 — S1,S5: click-to-load studio map facade (nothing from Google until the click) and FAQPage JSON-LD; tests; route: gentle-ai-worker. Commit:
 - T3 — S3,S4: replace the Contacto placeholder links in header and footer in es/eu/en, document behaviour in docs/knowledge/landing-behaviour.md (+ router row only if a new doc), full checks; route: gentle-ai-worker. Commit:
 - T4 — S4: verification in a real browser at 360, 390, 820, 1440, light and dark, es/eu/en; route: parent + gentle-ai-worker. Commit:
@@ -32,3 +32,4 @@ Read until `## Log`; the Log records the owner's words and decisions.
 - L4: "When done commit that style and plan any step through the final pr"
 - L5: the owner's message with S6, S7, S8 above (phone and email from the repo; FAQ texts; hours screenshot).
 - L6: artboard design/contacto/ (01-dos-columnas.html chosen; 02 and 03 discarded) committed as 62e2391.
+- L7: T2 done — click-to-load studio map facade inside `[data-contacto-map]` (localized native «Cargar mapa» button, focus ring, lazy iframe built from the published `10-location` address with title and `referrerpolicy`; nothing from Google until the click, Maps link kept, no-JS keeps the facade) and per-language FAQPage JSON-LD generated from the three `09-faq` entries; tests, `docs/knowledge/landing-behaviour.md` Contacto and the `tests/no-scripts.test.mjs` allowlist updated.

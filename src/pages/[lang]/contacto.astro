@@ -9,12 +9,13 @@ import languageSource from '../../i18n/language.mjs?raw';
 import { inlineScript } from '../../scripts/inline-module.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-// Contacto page (#56, T1): /es/contacto/, /eu/contacto/ and /en/contacto/.
-// One route per language, the language keys of LANGUAGE_PATHS (same source as
-// the language pages and sitemap). Copy comes from the 09-faq, 10-location and
-// 11-contact per-language drafts (src/content/copy/<lang>/); the footer and
-// header come from BaseLayout and SiteHeader. The map is the static facade of
-// T1; T2 mounts the click-to-load behaviour and JSON-LD.
+// Contacto page (#56, T1 + T2): /es/contacto/, /eu/contacto/ and
+// /en/contacto/. One route per language, the language keys of LANGUAGE_PATHS
+// (same source as the language pages and sitemap). Copy comes from the 09-faq,
+// 10-location and 11-contact per-language drafts (src/content/copy/<lang>/);
+// the footer and header come from BaseLayout and SiteHeader. T2 adds the
+// click-to-load studio map in ContactSection and the FAQPage JSON-LD in the
+// head, generated from the same 09-faq entries the FAQ section renders.
 export function getStaticPaths() {
   return Object.entries(LANGUAGE_PATHS).map(([lang]) => ({ params: { lang } }));
 }
@@ -50,6 +51,22 @@ const description = contact.data.page_lead;
 if (!title || !description) {
   throw new Error(`contact page copy for ${lang} is missing page_title or page_lead`);
 }
+
+// FAQPage structured data (#17): generated from the exact same 09-faq entries
+// the FAQ section renders, so the schema text can never drift from the page.
+const faq = faqCopy.data.faq;
+if (!faq || faq.length === 0) {
+  throw new Error(`contact page copy for ${lang} is missing the FAQ entries of its JSON-LD`);
+}
+const faqJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item: { q: string; a: string }) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+}).replace(/</g, '\\u003c');
 ---
 
 <BaseLayout lang={lang} title={title} description={description}>
@@ -58,6 +75,7 @@ if (!title || !description) {
       <link rel="alternate" hreflang={altLang} href={href(`/${altLang}/contacto/`)} />
     ))}
     <link rel="alternate" hreflang="x-default" href={href('/es/contacto/')} />
+    <script type="application/ld+json" is:inline set:html={faqJsonLd}></script>
   </Fragment>
   <SiteHeader lang={lang} />
   <main id="contenido">

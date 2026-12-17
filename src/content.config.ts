@@ -200,10 +200,14 @@ const copy = defineCollection({
         note: z.string(),
       })
       .optional(),
+    address: z.string().optional(),
     street: z.string().optional(),
     district: z.string().optional(),
     maps_url: z.string().optional(),
     map_link: z.string().optional(),
+    map_embed: z.string().optional(),
+    map_load: z.string().optional(),
+    map_iframe_title: z.string().optional(),
     map: z
       .object({
         aria: z.string(),

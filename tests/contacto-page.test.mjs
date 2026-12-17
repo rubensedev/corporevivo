@@ -28,6 +28,12 @@ const MAP_LINK = {
   eu: 'Ireki Google Maps-en',
   en: 'Open in Google Maps',
 };
+const MAP_LOAD = {
+  es: 'Cargar mapa',
+  eu: 'Kargatu mapa',
+  en: 'Load map',
+};
+const ADDRESS = 'Zarautz Kalea, 33, 20018 Donostia / San Sebastián, Gipuzkoa';
 const HOURS = {
   es: [
     ['Lunes a viernes', '10:00–20:00'],
@@ -90,6 +96,21 @@ let pages;
 const mainOf = (html) => html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
 const faqSection = (html) => html.match(/<section\b[^>]*id="preguntas"[\s\S]*?<\/section>/)?.[0] ?? '';
 const contactSection = (html) => html.match(/<section\b[^>]*id="contacto"[\s\S]*?<\/section>/)?.[0] ?? '';
+const mapOf = (html) => html.match(/<figure class="map"[^>]*>[\s\S]*?<\/figure>/)?.[0] ?? '';
+const inlineScripts = (html) =>
+  [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+const decodeHtml = (text) =>
+  text
+    .replace(/&#39;/g, "'")
+    .replace(/&#34;|&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+const faqRows = (html) =>
+  [...faqSection(html).matchAll(/<details\b[\s\S]*?<summary>([\s\S]*?)<\/summary>[\s\S]*?<div class="answer"><p>([\s\S]*?)<\/p><\/div>[\s\S]*?<\/details>/g)].map(
+    (m) => [decodeHtml(m[1]), decodeHtml(m[2])],
+  );
+const jsonLdScripts = (html) =>
+  [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 
 beforeAll(() => {
   pages = Object.fromEntries(
@@ -150,7 +171,7 @@ describe('Contacto layout from artboard 01 (spec S5)', () => {
   it('the map is a static studio-location facade with a clear T2 seam and no Google load', () => {
     for (const lang of LANGS) {
       const main = mainOf(pages[lang]);
-      const map = main.match(/<figure class="map">[\s\S]*?<\/figure>/)?.[0] ?? '';
+      const map = mapOf(main);
       expect(map, `/${lang}: map facade`).toContain('data-contacto-map');
       expect(map, `/${lang}: static SVG map`).toContain('<svg');
       expect(map, `/${lang}: map labelled as an image`).toMatch(/role="img"[^>]*aria-label=/);
@@ -160,6 +181,44 @@ describe('Contacto layout from artboard 01 (spec S5)', () => {
       expect(map, `/${lang}: maps link`).toContain(`href="${MAPS_URL}"`);
       expect(map, `/${lang}: maps link label`).toContain(`>${MAP_LINK[lang]}<`);
       expect(map, `/${lang}: no iframe on load`).not.toContain('<iframe');
+    }
+  });
+
+  it('the map facade offers the localized «Cargar mapa» button and keeps the Google Maps link', () => {
+    for (const lang of LANGS) {
+      const map = mapOf(pages[lang]);
+      const button = map.match(/<button\b[^>]*data-map-load[^>]*>[\s\S]*?<\/button>/)?.[0] ?? '';
+      expect(button, `/${lang}: real button`).not.toBe('');
+      expect(button, `/${lang}: button type`).toContain('type="button"');
+      expect(button, `/${lang}: address seam for the embed`).toContain(`data-map-address="${ADDRESS}"`);
+      expect(button, `/${lang}: iframe title seam`).toMatch(/data-map-title="[^"]+"/);
+      expect(button, `/${lang}: localized label`).toContain(`>${MAP_LOAD[lang]}</button>`);
+      expect(map, `/${lang}: maps link stays`).toContain(
+        `<a class="btn btn-secondary map-open" href="${MAPS_URL}" target="_blank" rel="noopener">${MAP_LINK[lang]}</a>`,
+      );
+    }
+  });
+
+  it('the map button has a visible focus ring', () => {
+    const css = readFileSync(join('src', 'styles', 'contacto.css'), 'utf8');
+    expect(css).toMatch(/\.map-load:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--bi-focus\)/s);
+  });
+
+  it('the map script creates the lazy iframe only inside the click handler', () => {
+    for (const lang of LANGS) {
+      const script = inlineScripts(pages[lang]).find((s) => s.includes('function enhanceContactoMap')) ?? '';
+      expect(script, `/${lang}: map click-to-load script`).not.toBe('');
+      for (const token of [
+        "addEventListener('click'",
+        "createElement('iframe')",
+        'mapEmbedUrl(address)',
+        "loading = 'lazy'",
+        "referrerPolicy = 'no-referrer-when-downgrade'",
+        '.title =',
+        '.src =',
+      ]) {
+        expect(script, `/${lang}: map script carries ${token}`).toContain(token);
+      }
     }
   });
 
@@ -206,6 +265,44 @@ describe('Contacto FAQ (spec S7)', () => {
       );
       expect(lead, `/${lang}: message text is not displayed`).not.toContain(FAQ_WHATSAPP_MESSAGE[lang]);
       expect(pages[lang], `/${lang}: message is encoded in the href`).not.toContain(`>${FAQ_WHATSAPP_MESSAGE[lang]}<`);
+    }
+  });
+
+  it('each language ships one FAQPage JSON-LD built from the three FAQ entries', () => {
+    for (const lang of LANGS) {
+      const scripts = jsonLdScripts(pages[lang]);
+      expect(scripts, `/${lang}: one JSON-LD script`).toHaveLength(1);
+      const data = JSON.parse(scripts[0]);
+      expect(data['@context']).toBe('https://schema.org');
+      expect(data['@type']).toBe('FAQPage');
+      expect(data.mainEntity).toHaveLength(3);
+      for (const item of data.mainEntity) {
+        expect(item['@type']).toBe('Question');
+        expect(typeof item.name).toBe('string');
+        expect(item.name.length).toBeGreaterThan(0);
+        expect(item.acceptedAnswer['@type']).toBe('Answer');
+        expect(typeof item.acceptedAnswer.text).toBe('string');
+        expect(item.acceptedAnswer.text.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('the JSON-LD Question/Answer pairs equal the FAQ texts of each language', () => {
+    for (const lang of LANGS) {
+      const data = JSON.parse(jsonLdScripts(pages[lang])[0]);
+      const pairs = data.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]);
+      expect(pairs, `/${lang}: JSON-LD equals the rendered FAQ`).toEqual(faqRows(pages[lang]));
+    }
+    const es = JSON.parse(jsonLdScripts(pages.es)[0]);
+    expect(es.mainEntity.map((q) => [q.name, q.acceptedAnswer.text])).toEqual(ES_FAQ);
+  });
+
+  it('the FAQPage JSON-LD sits in the page head', () => {
+    for (const lang of LANGS) {
+      const html = pages[lang];
+      const at = html.indexOf('type="application/ld+json"');
+      expect(at, `/${lang}: JSON-LD present`).toBeGreaterThan(-1);
+      expect(at, `/${lang}: JSON-LD before </head>`).toBeLessThan(html.indexOf('</head>'));
     }
   });
 
@@ -322,6 +419,25 @@ describe('Contacto has no mock values and loads nothing third-party on load', ()
       expect(html, `/${lang}: no external image`).not.toMatch(/<img\b[^>]*\bsrc="https?:\/\//i);
       expect(html, `/${lang}: no external stylesheet`).not.toMatch(/<link\b[^>]*rel="stylesheet"[^>]*href="https?:\/\//i);
       expect(html, `/${lang}: no preconnect to a third party`).not.toMatch(/rel="preconnect"[^>]*href="https?:\/\//i);
+    }
+  });
+
+  it('no resource attribute points at Google on load; only an <a> may link to Google', () => {
+    for (const lang of LANGS) {
+      const html = pages[lang];
+      const tags = html.match(/<(?!\/)[^>]+>/g) ?? [];
+      for (const tag of tags) {
+        if (/^<a\b/i.test(tag)) continue;
+        for (const match of tag.matchAll(/\b(?:href|src|srcset|poster|data-src)\s*=\s*"([^"]*)"/g)) {
+          expect(
+            match[1],
+            `/${lang}: loaded resource must not point at Google: ${tag.slice(0, 60)}`,
+          ).not.toMatch(/google\.com|googleapis\.com|gstatic\.com|goo\.gl/i);
+        }
+      }
+      expect(html, `/${lang}: no preconnect or dns-prefetch`).not.toMatch(
+        /rel="(?:preconnect|dns-prefetch)"/i,
+      );
     }
   });
 
