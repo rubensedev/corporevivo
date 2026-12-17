@@ -46,7 +46,7 @@ Prices and schedule live in Servicios. Owner, verbatim (2026-12-14):
 
 **Open decision — online program placement:** inside Servicios or on its own page. Evidence (Harbiz page read 2026-12-14): three online packages are sold on https://app.harbiz.io/l/corporevivo — ORIGEN (curso anual + acompañamiento, 990 € pago único), PNM + GROUND (entrenamiento inteligente, 299 €) and GROUND 9 meses (movimiento natural, 199 €); checkout lives on Harbiz («Empezar»).
 
-**Primary CTA and the navigation:** the navigation carries no CTA ("El cta no irá aquí"). «Reserva tu valoración inicial» stays reachable from every page: it lives in the hero of Inicio and in the closing/reserve section of every other page. The exact placement per page is pending the design.
+**Primary CTA and the navigation:** the navigation carries no CTA ("El cta no irá aquí"). «Reserva tu valoración inicial gratis» stays reachable from every page: it lives in the hero of Inicio and in the closing/reserve section of every other page. The exact placement per page is pending the design.
 
 Proposed routes per language, following [ADR 0002](../adr/0002-landing-architecture.md)'s `/es/`, `/eu/`, `/en/` routing — **proposed, pending owner approval**:
 
@@ -60,7 +60,7 @@ Proposed routes per language, following [ADR 0002](../adr/0002-landing-architect
 
 ## Primary CTA
 
-**"Book your initial assessment" / «Reserva tu valoración inicial»**, linked to TidyCal. The hero carries it; the closing/reserve section of every page repeats it. The navigation carries no CTA (see [Site structure](#site-structure)); its exact placement per page is pending the design.
+**"Book your free initial assessment" / «Reserva tu valoración inicial gratis»**, linked to TidyCal. The hero carries it; the closing/reserve section of every page repeats it. The navigation carries no CTA (see [Site structure](#site-structure)); its exact placement per page is pending the design.
 
 ## Inspiration sites
 
@@ -102,7 +102,7 @@ Light and dark, with an option that follows the device setting: "me gustaría te
 
 ## Booking
 
-TidyCal, owner's words: "Quiero usar tidycal". It powers the «Reserva tu valoración inicial» CTA.
+TidyCal, owner's words: "Quiero usar tidycal". It powers the «Reserva tu valoración inicial gratis» CTA.
 
 ## Legal texts
 
