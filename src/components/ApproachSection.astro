@@ -9,6 +9,9 @@
 // next section"). Without script or with reduced motion everything reads in
 // its resting state (the dots simply stay off), as in the artboard.
 import approachPhoto from '../assets/photos/provisional/provisional-approach-breathing-outdoors.jpg?url';
+import scrollProgressSource from '../scripts/scroll-progress.mjs?raw';
+import approachStepsSource from '../scripts/approach-steps.mjs?raw';
+import { inlineScript } from '../scripts/inline-module.ts';
 
 const { approach, lang } = Astro.props;
 
@@ -24,7 +27,17 @@ const APPROACH_ALT = {
 
 // The body prose is plain sentences (site-copy.md); the artboard shows a
 // single body paragraph under the subtitle.
-const paragraphs = approach.body.trim().split(/\n\s*\n/).map((p) => p.trim());
+const paragraphs = approach.body.trim().split(/\n\s*\n/).map((p: string) => p.trim());
+
+// The step markers' script: the shared scroll helper, then the component module,
+// composed by the build helper (src/scripts/inline-module.ts), then the entry call.
+const approachScript = inlineScript(
+  [
+    { name: 'scroll-progress.mjs', source: scrollProgressSource },
+    { name: 'approach-steps.mjs', source: approachStepsSource },
+  ],
+  ['enhanceApproachSteps();'],
+);
 ---
 
 <section id={approach.data.anchor} data-approach aria-labelledby="approach-title">
@@ -34,7 +47,7 @@ const paragraphs = approach.body.trim().split(/\n\s*\n/).map((p) => p.trim());
         <h2 id="approach-title">{approach.data.title}</h2>
         <p class="lead approach-lead">{approach.data.subtitle}</p>
         <div class="approach-copy">
-          {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          {paragraphs.map((paragraph: string) => <p>{paragraph}</p>)}
         </div>
         <div class="photo approach-photo">
           <img src={approachPhoto} alt={APPROACH_ALT[lang]} width="1600" height="2400" loading="lazy" />
@@ -44,7 +57,7 @@ const paragraphs = approach.body.trim().split(/\n\s*\n/).map((p) => p.trim());
     <div class="approach-steps">
       <ol class="steps" data-approach-steps>
         {
-          approach.data.steps.map((step, i) => (
+          approach.data.steps.map((step: { title: string; description: string }, i: number) => (
             <li class="step">
               <span class="idx">{String(i + 1).padStart(2, '0')} /</span>
               <h3>{step.title}</h3>
@@ -61,44 +74,4 @@ const paragraphs = approach.body.trim().split(/\n\s*\n/).map((p) => p.trim());
   </div>
 </section>
 
-<script is:inline>
-  // The approach step markers (artboard): the dot of the step on screen
-  // lights up with the scroll, quietly. Without script or with reduced
-  // motion the dots rest and the content reads complete without JS.
-  function enhanceApproachSteps() {
-    var container = document.querySelector('[data-approach-steps]');
-    if (!container) return;
-    var steps = Array.prototype.slice.call(container.querySelectorAll('.step'));
-    if (!steps.length) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!('requestAnimationFrame' in window)) return;
-    var section = document.querySelector('[data-approach]');
-    var ticking = false;
-    var update = function () {
-      ticking = false;
-      var mid = window.innerHeight * 0.45;
-      var current = 0;
-      for (var i = 0; i < steps.length; i++) {
-        if (steps[i].getBoundingClientRect().top <= mid) current = i;
-      }
-      // When the section has fully entered the screen, the step being read
-      // is the last one even if its start never reaches the read line.
-      if (section && section.getBoundingClientRect().bottom <= window.innerHeight + 1) {
-        current = steps.length - 1;
-      }
-      steps.forEach(function (step, i) {
-        step.classList.toggle('active', i === current);
-      });
-    };
-    var onScroll = function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
-  }
-
-  enhanceApproachSteps();
-</script>
+<script is:inline set:html={approachScript}></script>

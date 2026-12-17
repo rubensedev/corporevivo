@@ -1,78 +1,73 @@
 ---
-// Footer of every page (#38, spec S1–S7 and S9 of
-// odd/tasks/footer-theme.md), rendered by BaseLayout in the page's language.
-// The owner-approved sketch: a contact block on the left (address linked to
-// Google Maps, phone, email) and three headed groups on the right (Explora,
-// Actúa, Síguenos); a thin divider and the bottom bar (the credit line, the
-// language and theme switchers, then the © line and the legal labels as plain
-// text); and the big logo cut by the page's bottom edge (S1, kept with its
-// reveal script). The copy comes from the per-language 11-contact draft
-// (docs/knowledge/site-copy.md). The Spanish copy is the owner's; eu and en
-// are drafts (the eu draft keeps its pending-native marker).
+// Footer of every page, rendered by BaseLayout in the page's language: a contact
+// block on the left (the address opens Google Maps in a new tab, then the phone
+// and the email), three headed groups on the right (Explora, Actúa, Síguenos), a
+// thin divider and the bottom bar (the credit line, the language and theme
+// switchers, then the © line and the legal labels as plain text), and the big logo
+// cut by the page's bottom edge, with its reveal script. The copy comes from the
+// per-language contact draft (docs/knowledge/site-copy.md); eu and en are drafts,
+// and the eu draft keeps its pending-native marker.
 //
-// Placeholder links (spec S5 of odd/tasks/home-sections.md, carried over): every
-// section link points to the current language home, same tab, until the
-// pages of #13–#15 exist. Reserva ahora points to the language home in a new
-// tab with rel="noopener" until the TidyCal URL exists (#16). The artboard's
-// `title` tooltips are dropped as design annotations.
-//
-// Left out: the legal links (aviso legal, privacidad) are plain text until
-// #19 (spec S6); the online services are not listed yet (spec S4).
+// Placeholder links: every section link points to the current language home, same
+// tab, until the pages exist. Reserva ahora points to the language home in a new tab
+// with rel="noopener" until the TidyCal URL exists. The legal labels are plain text
+// until their pages exist; the online services are not listed yet.
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import ThemeSwitcher from './ThemeSwitcher.astro';
 import InstagramMark from './icons/InstagramMark.astro';
 import YouTubeMark from './icons/YouTubeMark.astro';
-// The pictogram is the artboard's own one-ink export (symbol-only.svg,
-// data-mode="light"), recoloured to pure white by the footer's CSS filter
-// chain exactly as the artboard does.
+// The pictogram is the one-ink export (symbol-only.svg), recoloured to white by the
+// footer's CSS filter chain.
 import footerMark from '../assets/brand/symbol-only.svg';
+import footerLogoSource from '../scripts/footer-logo.mjs?raw';
+import { inlineScript } from '../scripts/inline-module.ts';
 
 const { copy, lang } = Astro.props;
 const footer = copy.data.footer;
 const { phone, phone_href: phoneHref, email } = copy.data;
 const homePath = `/${lang}/`;
-// The credit line's `{author}` is the linked @rubensedev (spec S5).
+// The credit line's `{author}` is the linked @rubensedev.
 const [creditBefore, creditAfter = ''] = footer.credit.split('{author}');
 
-// Accessible name of the footer navigation, in the language of the current
-// page (artboard: «Navegación del pie»; eu is a draft pending native
-// review). UI strings, following the SiteHeader convention.
+// Accessible name of the footer navigation, in the language of the current page.
+// The eu label is a draft pending native review.
 const NAV_LABELS = {
   es: 'Navegación del pie',
   eu: 'Beheko nabigazioa',
   en: 'Footer navigation',
 };
 
-// Real facts (docs/knowledge/site-copy.md, "Real facts already used"); the
-// same URLs the hero (address) and the testimonials section (channel) ship.
+// Real facts (docs/knowledge/site-copy.md, "Real facts already used"); the same URLs
+// the hero (address) and the testimonials section (channel) ship.
 const SOCIAL = {
   instagram: 'https://www.instagram.com/corporevivo/',
   youtube: 'https://www.youtube.com/@CORPOREVIVO-j6d/shorts',
 };
 const MAPS_URL = 'https://maps.app.goo.gl/bv62j5JbMxi23bSL8';
 const GITHUB_URL = 'https://github.com/rubensedev';
+
+const footerScript = inlineScript([{ name: 'footer-logo.mjs', source: footerLogoSource }], ['enhanceFooterName();']);
 ---
 
 <footer class="footer" id="pie">
   <div class="wrap">
     <div class="footer-top">
-      <!-- Contact block (spec S3): the address lines open Google Maps in a
-           new tab, and no Maps resource loads until the visitor follows
-           them; the phone and the email are tel: and mailto: links. -->
+      <!-- Contact block: the address lines open Google Maps in a new tab, and no Maps
+           resource loads until the visitor follows them; the phone and the email are
+           tel: and mailto: links. -->
       <address class="footer-contact">
         <a class="footer-address" href={MAPS_URL} target="_blank" rel="noopener">{footer.address}<br />{footer.city}</a>
         <a href={phoneHref}>{phone}</a>
         <a href={`mailto:${email}`}>{email}</a>
       </address>
-      <!-- Site map in three headed groups (spec S4). -->
+      <!-- Site map in three headed groups. -->
       <nav class="footer-groups" aria-label={NAV_LABELS[lang]}>
         <section class="footer-group">
           <h2 class="footer-group-title">{footer.groups[0]}</h2>
           <ul>
-            <!-- Placeholder navigation (spec S5): the dedicated pages of
-                 #13–#15 do not exist yet, so every link goes to the current
-                 language's home, same tab. -->
-            {footer.nav.map((label) => (
+            <!-- Placeholder navigation: the dedicated pages do not exist yet, so every
+                 link goes to the current language's home, same tab. -->
+            {footer.nav.map((label: string) => (
               <li><a href={homePath}>{label}</a></li>
             ))}
           </ul>
@@ -80,9 +75,8 @@ const GITHUB_URL = 'https://github.com/rubensedev';
         <section class="footer-group">
           <h2 class="footer-group-title">{footer.groups[1]}</h2>
           <ul>
-            <!-- Booking placeholder (spec S5): the TidyCal URL does not
-                 exist yet (issue #16), so Reserva ahora opens the language
-                 home in a new tab. -->
+            <!-- Booking placeholder: the TidyCal URL does not exist yet, so Reserva
+                 ahora opens the language home in a new tab. -->
             <li>
               <a class="footer-cta" href={homePath} target="_blank" rel="noopener">{footer.reservar}</a>
             </li>
@@ -90,9 +84,9 @@ const GITHUB_URL = 'https://github.com/rubensedev';
         </section>
         <section class="footer-group">
           <h2 class="footer-group-title">{footer.groups[2]}</h2>
-          <!-- Social marks (spec S15, owner L9): the real Instagram and YouTube
-               marks in white, icon-only; the link keeps the translated name
-               as its accessible name (aria-label), the marks are aria-hidden. -->
+          <!-- Social marks: the Instagram and YouTube marks in white, icon-only; the link
+               keeps the translated name as its accessible name (aria-label), the marks
+               are aria-hidden. -->
           <ul class="footer-socials">
             <li>
               <a class="footer-social" href={SOCIAL.instagram} target="_blank" rel="noopener" aria-label={footer.instagram}><InstagramMark /></a>
@@ -104,19 +98,17 @@ const GITHUB_URL = 'https://github.com/rubensedev';
         </section>
       </nav>
     </div>
-    <!-- Bottom bar (spec S5–S7): the credit line left, both switchers, then
-         the © line and the legal labels. The labels are plain text until
-         #19 adds their pages. -->
+    <!-- Bottom bar: the credit line left, both switchers, then the © line and the
+         legal labels. The labels are plain text until their pages exist. -->
     <div class="footer-bottom">
       <p class="footer-credit">{creditBefore}<a href={GITHUB_URL} target="_blank" rel="noopener">@rubensedev</a>{creditAfter}</p>
-      <!-- Centre block (spec S19, owner): the © line, then the legal labels on
-           their own line; plain text until #19 adds the pages. -->
+      <!-- Centre block: the © line, then the legal labels on their own line; plain text
+           until their pages exist. -->
       <div class="footer-centre">
         <p class="footer-legal">{footer.copyright}</p>
         <p class="footer-legal-links">{footer.legal.join(' · ')}</p>
       </div>
-      <!-- Right column (spec S19, owner): the language switcher above the theme
-           switch, in that order, right-aligned. -->
+      <!-- Right column: the language switcher above the theme switch, right-aligned. -->
       <div class="footer-switches">
         <LanguageSwitcher lang={lang} />
         <ThemeSwitcher lang={lang} name="tema" iconOnly />
@@ -128,10 +120,9 @@ const GITHUB_URL = 'https://github.com/rubensedev';
         <p class="footer-name" id="footer-name" aria-hidden="true"><span class="footer-mark-w"><img class="footer-mark" src={footerMark.src} alt="" /></span>CorporeVivo</p>
     </div>
   </div>
-  <!-- The one-ink filter of the pictogram (artboard `tinta-opaca`):
-       brightness(0)+invert paints it white; the discrete alpha transfer
-       saturates any stroke with ink to full opacity, without touching the
-       shape. -->
+  <!-- The one-ink filter of the pictogram: brightness(0)+invert paints it white; the
+       discrete alpha transfer saturates any stroke with ink to full opacity, without
+       touching the shape. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <filter id="tinta-opaca" color-interpolation-filters="sRGB">
@@ -143,65 +134,4 @@ const GITHUB_URL = 'https://github.com/rubensedev';
   </svg>
 </footer>
 
-<script is:inline>
-  // The footer logo reveal (artboard kq48ltim, e9qqo8r8, mliopds4). Owner
-  // L13: "The logo footer should be attached to the bottom like before, it
-  // only sould be displayed when reached the bottom with a display
-  // transition from bottom to up with the same transition." So the row sits
-  // in normal flow at the very end of the page and the reveal runs on a
-  // clock, not on a scroll runway, when the visitor arrives at the bottom:
-  //   1 the pictogram and the centre letters rise from below in a fade and
-  //     a blur;
-  //   2 the other letters follow outward from the centre (the delay grows
-  //     with the distance to the centre, in CSS through --d);
-  //   3 the blur clears and the name settles.
-  // Scrolling well back up removes the is-in class, so the reveal plays again
-  // on the next arrival; it resets only once the row is mostly out of view
-  // (below 15% visible), which keeps it from flickering at the edge. Without script or under reduced motion the
-  // markup and CSS keep the static resting state — the whole logo visible —
-  // so no content is lost.
-  function enhanceFooterName() {
-    var fila = document.querySelector('.footer-name-row');
-    var nombre = document.getElementById('footer-name');
-    if (!fila || !nombre) return;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window)) return;
-    var mark = nombre.querySelector('.footer-mark-w');
-    var letras = [];
-    (function () {
-      var txt = (nombre.textContent || '').trim();
-      nombre.textContent = '';
-      if (mark) nombre.appendChild(mark);
-      for (var i = 0; i < txt.length; i++) {
-        var s = document.createElement('span');
-        s.textContent = txt[i];
-        nombre.appendChild(s);
-        letras.push(s);
-      }
-    })();
-    // --d is the distance to the centre letter, 0 at the centre and 1 at the
-    // outermost letter; the pictogram is the outermost piece of its side.
-    var centro = (letras.length - 1) / 2;
-    letras.forEach(function (s, i) {
-      s.style.setProperty('--d', centro ? (Math.abs(i - centro) / centro).toFixed(3) : '0');
-    });
-    if (mark) mark.style.setProperty('--d', '1');
-    nombre.classList.add('footer-name--armed');
-    // The row is the element that actually reaches the viewport: the name is
-    // taller than the cut. Arriving at half visible arms the clock; falling
-    // back below 15% visible resets it.
-    var io = new IntersectionObserver(
-      function (entries) {
-        var e = entries[0];
-        if (e.intersectionRatio >= 0.5) nombre.classList.add('is-in');
-        // Reset only once the row is mostly out of view, so a small scroll up
-        // at the page end does not snap the visible logo back to hidden.
-        else if (e.intersectionRatio < 0.15) nombre.classList.remove('is-in');
-      },
-      { threshold: [0, 0.15, 0.5, 1] }
-    );
-    io.observe(fila);
-  }
-
-  enhanceFooterName();
-</script>
+<script is:inline set:html={footerScript}></script>
