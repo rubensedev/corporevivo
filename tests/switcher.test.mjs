@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { CONTACT_SLUGS } from './helpers/landing.mjs';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 
@@ -12,13 +13,23 @@ const LANGUAGES = [
   { code: 'en', name: 'English' },
 ];
 
+// The Contact page of each language, at its translated slug (#58, spec S1).
+const CONTACT_HREFS = ['/es/contacto/', '/eu/harremana/', '/en/contact/'];
+
 let pages;
+let contactPages;
 
 beforeAll(() => {
   pages = Object.fromEntries(
     LANGUAGES.map(({ code }) => [
       code,
       readFileSync(join(DIST, code, 'index.html'), 'utf8'),
+    ]),
+  );
+  contactPages = Object.fromEntries(
+    LANGUAGES.map(({ code }) => [
+      code,
+      readFileSync(join(DIST, code, CONTACT_SLUGS[code], 'index.html'), 'utf8'),
     ]),
   );
 });
@@ -61,6 +72,32 @@ describe('language switcher on every language page', () => {
     it(`on /${code}/ only the current language carries aria-current="page"`, () => {
       const links = switcherLinks(pages[code]);
       expect(links.filter((link) => link.current).map((link) => link.dataLang)).toEqual([code]);
+    });
+  }
+});
+
+// #58 (spec S4): on an inner page the switcher lands on the same page in the
+// other language, at that language's translated slug — never on the home.
+describe('language switcher on the translated Contact page', () => {
+  for (const { code } of LANGUAGES) {
+    it(`on /${code}/${CONTACT_SLUGS[code]}/ every language links to its own Contact slug`, () => {
+      const links = switcherLinks(contactPages[code]);
+      expect(links.map((link) => link.dataLang)).toEqual(['es', 'eu', 'en']);
+      expect(links.map((link) => link.href)).toEqual(CONTACT_HREFS);
+      expect(links.map((link) => link.lang)).toEqual(['es', 'eu', 'en']);
+      expect(links.map((link) => link.text)).toEqual(['Español', 'Euskara', 'English']);
+    });
+
+    it(`on /${code}/${CONTACT_SLUGS[code]}/ only the current language carries aria-current="page"`, () => {
+      const links = switcherLinks(contactPages[code]);
+      expect(links.filter((link) => link.current).map((link) => link.dataLang)).toEqual([code]);
+    });
+
+    it(`on /${code}/${CONTACT_SLUGS[code]}/ no switcher link falls back to a language home`, () => {
+      const links = switcherLinks(contactPages[code]);
+      expect(links.map((link) => link.href)).not.toContain('/es/');
+      expect(links.map((link) => link.href)).not.toContain('/eu/');
+      expect(links.map((link) => link.href)).not.toContain('/en/');
     });
   }
 });

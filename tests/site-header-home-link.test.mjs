@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { DIST, LANGS, menuOf } from './helpers/landing.mjs';
+import { CONTACT_SLUGS, DIST, LANGS, contactFile, menuOf } from './helpers/landing.mjs';
 
 // Spec S14 of odd/tasks/contacto-page.md (owner L13): every page except the
 // home shows a Home link in the header (desktop bar and mobile menu) pointing
@@ -22,13 +22,13 @@ let contactPages;
 
 beforeAll(() => {
   contactPages = Object.fromEntries(
-    LANGS.map((lang) => [lang, readFileSync(join(DIST, lang, 'contacto', 'index.html'), 'utf8')]),
+    LANGS.map((lang) => [lang, readFileSync(contactFile(lang), 'utf8')]),
   );
 });
 
 describe('Home link in the header on inner pages (spec S14)', () => {
   for (const lang of LANGS) {
-    it(`/${lang}/contacto/: the desktop nav shows Home first in the left group, then Método`, () => {
+    it(`/${lang}/${CONTACT_SLUGS[lang]}/: the desktop nav shows Home first in the left group, then Método`, () => {
       const bar = desktopBar(contactPages[lang]);
       const group = startGroup(contactPages[lang]);
       const home = anchor(HOME_LINK[lang], lang);
@@ -46,7 +46,7 @@ describe('Home link in the header on inner pages (spec S14)', () => {
       expect(bar, `/${lang}: desktop bar carries the Home link`).toContain(home);
     });
 
-    it(`/${lang}/contacto/: the mobile menu shows Home first and links to that language's home`, () => {
+    it(`/${lang}/${CONTACT_SLUGS[lang]}/: the mobile menu shows Home first and links to that language's home`, () => {
       const list = menuList(contactPages[lang]);
       const home = anchor(HOME_LINK[lang], lang);
       expect(list, `/${lang}: menu list holds the Home link`).toContain(`<li>${home}</li>`);
@@ -57,7 +57,7 @@ describe('Home link in the header on inner pages (spec S14)', () => {
       expect(menuOf(contactPages[lang]), `/${lang}: Home is in the mobile menu`).toContain(home);
     });
 
-    it(`/${lang}/contacto/: the Home link is the header's way home, not the logo`, () => {
+    it(`/${lang}/${CONTACT_SLUGS[lang]}/: the Home link is the header's way home, not the logo`, () => {
       const logo = headerOf(contactPages[lang]).match(/<a class="site-logo"[^>]*>/)?.[0] ?? '';
       expect(logo, `/${lang}: the logo does not navigate home on an inner page`).not.toContain(
         `href="/${lang}/"`,
@@ -97,7 +97,7 @@ const topTargets = (html) => html.match(/id="top"/g) ?? [];
 
 describe('Header logo link (spec S20)', () => {
   for (const lang of LANGS) {
-    it(`/${lang}/contacto/: the logo scrolls to the top of this page through its #top target`, () => {
+    it(`/${lang}/${CONTACT_SLUGS[lang]}/: the logo scrolls to the top of this page through its #top target`, () => {
       const html = contactPages[lang];
       const logo = logoTag(html);
       expect(logo, `/${lang}: the inner-page logo links #top`).toContain('href="#top"');
@@ -116,7 +116,7 @@ describe('Header logo link (spec S20)', () => {
       ).toBeLessThan(firstSection);
     });
 
-    it(`/${lang}/contacto/: the skip link and the FAQ anchor stay intact`, () => {
+    it(`/${lang}/${CONTACT_SLUGS[lang]}/: the skip link and the FAQ anchor stay intact`, () => {
       const html = contactPages[lang];
       expect(html, `/${lang}: the skip link still points at the main content`).toContain(
         'href="#contenido"',

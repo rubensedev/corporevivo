@@ -4,24 +4,36 @@ import ContactSection from '../../components/ContactSection.astro';
 import ContactFaq from '../../components/ContactFaq.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import { LANGUAGE_PATHS } from '../../i18n/language.mjs';
+import { PAGE_SLUGS, pageBySlug, pagePath, pagePaths } from '../../i18n/slugs.mjs';
 import type { Language } from '../../i18n/language.ts';
 import languageSource from '../../i18n/language.mjs?raw';
+import slugsSource from '../../i18n/slugs.mjs?raw';
 import { inlineScript } from '../../scripts/inline-module.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-// Contacto page (#56, T1, T2 and T3): /es/contacto/, /eu/contacto/ and
-// /en/contacto/. One route per language, the language keys of LANGUAGE_PATHS
-// (same source as the language pages and sitemap). Copy comes from the 09-faq,
-// 10-location and 11-contact per-language drafts (src/content/copy/<lang>/);
-// the footer and header come from BaseLayout and SiteHeader. T2 added the
-// FAQPage JSON-LD in the head, generated from the same 09-faq entries the FAQ
-// section renders. T3 (specs S9-S12) makes the studio map load by default in
-// ContactSection (Google loads on page view), turns the WhatsApp message into
-// an editable no-JS form, points the header/footer Contacto links at this page
-// and gives the shared header the footer #pie hide threshold here. T8 (spec
-// S20) adds this page's `#top` target for the header logo.
+// The inner-page route (#58, spec S3): one file renders every inner page at its
+// own translated slug, so no page file is duplicated per language. The central
+// slug table (src/i18n/slugs.mjs) is the single source: each row's entry per
+// language becomes that language's route, and the home stays [lang]/index.astro.
+// Today the only row is Contact: its es slug stays the source one, the eu slug
+// is «harremana» and the en slug is «contact» (spec S1; the eu slug is a draft
+// pending native review, like the eu copy). The old untranslated eu and en
+// Contact URLs are gone: the site is unlaunched, so no redirect is kept (spec
+// S7).
+//
+// Contacto page (#56, T1, T2 and T3): copy comes from the 09-faq, 10-location
+// and 11-contact per-language drafts (src/content/copy/<lang>/); the footer and
+// header come from BaseLayout and SiteHeader. T2 added the FAQPage JSON-LD in
+// the head, generated from the same 09-faq entries the FAQ section renders. T3
+// (specs S9-S12) makes the studio map load by default in ContactSection (Google
+// loads on page view), turns the WhatsApp message into an editable no-JS form,
+// points the header/footer Contacto links at this page and gives the shared
+// header the footer #pie hide threshold here. T8 (spec S20) adds this page's
+// `#top` target for the header logo.
 export function getStaticPaths() {
-  return Object.entries(LANGUAGE_PATHS).map(([lang]) => ({ params: { lang } }));
+  return Object.entries(PAGE_SLUGS).flatMap(([, slugs]) =>
+    Object.entries(slugs).map(([lang, slug]) => ({ params: { lang, page: slug } })),
+  );
 }
 
 function isLanguage(value: string | undefined): value is Language {
@@ -32,9 +44,26 @@ const langParam = Astro.params.lang;
 if (!isLanguage(langParam)) throw new Error(`unknown language route: ${langParam}`);
 const lang = langParam;
 
+// The page this URL is, read back from the same table that built the route: the
+// row whose slug in this language is the second path segment. An unknown slug
+// is a route the build never generates; a known page with no branch here is a
+// page the table promises and this file does not render yet.
+const page = pageBySlug(lang, Astro.params.page);
+if (!page) throw new Error(`unknown page route: ${lang}/${Astro.params.page}`);
+if (page !== 'contact') throw new Error(`page route without a body: ${page}`);
+
 // Language switcher script, same single-source approach as the language home:
-// keeps the current section anchor and remembers the manual choice.
-const switcherScript = inlineScript([{ name: 'language.mjs', source: languageSource }], ['enhanceSwitcher();']);
+// the tested module is inlined at build time with the slug table it imports
+// composed ahead of it (#58, spec S2), so the switcher lands on the same page in
+// the target language (spec S4) while keeping the current section anchor and
+// remembering the manual choice.
+const switcherScript = inlineScript(
+  [
+    { name: 'slugs.mjs', source: slugsSource },
+    { name: 'language.mjs', source: languageSource },
+  ],
+  ['enhanceSwitcher();'],
+);
 
 const href = (path: string) => new URL(path, Astro.site).href;
 
@@ -75,10 +104,12 @@ const faqJsonLd = JSON.stringify({
 
 <BaseLayout lang={lang} title={title} description={description}>
   <Fragment slot="head">
-    {Object.entries(LANGUAGE_PATHS).map(([altLang]) => (
-      <link rel="alternate" hreflang={altLang} href={href(`/${altLang}/contacto/`)} />
+    <!-- hreflang alternates of this page, each at its own translated slug
+         (spec S5); x-default is the es page, the default language (ADR 0002). -->
+    {Object.entries(pagePaths(page)).map(([altLang, altPath]) => (
+      <link rel="alternate" hreflang={altLang} href={href(altPath)} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={href('/es/contacto/')} />
+    <link rel="alternate" hreflang="x-default" href={href(pagePath('es', page))} />
     <script type="application/ld+json" is:inline set:html={faqJsonLd}></script>
   </Fragment>
   <SiteHeader lang={lang} />

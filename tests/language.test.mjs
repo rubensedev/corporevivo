@@ -93,6 +93,29 @@ describe('switcher path mapping', () => {
     expect(switchPath({ path: '/en/sections/ritual', targetLang: 'es' })).toBe('/es/sections/ritual');
   });
 
+  // #58 (spec S4): an inner page whose slug is translated lands on the same
+  // page in the other language, at that language's slug.
+  it('maps a translated inner page to its slug in the target language', () => {
+    expect(switchPath({ path: '/es/contacto/', targetLang: 'eu' })).toBe('/eu/harremana/');
+    expect(switchPath({ path: '/es/contacto/', targetLang: 'en' })).toBe('/en/contact/');
+    expect(switchPath({ path: '/eu/harremana/', targetLang: 'es' })).toBe('/es/contacto/');
+    expect(switchPath({ path: '/eu/harremana/', targetLang: 'en' })).toBe('/en/contact/');
+    expect(switchPath({ path: '/en/contact/', targetLang: 'es' })).toBe('/es/contacto/');
+    expect(switchPath({ path: '/en/contact/', targetLang: 'eu' })).toBe('/eu/harremana/');
+  });
+
+  it('keeps the current language when the target is the same language', () => {
+    expect(switchPath({ path: '/es/contacto/', targetLang: 'es' })).toBe('/es/contacto/');
+    expect(switchPath({ path: '/eu/harremana/', targetLang: 'eu' })).toBe('/eu/harremana/');
+  });
+
+  it('swaps only the slug segment, keeping any deeper path', () => {
+    expect(switchPath({ path: '/en/contact/extra/', targetLang: 'es' })).toBe('/es/contacto/extra/');
+    expect(switchPath({ path: '/es/secciones/ritual/', targetLang: 'en' })).toBe(
+      '/en/secciones/ritual/',
+    );
+  });
+
   it('rejects paths outside the language routes', () => {
     expect(switchPath({ path: '/', targetLang: 'eu' })).toBeNull();
     expect(switchPath({ path: '/about/', targetLang: 'eu' })).toBeNull();
@@ -110,6 +133,20 @@ describe('switcher links keep the section', () => {
     expect(switchHref({ path: '/es/', targetLang: 'eu', hash: 'intro' })).toBe('/eu/#intro');
     expect(switchHref({ path: '/es/secciones/ritual/', targetLang: 'en', hash: 'horario' })).toBe(
       '/en/secciones/ritual/#horario',
+    );
+  });
+
+  // #58 (spec S4): the FAQ anchor survives the slug change:
+  // /es/contacto/#preguntas -> /en/contact/#preguntas.
+  it('keeps the section anchor on a translated inner page', () => {
+    expect(switchHref({ path: '/es/contacto/', targetLang: 'en', hash: 'preguntas' })).toBe(
+      '/en/contact/#preguntas',
+    );
+    expect(switchHref({ path: '/es/contacto/#preguntas', targetLang: 'en' })).toBe(
+      '/en/contact/#preguntas',
+    );
+    expect(switchHref({ path: '/eu/harremana/', targetLang: 'es', hash: 'preguntas' })).toBe(
+      '/es/contacto/#preguntas',
     );
   });
 

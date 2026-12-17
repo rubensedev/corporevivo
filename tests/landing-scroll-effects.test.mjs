@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { DIST, LANGS, builtCss, effectScript, hasDecl, readPages } from './helpers/landing.mjs';
+import {
+  LANGS,
+  builtCss,
+  contactFile,
+  effectScript,
+  hasDecl,
+  readPages,
+} from './helpers/landing.mjs';
 
 let pages;
 let css;
@@ -33,7 +39,7 @@ describe('desktop scroll refinements', () => {
 
   it('the Contacto page header hides at the footer with the reachable footer rule, like the home at the closing section (spec S11)', () => {
     for (const lang of LANGS) {
-      const contacto = readFileSync(join(DIST, lang, 'contacto', 'index.html'), 'utf8');
+      const contacto = readFileSync(contactFile(lang), 'utf8');
       const script = effectScript(contacto, 'enhanceSiteHeader');
       expect(script, `/${lang}: shared header hide script ships`).not.toBe('');
       expect(script, `/${lang}: no closing section there, so the footer is the hide threshold`).toMatch(

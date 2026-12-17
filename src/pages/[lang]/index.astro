@@ -10,6 +10,7 @@ import WhoItIsFor from '../../components/WhoItIsFor.astro';
 import { LANGUAGE_PATHS } from '../../i18n/language.mjs';
 import type { Language } from '../../i18n/language.ts';
 import languageSource from '../../i18n/language.mjs?raw';
+import slugsSource from '../../i18n/slugs.mjs?raw';
 import { inlineScript } from '../../scripts/inline-module.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -43,8 +44,16 @@ const lang = langParam;
 // stripping its trailing export statement, here with the switcher entry call.
 // It carries the current section anchor on the switcher links and remembers
 // the manual choice on click (spec S5); the plain links in the header keep
-// the page fully working without JS.
-const switcherScript = inlineScript([{ name: 'language.mjs', source: languageSource }], ['enhanceSwitcher();']);
+// the page fully working without JS. The slug table this module imports is
+// composed ahead of it (#58, spec S2), so the browser swaps translated slugs
+// from the same table the pages render.
+const switcherScript = inlineScript(
+  [
+    { name: 'slugs.mjs', source: slugsSource },
+    { name: 'language.mjs', source: languageSource },
+  ],
+  ['enhanceSwitcher();'],
+);
 
 // hreflang alternates need absolute URLs, hence the provisional site origin
 // (decision D2). x-default points to the root `/`, which detects the device
