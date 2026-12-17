@@ -309,6 +309,33 @@ describe('Contacto header hide/show behaves like the home (spec S11)', () => {
       expect(html, `/${lang}: footer carries #pie`).toContain('<footer class="footer" id="pie">');
     }
   });
+
+  // Verifier finding (Log L12): the footer's min-height is 100vh/100svh, so at
+  // maximum scroll its top reaches only ~+0.2 px and never <= 0. A page without
+  // #cierre must therefore use a reachable footer rule, not the 0 px closing one.
+  it('a page without #cierre and a 100vh footer uses a reachable footer hide rule', () => {
+    const footerCss = readFileSync(join('src', 'styles', 'footer.css'), 'utf8');
+    expect(footerCss, 'footer min-height is one viewport (vh fallback)').toMatch(
+      /min-height:\s*100vh/,
+    );
+    expect(footerCss, 'footer min-height is one viewport (svh where supported)').toMatch(
+      /min-height:\s*100svh/,
+    );
+    for (const lang of LANGS) {
+      const html = pages[lang];
+      expect(html, `/${lang}: no closing section`).not.toContain('id="cierre"');
+      const script = inlineScripts(html).find((s) => s.includes('function enhanceSiteHeader')) ?? '';
+      expect(script, `/${lang}: footer fallback calls the reachable footer rule`).toContain(
+        'footerBarHidden(',
+      );
+      expect(script, `/${lang}: footer rule reads the viewport height`).toMatch(
+        /viewportHeight:\s*window\.innerHeight/,
+      );
+      expect(script, `/${lang}: footer rule is viewport-based, not the 0 px closing top`).toMatch(
+        /footerBarHidden\(\{\s*footerTop:[^}]*viewportHeight:/,
+      );
+    }
+  });
 });
 
 describe('Contacto FAQ (spec S7)', () => {

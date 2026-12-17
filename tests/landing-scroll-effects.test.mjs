@@ -19,7 +19,9 @@ describe('desktop scroll refinements', () => {
     for (const lang of LANGS) {
       const page = pages[lang];
       expect(page, `/${lang}: the hide threshold is the closing section`).toContain("getElementById('cierre')");
-      expect(page, `/${lang}: hidden once its top reaches the viewport top`).toMatch(/closingTop\s*<=\s*0/);
+      expect(page, `/${lang}: hidden once its top reaches the viewport top (0 px home threshold)`).toMatch(
+        /function barHidden\(\{ closingTop, threshold = 0,[\s\S]*?closingTop <= threshold/,
+      );
       expect(page, `/${lang}: the direction tracks the scroll offset`).toMatch(/lastY/);
       expect(page, `/${lang}: scroll down hides and any scroll up shows`).toMatch(/\bgoingDown\b/);
       expect(page, `/${lang}: an open mobile menu is never hidden`).toMatch(/menu-open/);
@@ -29,7 +31,7 @@ describe('desktop scroll refinements', () => {
     expect(hasDecl(css, '.nav:focus-within', 'transform', /^none$/), 'keyboard focus inside the header shows it').toBe(true);
   });
 
-  it('the Contacto page header hides when the footer reaches the top, like the home at the closing section (spec S11)', () => {
+  it('the Contacto page header hides at the footer with the reachable footer rule, like the home at the closing section (spec S11)', () => {
     for (const lang of LANGS) {
       const contacto = readFileSync(join(DIST, lang, 'contacto', 'index.html'), 'utf8');
       const script = effectScript(contacto, 'enhanceSiteHeader');
