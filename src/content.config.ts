@@ -178,6 +178,45 @@ const copy = defineCollection({
     fits: z.array(z.string()).optional(),
     not_for: z.array(z.string()).optional(),
     steps: z.array(z.object({ title: z.string(), description: z.string() })).optional(),
+    // Contacto page (#56, T1, specs S5-S8): page head, channels, booking card,
+    // location map/hours and FAQ copy of the 11-contact, 10-location and
+    // 09-faq drafts. es is the source; eu and en are drafts (the eu files keep
+    // their pending-native marker).
+    page_title: z.string().optional(),
+    page_lead: z.string().optional(),
+    channels_title: z.string().optional(),
+    whatsapp_detail: z.string().optional(),
+    whatsapp_cta: z.string().optional(),
+    email_title: z.string().optional(),
+    email_detail: z.string().optional(),
+    phone_title: z.string().optional(),
+    phone_detail: z.string().optional(),
+    socials_title: z.string().optional(),
+    booking: z
+      .object({
+        title: z.string(),
+        lead: z.string(),
+        body: z.string(),
+        note: z.string(),
+      })
+      .optional(),
+    street: z.string().optional(),
+    district: z.string().optional(),
+    maps_url: z.string().optional(),
+    map_link: z.string().optional(),
+    map: z
+      .object({
+        aria: z.string(),
+        street: z.string(),
+        landmark: z.string(),
+        studio: z.string(),
+      })
+      .optional(),
+    hours_title: z.string().optional(),
+    hours: z.array(z.object({ day: z.string(), hours: z.string() })).optional(),
+    faq_link: z.string().optional(),
+    faq_whatsapp_message: z.string().optional(),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
   }),
 });
 

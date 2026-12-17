@@ -1,0 +1,246 @@
+---
+// Contacto page, first section (#56, specs S1, S2, S5, S6, S8): heading
+// «Contacto» with the place in the lead, the channels card (WhatsApp with the
+// home's pre-filled personal message, email, phone, both Instagram accounts in
+// circles like the other channels), the booking card with the free initial
+// assessment copy and its home-placeholder CTA, and the visit column with the
+// street/district address, the landmark note, the static studio-location map
+// facade (T2 adds the click-to-load behaviour) and the opening-hours card.
+//
+// All visible copy comes from the per-language contact (11-contact) and
+// location (10-location) drafts. Phone, WhatsApp number, email, address note
+// and social accounts are the real facts already used by the header, footer
+// and hero; no artboard mock values ship.
+import LucideIcon from './icons/LucideIcon.astro';
+import InstagramMark from './icons/InstagramMark.astro';
+import WhatsAppMark from './icons/WhatsAppMark.astro';
+import type { CollectionEntry } from 'astro:content';
+import type { Language } from '../i18n/language.ts';
+
+interface Props {
+  contact: CollectionEntry<'copy'>;
+  location: CollectionEntry<'copy'>;
+  lang: Language;
+}
+
+const { contact, location, lang } = Astro.props;
+const {
+  page_title: pageTitle,
+  page_lead: pageLead,
+  channels_title: channelsTitle,
+  whatsapp_detail: whatsappDetail,
+  whatsapp_cta: whatsappCta,
+  email_title: emailTitle,
+  email_detail: emailDetail,
+  phone_title: phoneTitle,
+  phone_detail: phoneDetail,
+  socials_title: socialsTitle,
+  booking,
+  phone,
+  phone_href: phoneHref,
+  email,
+  whatsapp_message: whatsappMessage,
+  cta,
+  footer,
+} = contact.data;
+const {
+  title: visitTitle,
+  street,
+  district,
+  maps_url: mapsUrl,
+  map_link: mapLink,
+  map,
+  hours_title: hoursTitle,
+  hours,
+} = location.data;
+
+if (
+  !pageTitle ||
+  !pageLead ||
+  !channelsTitle ||
+  !whatsappDetail ||
+  !whatsappCta ||
+  !emailTitle ||
+  !emailDetail ||
+  !phoneTitle ||
+  !phoneDetail ||
+  !socialsTitle ||
+  !booking ||
+  !phone ||
+  !phoneHref ||
+  !email ||
+  !whatsappMessage ||
+  !cta ||
+  !footer ||
+  !visitTitle ||
+  !street ||
+  !district ||
+  !mapsUrl ||
+  !mapLink ||
+  !map ||
+  !hoursTitle ||
+  !hours
+) {
+  throw new Error(
+    `contact page copy for ${lang} is incomplete: page, channels, booking, contact, visit, map or hours fields`,
+  );
+}
+
+// WhatsApp links carry the same personal pre-filled message as the footer,
+// built from the same copy fields (phone_href digits + whatsapp_message).
+const whatsappHref = `https://wa.me/${phoneHref.replace('tel:+', '')}?text=${encodeURIComponent(whatsappMessage)}`;
+
+// Real facts (docs/knowledge/site-copy.md, "Real facts already used"): the two
+// Instagram accounts, the same links the footer ships.
+const INSTAGRAM_ACCOUNTS = [
+  { handle: '@corporevivo', url: 'https://www.instagram.com/corporevivo/' },
+  { handle: '@jesus_integral', url: 'https://www.instagram.com/jesus_integral/' },
+];
+
+// Booking CTA placeholder, as on the home: the final TidyCal URL (#16) and
+// conversion landing (#50) do not exist yet, so the CTA opens the current
+// language's home in a new tab.
+const homePath = `/${lang}/`;
+---
+
+<section class="contacto" id="contacto" aria-labelledby="contacto-title">
+  <div class="wrap">
+    <div class="contacto-head">
+      <h1 id="contacto-title">{pageTitle}</h1>
+      <p class="lead">{pageLead}</p>
+    </div>
+    <div class="contacto-grid">
+      <div class="contacto-col contacto-col--main">
+        <div class="contacto-card contacto-card--channels">
+          <h2 class="contacto-section-title" id="channels-title">{channelsTitle}</h2>
+          <ul class="channels" aria-labelledby="channels-title">
+            <li class="channel">
+              <span class="channel-icon" aria-hidden="true"><WhatsAppMark /></span>
+              <div class="channel-body">
+                <h3 class="channel-title">{footer.whatsapp}</h3>
+                <p class="channel-detail">{whatsappDetail}</p>
+                <blockquote class="wa-preview"><p>«{whatsappMessage}»</p></blockquote>
+                <a class="btn btn-secondary channel-action" href={whatsappHref} target="_blank" rel="noopener">{whatsappCta}</a>
+              </div>
+            </li>
+            <li class="channel">
+              <span class="channel-icon" aria-hidden="true"><LucideIcon name="mail" /></span>
+              <div class="channel-body">
+                <h3 class="channel-title">{emailTitle}</h3>
+                <p class="channel-detail">{emailDetail}</p>
+                <a class="channel-link" href={`mailto:${email}`}>{email}</a>
+              </div>
+            </li>
+            <li class="channel">
+              <span class="channel-icon" aria-hidden="true"><LucideIcon name="phone" /></span>
+              <div class="channel-body">
+                <h3 class="channel-title">{phoneTitle}</h3>
+                <p class="channel-detail">{phoneDetail}</p>
+                <a class="channel-link num" href={phoneHref}>{phone}</a>
+              </div>
+            </li>
+          </ul>
+          <h3 class="channel-title contactos-socials-title">{socialsTitle}</h3>
+          <ul class="social-inline">
+            {
+              INSTAGRAM_ACCOUNTS.map((account) => (
+                <li>
+                  <a
+                    href={account.url}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`${footer.instagram} ${account.handle}`}
+                  >
+                    <span class="channel-icon" aria-hidden="true"><InstagramMark /></span>
+                    <span>{account.handle}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="booking-card">
+          <h3 class="contacto-card-title">{booking.title}</h3>
+          <p class="booking-lead">{booking.lead}</p>
+          <p>{booking.body}</p>
+          <p class="booking-note small">{booking.note}</p>
+          <a class="btn btn-primary" href={homePath} target="_blank" rel="noopener">{cta.label}</a>
+        </div>
+      </div>
+      <div class="contacto-col contacto-col--visit">
+        <h2 class="contacto-section-title" id="visit-title">{visitTitle}</h2>
+        <address class="visit-address">
+          <p class="visit-street">{street}</p>
+          <p>{district}</p>
+          <p class="visit-note">{footer.address_note}</p>
+        </address>
+        <figure class="map">
+          <!-- T1: static studio-location facade, nothing loads from Google.
+               T2 mounts the click-to-load «Cargar mapa» control and iframe swap
+               inside [data-contacto-map]; keep this seam. -->
+          <div class="map-frame" data-contacto-map>
+            <div class="map-facade">
+              <svg
+                class="map-art"
+                viewBox="0 0 720 440"
+                role="img"
+                aria-label={map.aria}
+                preserveAspectRatio="xMidYMid slice"
+              >
+                <rect class="map-ground" width="720" height="440"></rect>
+                <g class="map-block">
+                  <rect x="24" y="24" width="296" height="186" rx="6"></rect>
+                  <rect x="370" y="24" width="160" height="186" rx="6"></rect>
+                  <rect x="24" y="263" width="296" height="87" rx="6"></rect>
+                  <rect x="370" y="263" width="160" height="87" rx="6"></rect>
+                  <rect x="580" y="263" width="116" height="87" rx="6"></rect>
+                  <rect x="24" y="378" width="296" height="38" rx="6"></rect>
+                  <rect x="370" y="378" width="160" height="38" rx="6"></rect>
+                  <rect x="580" y="378" width="116" height="38" rx="6"></rect>
+                </g>
+                <rect class="map-park" x="580" y="24" width="116" height="186" rx="6"></rect>
+                <text class="map-label map-label-landmark" x="638" y="108" text-anchor="middle">{map.landmark}</text>
+                <text class="map-label map-label-alt" x="638" y="126" text-anchor="middle">Benta Berri</text>
+                <g>
+                  <path class="map-road-edge" d="M0 250h720" stroke-width="34"></path>
+                  <path class="map-road" d="M0 250h720" stroke-width="28"></path>
+                  <path class="map-road-edge" d="M350 0v440" stroke-width="26"></path>
+                  <path class="map-road" d="M350 0v440" stroke-width="20"></path>
+                  <path class="map-road-edge" d="M0 370h720" stroke-width="18"></path>
+                  <path class="map-road" d="M0 370h720" stroke-width="13"></path>
+                </g>
+                <text class="map-label" x="24" y="230">{map.street}</text>
+                <rect class="map-studio" x="110" y="266" width="160" height="84" rx="6"></rect>
+                <g transform="translate(-60 46)">
+                  <circle class="map-pin-halo" cx="250" cy="250" r="19"></circle>
+                  <path class="map-pin" d="M250 234c-9.4 0-17 7.6-17 17 0 12.2 17 27 17 27s17-14.8 17-27c0-9.4-7.6-17-17-17z"></path>
+                  <circle class="map-pin-dot" cx="250" cy="251" r="5.5"></circle>
+                </g>
+                <g>
+                  <rect class="map-tag" x="136" y="234" width="108" height="30" rx="15"></rect>
+                  <text class="map-label map-label-pin" x="190" y="254" text-anchor="middle">{map.studio}</text>
+                </g>
+              </svg>
+              <div class="map-actions">
+                <a class="btn btn-secondary map-open" href={mapsUrl} target="_blank" rel="noopener">{mapLink}</a>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <div class="contacto-card contacto-card--hours">
+          <h2 class="contacto-section-title" id="hours-title">{hoursTitle}</h2>
+          <dl class="hours" aria-labelledby="hours-title">
+            {
+              hours.map((row: { day: string; hours: string }) => (
+                <div class="hours-row">
+                  <dt>{row.day}</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

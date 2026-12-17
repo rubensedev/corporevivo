@@ -1,0 +1,34 @@
+# Contacto page (#56)
+
+Branch `feat/56-contacto-page` from `develop`. Design record: `design/contacto/01-dos-columnas.html` (commit 62e2391; the only kept artboard, mock data).
+Read until `## Log`; the Log records the owner's words and decisions.
+
+## Specs
+
+- S1 — Issue #56 scope, verbatim from the issue: "Design and build the page, in es, eu and en (rules of #8), on the confirmed brand and home direction". Content: "contact options (WhatsApp with the personal pre-filled message, email, phone), address with «Frente al polideportivo de Benta Berri» and a map that loads nothing from Google until the visitor acts (see #17/#18), opening hours, FAQ (FAQPage structured data for #17), and the booking path. Social accounts @corporevivo and @jesus_integral."
+- S2 — Build it in Astro with copy in `src/content/` (es source, eu and en drafts), reusing the header, footer and tokens; "every booking CTA reads «gratis» only where true and links as the home does (the conversion landing is #50)"; "no mock value at launch (docs/knowledge/site-copy.md)".
+- S3 — "Header and footer navigation point to the real page (replace the placeholder links)."
+- S4 — Checks from the issue: "Responsive checks at 360, 390, 820 and 1440 px in a real browser; `nub run check`, tests, build and `node tools/check-docs.mjs` pass; behaviour documented in `docs/knowledge/landing-behaviour.md`."
+- S5 — Layout follows artboard 01 as commented by the owner: heading only «Contacto» with the place in the copy below («Estamos en Donostia, frente al polideportivo de Benta Berri»); channels block inside a card; booking block in a card with title «Valoración inicial gratuita» and body "El primer paso no es hacer más. Es empezar a escucharte." / "Si quieres cuidar tu cuerpo, mejorar tu movilidad o recuperar confianza en el movimiento, podemos empezar por conocerte." plus «gratuita y sin compromiso»; hours in a card; channel dividers only below each row; Instagram icons in a circle like the other channels; the map shows the studio location; the FAQ lead links «escríbeme por WhatsApp» to wa.me with the message «Hola Jesús, ¿me puedes resolver una duda sobre CorporeVivo?» (message not displayed).
+- S6 — Owner, verbatim: "You have the phone number in the repo, use current email in the repo." (phone, WhatsApp number and email come from existing repo data, not new mocks; "You have already location": the studio location already in the repo).
+- S7 — FAQ, verbatim, exactly these three (replacing the six mock ones):
+  - Q1 "¿Necesito estar en buena forma para empezar?" A1 "No. En CorporeVivo cada proceso se adapta al punto de partida de cada persona. No importa tu edad, experiencia o condición física actual. Lo importante es tener la disposición de empezar y comprometerte con tu proceso."
+  - Q2 "¿Qué diferencia a CorporeVivo de un gimnasio tradicional?" A2 "Aquí no vienes únicamente a entrenar. Te acompaño a recuperar una mejor relación con tu cuerpo a través del movimiento consciente, combinando fuerza, movilidad, respiración y educación corporal para mejorar tu bienestar y tu calidad de vida."
+  - Q3 "¿Cómo sé cuál es el acompañamiento más adecuado para mí?" A3 "Todo comienza con una primera valoración. En esa sesión analizaremos tus necesidades, objetivos y punto de partida para recomendarte el nivel de acompañamiento que mejor se adapte a ti, respetando siempre tu ritmo y tus circunstancias."
+- S8 — Opening hours, from the owner's screenshot (Google listing): Monday 10 am–8 pm, Tuesday 10 am–8 pm, Wednesday 10 am–8 pm, Thursday 10 am–8 pm, Friday 10 am–8 pm, Saturday Closed, Sunday Closed.
+
+## Tasks
+
+- T1 — S1,S2,S5,S6,S7,S8: content in src/content (es source, eu/en drafts) + route src/pages/[lang]/contacto.astro with contact, booking and hours cards, FAQ; tests; route: gentle-ai-worker. Commit:
+- T2 — S1,S5: click-to-load studio map facade (nothing from Google until the click) and FAQPage JSON-LD; tests; route: gentle-ai-worker. Commit:
+- T3 — S3,S4: replace the Contacto placeholder links in header and footer in es/eu/en, document behaviour in docs/knowledge/landing-behaviour.md (+ router row only if a new doc), full checks; route: gentle-ai-worker. Commit:
+- T4 — S4: verification in a real browser at 360, 390, 820, 1440, light and dark, es/eu/en; route: parent + gentle-ai-worker. Commit:
+
+## Log
+
+- L1 (user's original request, verbatim): "I wan to star creating the contact section, search the issue (use engram to use gh) and tell me what do you need"
+- L2: "Start by creating the artboard with all mocked data, even images if needed, then I'll give you the rest"
+- L3: "Solve all comments, discard all artboards except for artboard 1"
+- L4: "When done commit that style and plan any step through the final pr"
+- L5: the owner's message with S6, S7, S8 above (phone and email from the repo; FAQ texts; hours screenshot).
+- L6: artboard design/contacto/ (01-dos-columnas.html chosen; 02 and 03 discarded) committed as 62e2391.

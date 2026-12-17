@@ -56,6 +56,18 @@ const ALLOWED_SCRIPTS = [
   { file: join('es', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
   { file: join('eu', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
   { file: join('en', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
+  { file: join('es', 'contacto', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
+  { file: join('es', 'contacto', 'index.html'), description: 'site header (nav + mobile menu)', marker: 'enhanceSiteHeader', count: 1 },
+  { file: join('es', 'contacto', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
+  { file: join('es', 'contacto', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher', count: 1 },
+  { file: join('eu', 'contacto', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
+  { file: join('eu', 'contacto', 'index.html'), description: 'site header (nav + mobile menu)', marker: 'enhanceSiteHeader', count: 1 },
+  { file: join('eu', 'contacto', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
+  { file: join('eu', 'contacto', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher', count: 1 },
+  { file: join('en', 'contacto', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
+  { file: join('en', 'contacto', 'index.html'), description: 'site header (nav + mobile menu)', marker: 'enhanceSiteHeader', count: 1 },
+  { file: join('en', 'contacto', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
+  { file: join('en', 'contacto', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher', count: 1 },
 ];
 
 let htmlFiles;

@@ -14,6 +14,25 @@ whatsapp_message: "Kaixo Jesús, CorporeVivo-ren webgunetik idazten dizut. Aspal
 email: "jesus@corporevivo.com"
 instagram: "https://www.instagram.com/corporevivo/"
 address: "Zarautz Kalea, 33, 20018 Donostia / San Sebastián, Gipuzkoa"
+# Contacto page (#56, spec S5): page heading, lead and card copy; eu drafts
+# pending native review. The channels reuse phone, phone_href, email and
+# whatsapp_message above; the booking CTA reuses cta.label and links as the
+# home does (placeholder language home).
+page_title: "Kontaktua"
+page_lead: "Idatzi WhatsApp, posta elektroniko edo telefono bidez, edo hurbildu estudiora. Donostian gaude, Benta Berri kiroldegiaren parean."
+channels_title: "Harremanetarako bideak"
+whatsapp_detail: "WhatsApp mezu idatzi batekin irekitzen da; bidali aurretik aldatu dezakezu."
+whatsapp_cta: "Idatzi WhatsApp bidez"
+email_title: "Posta elektronikoa"
+email_detail: "Zalantza luzeagoetarako edo lasai idatzi nahi baduzu."
+phone_title: "Telefonoa"
+phone_detail: "Telefonoz hitz egitea nahiago baduzu."
+socials_title: "Sare sozialak"
+booking:
+  title: "Hasierako balorazioa doan"
+  lead: "Lehen urratsa ez da gehiago egitea. Zeure buruari entzuten hastea da."
+  body: "Zure gorputza zaintzea, mugikortasuna hobetzea edo mugimenduan konfiantza berreskuratzea nahi baduzu, ezagutzen has gaitezke."
+  note: "Hasierako balorazioa doakoa eta konpromisorik gabekoa da."
 # Footer (#pie), common to every page (#38): draft pending native review.
 footer:
   groups: ["Arakatu", "Hasi", "Jarraitu gaitzazu"]
