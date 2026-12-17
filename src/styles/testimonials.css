@@ -1,0 +1,194 @@
+/* 7/5 cut: the mosaic needs the wider left column. */
+[data-testimonials] .split > .col-a {
+  grid-column: 1 / 8;
+}
+
+[data-testimonials] .split > .col-b {
+  grid-column: 8 / 13;
+}
+
+.testi-head .lead {
+  margin-top: var(--space-4);
+}
+
+.testi-left .h-block {
+  margin-bottom: var(--space-6);
+}
+
+.mosaic {
+  columns: 2;
+  column-gap: var(--space-5);
+}
+
+.quote {
+  background-color: var(--bi-surface);
+  border: 1px solid var(--bi-border);
+  border-radius: var(--r-lg);
+  padding: var(--space-5);
+  margin-bottom: var(--space-5);
+  break-inside: avoid;
+}
+
+.quote blockquote {
+  font-size: 16px;
+}
+
+.quote.wide blockquote {
+  font-size: var(--t-lead);
+  line-height: 1.45;
+}
+
+.quote cite {
+  display: block;
+  margin-top: var(--space-4);
+  font-style: normal;
+  font-size: var(--t-small);
+  color: var(--bi-text-muted);
+}
+
+.videos-rail {
+  display: flex;
+  gap: var(--space-5);
+  overflow-x: auto;
+  padding-bottom: var(--space-3);
+}
+
+.video-slot {
+  position: relative;
+  flex: none;
+  width: 220px;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background-color: var(--bi-surface-alt);
+}
+
+.video-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+}
+
+.channel-cta {
+  margin-top: var(--space-3);
+}
+
+/* On the mobile pin the right column is display:contents: the link keeps the gutter. */
+@media (max-width: 1024px) {
+  html.fx .channel-cta {
+    padding-inline: var(--gut);
+  }
+}
+
+/* Columns are released so the flow order can change without script. */
+@media (max-width: 1024px) {
+  [data-testimonials] .wrap.split {
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-testimonials] .testi-left,
+  [data-testimonials] .testi-right {
+    display: contents;
+  }
+
+  [data-testimonials] .testi-head {
+    order: 0;
+  }
+
+  [data-testimonials] .videos-rail {
+    order: 1;
+  }
+
+  [data-testimonials] .testi-reel {
+    order: 2;
+  }
+
+  [data-testimonials] .channel-cta {
+    order: 3;
+  }
+
+  /* --testi-fit is measured by the script; 250px before it runs. */
+  [data-testimonials] .video-slot {
+    width: auto;
+    height: min(460px, calc(100svh - var(--nav) - var(--space-4) - var(--testi-fit, 250px)));
+  }
+
+  /* 100% keeps the two-column tablet mosaic inside its column. */
+  [data-testimonials] .quote {
+    width: min(78vw, 340px, 100%);
+    padding: var(--space-4);
+  }
+
+  [data-testimonials] .quote cite {
+    margin-top: var(--space-3);
+  }
+}
+
+/* The script sets the section height; the value here is its fallback. */
+html.fx [data-testimonials] {
+  height: calc(100vh + 900px);
+  min-height: 0;
+  padding: 0;
+}
+
+html.fx .testi-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: var(--nav);
+}
+
+html.fx .testi-right {
+  overflow: hidden;
+}
+
+html.fx .videos-rail {
+  overflow: visible;
+  padding-bottom: 0;
+  will-change: transform;
+}
+
+/* The mosaic is taller than the screen: the column is a window and the mosaic travels with the scroll. */
+html.fx .testi-left {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--nav) - var(--space-8));
+  overflow: hidden;
+}
+
+html.fx .testi-reel {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+html.fx .mosaic {
+  will-change: transform;
+}
+
+html.fx .m-rev {
+  transform: translateY(12px);
+}
+
+html.fx .m-rev.in {
+  transform: none;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+/* Fades the mosaic's edges. Its 32px padding keeps the first card opaque at scroll 0 and the last clear of the fade. */
+@media (min-width: 1025px) {
+  html.fx .testi-reel {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 28px, black calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, black 28px, black calc(100% - 28px), transparent 100%);
+  }
+
+  html.fx .mosaic {
+    padding-block: var(--space-6);
+  }
+}

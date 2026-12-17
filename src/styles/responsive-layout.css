@@ -1,0 +1,213 @@
+@media (max-width: 1240px) {
+  .nav .wrap {
+    gap: var(--space-4);
+  }
+
+  .site-logo img {
+    height: 26px;
+  }
+
+  .site-nav-group {
+    gap: var(--space-3);
+  }
+
+  .site-nav-group a,
+  .nav .language-switcher {
+    font-size: 13px;
+  }
+
+  .footer-top {
+    gap: var(--space-6);
+  }
+
+  .footer-groups {
+    gap: var(--space-5) var(--space-6);
+  }
+
+  .footer-bottom {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-4);
+    text-align: center;
+  }
+
+  .footer-centre {
+    order: 1;
+  }
+
+  .footer-switches {
+    order: 2;
+    justify-self: center;
+    align-items: center;
+  }
+
+  .footer-credit {
+    order: 3;
+    justify-self: center;
+  }
+
+  .footer .language-switcher a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --gut: 24px;
+  }
+
+  .nav .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    position: relative;
+    z-index: 2;
+  }
+
+  .site-nav-group {
+    display: none;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+  }
+
+  .mobile-menu {
+    display: block;
+    height: calc(100vh - var(--nav));
+    padding: var(--space-4) var(--gut) var(--space-9);
+    overflow: auto;
+  }
+
+  .menu-list {
+    list-style: none;
+  }
+
+  .menu-list a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--bi-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--bi-border);
+  }
+
+  .menu-list a:hover {
+    color: var(--bi-link);
+    text-decoration: none;
+  }
+
+  .menu-list a:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .mobile-menu .menu-theme {
+    margin-top: var(--space-6);
+  }
+
+  .mobile-menu .language-switcher {
+    margin-top: var(--space-6);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .mobile-menu .language-switcher ul {
+    gap: var(--space-2);
+  }
+
+  .mobile-menu .language-switcher a[aria-current='page'] {
+    font-weight: 600;
+  }
+
+  main > section {
+    min-height: 0;
+  }
+
+  .hero {
+    min-height: 100vh;
+    padding-top: calc(var(--nav) + var(--space-5));
+  }
+
+  .split,
+  .fits {
+    display: block;
+  }
+
+  .split > .col-a,
+  .split > .col-b {
+    height: auto;
+  }
+
+  .split > .photo {
+    margin-top: var(--space-5);
+  }
+
+  .approach-path {
+    display: block;
+  }
+
+  /* Same selector as the desktop rule: a bare .approach-steps override loses on specificity. */
+  .approach-path .approach-steps {
+    margin-top: var(--space-7);
+  }
+
+  .approach-left {
+    position: static;
+  }
+
+  .approach-photo {
+    max-width: 480px;
+  }
+
+  .services-track {
+    grid-template-columns: 1fr;
+  }
+
+  .svc-card {
+    aspect-ratio: 4 / 3;
+  }
+
+  .quote + .quote {
+    margin-top: var(--space-4);
+  }
+
+  /* Tick rows: 16px above and below; the text starts 20px past the 24px check. */
+  .fits li {
+    padding-block: var(--space-4);
+    padding-left: calc(var(--tick-clear) + var(--space-2));
+  }
+
+  .fits .tick {
+    top: var(--space-4);
+  }
+}
+
+/* Tablet: a landscape frame of at most 420px (3:4 was 960px tall at 768px). */
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* Width is set: aspect-ratio alone would take it from the 420px cap and leave the photo at the left edge. */
+  .split > .photo {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-height: 420px;
+  }
+
+  .split > .photo img {
+    object-position: 50% 25%;
+  }
+
+  .approach-photo {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 16 / 10;
+    max-height: 420px;
+  }
+
+  .approach-photo img {
+    object-position: 50% 40%;
+  }
+}

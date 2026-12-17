@@ -1,0 +1,99 @@
+#cierre {
+  position: relative;
+  background: var(--bi-primary);
+  color: var(--bi-on-primary);
+}
+
+/* Three 1fr/auto/1fr rows: the heading sits at the vertical centre, where the bubble starts. */
+.cierre-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  text-align: center;
+  width: min(100% - 2 * var(--gut), var(--wrap-max));
+  margin-inline: auto;
+  padding-block: var(--padt);
+}
+
+/* Contrast: the CTA is 6.9:1 on the orange; the heading's brown is 3.4:1, so it is for large text only. */
+.cierre-inner h2 {
+  grid-area: 2 / 1;
+  color: var(--bi-primary-900);
+}
+
+.cierre-cta {
+  grid-area: 3 / 1;
+  margin-top: var(--space-7);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--t-closing-cta);
+  line-height: var(--lh-closing-cta);
+  white-space: nowrap;
+  color: var(--bi-on-primary);
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 10px;
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+
+.cierre-cta:hover {
+  text-decoration-thickness: 6px;
+}
+
+.cierre-bubble,
+.cierre-night {
+  display: none;
+}
+
+/* html.fx: the bubble's radial gradient sits over the footer's night colour. */
+html.fx .cierre-bubble {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 220vmax;
+  height: 220vmax;
+  margin: var(--cierre-bubble-inset) 0 0 var(--cierre-bubble-inset);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    var(--bi-primary) 0 62%,
+    color-mix(in srgb, var(--bi-primary) 0%, transparent) 100%
+  );
+  transform: translateY(calc(100vh + 110vmax));
+  will-change: transform;
+  pointer-events: none;
+}
+
+html.fx .cierre-night {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: var(--bi-neutral-950);
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.fx #cierre {
+  height: calc(100vh + 900px);
+  min-height: 0;
+  padding: 0;
+  background: var(--bi-surface-alt);
+}
+
+html.fx .cierre-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+html.fx .cierre-inner {
+  padding-block: 0;
+  height: 100vh;
+}

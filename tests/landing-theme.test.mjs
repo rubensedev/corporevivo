@@ -10,7 +10,7 @@ beforeAll(() => {
 });
 
 // Light, dark and automatic theme. The dark roles ship in tokens.css and
-// site.css; the three-way switch sits in the mobile menu (name "tema-menu"); a
+// layout.css; the three-way switch sits in the mobile menu (name "tema-menu"); a
 // head script applies the remembered choice before first paint.
 const THEME_LABELS = {
   es: { group: 'Tema', device: 'Automático', light: 'Claro', dark: 'Oscuro' },

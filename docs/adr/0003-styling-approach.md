@@ -35,3 +35,7 @@ The landing is styled with **own CSS built on the brand tokens from #1**. Tailwi
 - New sections are slower to style by hand than with utilities — acceptable at landing size, and the trade was made knowingly.
 - No dependency means no upstream upgrades to track for styling.
 - **When to revisit:** a blog, a client area or a shop added to the site would change the scale and the calculus; that is the trigger to reopen this decision, not before.
+
+## Layout of the styles
+
+The landing's own CSS is one file per section in `src/styles/` (issue #41). `site.css` is the entry: it imports `layout.css` (shared tokens, theme-role aliases, base, skip link, button, section rhythm, split and photo frame), then the section files (`header.css`, `hero.css`, `footer.css`, `who.css`, `approach.css`, `services.css`, `testimonials.css`, `closing.css`), then the responsive files (`responsive-scroll.css`, `responsive-layout.css`, `responsive-phone.css`) and `motion.css` (reduced motion). The import order is the cascade order and must not change. The file map is in [landing behaviour](../knowledge/landing-behaviour.md#styles-layout). Stylelint covers every file, so the token rule holds for the whole site.
