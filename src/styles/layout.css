@@ -60,8 +60,8 @@
   --logo-light-ink: none;
   --logo-colour: block;
 
-  /* The wrap's left edge, never less than the gutter. */
   --photo-btn-ink: var(--bi-on-primary);
+  /* The services track's left line in the fx run: the wrap's own left edge, never less than the gutter. */
   --services-inset: max(var(--gut), calc((100vw - var(--wrap-max)) / 2));
 
   --footer-bleed: calc(50% - 50vw);
