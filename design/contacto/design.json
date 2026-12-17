@@ -1,0 +1,13 @@
+{
+  "title": "CorporeVivo — Contacto page directions",
+  "brief": "Three clearly different design directions (structure, not colour) for the CorporeVivo Contacto page (issue #56), Spanish (es), desktop light 1440 first, each responsive at 390 in the same self-contained HTML. Every artboard carries the confirmed home header and footer (design/landing/02-bloques-limpios.html), the real brand tokens (src/styles/tokens.css) and the vendored home fonts (design/contacto/fonts). Content on every artboard: contact options (WhatsApp with the pre-filled personal message, email, phone), address with «Frente al polideportivo de Benta Berri» (street and district only, no house number, postcode or coordinates), an inline-SVG map placeholder that loads nothing external until the visitor clicks «Cargar mapa», mock opening hours, 5-6 FAQ entries as details/summary, the booking path with «Reserva tu valoración inicial gratis» (the free claim is used only for the initial assessment, per site-copy.md spec S10) and the social accounts @corporevivo and @jesus_integral. Mock data is authorised for this round and marked in each file with HTML comments and data-assumed where it applies: phone 600 00 00 00 (obvious placeholder), wa.me at the same mock number, email jesus@corporevivo.com as the repo already uses, mocked TidyCal URL, mock hours and FAQ answers; nothing is marked as real. No file outside design/contacto/ was changed.",
+  "artboards": [
+    {
+      "file": "01-dos-columnas.html",
+      "title": "01 · Dos columnas (contacto directo)",
+      "tradeoff": "Contacto directo en dos columnas: tarjeta con canales y redes y tarjeta de reserva a la izquierda; dirección, mapa y horario a la derecha; preguntas frecuentes en dos columnas (título + acordeón). The fastest scan for someone who already knows how they want to write, at the cost of a longer first screen than a pure hub and the map sits below the contact channels on a phone.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "comments": [
+    {
+      "id": "btu25cia",
+      "file": "01-dos-columnas.html",
+      "selector": "#contacto > div > div:nth-of-type(1)",
+      "excerpt": "Contacto en Donostia Escríbeme por WhatsApp, correo o teléfono, o pásate por el estudio. Estamos frente al polideportivo de Benta Berri.",
+      "comment": "Place only contacto, add place details in the copy below",
+      "createdAt": "2026-12-17T13:28:45.881Z",
+      "status": "resolved",
+      "sentAt": "2026-12-17T13:28:45.909Z",
+      "resolvedAt": "2026-12-17T13:41:06.804Z",
+      "resolution": "Applied: h1 «Contacto» with place in the lead, bottom-only dividers, circled Instagram icons, new booking copy, contact card, studio pin on the map, WhatsApp link in the FAQ lead."
+    },
+    {
+      "id": "uzczrsr5",
+      "file": "01-dos-columnas.html",
+      "selector": "#contacto > div > div:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1)",
+      "excerpt": "WhatsApp Abre WhatsApp con un mensaje ya escrito; puedes cambiarlo antes de enviarlo. «Hola Jesús, te escribo desde la web de CorporeVivo. Llevo tiempo sin sentirme a gusto en mi cuerpo y nunca he encajado en un gimnasio. ¿Te parece si hablamos de la valoración inicial gratuita?» Escribir por WhatsA",
+      "comment": "Line separator should be only placed below",
+      "createdAt": "2026-12-17T13:30:08.837Z",
+      "status": "resolved",
+      "sentAt": "2026-12-17T13:35:19.144Z",
+      "resolvedAt": "2026-12-17T13:41:06.804Z",
+      "resolution": "Applied: h1 «Contacto» with place in the lead, bottom-only dividers, circled Instagram icons, new booking copy, contact card, studio pin on the map, WhatsApp link in the FAQ lead."
+    },
+    {
+      "id": "gnxykjyv",
+      "file": "01-dos-columnas.html",
+      "selector": "#contacto > div > div:nth-of-type(2) > div:nth-of-type(1) > ul:nth-of-type(2)",
+      "excerpt": "@corporevivo @jesus_integral",
+      "comment": "Surround the instagram icon in a circle, like other contact elements",
+      "createdAt": "2026-12-17T13:30:50.777Z",
+      "status": "resolved",
+      "sentAt": "2026-12-17T13:35:19.144Z",
+      "resolvedAt": "2026-12-17T13:41:06.804Z",
+      "resolution": "Applied: h1 «Contacto» with place in the lead, bottom-only dividers, circled Instagram icons, new booking copy, contact card, studio pin on the map, WhatsApp link in the FAQ lead."
+    },
+    {
+      "id": "xg080286",
+      "file": "01-dos-columnas.html",
+      "selector": "#contacto > div > div:nth-of-type(2) > div:nth-of-type(1) > div",
+      "excerpt": "Valoración inicial gratuita La valoración inicial es gratuita y dura unos 45 minutos. Hablamos de tu punto de partida y te propongo un camino claro para empezar. Reserva tu valoración inicial gratis",
+      "comment": "Add this copy instead, keep title:\nEl primer paso no es hacer más. Es empezar a escucharte.\n\nSi quieres cuidar tu cuerpo, mejorar tu movilidad o recuperar confianza en el movimiento, podemos empezar por conocerte.\n\nAlso is gratuita y sin compromiso",
+      "createdAt": "2026-12-17T13:32:06.357Z",
+      "status": "resolved",
+      "sentAt": "2026-12-17T13:35:19.144Z",
+      "resolvedAt": "2026-12-17T13:41:06.804Z",
+      "resolution": "Applied: h1 «Contacto» with place in the lead, bottom-only dividers, circled Instagram icons, new booking copy, contact card, studio pin on the map, WhatsApp link in the FAQ lead."
+    },
+    {
+      "id": "twubnj7d",
+      "file": "01-dos-columnas.html",
+      "selector": "#contacto > div > div:nth-of-type(2) > div:nth-of-type(1)",
+      "excerpt": "Formas de contacto WhatsApp Abre WhatsApp con un mensaje ya escrito; puedes cambiarlo antes de enviarlo. «Hola Jesús, te escribo desde la web de CorporeVivo. Llevo tiempo sin sentirme a gusto en mi cuerpo y nunca he encajado en un gimnasio. ¿Te parece si hablamos de la valoración inicial gratuita?»",
+      "comment": "Ai like you to add this block inside a card, like version 3 of the artboard",
+      "createdAt": "2026-12-17T13:32:48.865Z",
+      "status": "resolved",
+      "sentAt": "2026-12-17T13:35:19.144Z",
+      "resolvedAt": "2026-12-17T13:41:06.804Z",
+      "resolution": "Applied: h1 «Contacto» with place in the lead, bottom-only dividers, circled Instagram icons, new booking copy, contact card, studio pin on the map, WhatsApp link in the FAQ lead."
+    },
+    {
+      "id": "vo9lvovx",
+      "file": "01-dos-columnas.html",
+      "selector": "#contacto > div > div:nth-of-type(2) > div:nth-of-type(2) > figure",
+      "excerpt": "Polideportivo Benta Berri Zarautz Kalea CorporeVivo Cargar mapa El mapa no carga nada de Google hasta que pulsas «Cargar mapa». Abrir en Google Maps",
+      "comment": "It should display the studio location",
+      "createdAt": "2026-12-17T13:33:12.224Z",
+      "status": "resolved",
+      "sentAt": "2026-12-17T13:35:19.144Z",
+      "resolvedAt": "2026-12-17T13:41:06.804Z",
+      "resolution": "Applied: h1 «Contacto» with place in the lead, bottom-only dividers, circled Instagram icons, new booking copy, contact card, studio pin on the map, WhatsApp link in the FAQ lead."
+    },
+    {
+      "id": "gzx3kbrv",
+      "file": "01-dos-columnas.html",
+      "selector": "#preguntas > div > div:nth-of-type(1) > p",
+      "excerpt": "Si no encuentras tu duda, escríbeme por WhatsApp y la miramos.",
+      "comment": "Add whatsapp link with custom message, something like: Hola Jesús me puedes resolver esta duda sobre CorporeVivo? Is not needed to be added to the artboard",
+      "createdAt": "2026-12-17T13:34:36.572Z",
+      "status": "resolved",
+      "sentAt": "2026-12-17T13:35:19.144Z",
+      "resolvedAt": "2026-12-17T13:41:06.804Z",
+      "resolution": "Applied: h1 «Contacto» with place in the lead, bottom-only dividers, circled Instagram icons, new booking copy, contact card, studio pin on the map, WhatsApp link in the FAQ lead."
+    },
+    {
+      "id": "nxtmn4l1",
+      "file": "01-dos-columnas.html",
+      "selector": "#horario-titulo",
+      "excerpt": "Horario de atención",
+      "comment": "Place schedule in a card too",
+      "createdAt": "2026-12-17T13:41:27.431Z",
+      "status": "resolved",
+      "sentAt": "2026-12-17T13:41:31.921Z",
+      "resolvedAt": "2026-12-17T13:43:07.177Z",
+      "resolution": "Wrapped the opening-hours block in a card matching the contact card."
+    }
+  ]
+}
