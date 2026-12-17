@@ -165,6 +165,33 @@
     min-height: 44px;
   }
 
+  /* Owner L8 follow-up: phones show Síguenos as a tidy, left-aligned two-column
+     grid sharing the left edge of the Actúa heading and button (row 1 the two
+     Instagram handles, row 2 YouTube and WhatsApp with their visible labels),
+     so no mark sits alone on a second line and no handle wraps at 320-430px. */
+  .footer .footer-socials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    width: 100%;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .footer .footer-social {
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+  }
+
+  .footer .footer-social-handle {
+    font-size: 13px;
+  }
+
+  .footer .footer-social-label {
+    display: inline;
+    font-size: var(--t-small);
+  }
+
   /* 13.4vw leaves about 17px per side at 390px. */
   .footer-name {
     font-size: clamp(40px, 13.4vw, 120px);

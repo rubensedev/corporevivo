@@ -124,12 +124,13 @@ const footerScript = inlineScript([{ name: 'footer-logo.mjs', source: footerLogo
           <!-- Social marks in white, the marks aria-hidden and the links named by
                aria-label. The two Instagram accounts (#49, spec S9) share the mark and
                show their handle as visible text, so they are told apart; YouTube and
-               WhatsApp are icon-only. -->
+               WhatsApp carry a short label that shows on phones (owner L8 follow-up)
+               and stays hidden on tablet and desktop. -->
           <ul class="footer-socials">
             {INSTAGRAM_ACCOUNTS.map((account) => (
               <li>
                 <a
-                  class="footer-social footer-social-account"
+                  class="footer-social"
                   href={account.url}
                   target="_blank"
                   rel="noopener"
@@ -138,10 +139,10 @@ const footerScript = inlineScript([{ name: 'footer-logo.mjs', source: footerLogo
               </li>
             ))}
             <li>
-              <a class="footer-social" href={YOUTUBE_URL} target="_blank" rel="noopener" aria-label={footer.youtube}><YouTubeMark /></a>
+              <a class="footer-social" href={YOUTUBE_URL} target="_blank" rel="noopener" aria-label={footer.youtube}><YouTubeMark /><span class="footer-social-label">{footer.youtube}</span></a>
             </li>
             <li>
-              <a class="footer-social" href={whatsappHref} target="_blank" rel="noopener" aria-label={footer.whatsapp}><WhatsAppMark /></a>
+              <a class="footer-social" href={whatsappHref} target="_blank" rel="noopener" aria-label={footer.whatsapp}><WhatsAppMark /><span class="footer-social-label">{footer.whatsapp}</span></a>
             </li>
           </ul>
         </section>

@@ -182,13 +182,14 @@ describe('footer on every page', () => {
       expect(footerLinks(sections[1]), `/${lang}/: booking placeholder`).toEqual([
         { href: `/${lang}/`, target: '_blank', rel: 'noopener', text: f.reservar },
       ]);
-      // The two Instagram accounts show their handle as visible text so they can be
-      // told apart; YouTube and WhatsApp stay icon-only, named by aria-label.
+      // All four links pair a mark with a short visible label: the two Instagram
+      // handles, then YouTube and WhatsApp (their labels show on phones, hidden
+      // on tablet and desktop); aria-label keeps every accessible name.
       expect(footerLinks(sections[2]), `/${lang}/: social links`).toEqual([
         { href: INSTAGRAM_URL, target: '_blank', rel: 'noopener', text: '@corporevivo' },
         { href: INSTAGRAM_JESUS_URL, target: '_blank', rel: 'noopener', text: '@jesus_integral' },
-        { href: YOUTUBE_URL, target: '_blank', rel: 'noopener', text: '' },
-        { href: WHATSAPP_URL(lang), target: '_blank', rel: 'noopener', text: '' },
+        { href: YOUTUBE_URL, target: '_blank', rel: 'noopener', text: 'YouTube' },
+        { href: WHATSAPP_URL(lang), target: '_blank', rel: 'noopener', text: 'WhatsApp' },
       ]);
     });
 
@@ -365,13 +366,24 @@ describe('footer icons, email, booking button and social marks', () => {
       expect(mark(inner(igStudio)), `/${lang}/: both Instagram links carry the same mark`).not.toBe('');
       expect(mark(inner(igJesus)), `/${lang}/: same mark in both accounts`).toBe(mark(inner(igStudio)));
 
-      // YouTube and WhatsApp are icon-only, named by aria-label.
+      // YouTube and WhatsApp carry the mark plus a short visible label (shown on
+      // phones, hidden on tablet and desktop) and keep their accessible name
+      // from aria-label.
       expect(open(youtube), `/${lang}/: YouTube link`).toContain(`href="${YOUTUBE_URL}"`);
       expect(open(youtube), `/${lang}/: YouTube accessible name`).toContain('aria-label="YouTube"');
-      expect(inner(youtube).replace(/<[^>]+>/g, '').trim(), `/${lang}/: YouTube link is icon-only`).toBe('');
+      expect(inner(youtube), `/${lang}/: YouTube visible label`).toContain(
+        '<span class="footer-social-label">YouTube</span>',
+      );
       expect(open(whatsapp), `/${lang}/: WhatsApp link`).toContain(`href="${WHATSAPP_URL(lang)}"`);
       expect(open(whatsapp), `/${lang}/: WhatsApp accessible name`).toContain('aria-label="WhatsApp"');
-      expect(inner(whatsapp).replace(/<[^>]+>/g, '').trim(), `/${lang}/: WhatsApp link is icon-only`).toBe('');
+      expect(inner(whatsapp), `/${lang}/: WhatsApp visible label`).toContain(
+        '<span class="footer-social-label">WhatsApp</span>',
+      );
+      for (const [name, anchor] of [['YouTube', youtube], ['WhatsApp', whatsapp]]) {
+        expect(inner(anchor).indexOf('<svg'), `/${lang}/: ${name} mark first`).toBeLessThan(
+          inner(anchor).indexOf('footer-social-label'),
+        );
+      }
 
       for (const [i, anchor] of anchors.entries()) {
         expect(open(anchor), `/${lang}/: social link ${i} opens a new tab`).toContain('target="_blank"');

@@ -152,6 +152,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-2);
   min-width: 44px;
   min-height: 44px;
   color: var(--bi-on-ext-1);
@@ -171,11 +172,16 @@
 
 /* The two Instagram accounts (#49, spec S9) show their handle beside the mark so
    the two links are told apart; the mark keeps the icon links' size. */
-.footer .footer-social-account {
-  gap: var(--space-2);
+.footer .footer-social-handle {
+  font-size: var(--t-small);
+  line-height: 1;
+  white-space: nowrap;
 }
 
-.footer .footer-social-handle {
+/* YouTube and WhatsApp labels stay hidden above the phone breakpoint, where
+   those links remain icon-only (owner L8 follow-up). */
+.footer .footer-social-label {
+  display: none;
   font-size: var(--t-small);
   line-height: 1;
   white-space: nowrap;

@@ -147,6 +147,78 @@ describe('footer groups layout: Síguenos under Actúa', () => {
   });
 });
 
+// Owner L8 follow-up: on phones the four Síguenos links are a tidy,
+// left-aligned two-column grid sharing the left edge of the Actúa heading and
+// button and the Síguenos heading: row 1 the two Instagram handles, row 2
+// YouTube and WhatsApp with their visible labels. No orphan mark, no wrapped
+// handle at 320–430 px. Tablet and desktop keep the existing icon row.
+describe('footer socials on phones: two-column grid under Síguenos', () => {
+  let phone;
+
+  beforeAll(() => {
+    phone = mediaCss(css, (header) => header.includes('640px'));
+  });
+
+  it('phones lay the socials out as a two-column grid with items starting at the left edge', () => {
+    expect(declValue(phone, '.footer-socials', 'display'), 'phone: grid, not a wrapping flex row').toBe('grid');
+    const rawCols = declValue(phone, '.footer-socials', 'grid-template-columns') ?? '';
+    // The minifier keeps repeat() as written; expand it to count the columns.
+    const repeat = rawCols.match(/^repeat\((\d+),\s*(.+)\)$/);
+    const cols = repeat
+      ? Array.from({ length: Number(repeat[1]) }, () => repeat[2].trim())
+      : tracks(rawCols);
+    expect(cols, 'phone: two columns, one per item in each row').toHaveLength(2);
+    for (const col of cols) {
+      expect(col, 'phone: each column shares the width').toMatch(/^(1fr|minmax\(0,\s*1fr\)|minmax\(0,\s*100%\))$/);
+    }
+    expect(declValue(phone, '.footer-socials', 'align-items'), 'phone: row items stretch to equal heights').toBe('stretch');
+    expect(declValue(phone, '.footer-socials', 'flex-wrap'), 'phone: no flex wrapping').toBeUndefined();
+    expect(declValue(phone, '.footer-social', 'justify-content'), 'phone: items are left-aligned').toBe('flex-start');
+    expect(declValue(phone, '.footer-social', 'width'), 'phone: each link fills its grid column').toBe('100%');
+    expect(declValue(css, '.footer-social', 'min-height'), 'all four links share one item height').toBe('44px');
+  });
+
+  it('phones show the YouTube and WhatsApp labels; tablet and desktop keep the icon row', () => {
+    expect(declRules(css, '.footer-socials').some((d) => d.get('display') === 'flex'), 'base: the icon row stays flex').toBe(
+      true,
+    );
+    expect(hasDecl(css, '.footer-social-label', 'display', /^none$/), 'base: channel labels hidden').toBe(true);
+    expect(declValue(phone, '.footer-social-label', 'display'), 'phone: channel labels visible').toMatch(
+      /^(inline|inline-block|flex)$/,
+    );
+  });
+
+  it('phone handles stay on one line and shrink slightly so neither column wraps at 320 px', () => {
+    expect(declValue(css, '.footer-social-handle', 'white-space'), 'handles never wrap').toBe('nowrap');
+    const size = parseFloat(declValue(phone, '.footer-social-handle', 'font-size') ?? '');
+    expect(size, 'phone handle font-size is reduced').toBeGreaterThan(0);
+    expect(size, 'phone handle font-size is 13px or less').toBeLessThanOrEqual(13);
+  });
+
+  it('Actúa heading and button, Síguenos heading and the social grid share one left edge on phones', () => {
+    expect(tracks(declValue(phone, '.footer-groups', 'grid-template-columns') ?? ''), 'phone: one group column').toHaveLength(1);
+    expect(declValue(phone, '.footer-groups', 'justify-content'), 'phone: groups fill the column').toBe('stretch');
+    const insetProps = ['margin', 'margin-left', 'margin-inline', 'margin-inline-start', 'padding', 'padding-left', 'padding-inline', 'padding-inline-start'];
+    const zero = /^(0|0px|0 0|0px 0px)$/;
+    for (const selector of ['.footer-groups', '.footer-group', '.footer-group-title', '.footer-socials', '.footer-social']) {
+      for (const d of declRules(phone, selector)) {
+        for (const prop of insetProps) {
+          if (!d.has(prop)) continue;
+          expect(d.get(prop), `phone ${selector} ${prop} adds no left inset`).toMatch(zero);
+        }
+      }
+    }
+    for (const selector of ['.footer-group ul', '.footer-group-title']) {
+      for (const d of declRules(css, selector)) {
+        for (const prop of ['margin', 'margin-left', 'margin-inline', 'margin-inline-start']) {
+          if (!d.has(prop)) continue;
+          expect(d.get(prop), `${selector} ${prop} is zero`).toMatch(zero);
+        }
+      }
+    }
+  });
+});
+
 // The logo reveal is time-based: the script arms it, and it plays on arrival
 // at the page end. Static without script or under reduced motion.
 describe('footer logo reveal', () => {
