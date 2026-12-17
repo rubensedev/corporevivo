@@ -9,6 +9,8 @@
 // next section"). Without script or with reduced motion everything reads in
 // its resting state (the dots simply stay off), as in the artboard.
 import approachPhoto from '../assets/photos/provisional/provisional-approach-breathing-outdoors.jpg?url';
+import scrollProgressSource from '../scripts/scroll-progress.mjs?raw';
+import approachStepsSource from '../scripts/approach-steps.mjs?raw';
 
 const { approach, lang } = Astro.props;
 
@@ -25,6 +27,12 @@ const APPROACH_ALT = {
 // The body prose is plain sentences (site-copy.md); the artboard shows a
 // single body paragraph under the subtitle.
 const paragraphs = approach.body.trim().split(/\n\s*\n/).map((p) => p.trim());
+
+// The step markers' script: the shared scroll helper, then the component module,
+// each with its trailing export statement stripped, then the entry call. Built
+// like the theme and language scripts, so the browser runs the tested code.
+const moduleBody = (source) => source.replace(/^export \{[\s\S]*?\};\s*$/m, '').trim();
+const approachScript = `${moduleBody(scrollProgressSource)}\n${moduleBody(approachStepsSource)}\nenhanceApproachSteps();`;
 ---
 
 <section id={approach.data.anchor} data-approach aria-labelledby="approach-title">
@@ -61,44 +69,4 @@ const paragraphs = approach.body.trim().split(/\n\s*\n/).map((p) => p.trim());
   </div>
 </section>
 
-<script is:inline>
-  // The approach step markers (artboard): the dot of the step on screen
-  // lights up with the scroll, quietly. Without script or with reduced
-  // motion the dots rest and the content reads complete without JS.
-  function enhanceApproachSteps() {
-    var container = document.querySelector('[data-approach-steps]');
-    if (!container) return;
-    var steps = Array.prototype.slice.call(container.querySelectorAll('.step'));
-    if (!steps.length) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!('requestAnimationFrame' in window)) return;
-    var section = document.querySelector('[data-approach]');
-    var ticking = false;
-    var update = function () {
-      ticking = false;
-      var mid = window.innerHeight * 0.45;
-      var current = 0;
-      for (var i = 0; i < steps.length; i++) {
-        if (steps[i].getBoundingClientRect().top <= mid) current = i;
-      }
-      // When the section has fully entered the screen, the step being read
-      // is the last one even if its start never reaches the read line.
-      if (section && section.getBoundingClientRect().bottom <= window.innerHeight + 1) {
-        current = steps.length - 1;
-      }
-      steps.forEach(function (step, i) {
-        step.classList.toggle('active', i === current);
-      });
-    };
-    var onScroll = function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
-  }
-
-  enhanceApproachSteps();
-</script>
+<script is:inline set:html={approachScript}></script>

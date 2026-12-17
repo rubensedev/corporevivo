@@ -24,6 +24,9 @@
 // on desktop, and aria-expanded tells screen readers the state. Without
 // script or under reduced motion the static resting grid shows, the default
 // state of this markup and of site.css.
+import scrollProgressSource from '../scripts/scroll-progress.mjs?raw';
+import servicesTrackSource from '../scripts/services-track.mjs?raw';
+
 const { sessions, cards, lang } = Astro.props;
 
 const homePath = `/${lang}/`;
@@ -37,6 +40,12 @@ const photoFiles = import.meta.glob('../assets/photos/provisional/*.jpg', {
   eager: true,
 });
 const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
+
+// The track script: the shared scroll helper, then the component module, each
+// with its trailing export statement stripped, then the entry call. Built like
+// the theme and language scripts, so the browser runs the tested code.
+const moduleBody = (source) => source.replace(/^export \{[\s\S]*?\};\s*$/m, '').trim();
+const servicesScript = `${moduleBody(scrollProgressSource)}\n${moduleBody(servicesTrackSource)}\nenhanceServicesTrack();`;
 ---
 
 <section id={sessions.data.anchor} data-services aria-labelledby="services-title">
@@ -81,111 +90,4 @@ const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
   </div>
 </section>
 
-<script is:inline>
-  // The services track scroll (artboard .fx #servicios): the section pins
-  // for a screen and a half and the vertical scroll drives the cards
-  // horizontally. The fx class on <html> switches the pinned CSS on; the
-  // default markup and CSS keep the static resting grid, so no script and
-  // reduced motion lose no content. S9(a) (owner L19): the run is not
-  // desktop-gated any more — below the breakpoint the same pinned CSS runs
-  // in svh units and the cards get the touch tap-reveal.
-  function enhanceServicesTrack() {
-    var section = document.querySelector('[data-services]');
-    var track = document.querySelector('[data-services-track]');
-    if (!section || !track) return;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var desktop = window.matchMedia('(min-width: 1025px)').matches;
-    if (reduce || !('requestAnimationFrame' in window)) return;
-    document.documentElement.classList.add('fx');
-    var clamp01 = function (v) {
-      return v < 0 ? 0 : v > 1 ? 1 : v;
-    };
-    // S9(a) (owner L19): below the desktop breakpoint there is no hover,
-    // so a card shows only its photo and name and a tap reveals the panel
-    // the desktop hover shows. The first tap on a card never follows the
-    // card's link; tapping the card again, or tapping another card, closes
-    // it; the revealed «Ver …» button follows its link. Keyboard focus
-    // reveals the content as on desktop (the :focus-visible CSS), and
-    // aria-expanded announces the state to screen readers.
-    if (!desktop) {
-      var cards = Array.prototype.slice.call(track.querySelectorAll('.svc-card'));
-      var closeCards = function (keep) {
-        cards.forEach(function (card) {
-          if (card === keep) return;
-          card.classList.remove('svc-open');
-          card.setAttribute('aria-expanded', 'false');
-        });
-      };
-      var openCard = function (card) {
-        closeCards(card);
-        card.classList.add('svc-open');
-        card.setAttribute('aria-expanded', 'true');
-      };
-      var closeCard = function (card) {
-        card.classList.remove('svc-open');
-        card.setAttribute('aria-expanded', 'false');
-      };
-      cards.forEach(function (card) {
-        card.setAttribute('aria-expanded', 'false');
-        card.addEventListener('click', function (e) {
-          if (!card.classList.contains('svc-open')) {
-            // First tap: reveal, never follow the card link.
-            e.preventDefault();
-            openCard(card);
-            return;
-          }
-          // The revealed «Ver …» button follows its link.
-          if (e.target.closest('.svc-btn')) return;
-          // A keyboard-opened card keeps its content while it is focused.
-          if (card.matches(':focus-visible')) return;
-          // Tapping the open card again closes it.
-          e.preventDefault();
-          closeCard(card);
-        });
-        card.addEventListener('focusin', function () {
-          if (card.matches(':focus-visible')) openCard(card);
-        });
-        card.addEventListener('focusout', function () {
-          closeCard(card);
-        });
-      });
-    }
-    var pin = section.querySelector('.services-pin');
-    var update = function () {
-      // S24 (owner L20): the pin holds the heading, so it is the first
-      // child of the section and its flow position is the section's top
-      // padding. The pin starts when its top — the heading's top — reaches
-      // the header line, and the horizontal run keeps its fixed 900px. The
-      // section measures that flow position plus the run plus one pinned
-      // screen, as the artboard's testimonial mosaic measures its own
-      // height. pin.offsetTop is not used: while the pin is stuck it
-      // includes the stick offset, which made the section grow every frame.
-      var pinTop = parseFloat(getComputedStyle(section).paddingTop) || 0;
-      // The pin sticks below the header (its CSS top), so the run starts
-      // when its flow position reaches that line and the section holds
-      // the run plus the pin's own height.
-      var stick = parseFloat(getComputedStyle(pin).top) || 0;
-      var height = Math.round(pinTop + 900 + pin.offsetHeight);
-      if (Math.abs(section.offsetHeight - height) > 1) {
-        section.style.height = height + 'px';
-      }
-      var ps = clamp01((stick - section.getBoundingClientRect().top - pinTop) / 900);
-      var max = Math.max(track.scrollWidth - track.clientWidth, 0);
-      track.style.transform = 'translateX(' + (-ps * max) + 'px)';
-    };
-    var ticking = false;
-    var onScroll = function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        ticking = false;
-        update();
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
-  }
-
-  enhanceServicesTrack();
-</script>
+<script is:inline set:html={servicesScript}></script>

@@ -1,6 +1,6 @@
 # Landing behaviour
 
-How the landing moves: the scroll and load effects of the home page. The source of truth for behaviour is the site — `src/components/*.astro` and the section files of `src/styles/` (map at the end of this document) — not the artboard. `design/landing/02-bloques-limpios.html` is the visual reference only: it keeps layout, copy, photos, colours, type and the static resting states, and carries no scroll computation.
+How the landing moves: the scroll and load effects of the home page. The source of truth for behaviour is the site — `src/components/*.astro`, the modules of `src/scripts/` and the section files of `src/styles/` (map at the end of this document) — not the artboard. `design/landing/02-bloques-limpios.html` is the visual reference only: it keeps layout, copy, photos, colours, type and the static resting states, and carries no scroll computation.
 
 Every effect is additive. The default markup and CSS are the complete resting state — what no-JS and `prefers-reduced-motion: reduce` see — and each script only switches its motion on; the global reduced-motion rule kills all animations and transitions.
 
@@ -37,6 +37,18 @@ Icons (T3, spec S12, owner L9): each option shows a Lucide icon (ISC licence) �
 | Remembered choice | `src/theme/theme.mjs`, inlined in the `<head>` of every page by `BaseLayout.astro` | The choice is stored in `localStorage` under `corporevivo:theme` and applied before the first paint, so a dark page never flashes light. Automático removes the stored choice. Every copy of the switch on the page stays in step. |
 | Icons | `src/components/ThemeSwitcher.astro`, `src/components/icons/LucideIcon.astro`, `src/styles/theme-switcher.css` | Lucide Monitor, Sun and Moon inlined (no package). The selected option is shown by `:has(input:checked)`, the focus ring by `:has(input:focus-visible)`. |
 | No script | — | The page follows the device setting; the footer radios still switch the theme for the visit through CSS `:has()`, without remembering it. |
+
+## Scripts
+
+The component scripts live in modules under `src/scripts/`, not in the `.astro` files:
+
+| Module | Used by | Holds |
+| --- | --- | --- |
+| `scroll-progress.mjs` | the pinned runs and the step markers (shared) | `clamp01`, `runProgress`, `motionAllowed`, `prefersReducedMotion`, `followScroll` (rAF-throttled scroll and resize) |
+| `approach-steps.mjs` | `ApproachSection.astro` | `activeStepIndex` (the lit step, pure), `enhanceApproachSteps` |
+| `services-track.mjs` | `ServicesSection.astro` | `enhanceServicesTrack` (the pinned track and the touch tap-reveal) |
+
+Inlining rule: each component builds one `<script is:inline set:html>` from its modules, as the theme and language scripts do. The shared helper comes first, then the component module, each with its trailing `export {…};` stripped, then the entry call (`enhanceApproachSteps();`). A component therefore still ships exactly one script, and the browser runs the functions the unit tests import (`tests/scroll-progress.test.mjs`, `tests/approach-steps.test.mjs`). The helper is inlined into each script that uses it, so it ships once per such script. A module has no `import` statement, and its top-level names are function declarations only: every inline script on a page shares one global scope, so a top-level `const` or `let` would clash. The header, testimonials, closing and footer scripts still sit in their `.astro` files.
 
 ## Styles layout
 
