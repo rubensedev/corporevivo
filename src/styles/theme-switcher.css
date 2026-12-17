@@ -1,10 +1,10 @@
-/* Theme switch (issue #9, spec S8; round 2 #38 spec S12): minimal styling on
+/* Theme switch: minimal styling on
    the brand tokens (ADR 0003), kept in the component's own stylesheet like
    switcher.css so the switch can be restyled in one place. The radios stay in
    the DOM, visually hidden but focusable, so the keyboard, the checked state
-   and the no-script :has() rules in site.css keep working. Colours follow the
-   page's text inks; the footer copy (icon-only) takes the footer's inks from
-   its own rules in site.css. */
+   and the no-script :has() rules in layout.css and footer.css keep working.
+   Colours follow the page's text inks; the footer copy (icon-only) takes the
+   footer's inks from its own rules in footer.css. */
 
 .theme-switch {
   display: flex;
@@ -62,7 +62,7 @@
   flex: none;
 }
 
-/* The selected option: the primary colour ring and background (owner L9). */
+/* Selected option: primary ring and background. */
 .theme-opt:has(input:checked) {
   background-color: var(--bi-primary);
   border-color: var(--bi-primary);

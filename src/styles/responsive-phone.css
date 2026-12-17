@@ -1,0 +1,172 @@
+@media (max-width: 640px) {
+  :root {
+    --nav: 56px;
+    --padt: 96px;
+    --padb: 48px;
+    --hgap: 24px;
+    --t-display: 38px;
+    --t-h2: 30px;
+    --t-h3: 22px;
+    --t-lead: 18px;
+    --t-body: 16px;
+    --t-closing-cta: clamp(34px, 9.5vw, 44px);
+  }
+
+  .hero {
+    min-height: 0;
+    height: 100svh;
+  }
+
+  .hero .btn {
+    width: 100%;
+  }
+
+  /* Bottom veil: contrast for the address on the photo. */
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 38%;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--hero-veil);
+  }
+
+  .hero-address {
+    bottom: var(--space-5);
+  }
+
+  /* Flat card on touch: name, text and link always visible. */
+  .services-track {
+    width: min(100% - 2 * var(--gut), var(--wrap-max));
+    margin-inline: auto;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  /* Pinned track: full width, its padding is the only inset, so cards start at the heading's left edge. */
+  html.fx .services-track {
+    width: auto;
+    margin-inline: 0;
+  }
+
+  .svc-card {
+    aspect-ratio: auto;
+    background-color: var(--bi-surface);
+    border: 1px solid var(--bi-border);
+  }
+
+  .svc-card img {
+    position: static;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    filter: none;
+  }
+
+  .svc-veil {
+    display: none;
+  }
+
+  .svc-name {
+    position: static;
+    padding: var(--space-4) var(--space-4) 0;
+    color: var(--bi-text);
+    font-size: var(--t-h3);
+  }
+
+  .svc-panel {
+    position: static;
+    opacity: 1;
+    transform: none;
+    padding: 0 var(--space-4) var(--space-5);
+    gap: var(--space-3);
+  }
+
+  .svc-blurb {
+    max-width: none;
+    font-size: var(--t-body);
+    color: var(--bi-text-muted);
+    text-shadow: none;
+  }
+
+  /* Resting ink is the dark text token: the photo's white ink is invisible on the cream card. */
+  .svc-btn {
+    height: 44px;
+    padding-inline: var(--space-4);
+    font-size: 15px;
+    color: var(--bi-text);
+    border-color: color-mix(in srgb, var(--bi-text) 75%, transparent);
+  }
+
+  /* One column: the desktop columns would leave quotes 160px wide. */
+  .videos-rail {
+    gap: var(--space-4);
+  }
+
+  .mosaic {
+    columns: 1;
+  }
+
+  .fits li {
+    padding-block: var(--space-3);
+  }
+
+  .fits .tick {
+    top: var(--space-3);
+  }
+
+  .channel-cta a,
+  .hero-address a {
+    display: inline-block;
+    padding: var(--space-3) 0;
+  }
+
+  /* The CTA wraps: the desktop nowrap overflows a 390px screen. */
+  #cierre {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .cierre-inner {
+    min-height: 100svh;
+    padding-block: var(--padt);
+  }
+
+  .cierre-cta {
+    white-space: normal;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+  }
+
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+
+  .footer-groups {
+    flex-direction: column;
+    gap: var(--space-6);
+    justify-content: flex-start;
+  }
+
+  .footer-contact a,
+  .footer-groups a,
+  .footer-credit a,
+  .footer .language-switcher a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* 13.4vw leaves about 17px per side at 390px. */
+  .footer-name {
+    font-size: clamp(40px, 13.4vw, 120px);
+  }
+
+  .footer-name-row {
+    height: calc(clamp(40px, 13.4vw, 120px) * 0.78);
+    margin-top: var(--space-7);
+  }
+}

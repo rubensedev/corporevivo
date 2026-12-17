@@ -1,0 +1,277 @@
+/* Shared layout: spacing, type and motion tokens, theme-role aliases with
+   their dark values, base, skip link, button, section rhythm, split and
+   photo frame. Brand tokens are in tokens.css. */
+
+:root {
+  /* Stylelint does not check font sizes yet. */
+  --t-display: 64px;
+  --lh-display: 1.05;
+  --t-h2: 40px;
+  --lh-h2: 1.1;
+  /* One line from 1025px to 1440px. */
+  --t-closing-cta: clamp(48px, 6.4vw, 92px);
+  --lh-closing-cta: 1.1;
+  /* Read by the closing script for its colour mix. */
+  --cierre-tinta: var(--bi-neutral-950);
+  --t-h3: 28px;
+  --lh-h3: 1.2;
+  --t-lead: 20px;
+  --lh-lead: 1.5;
+  --t-body: 18px;
+  --lh-body: 1.5;
+  --t-small: 14px;
+  --lh-small: 1.45;
+  --t-label: 13px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --nav: 72px;
+  --padt: 120px;
+  --padb: 72px;
+  --gut: 80px;
+  --hgap: 48px;
+  --wrap-max: 1280px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-btn: 999px;
+
+  /* Half of the closing bubble's 220vmax, so it is centred. */
+  --cierre-bubble-inset: -110vmax;
+  --tick-nudge: 1px;
+  --tick-clear: 36px;
+  --tick-check-inset: 5px;
+  --step-line-x: 7px;
+  --step-line-start: 26px;
+  --step-dot-top: 18px;
+
+  /* Theme roles; their dark values are below. */
+  --accent-ink: var(--bi-primary-700);
+  --note-ink: var(--bi-neutral-700);
+  --logo-light-ink: none;
+  --logo-colour: block;
+
+  /* The wrap's left edge, never less than the gutter. */
+  --photo-btn-ink: var(--bi-on-primary);
+  --services-inset: max(var(--gut), calc((100vw - var(--wrap-max)) / 2));
+
+  --footer-bleed: calc(50% - 50vw);
+  --footer-mark-gap: 0.14em;
+
+  --link-draw: linear-gradient(currentColor, currentColor);
+  --nav-veil: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bi-neutral-950) 66%, transparent),
+    color-mix(in srgb, var(--bi-neutral-950) 66%, transparent) 72px,
+    color-mix(in srgb, var(--bi-neutral-950) 0%, transparent) 200px
+  );
+  --hero-veil: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bi-neutral-950) 0%, transparent),
+    color-mix(in srgb, var(--bi-neutral-950) 55%, transparent)
+  );
+  --dur-fast: 150ms;
+  --dur: 250ms;
+  --dur-slow: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark values, under the same three conditions as the palette in tokens.css. */
+[data-theme="dark"],
+html:has(input[name="tema"][value="dark"]:checked) {
+  --accent-ink: var(--bi-primary);
+  --note-ink: var(--bi-text-muted);
+  --photo-btn-ink: var(--bi-text);
+  --cierre-tinta: var(--bi-text-muted);
+  --logo-light-ink: block;
+  --logo-colour: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(:has(input[name="tema"][value="light"]:checked)) {
+    --accent-ink: var(--bi-primary);
+    --note-ink: var(--bi-text-muted);
+    --photo-btn-ink: var(--bi-text);
+    --cierre-tinta: var(--bi-text-muted);
+    --logo-light-ink: block;
+    --logo-colour: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Smooth scroll is switched off under reduced motion (motion.css). */
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav) + var(--space-2));
+  font-size: var(--t-body);
+}
+
+body {
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gut), var(--wrap-max));
+  margin-inline: auto;
+}
+
+h1 {
+  font-size: var(--t-display);
+  line-height: var(--lh-display);
+}
+
+h2 {
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+}
+
+h3 {
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3);
+}
+
+.lead {
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
+  color: var(--bi-text-muted);
+}
+
+.alt .lead {
+  color: var(--bi-text);
+}
+
+.small {
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--bi-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Hidden until focused; above the fixed header. */
+.skip {
+  position: absolute;
+  z-index: 100;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  background-color: var(--bi-background);
+  color: var(--bi-text);
+}
+
+.skip:focus {
+  clip-path: none;
+  width: auto;
+  height: auto;
+  top: var(--space-4);
+  left: var(--gut);
+  padding: var(--space-3) var(--space-4);
+  outline-offset: -2px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 48px;
+  padding-inline: var(--space-5);
+  border: none;
+  border-radius: var(--r-btn);
+  font-family: var(--font-text);
+  font-size: var(--t-body);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.btn-primary {
+  background-color: var(--bi-primary);
+  color: var(--bi-on-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--bi-primary-700);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+main > section {
+  min-height: 900px;
+  padding-top: var(--padt);
+  padding-bottom: var(--padb);
+}
+
+main > section.alt {
+  background-color: var(--bi-surface-alt);
+}
+
+.h-block {
+  max-width: 760px;
+  margin-bottom: var(--space-7);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.split > .col-a {
+  grid-column: 1 / 7;
+}
+
+.split > .col-b {
+  grid-column: 7 / 13;
+}
+
+.split > .photo {
+  aspect-ratio: 3 / 4;
+  height: auto;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bi-surface-alt);
+  border-radius: var(--r-lg);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

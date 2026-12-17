@@ -1,7 +1,4 @@
-/* Language switcher (T2, spec S5): minimal styling on the brand tokens
-   (ADR 0003). The final look and position come from the #7 design; this file
-   stays the component's own stylesheet so the design can restyle or move it
-   in one place. */
+/* Language switcher: minimal styling on the brand tokens (ADR 0003), in its own stylesheet so it can be restyled in one place. */
 
 .language-switcher ul {
   display: flex;

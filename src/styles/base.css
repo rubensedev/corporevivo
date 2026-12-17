@@ -1,14 +1,7 @@
-/* Site styles (ADR 0003: own CSS on the brand tokens).
-   Tokens are imported from src/styles/tokens.css — a verbatim copy of
-   brand-identity kit A — and nothing else defines colour or spacing here.
-   stylelint forbids raw colour and spacing values in site CSS. */
+/* Site styles (ADR 0003: own CSS on the brand tokens). Colour and spacing come from tokens.css only. */
 
 :root {
-  /* Font custom properties, adapted from kit/A/tokens/fonts.css. The family
-     names carry the "Variable" suffix because the fonts are self-hosted with
-     the @fontsource-variable packages; the kit ships no font files
-     (kit/A/fonts.md) and variable fonts are the only way to pin the opsz 48 /
-     wdth 100 axes the kit specifies for the display face. */
+  /* Font families: the "Variable" names match the self-hosted @fontsource-variable packages. Variable fonts pin the display face's opsz 48 and wdth 100. */
   --font-display: "Bricolage Grotesque Variable", sans-serif;
   --font-display-weight: 600;
   --font-display-tracking: 0.000em;
