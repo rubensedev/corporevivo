@@ -1,0 +1,105 @@
+# Video testimonials of the home section «Casos de éxito» (issue #49, spec
+# S7 of odd/tasks/home-real-content.md): the eight real YouTube Shorts listed
+# in Log L4, in order — Thalita, Ainari, Yosune, Luis, Gabri, Maite, Oihana
+# and the compilation «Testimonios». `id` is the YouTube video id; the local
+# thumbnail lives at src/assets/photos/testimonials/<id>.jpg (the owner's own
+# videos, docs/knowledge/photography.md). es is the source and eu/en are
+# drafts, with the eu pending-native marker kept in `review`. `title` is the
+# video title (also the iframe title); `play_label` is the accessible name of
+# the play button (docs/knowledge/site-copy.md).
+- id: "fGnZ_eA4T8o"
+  order: 1
+  review:
+    eu: pending-native
+  title:
+    es: "Testimonio de Thalita"
+    eu: "Thalitaren testigantza"
+    en: "Thalita's testimonial"
+  play_label:
+    es: "Reproducir testimonio de Thalita"
+    eu: "Thalitaren testigantza erreproduzitu"
+    en: "Play Thalita's testimonial"
+- id: "Gqn4ntUOhZw"
+  order: 2
+  review:
+    eu: pending-native
+  title:
+    es: "Testimonio de Ainari"
+    eu: "Ainariren testigantza"
+    en: "Ainari's testimonial"
+  play_label:
+    es: "Reproducir testimonio de Ainari"
+    eu: "Ainariren testigantza erreproduzitu"
+    en: "Play Ainari's testimonial"
+- id: "d1LXK2brxUI"
+  order: 3
+  review:
+    eu: pending-native
+  title:
+    es: "Testimonio de Yosune"
+    eu: "Yosuneren testigantza"
+    en: "Yosune's testimonial"
+  play_label:
+    es: "Reproducir testimonio de Yosune"
+    eu: "Yosuneren testigantza erreproduzitu"
+    en: "Play Yosune's testimonial"
+- id: "-cSAZy5_gCQ"
+  order: 4
+  review:
+    eu: pending-native
+  title:
+    es: "Testimonio de Luis"
+    eu: "Luisen testigantza"
+    en: "Luis's testimonial"
+  play_label:
+    es: "Reproducir testimonio de Luis"
+    eu: "Luisen testigantza erreproduzitu"
+    en: "Play Luis's testimonial"
+- id: "Vl9OPD_VDew"
+  order: 5
+  review:
+    eu: pending-native
+  title:
+    es: "Testimonio de Gabri"
+    eu: "Gabriren testigantza"
+    en: "Gabri's testimonial"
+  play_label:
+    es: "Reproducir testimonio de Gabri"
+    eu: "Gabriren testigantza erreproduzitu"
+    en: "Play Gabri's testimonial"
+- id: "08s6NphtGtY"
+  order: 6
+  review:
+    eu: pending-native
+  title:
+    es: "Testimonio de Maite"
+    eu: "Maiten testigantza"
+    en: "Maite's testimonial"
+  play_label:
+    es: "Reproducir testimonio de Maite"
+    eu: "Maiten testigantza erreproduzitu"
+    en: "Play Maite's testimonial"
+- id: "u6e6K438mqk"
+  order: 7
+  review:
+    eu: pending-native
+  title:
+    es: "Testimonio de Oihana"
+    eu: "Oihanaren testigantza"
+    en: "Oihana's testimonial"
+  play_label:
+    es: "Reproducir testimonio de Oihana"
+    eu: "Oihanaren testigantza erreproduzitu"
+    en: "Play Oihana's testimonial"
+- id: "Ja-Uuv9tadM"
+  order: 8
+  review:
+    eu: pending-native
+  title:
+    es: "Testimonios"
+    eu: "Testigantzak"
+    en: "Testimonials"
+  play_label:
+    es: "Reproducir testimonios"
+    eu: "Testigantzak erreproduzitu"
+    en: "Play testimonials"

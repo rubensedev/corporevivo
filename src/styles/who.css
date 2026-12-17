@@ -1,3 +1,8 @@
+/* Keep the standing man and the overhead kettlebell in frame (owner photo). */
+.split > .photo img {
+  object-position: 50% 35%;
+}
+
 .statement {
   font-size: var(--t-lead);
   line-height: var(--lh-lead);

@@ -50,11 +50,37 @@
   color: var(--bi-on-ext-1);
 }
 
+/* Landmark note under the address (#49, spec S9): plain text, quieter than the
+   links it sits between. */
+.footer-address-note {
+  margin: 0;
+  color: color-mix(in srgb, var(--bi-on-ext-1) 65%, transparent);
+}
+
 .footer-groups {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, max-content);
+  align-items: start;
   gap: var(--space-5) var(--space-8);
   justify-content: flex-end;
+}
+
+/* Owner L8: Síguenos sits directly below Actúa, in the same column and
+   left-aligned with it. Explora spans both rows so the two right-hand groups
+   start right under each other whatever the height of the Explora column. */
+.footer-group:nth-child(1) {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.footer-group:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.footer-group:nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
 }
 
 .footer-group {
@@ -126,6 +152,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-2);
   min-width: 44px;
   min-height: 44px;
   color: var(--bi-on-ext-1);
@@ -141,6 +168,23 @@
 
 .footer .footer-social:hover {
   transform: translateY(-2px);
+}
+
+/* The two Instagram accounts (#49, spec S9) show their handle beside the mark so
+   the two links are told apart; the mark keeps the icon links' size. */
+.footer .footer-social-handle {
+  font-size: var(--t-small);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* YouTube and WhatsApp labels stay hidden above the phone breakpoint, where
+   those links remain icon-only (owner L8 follow-up). */
+.footer .footer-social-label {
+  display: none;
+  font-size: var(--t-small);
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .footer-bottom {

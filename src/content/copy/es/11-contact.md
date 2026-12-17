@@ -4,10 +4,13 @@ lang: es
 anchor: cierre
 title: "Da el primer paso"
 cta:
-  label: "Reserva tu valoración inicial"
+  label: "Reserva tu valoración inicial gratis"
   href: "https://tidycal.com/corporevivo/valoracion-inicial"
 phone: "611 13 06 57"
 phone_href: "tel:+34611130657"
+# Pre-filled WhatsApp message (#49, spec S9): a personal message a real person
+# would send, first person. The footer URL-encodes it into the wa.me link.
+whatsapp_message: "Hola Jesús, te escribo desde la web de CorporeVivo. Llevo tiempo sin sentirme a gusto en mi cuerpo y nunca he encajado en un gimnasio. ¿Te parece si hablamos de la valoración inicial gratuita?"
 email: "jesus@corporevivo.com"
 instagram: "https://www.instagram.com/corporevivo/"
 address: "Zarautz Kalea, 33, 20018 Donostia / San Sebastián, Gipuzkoa"
@@ -15,10 +18,12 @@ address: "Zarautz Kalea, 33, 20018 Donostia / San Sebastián, Gipuzkoa"
 footer:
   groups: ["Explora", "Actúa", "Síguenos"]
   nav: ["Inicio", "Método", "Servicios", "Sobre mí", "FAQ", "Contacto"]
-  reservar: "Reserva ahora"
+  reservar: "Reserva tu valoración inicial gratis"
   instagram: "Instagram"
   youtube: "YouTube"
+  whatsapp: "WhatsApp"
   address: "Zarautz Kalea, 33"
+  address_note: "Frente al polideportivo de Benta Berri"
   city: "20018 Donostia / San Sebastián"
   copyright: "© CorporeVivo · Estudio de movimiento en Donostia."
   legal: ["Aviso legal", "Privacidad"]

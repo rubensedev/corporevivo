@@ -4,7 +4,7 @@ lang: es
 title: "Descubre lo que tu cuerpo es capaz de hacer"
 subtitle: "Un espacio donde el movimiento, la fuerza y la conciencia se unen para que te muevas mejor."
 cta:
-  label: "Reserva tu valoración inicial"
+  label: "Reserva tu valoración inicial gratis"
   href: "/es/"
 secondary_cta:
   label: "Cómo trabajamos"

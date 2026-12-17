@@ -1,0 +1,27 @@
+---
+// Star mark of the Google review cards (#49, spec S8 of
+// odd/tasks/home-real-content.md): five per card, filled up to the review's
+// real Google rating (Luis Gorospe 4, the rest 5). aria-hidden: the stars row
+// carries the accessible text. Colour comes from the row (currentColor);
+// empty stars are outlined.
+interface Props {
+  filled: boolean;
+}
+
+const { filled } = Astro.props;
+---
+
+<svg
+  class:list={['star-icon', filled ? 'filled' : 'empty']}
+  viewBox="0 0 24 24"
+  width="16"
+  height="16"
+  fill={filled ? 'currentColor' : 'none'}
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"></path>
+</svg>

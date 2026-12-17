@@ -4,7 +4,7 @@ lang: en
 title: "Discover what your body is capable of"
 subtitle: "A space where movement, strength and awareness come together to help you move better."
 cta:
-  label: "Book your initial assessment"
+  label: "Book your free initial assessment"
   href: "/en/"
 secondary_cta:
   label: "How we work"

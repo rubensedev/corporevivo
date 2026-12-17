@@ -9,7 +9,6 @@
     --t-h3: 22px;
     --t-lead: 18px;
     --t-body: 16px;
-    --t-closing-cta: clamp(34px, 9.5vw, 44px);
   }
 
   .hero {
@@ -93,7 +92,7 @@
 
   /* Resting ink is the dark text token: the photo's white ink is invisible on the cream card. */
   .svc-btn {
-    height: 44px;
+    min-height: 44px;
     padding-inline: var(--space-4);
     font-size: 15px;
     color: var(--bi-text);
@@ -123,7 +122,6 @@
     padding: var(--space-3) 0;
   }
 
-  /* The CTA wraps: the desktop nowrap overflows a 390px screen. */
   #cierre {
     min-height: 0;
     padding: 0;
@@ -135,7 +133,6 @@
   }
 
   .cierre-cta {
-    white-space: normal;
     text-decoration-thickness: 3px;
     text-underline-offset: 8px;
   }
@@ -146,9 +143,17 @@
   }
 
   .footer-groups {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
-    justify-content: flex-start;
+    justify-content: stretch;
+  }
+
+  /* Phone: one column, Explora, then Actúa, then Síguenos directly below it. */
+  .footer-group:nth-child(1),
+  .footer-group:nth-child(2),
+  .footer-group:nth-child(3) {
+    grid-column: 1;
+    grid-row: auto;
   }
 
   .footer-contact a,
@@ -158,6 +163,33 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+  }
+
+  /* Owner L8 follow-up: phones show Síguenos as a tidy, left-aligned two-column
+     grid sharing the left edge of the Actúa heading and button (row 1 the two
+     Instagram handles, row 2 YouTube and WhatsApp with their visible labels),
+     so no mark sits alone on a second line and no handle wraps at 320-430px. */
+  .footer .footer-socials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    width: 100%;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .footer .footer-social {
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+  }
+
+  .footer .footer-social-handle {
+    font-size: 13px;
+  }
+
+  .footer .footer-social-label {
+    display: inline;
+    font-size: var(--t-small);
   }
 
   /* 13.4vw leaves about 17px per side at 390px. */

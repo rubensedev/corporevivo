@@ -73,16 +73,27 @@ if (!hero || !who || !approach || !sessions || !testimonialsCopy || !closingCopy
     `home copy incomplete for ${lang}: hero, who-it-is-for, approach, sessions, testimonials, contact`,
   );
 }
-// The testimonial quotes come from the testimonials collection data file
+// The written testimonials come from the testimonials collection data file
 // (src/content/testimonials.yaml), each item holding es, eu and en side by
 // side: the page language is resolved from the item's language fields and
-// the mosaic order is the item `order` (the old file numbers 01-, 02-, …).
+// the display order is the item `order`. Those are the real Google reviews
+// (#49, spec S8), with their real ratings.
 const testimonials = (await getCollection('testimonials'))
   .sort((a, b) => a.data.order - b.data.order)
   .map((entry) => ({
     quote: entry.data.quote[lang],
-    author: entry.data.author[lang],
-    wide: entry.data.wide,
+    author: entry.data.author,
+    rating: entry.data.rating,
+  }));
+// The video testimonials come from the videos collection data file
+// (src/content/videos.yaml): the eight real YouTube Shorts (#49, spec S7),
+// in `order`, with the title and play label of the page language.
+const videos = (await getCollection('videos'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => ({
+    id: entry.data.id,
+    title: entry.data.title[lang],
+    play_label: entry.data.play_label[lang],
   }));
 // The service cards come from the sessions collection data file
 // (src/content/sessions.yaml), the page language resolved the same way and
@@ -95,7 +106,6 @@ const sessionCards = (await getCollection('sessions'))
     link_label: entry.data.link_label[lang],
     alt: entry.data.alt[lang],
     photo: entry.data.photo,
-    booking: entry.data.booking,
   }));
 ---
 
@@ -121,7 +131,7 @@ const sessionCards = (await getCollection('sessions'))
     <WhoItIsFor who={who} lang={lang} />
     <ApproachSection approach={approach} lang={lang} />
     <ServicesSection sessions={sessions} cards={sessionCards} lang={lang} />
-    <TestimonialsSection copy={testimonialsCopy} testimonials={testimonials} lang={lang} />
+    <TestimonialsSection copy={testimonialsCopy} testimonials={testimonials} videos={videos} lang={lang} />
     <ClosingSection copy={closingCopy} lang={lang} />
   </main>
   <script is:inline set:html={switcherScript}></script>

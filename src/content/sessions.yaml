@@ -1,16 +1,16 @@
-# Sessions of the services section «Un enfoque diferente del movimiento»
-# (#13, spec S2 of odd/tasks/home-sections.md): one item per card, its text
-# fields holding es, eu and en side by side (owner decision on the many
+# Services of the section «Un enfoque diferente del movimiento»
+# (#13, spec S5 of odd/tasks/home-real-content.md): one item per card, its
+# text fields holding es, eu and en side by side (owner decision on the many
 # small content files, L6 of odd/tasks/home-sections.md; the rule is
 # recorded in docs/knowledge/site-copy.md). es is the source: when copy
 # changes, change Spanish first, then port to eu and en. `order` is the
-# card order of the section; the photo names a provisional file of
+# card order of the section; the photo names an owner photo of
 # src/assets/photos/provisional/ (docs/knowledge/photography.md) and alt
-# carries its draft alt text in each language. `review` keeps the eu
-# pending-native marker of the unreviewed Basque drafts.
+# carries its alt text in each language. `review` keeps the eu pending-native
+# marker of the unreviewed Basque drafts.
 - id: ground
   order: 1
-  photo: provisional-hero-adults-studio-stretch.jpg
+  photo: ground.webp
   review:
     eu: pending-native
   name:
@@ -18,62 +18,104 @@
     eu: "Ground"
     en: "Ground"
   blurb:
-    es: "Suelo y peso corporal para explorar patrones básicos de movimiento: movilidad, coordinación, estabilidad y fuerza."
-    eu: "Lurra eta gorputz-pisuak oinarritzat hartuta mugimendu-eredu basikoak lantzea: mugikortasuna, koordinazioa, egonkortasuna eta indarra."
-    en: "Floor and bodyweight work to explore basic movement patterns: mobility, coordination, stability and strength."
+    es: "Organización neuromotriz y aprendizaje del movimiento."
+    eu: "Antolakuntza neuromotorea eta mugimenduaren ikaskuntza."
+    en: "Neuromotor organisation and movement learning."
   link_label:
     es: "Ver Ground"
     eu: "Ground ikusi"
     en: "See Ground"
   alt:
-    es: "Dos personas de mediana edad estirando en colchonetas en un estudio luminoso con grandes ventanas"
-    eu: "Bi heldu matetan luzatzen estudio argitsu batean, leiho altuekin"
-    en: "Two adults in their fifties stretching on mats in a bright studio with tall windows"
-- id: functional-pnm
+    es: "Tres personas en un estudio de movimiento: un hombre en cuclillas sobre una colchoneta con los brazos extendidos y dos mujeres de pie con los brazos abiertos"
+    eu: "Hiru pertsona mugimendu-estudio batean: gizon bat kukubilkatuta mat batean besoak luzatuta, eta bi emakume zutik besoak zabalik"
+    en: "Three people in a movement studio: a man squatting on a mat with his arms outstretched and two women standing with their arms open"
+- id: bodyweight
   order: 2
-  photo: provisional-session-kettlebells-pair.jpg
+  photo: bodyweight.webp
   review:
     eu: pending-native
   name:
-    es: "Functional+ (PNM)"
-    eu: "Functional+ (PNM)"
-    en: "Functional+ (PNM)"
+    es: "Entrenamiento bodyweight"
+    eu: "Gorputz-pisuko entrenamendua"
+    en: "Bodyweight training"
   blurb:
-    es: "Fuerza y capacidades físicas desde la Programación Neuromotriz, con kettlebells, clubbells y el propio peso corporal."
-    eu: "Programazio Neuromotorrean oinarritutako indarra eta gaitasun fisikoak, kettlebell, clubbell eta gorputz-pisuarekin."
-    en: "Strength and physical abilities built on Neuromotor Programming, using kettlebells, clubbells and your own bodyweight."
+    es: "Movilidad, fuerza, coordinación y control a través del propio peso corporal."
+    eu: "Mugikortasuna, indarra, koordinazioa eta kontrola gorputz-pisuaren bidez."
+    en: "Mobility, strength, coordination and control through your own bodyweight."
+  link_label:
+    es: "Ver Entrenamiento bodyweight"
+    eu: "Gorputz-pisuko entrenamendua ikusi"
+    en: "See Bodyweight training"
+  alt:
+    es: "Hombre en equilibrio sobre las manos en postura de cuervo sobre una colchoneta, en un estudio con pared de piedra y kettlebells"
+    eu: "Gizon bat eskuekin orekan, bele-jarreran, mat batean, harrizko horma eta kettlebell-ak dituen estudio batean"
+    en: "A man balancing on his hands in a crow pose on a mat in a studio with a stone wall and kettlebells"
+- id: functional-plus
+  order: 3
+  photo: functional+.webp
+  review:
+    eu: pending-native
+  name:
+    es: "Functional+"
+    eu: "Functional+"
+    en: "Functional+"
+  blurb:
+    es: "Fuerza, estabilidad y transferencia a la vida cotidiana."
+    eu: "Indarra, egonkortasuna eta eguneroko bizitzara transferentzia."
+    en: "Strength, stability and transfer to everyday life."
   link_label:
     es: "Ver Functional+"
-    eu: "Functional+ (PNM) ikusi"
-    en: "See Functional+ (PNM)"
+    eu: "Functional+ ikusi"
+    en: "See Functional+"
   alt:
-    es: "Dos adultos entrenando con kettlebells al aire libre"
-    eu: "Bi heldu kettlebell-ekin entrenatzen kanpoan"
-    en: "Two adults training with kettlebells outdoors"
-- id: restorative-postural
-  order: 3
-  photo: provisional-contact-breathing.jpg
+    es: "Dos mujeres entrenando con kettlebells en un estudio de movimiento"
+    eu: "Bi emakume kettlebell-ekin entrenatzen mugimendu-estudio batean"
+    en: "Two women training with kettlebells in a movement studio"
+- id: clubbells
+  order: 4
+  photo: clubbells.webp
   review:
     eu: pending-native
   name:
-    es: "Trabajo restaurativo y postural"
-    eu: "Lan restauratibo eta posturala"
-    en: "Restorative and postural work"
+    es: "Clubbells"
+    eu: "Clubbells"
+    en: "Clubbells"
   blurb:
-    es: "Un espacio para bajar el ritmo, atender la respiración y reorganizar el cuerpo con calma."
-    eu: "Doadiago egoteko espazioa: arreta, arnasketa eta gorputza lasaitasunez berrantolatzea."
-    en: "A space to slow down, pay attention to breathing and reorganise the body with calm."
+    es: "Integramos distintas herramientas y metodologías para desarrollar una capacidad corporal más completa."
+    eu: "Tresna eta metodologia desberdinak elkartzen ditugu gorputz-gaitasun osoagoa garatzeko."
+    en: "We bring together different tools and methodologies to develop a more complete physical capacity."
   link_label:
-    es: "Ver trabajo restaurativo"
-    eu: "Lan restauratiboa ikusi"
-    en: "See restorative work"
+    es: "Ver Clubbells"
+    eu: "Clubbells ikusi"
+    en: "See Clubbells"
   alt:
-    es: "Persona adulta con las manos sobre el pecho y el abdomen, respirando con calma al aire libre"
-    eu: "Heldu bat eskuak bularrean eta sabelaldean, lasai arnasten kanpoan"
-    en: "An adult with hands on chest and belly, breathing calmly outdoors"
+    es: "Hombre de pie sobre una colchoneta sosteniendo un clubbell con ambas manos en un estudio de movimiento"
+    eu: "Gizon bat zutik mat batean, clubbell bat bi eskuekin eusten, mugimendu-estudio batean"
+    en: "A man standing on a mat holding a clubbell with both hands in a movement studio"
+- id: restorative-yoga
+  order: 5
+  photo: yoga.webp
+  review:
+    eu: pending-native
+  name:
+    es: "Yoga restaurativo"
+    eu: "Yoga restauratiboa"
+    en: "Restorative yoga"
+  blurb:
+    es: "Respiración, regulación y alineación."
+    eu: "Arnasketa, erregulazioa eta lerrokatzea."
+    en: "Breathing, regulation and alignment."
+  link_label:
+    es: "Ver Yoga restaurativo"
+    eu: "Yoga restauratiboa ikusi"
+    en: "See Restorative yoga"
+  alt:
+    es: "Tres personas en postura de triángulo sobre esterillas de yoga con bloques, en un estudio luminoso"
+    eu: "Hiru pertsona triangelu-jarreran yoga-esterilla eta blokeekin, estudio argitsu batean"
+    en: "Three people in a triangle pose on yoga mats with blocks in a bright studio"
 - id: k-stretch
-  order: 4
-  photo: provisional-session-stretching-mat.jpg
+  order: 6
+  photo: kstretch.webp
   review:
     eu: pending-native
   name:
@@ -81,39 +123,14 @@
     eu: "K-Stretch"
     en: "K-Stretch"
   blurb:
-    es: "Trabajo de las cadenas musculares en posiciones específicas, para una mayor conciencia corporal y un trabajo postural adaptado."
-    eu: "Kate muskularrak posizio espezifikoen bidez lantzea, gorputz-kontzientzia handiagoa lortzeko eta lan posturala egokituz."
-    en: "Work on the muscular chains through specific positions, for greater body awareness and adapted postural work."
+    es: "Entrenamiento postural y liberación miofascial."
+    eu: "Entrenamendu posturala eta liberazio miofasziala."
+    en: "Postural training and myofascial release."
   link_label:
     es: "Ver K-Stretch"
     eu: "K-Stretch ikusi"
     en: "See K-Stretch"
   alt:
-    es: "Primer plano de una mujer adulta estirando la pierna sobre una colchoneta"
-    eu: "Emakume heldu bat hanka luzatzen mat batean, hurbiletik"
-    en: "Close-up of an adult woman stretching her leg on a mat"
-- id: initial-assessment
-  order: 5
-  photo: provisional-session-one-to-one-assessment.jpg
-  review:
-    eu: pending-native
-  # True on the artboard's fifth card («Valoración inicial»), the booking
-  # action: the component opens it in a new tab (booking placeholder per
-  # spec S5) instead of the same-tab Servicios placeholder.
-  booking: true
-  name:
-    es: "Valoración inicial"
-    eu: "Hasierako ebaluazioa"
-    en: "Initial assessment"
-  blurb:
-    es: "El primer paso: conversar, conocer tu historia y explorar tu punto de partida."
-    eu: "Lehen urratsa: hitz egin, zure historia ezagutu eta zure abiapuntua aztertzea."
-    en: "The first step: talk, get to know your story and explore your starting point."
-  link_label:
-    es: "Reserva tu valoración inicial"
-    eu: "Erreserbatu hasierako ebaluazioa"
-    en: "Book your initial assessment"
-  alt:
-    es: "Entrenadora conversando con un hombre mayor sentado en una colchoneta durante una valoración"
-    eu: "Entrenatzailea adineko gizon batekin hitz egiten, mat batean eserita, balorazio batean"
-    en: "A trainer talking with an older man seated on a mat during an assessment"
+    es: "Mujer tumbada en una tabla inclinada de madera con los brazos extendidos, acompañada por un entrenador en un estudio de movimiento"
+    eu: "Emakume bat egurrezko ohol makurtu batean etzanda, besoak luzatuta, entrenatzaile batekin batera mugimendu-estudio batean"
+    en: "A woman lying on an inclined wooden stretch board with her arms extended, accompanied by a trainer in a movement studio"

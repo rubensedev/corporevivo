@@ -31,11 +31,24 @@
 
 .quote blockquote {
   font-size: 16px;
+  font-style: italic;
 }
 
-.quote.wide blockquote {
-  font-size: var(--t-lead);
-  line-height: 1.45;
+.stars {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+  color: var(--bi-accent);
+}
+
+.star-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.star-icon.empty {
+  color: var(--bi-neutral-400);
 }
 
 .quote cite {
@@ -44,6 +57,33 @@
   font-style: normal;
   font-size: var(--t-small);
   color: var(--bi-text-muted);
+}
+
+.reviews-link {
+  flex: none;
+  margin-top: var(--space-4);
+}
+
+.reviews-summary {
+  font-size: var(--t-small);
+  color: var(--bi-text-muted);
+}
+
+.reviews-cta {
+  margin-top: var(--space-2);
+}
+
+.reviews-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.google-g {
+  flex: none;
+  width: 18px;
+  height: 18px;
 }
 
 .videos-rail {
@@ -67,7 +107,50 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   opacity: 0.8;
+}
+
+.video-facade {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--bi-on-ext-1);
+  cursor: pointer;
+}
+
+.video-facade:focus-visible {
+  outline: 2px solid var(--bi-focus);
+  outline-offset: -2px;
+}
+
+.video-facade:hover img {
+  opacity: 1;
+}
+
+.video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--bi-primary);
+  color: var(--bi-on-primary);
+  transform: translate(-50%, -50%);
+}
+
+.video-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .channel-cta {
@@ -81,7 +164,8 @@
   }
 }
 
-/* Columns are released so the flow order can change without script. */
+/* Columns are released so the flow order can change without script: title,
+   videos, channel link, written reviews, aggregate and Google link. */
 @media (max-width: 1024px) {
   [data-testimonials] .wrap.split {
     display: flex;
@@ -95,24 +179,36 @@
 
   [data-testimonials] .testi-head {
     order: 0;
+    margin-bottom: var(--space-4);
   }
 
   [data-testimonials] .videos-rail {
     order: 1;
-  }
-
-  [data-testimonials] .testi-reel {
-    order: 2;
+    width: auto;
+    margin-inline: calc(-1 * var(--gut));
+    padding-inline: var(--gut);
+    gap: var(--space-4);
   }
 
   [data-testimonials] .channel-cta {
+    order: 2;
+    margin-top: 0;
+  }
+
+  [data-testimonials] .testi-reel {
     order: 3;
   }
 
-  /* --testi-fit is measured by the script; 250px before it runs. */
+  [data-testimonials] .reviews-link {
+    order: 4;
+  }
+
+  /* 9:16 shorts about 75vw wide, bounded by the small viewport height so the
+     title, the video and the channel link fit on screen. --testi-fit is
+     measured by the script; 260px before it runs (static state). */
   [data-testimonials] .video-slot {
     width: auto;
-    height: min(460px, calc(100svh - var(--nav) - var(--space-4) - var(--testi-fit, 250px)));
+    height: min(calc(75vw * 16 / 9), max(180px, calc(100svh - var(--testi-fit, 260px))));
   }
 
   /* 100% keeps the two-column tablet mosaic inside its column. */

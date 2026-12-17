@@ -1,67 +1,74 @@
 ---
-// Testimonials section «Casos de éxito»: a mosaic of written testimonials (quote,
-// first name, age and context) and the channel link «Ver más testimonios en el
-// canal →». The heading, intro and channel link come from the 08-testimonials copy
-// draft; the quotes come from the `testimonials` collection data file
-// (src/content/testimonials.yaml), with the page language resolved by the page from
-// the item's es/eu/en fields, so adding a testimonial is a content-only change.
-// The three video slots keep their provisional stills as previews of the channel's
-// video testimonials. The video embeds are not in this section, so the stills carry
-// no play control: a control with nothing to play would be a fake control. The
-// «Vídeo provisional» chips of the design are not shipped.
-// Channel link: an external link opens in a new tab with rel="noopener".
+// Testimonials section «Casos de éxito» (#49, specs S7 and S8 of
+// odd/tasks/home-real-content.md): nine real Google reviews with their real
+// ratings (Luis Gorospe 4 stars, the rest 5; Log L6), the aggregate rating and
+// the link «Ver todas las reseñas en Google», plus the eight real YouTube
+// Shorts video testimonials of Log L4 with their own local thumbnails.
+// The heading, intro, channel link and Google reviews copy come from the
+// 08-testimonials copy draft; the reviews come from the `testimonials`
+// collection data file and the videos from the `videos` collection data file
+// (src/content/testimonials.yaml, src/content/videos.yaml), each with es, eu
+// and en side by side, so adding or changing content is a content-only change.
+// Privacy: every video is a click-to-load facade — the thumbnail is served
+// locally from src/assets/photos/testimonials/ and nothing loads from YouTube
+// until the visitor presses the play button (a native button, so click, tap
+// and Enter/Space all work); the script then swaps it for a lazy 9:16
+// youtube-nocookie iframe. Nothing loads from Google until the visitor
+// follows the Google reviews link.
+// Channel and Google reviews links open in a new tab with rel="noopener".
 // Scroll effect: on desktop, without reduced motion, the section pins and the
 // vertical scroll drives the quote mosaic vertically and the video rail
-// horizontally, revealing the quotes. Below the desktop breakpoint the heading and
-// intro move into the flow before the pin, and the pinned screen holds the shorts,
-// the quote strip below them and the channel link, all sweeping in from the right
-// as the scroll runs: the shorts lead, the quotes follow in the same run, the link
-// closes the screen. Without script or under reduced motion the static resting state
-// shows the same order and sizing (the whole mosaic visible, the rail scrollable),
-// the default state of this markup and of site.css.
+// horizontally, revealing the quotes. Below the desktop breakpoint the pinned
+// stage keeps the heading and intro fixed at the top, with the big 9:16 shorts
+// rail and the channel link directly below it, sweeping in from the right as
+// the scroll runs; the written reviews strip and the Google aggregate/link
+// follow below the run. Without script or under reduced motion the static
+// resting state keeps the same order (title, videos, channel link, reviews,
+// aggregate/link) with the same compact sizing, the default state of this
+// markup and of site.css.
+import StarIcon from './icons/StarIcon.astro';
+import GoogleG from './icons/GoogleG.astro';
 import scrollProgressSource from '../scripts/scroll-progress.mjs?raw';
 import testimonialsTrackSource from '../scripts/testimonials-track.mjs?raw';
 import { inlineScript } from '../scripts/inline-module.ts';
 
-const { copy, testimonials, lang } = Astro.props;
+const { copy, testimonials, videos, lang } = Astro.props;
 
-// The provisional stills of the video slots (docs/knowledge/photography.md), resolved
-// at build time from src/assets/photos/provisional/. The alt texts are the photography
-// draft table's, in the file's language; the eu draft keeps its pending-native-review
-// status like the rest of the eu copy.
-const photoFiles = import.meta.glob<string>('../assets/photos/provisional/*.jpg', {
+const {
+  reviews_cta: reviewsCta,
+  reviews_url: reviewsUrl,
+  rating_summary: ratingSummary,
+} = copy.data;
+if (!reviewsCta || !reviewsUrl || !ratingSummary) {
+  throw new Error(`testimonials copy for ${lang} is missing its Google reviews fields`);
+}
+
+// The local thumbnails of the video testimonials (docs/knowledge/photography.md):
+// one file per YouTube id under src/assets/photos/testimonials/, resolved at
+// build time. A video without its thumbnail fails the build instead of shipping
+// a broken slot.
+const photoFiles = import.meta.glob<string>('../assets/photos/testimonials/*.jpg', {
   query: '?url',
   import: 'default',
   eager: true,
 });
-const photoUrl = (file: string): string => photoFiles[`../assets/photos/provisional/${file}`];
+function testimonialPhotoUrl(id: string): string {
+  const url = photoFiles[`../assets/photos/testimonials/${id}.jpg`];
+  if (!url) {
+    throw new Error(
+      `missing testimonial thumbnail for video ${id}: src/assets/photos/testimonials/${id}.jpg`,
+    );
+  }
+  return url;
+}
 
-const VIDEO_SLOTS = [
-  {
-    photo: 'provisional-testimonials-background.jpg',
-    alt: {
-      es: 'Personas de distintas edades estirando juntas en un estudio',
-      eu: 'Adin desberdineko pertsonak elkarrekin luzatzen estudio batean',
-      en: 'People of different ages stretching together in a studio',
-    },
-  },
-  {
-    photo: 'provisional-session-small-group.jpg',
-    alt: {
-      es: 'Grupo pequeño estirando en el suelo en un estudio de madera con luz natural',
-      eu: 'Pertsona gutxiko talde bat lurrean luzatzen, egurrezko estudio batean',
-      en: 'A small group stretching on the floor in a wood-panelled, natural-light studio',
-    },
-  },
-  {
-    photo: 'provisional-about-studio-placeholder.jpg',
-    alt: {
-      es: 'Estudio tranquilo con colchonetas y una manta doblada a la luz de una ventana',
-      eu: 'Estudio lasai bat, mat eta manta tolestuekin leihoaren argian',
-      en: 'A quiet studio with mats and a folded blanket in window light',
-    },
-  },
-];
+// Accessible text of the stars row; the eu draft keeps its pending-native status
+// like the rest of the eu copy.
+function starsLabel(language: string, rating: number): string {
+  if (language === 'eu') return `5etik ${rating} izar`;
+  if (language === 'en') return `${rating} out of 5 stars`;
+  return `${rating} de 5 estrellas`;
+}
 
 // The testimonials script: the shared scroll helper, then the component module, composed
 // by the build helper (src/scripts/inline-module.ts), then the entry call.
@@ -85,22 +92,58 @@ const testimonialsScript = inlineScript(
         <div class="testi-reel">
           <div class="mosaic" data-testimonials-mosaic>
             {
-              testimonials.map((t: { quote: string; author: string; wide?: boolean }) => (
-                <article class:list={['quote', 'm-rev', { wide: t.wide }]}>
-                  <blockquote>«{t.quote}»</blockquote>
-                  <cite>{t.author}</cite>
-                </article>
-              ))
+              testimonials.map(
+                (t: { quote: string; author: string; rating: number }) => (
+                  <article class="quote m-rev">
+                    <span class="stars" role="img" aria-label={starsLabel(lang, t.rating)}>
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <StarIcon filled={n <= t.rating} />
+                      ))}
+                    </span>
+                    <blockquote>«{t.quote}»</blockquote>
+                    <cite>{t.author}</cite>
+                  </article>
+                ),
+              )
             }
           </div>
+        </div>
+        <div class="reviews-link">
+          <p class="reviews-summary">{ratingSummary}</p>
+          <p class="reviews-cta">
+            <a href={reviewsUrl} target="_blank" rel="noopener">
+              <GoogleG />
+              <span>{reviewsCta}</span>
+            </a>
+          </p>
         </div>
       </div>
       <div class="testi-right col-b">
         <div class="videos-rail" data-testimonials-rail>
           {
-            VIDEO_SLOTS.map((slot: { photo: string; alt: Record<string, string> }) => (
+            videos.map((video: { id: string; title: string; play_label: string }) => (
               <div class="video-slot">
-                <img src={photoUrl(slot.photo)} alt={slot.alt[lang]} loading="lazy" />
+                <button
+                  type="button"
+                  class="video-facade"
+                  data-video-facade
+                  data-video-id={video.id}
+                  data-video-title={video.title}
+                  aria-label={video.play_label}
+                >
+                  <img
+                    src={testimonialPhotoUrl(video.id)}
+                    alt=""
+                    loading="lazy"
+                    width="1280"
+                    height="720"
+                  />
+                  <span class="video-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false">
+                      <path d="M8 5v14l11-7z"></path>
+                    </svg>
+                  </span>
+                </button>
               </div>
             ))
           }

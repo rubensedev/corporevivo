@@ -29,6 +29,8 @@ export function copyFile(lang, name) {
     ctaLabel: scalar('label'),
     ctaHref: scalar('href'),
     anchor: scalar('anchor'),
+    whatsappMessage: scalar('whatsapp_message'),
+    addressNote: scalar('address_note'),
   };
 }
 
@@ -128,6 +130,16 @@ export function declRules(css, selector) {
     const text = squash(part);
     return text === want || text.endsWith(` ${want}`);
   };
+  return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter(([, list]) => list.split(',').some(matches))
+    .map(([, , body]) => parseDecls(body));
+}
+
+// Like declRules, but only rules whose selector list names `selector` exactly,
+// with no scoped ancestor (`.svc-btn` does not match `html.fx .svc-btn`).
+export function exactDeclRules(css, selector) {
+  const want = squash(selector);
+  const matches = (part) => squash(part) === want;
   return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
     .filter(([, list]) => list.split(',').some(matches))
     .map(([, , body]) => parseDecls(body));

@@ -17,14 +17,14 @@ const languageText = z.record(z.enum(['es', 'eu', 'en']), z.string());
 const euPendingNative = z.object({ eu: z.literal('pending-native') }).optional();
 
 // Sessions of the services section (#13, spec S2 of
-// odd/tasks/home-sections.md): one item per card in the single data file
+// odd/tasks/home-sections.md; six owner-photo services per spec S5 of
+// odd/tasks/home-real-content.md): one item per card in the single data file
 // src/content/sessions.yaml, read with Astro's `file()` loader. es is the
 // source (docs/knowledge/site-copy.md). `order` is the card order of the
-// section (the old file numbers 01-, 02-, …); the photo names a provisional
-// file of src/assets/photos/provisional/ (docs/knowledge/photography.md)
-// and alt carries its draft alt text in each language. `review` keeps the
-// eu pending-native marker; the scaffold placeholder of #6 is retired with
-// the per-item files.
+// section (the old file numbers 01-, 02-, …); the photo names an owner photo
+// of src/assets/photos/provisional/ (docs/knowledge/photography.md) and alt
+// carries its alt text in each language. `review` keeps the eu pending-native
+// marker; the scaffold placeholder of #6 is retired with the per-item files.
 const sessions = defineCollection({
   // Note: the `file()` loader resolves its fileName from the project root
   // (astro/loaders file.js), whatever its doc comment says, hence the full
@@ -34,7 +34,6 @@ const sessions = defineCollection({
     id: z.string(),
     order: z.number(),
     photo: z.string(),
-    booking: z.boolean().optional(),
     review: euPendingNative,
     name: languageText,
     blurb: languageText,
@@ -69,25 +68,41 @@ const faq = defineCollection({
   }),
 });
 
-// Testimonials of the home section «Casos de éxito» (#14, spec S3 of
-// odd/tasks/home-sections.md): one item per testimonial in the single data
-// file src/content/testimonials.yaml, read with Astro's `file()` loader.
-// es is the source (docs/knowledge/site-copy.md). `order` is the mosaic
-// order of the section (the old file numbers 01-, 02-, …); `wide: true`
-// marks the artboard's two larger feature quotes; every quote and author
-// of the artboard mosaic is a mock value declared in the item's `mocks:`
-// key (stripped here: the schema keeps the keys the built pages use);
-// `review` keeps the eu pending-native marker; the scaffold placeholder of
-// #6 is retired with the per-item files.
+// Written testimonials of the home section «Casos de éxito» (#49, spec S8 of
+// odd/tasks/home-real-content.md): the nine real Google reviews of Log L3 in
+// the single data file src/content/testimonials.yaml, read with Astro's
+// `file()` loader. es is the source (docs/knowledge/site-copy.md) and the
+// original of every review (`original: es`); eu and en are drafts, with the
+// eu pending-native marker kept in `review`. `rating` is the real Google
+// rating (never rounded up) and `order` the display order. No item is a mock:
+// the Google reviews are real.
 const testimonials = defineCollection({
   loader: file('src/content/testimonials.yaml'),
   schema: z.object({
     id: z.string(),
     order: z.number(),
-    wide: z.boolean().optional(),
+    rating: z.number().int().min(1).max(5),
+    original: z.literal('es'),
     review: euPendingNative,
     quote: languageText,
-    author: languageText,
+    author: z.string(),
+  }),
+});
+
+// Video testimonials of the home section «Casos de éxito» (#49, spec S7 of
+// odd/tasks/home-real-content.md): the eight real YouTube Shorts of Log L4
+// in the single data file src/content/videos.yaml. `id` is the YouTube video
+// id and names its local thumbnail in src/assets/photos/testimonials/;
+// `title` and `play_label` hold es, eu and en side by side, with the eu
+// pending-native marker kept in `review`.
+const videos = defineCollection({
+  loader: file('src/content/videos.yaml'),
+  schema: z.object({
+    id: z.string(),
+    order: z.number(),
+    review: euPendingNative,
+    title: languageText,
+    play_label: languageText,
   }),
 });
 
@@ -113,6 +128,12 @@ const copy = defineCollection({
     // of the «Ver más testimonios en el canal →» link.
     video_cta: z.string().optional(),
     video_url: z.string().optional(),
+    // 08-testimonials Google reviews copy (#49, spec S8): the link to the
+    // Google reviews, its URL and the aggregate rating shown as plain text
+    // near the link.
+    reviews_cta: z.string().optional(),
+    reviews_url: z.string().optional(),
+    rating_summary: z.string().optional(),
     // In-page anchor id of the section on the home page (the navigation
     // links to the language home per owner decision S3, 2026-12-14; the
     // anchor ids remain the sections' own ids and the scroll targets).
@@ -124,6 +145,11 @@ const copy = defineCollection({
     phone: z.string().optional(),
     phone_href: z.string().optional(),
     email: z.string().optional(),
+    // Pre-filled WhatsApp message of the footer's WhatsApp links (#49, spec S9
+    // of odd/tasks/home-real-content.md): the visitor's own first-person
+    // message, URL-encoded by the footer for the wa.me link. Only the
+    // 11-contact draft sets it.
+    whatsapp_message: z.string().optional(),
     // Footer of every page (#38, spec S1–S7 of odd/tasks/footer-theme.md,
     // rendered by BaseLayout from the 11-contact draft): the three group
     // headings, the six site-map labels, the booking label, the social
@@ -136,7 +162,11 @@ const copy = defineCollection({
         reservar: z.string(),
         instagram: z.string(),
         youtube: z.string(),
+        // The WhatsApp mark's accessible name and the contact block's WhatsApp
+        // link text (#49, spec S9), and the landmark note under the address.
+        whatsapp: z.string(),
         address: z.string(),
+        address_note: z.string(),
         city: z.string(),
         copyright: z.string(),
         legal: z.array(z.string()),
@@ -157,5 +187,6 @@ export const collections = {
   schedule,
   faq,
   testimonials,
+  videos,
   copy,
 };

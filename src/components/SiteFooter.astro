@@ -1,20 +1,28 @@
 ---
 // Footer of every page, rendered by BaseLayout in the page's language: a contact
 // block on the left (the address opens Google Maps in a new tab, then the phone
-// and the email), three headed groups on the right (Explora, Actúa, Síguenos), a
-// thin divider and the bottom bar (the credit line, the language and theme
-// switchers, then the © line and the legal labels as plain text), and the big logo
-// cut by the page's bottom edge, with its reveal script. The copy comes from the
-// per-language contact draft (docs/knowledge/site-copy.md); eu and en are drafts,
-// and the eu draft keeps its pending-native marker.
+// number, which opens WhatsApp, and the email), three headed groups on the right
+// (Explora, Actúa with Síguenos directly under it, left-aligned), a thin divider
+// and the bottom bar (the credit line, the language and theme switchers, then the
+// © line and the legal labels as plain text), and the big logo cut by the page's
+// bottom edge, with its reveal script. The copy comes from the per-language
+// contact draft (docs/knowledge/site-copy.md); eu and en are drafts, and the eu
+// draft keeps its pending-native marker.
 //
 // Placeholder links: every section link points to the current language home, same
-// tab, until the pages exist. Reserva ahora points to the language home in a new tab
-// with rel="noopener" until the TidyCal URL exists. The legal labels are plain text
+// tab, until the pages exist. The booking button points to the language home in a new
+// tab with rel="noopener" until the TidyCal URL exists. The legal labels are plain text
 // until their pages exist; the online services are not listed yet.
+//
+// WhatsApp (#49, spec S9 of odd/tasks/home-real-content.md, owner L8): the visible
+// phone number in the contact block and the mark in the Síguenos group both open a
+// chat with the studio's number carrying the draft's pre-filled message, URL-encoded
+// here. The phone number is the WhatsApp link, not a tel: link; its accessible name
+// says it opens WhatsApp.
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import ThemeSwitcher from './ThemeSwitcher.astro';
 import InstagramMark from './icons/InstagramMark.astro';
+import WhatsAppMark from './icons/WhatsAppMark.astro';
 import YouTubeMark from './icons/YouTubeMark.astro';
 // The pictogram is the one-ink export (symbol-only.svg), recoloured to white by the
 // footer's CSS filter chain.
@@ -32,8 +40,16 @@ interface Props {
 const { copy, lang } = Astro.props;
 const footer = copy.data.footer;
 if (!footer) throw new Error(`footer copy for ${lang} is missing its footer block`);
-const { phone, phone_href: phoneHref, email } = copy.data;
+const { phone, phone_href: phoneHref, email, whatsapp_message: whatsappMessage } = copy.data;
+if (!phoneHref || !whatsappMessage) {
+  throw new Error(`footer copy for ${lang} is missing its phone_href or its whatsapp_message`);
+}
 const homePath = `/${lang}/`;
+// wa.me takes the international number without the plus; the copy's phone_href
+// carries it, so both links read the number from the same place. The message is the
+// language's own draft, URL-encoded into the text parameter. The phone_href is not
+// rendered as a tel: link (owner L8).
+const whatsappHref = `https://wa.me/${phoneHref.replace('tel:+', '')}?text=${encodeURIComponent(whatsappMessage)}`;
 // The credit line's `{author}` is the linked @rubensedev.
 const [creditBefore, creditAfter = ''] = footer.credit.split('{author}');
 
@@ -46,11 +62,14 @@ const NAV_LABELS = {
 };
 
 // Real facts (docs/knowledge/site-copy.md, "Real facts already used"); the same URLs
-// the hero (address) and the testimonials section (channel) ship.
-const SOCIAL = {
-  instagram: 'https://www.instagram.com/corporevivo/',
-  youtube: 'https://www.youtube.com/@CORPOREVIVO-j6d/shorts',
-};
+// the hero (address) and the testimonials section (channel) ship. The two Instagram
+// accounts of the studio carry their handle as the link's visible label so the two
+// are told apart, and in the accessible name built from the footer's instagram word.
+const INSTAGRAM_ACCOUNTS = [
+  { handle: '@corporevivo', url: 'https://www.instagram.com/corporevivo/' },
+  { handle: '@jesus_integral', url: 'https://www.instagram.com/jesus_integral/' },
+];
+const YOUTUBE_URL = 'https://www.youtube.com/@CORPOREVIVO-j6d/shorts';
 const MAPS_URL = 'https://maps.app.goo.gl/bv62j5JbMxi23bSL8';
 const GITHUB_URL = 'https://github.com/rubensedev';
 
@@ -61,11 +80,21 @@ const footerScript = inlineScript([{ name: 'footer-logo.mjs', source: footerLogo
   <div class="wrap">
     <div class="footer-top">
       <!-- Contact block: the address lines open Google Maps in a new tab, and no Maps
-           resource loads until the visitor follows them; the phone and the email are
-           tel: and mailto: links. -->
+           resource loads until the visitor follows them; under them sits the landmark
+           note as plain text, then the visible phone number as the WhatsApp link with
+           the pre-filled message (owner L8: no tel: link, no separate WhatsApp text
+           link), and the email as a mailto: link. -->
       <address class="footer-contact">
         <a class="footer-address" href={MAPS_URL} target="_blank" rel="noopener">{footer.address}<br />{footer.city}</a>
-        <a href={phoneHref}>{phone}</a>
+        <!-- Landmark note under the address, plain text (#49, spec S9). -->
+        <p class="footer-address-note">{footer.address_note}</p>
+        <!-- The phone number links to WhatsApp; the accessible name says so. -->
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener"
+          aria-label={`${footer.whatsapp}: ${phone}`}
+        >{phone}</a>
         <a href={`mailto:${email}`}>{email}</a>
       </address>
       <!-- Site map in three headed groups. -->
@@ -92,15 +121,28 @@ const footerScript = inlineScript([{ name: 'footer-logo.mjs', source: footerLogo
         </section>
         <section class="footer-group">
           <h2 class="footer-group-title">{footer.groups[2]}</h2>
-          <!-- Social marks: the Instagram and YouTube marks in white, icon-only; the link
-               keeps the translated name as its accessible name (aria-label), the marks
-               are aria-hidden. -->
+          <!-- Social marks in white, the marks aria-hidden and the links named by
+               aria-label. The two Instagram accounts (#49, spec S9) share the mark and
+               show their handle as visible text, so they are told apart; YouTube and
+               WhatsApp carry a short label that shows on phones (owner L8 follow-up)
+               and stays hidden on tablet and desktop. -->
           <ul class="footer-socials">
+            {INSTAGRAM_ACCOUNTS.map((account) => (
+              <li>
+                <a
+                  class="footer-social"
+                  href={account.url}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`${footer.instagram} ${account.handle}`}
+                ><InstagramMark /><span class="footer-social-handle">{account.handle}</span></a>
+              </li>
+            ))}
             <li>
-              <a class="footer-social" href={SOCIAL.instagram} target="_blank" rel="noopener" aria-label={footer.instagram}><InstagramMark /></a>
+              <a class="footer-social" href={YOUTUBE_URL} target="_blank" rel="noopener" aria-label={footer.youtube}><YouTubeMark /><span class="footer-social-label">{footer.youtube}</span></a>
             </li>
             <li>
-              <a class="footer-social" href={SOCIAL.youtube} target="_blank" rel="noopener" aria-label={footer.youtube}><YouTubeMark /></a>
+              <a class="footer-social" href={whatsappHref} target="_blank" rel="noopener" aria-label={footer.whatsapp}><WhatsAppMark /><span class="footer-social-label">{footer.whatsapp}</span></a>
             </li>
           </ul>
         </section>

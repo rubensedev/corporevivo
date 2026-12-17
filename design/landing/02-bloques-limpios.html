@@ -44,7 +44,7 @@
     --bi-primary:#ef7c13; --bi-on-primary:#160d08; --bi-accent:#f9b217; --bi-on-accent:#160d08;
     --bi-link:#a25107; --bi-focus:#c4640a;
     --bi-ext-1:#1e1e1e; --bi-on-ext-1:#ffffff;
-    --bi-neutral-700:#4b3e36; --bi-neutral-950:#160d08;
+    --bi-neutral-400:#a89f9a; --bi-neutral-700:#4b3e36; --bi-neutral-950:#160d08;
     --bi-primary-50:#fff5f0; --bi-primary-700:#a25107; --bi-primary-900:#703603;
     --font-display:"Bricolage Grotesque Variable","Bricolage Grotesque",sans-serif;
     --font-text:"Source Sans 3 Variable","Source Sans 3",sans-serif;
@@ -380,13 +380,23 @@
   .mosaic{columns:2;column-gap:var(--space-5)}
   .quote{background:var(--bi-surface);border:1px solid var(--bi-border);border-radius:var(--r-lg);
     padding:var(--space-5);margin-bottom:var(--space-5);break-inside:avoid}
-  .quote blockquote{font-size:16px}
+  .quote blockquote{font-size:16px;font-style:italic}
   .quote.wide blockquote{font-size:var(--t-lead);line-height:1.45}
   .quote cite{display:block;margin-top:var(--space-4);font-style:normal;font-size:var(--t-small);color:var(--bi-text-muted)}
+  .stars{display:flex;gap:4px;margin-bottom:var(--space-3);color:var(--bi-accent)}
+  .star-icon{flex:none;width:16px;height:16px}
+  .star-icon.empty{color:var(--bi-neutral-400)}
+  .reviews-link{margin-top:var(--space-4)}
+  .reviews-summary{font-size:var(--t-small);color:var(--bi-text-muted)}
+  .reviews-cta{margin-top:var(--space-2)}
+  .reviews-cta a{display:inline-flex;align-items:center;gap:var(--space-2);font-weight:600}
+  .google-g{flex:none;width:18px;height:18px}
   .videos-rail{display:flex;gap:var(--space-5);overflow-x:auto;padding-bottom:var(--space-3)}
   .video-slot{flex:none;width:220px;aspect-ratio:9/16;border-radius:var(--r-md);overflow:hidden;position:relative;
     background:var(--slot-ground)}
   .video-slot img{width:100%;height:100%;object-fit:cover;opacity:.8}
+  .video-play{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;
+    background:var(--bi-primary);color:var(--bi-on-primary);transform:translate(-50%,-50%)}
   .video-note{margin-top:var(--space-4);color:var(--bi-text-muted);font-size:var(--t-small);max-width:40ch}
   .channel-cta{margin-top:var(--space-3)}
 
@@ -433,12 +443,18 @@
      lo aporta el cierre. */
   .footer{background:var(--bi-neutral-950);color:var(--bi-on-ext-1);
     padding-top:var(--padt);padding-bottom:0;overflow:hidden}
-  .footer-call{display:grid;grid-template-columns:1fr;align-items:start;
+  .footer-call{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-8);align-items:start;
     padding-bottom:var(--space-6)}
+  .footer-contact{display:grid;justify-items:start;gap:var(--space-2);font-style:normal;font-size:var(--t-small)}
+  .footer-contact a{color:color-mix(in srgb,var(--bi-on-ext-1) 80%,transparent)}
+  .footer-contact a:hover{color:var(--bi-on-ext-1)}
+  .footer-address-note{color:color-mix(in srgb,var(--bi-on-ext-1) 65%,transparent)}
   .footer-cols{display:flex;gap:var(--space-8);justify-content:flex-end}
   .footer-cols ul{list-style:none;display:grid;gap:var(--space-2);font-size:15px;align-content:start}
   .footer-cols a{color:color-mix(in srgb,var(--bi-on-ext-1) 80%,transparent)}
   .footer-cols a:hover{color:var(--bi-on-ext-1)}
+  .footer-socials a{display:inline-flex;align-items:center;gap:var(--space-2)}
+  .footer-cols svg{width:20px;height:20px;flex:none}
   .footer-legal{color:color-mix(in srgb,var(--bi-on-ext-1) 75%,transparent);font-size:var(--t-small);max-width:62ch;display:grid;gap:var(--space-2)}
   /* Conmutador de tema (S11): discreto en la línea legal del pie, al modo
      del texto pequeño del pie (nunca compite con el letrero). Radios
@@ -625,7 +641,11 @@
   <!-- Artboard de referencia visual (Dirección 02 · Bloques limpios):
        maqueta, copys, fotos, colores y estados estáticos — sin computación
        de scroll. El comportamiento (efectos de scroll y de carga) vive en
-       el sitio y está especificado en docs/knowledge/landing-behaviour.md. -->
+       el sitio y está especificado en docs/knowledge/landing-behaviour.md.
+       Puesto al día el 2026-12-17 con #49: fotos propias en las secciones y
+       los seis servicios, ocho testimonios en vídeo y reseñas reales de
+       Google, claim de gratuidad en las CTA y pie con WhatsApp, nota de
+       dirección y las dos cuentas de Instagram. -->
 
 <header class="nav">
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -681,7 +701,7 @@
     <div class="wrap">
       <div class="hero-text">
         <h1 id="hero-titulo">Descubre lo que tu cuerpo es capaz de hacer</h1>
-        <a class="btn btn-primary" href="https://tidycal.com/corporevivo/valoracion-inicial">Reserva tu valoración inicial</a>
+        <a class="btn btn-primary" href="https://tidycal.com/corporevivo/valoracion-inicial">Reserva tu valoración inicial gratis</a>
       </div>
       <p class="hero-address">
         <a class="num" href="https://maps.app.goo.gl/bv62j5JbMxi23bSL8" target="_blank" rel="noopener">Zarautz Kalea, 33,<br>Antiguo–Benta Berri, Donostia</a>
@@ -709,8 +729,7 @@
         </div>
       </div>
       <div class="photo col-b">
-        <span class="provisional">Foto provisional</span>
-        <img src="./assets/provisional-who-its-for-senior-woman-mat.jpg" alt="Mujer mayor de cabello gris realizando un ejercicio de suelo sobre una colchoneta en un estudio con luz natural">
+        <img src="./assets/section1.webp" alt="Hombre de pie sobre una colchoneta, con una kettlebell levantada por encima de la cabeza, en un estudio de movimiento">
       </div>
     </div>
   </section>
@@ -729,8 +748,7 @@
           <p class="lead enfoque-lead">No hay dos cuerpos iguales. Tampoco debería haber dos procesos iguales.</p>
           <p class="enfoque-copy">En CorporeVivo no empezamos con una rutina estándar. Primero escucho, observo y comprendo tu punto de partida para proponerte un trabajo adaptado a tus necesidades y objetivos.</p>
           <div class="photo enfoque-photo">
-            <span class="provisional">Foto provisional</span>
-            <img src="./assets/provisional-approach-breathing-outdoors.jpg" alt="Dos personas mayores sentadas en colchonetas al aire libre practicando la respiración">
+            <img src="./assets/section2.webp" alt="Grupo de personas sentadas y arrodilladas sobre colchonetas en un estudio de movimiento">
           </div>
         </div>
       </div>
@@ -779,53 +797,57 @@
     <div class="services-pin">
       <div class="services-track" id="services-track">
         <a class="svc-card" href="#pendiente-servicios" title="Servicios · Ground — página pendiente de diseño">
-          <img src="./assets/provisional-hero-adults-studio-stretch.jpg" alt="Dos personas de mediana edad estirando en colchonetas en un estudio luminoso con grandes ventanas">
-          <span class="provisional">Foto provisional</span>
+          <img src="./assets/ground.webp" alt="Tres personas en un estudio de movimiento: un hombre en cuclillas sobre una colchoneta con los brazos extendidos y dos mujeres de pie con los brazos abiertos">
           <span class="svc-veil" aria-hidden="true"></span>
           <span class="svc-name">Ground</span>
           <span class="svc-panel">
-            <span>Suelo y peso corporal para explorar patrones básicos de movimiento: movilidad, coordinación, estabilidad y fuerza.</span>
+            <span>Organización neuromotriz y aprendizaje del movimiento.</span>
             <span class="svc-btn">Ver Ground</span>
           </span>
         </a>
-        <a class="svc-card" href="#pendiente-servicios" title="Servicios · Functional+ (PNM) — página pendiente de diseño">
-          <img src="./assets/provisional-session-kettlebells-pair.jpg" alt="Dos adultos entrenando con kettlebells al aire libre">
-          <span class="provisional">Foto provisional</span>
+        <a class="svc-card" href="#pendiente-servicios" title="Servicios · Entrenamiento bodyweight — página pendiente de diseño">
+          <img src="./assets/bodyweight.webp" alt="Hombre en equilibrio sobre las manos en postura de cuervo sobre una colchoneta, en un estudio con pared de piedra y kettlebells">
           <span class="svc-veil" aria-hidden="true"></span>
-          <span class="svc-name">Functional+ (PNM)</span>
+          <span class="svc-name">Entrenamiento bodyweight</span>
           <span class="svc-panel">
-            <span>Fuerza y capacidades físicas desde la Programación Neuromotriz, con kettlebells, clubbells y el propio peso corporal.</span>
+            <span>Movilidad, fuerza, coordinación y control a través del propio peso corporal.</span>
+            <span class="svc-btn">Ver Entrenamiento bodyweight</span>
+          </span>
+        </a>
+        <a class="svc-card" href="#pendiente-servicios" title="Servicios · Functional+ — página pendiente de diseño">
+          <img src="./assets/functional+.webp" alt="Dos mujeres entrenando con kettlebells en un estudio de movimiento">
+          <span class="svc-veil" aria-hidden="true"></span>
+          <span class="svc-name">Functional+</span>
+          <span class="svc-panel">
+            <span>Fuerza, estabilidad y transferencia a la vida cotidiana.</span>
             <span class="svc-btn">Ver Functional+</span>
           </span>
         </a>
-        <a class="svc-card" href="#pendiente-servicios" title="Servicios · Trabajo restaurativo y postural — página pendiente de diseño">
-          <img src="./assets/provisional-contact-breathing.jpg" alt="Persona adulta con las manos sobre el pecho y el abdomen, respirando con calma al aire libre">
-          <span class="provisional">Foto provisional</span>
+        <a class="svc-card" href="#pendiente-servicios" title="Servicios · Clubbells — página pendiente de diseño">
+          <img src="./assets/clubbells.webp" alt="Hombre de pie sobre una colchoneta sosteniendo un clubbell con ambas manos en un estudio de movimiento">
           <span class="svc-veil" aria-hidden="true"></span>
-          <span class="svc-name">Trabajo restaurativo y postural</span>
+          <span class="svc-name">Clubbells</span>
           <span class="svc-panel">
-            <span>Un espacio para bajar el ritmo, atender la respiración y reorganizar el cuerpo con calma.</span>
-            <span class="svc-btn">Ver trabajo restaurativo</span>
+            <span>Integramos distintas herramientas y metodologías para desarrollar una capacidad corporal más completa.</span>
+            <span class="svc-btn">Ver Clubbells</span>
+          </span>
+        </a>
+        <a class="svc-card" href="#pendiente-servicios" title="Servicios · Yoga restaurativo — página pendiente de diseño">
+          <img src="./assets/yoga.webp" alt="Tres personas en postura de triángulo sobre esterillas de yoga con bloques, en un estudio luminoso">
+          <span class="svc-veil" aria-hidden="true"></span>
+          <span class="svc-name">Yoga restaurativo</span>
+          <span class="svc-panel">
+            <span>Respiración, regulación y alineación.</span>
+            <span class="svc-btn">Ver Yoga restaurativo</span>
           </span>
         </a>
         <a class="svc-card" href="#pendiente-servicios" title="Servicios · K-Stretch — página pendiente de diseño">
-          <img src="./assets/provisional-session-stretching-mat.jpg" alt="Persona realizando un estiramiento guiado sobre una colchoneta">
-          <span class="provisional">Foto provisional</span>
+          <img src="./assets/kstretch.webp" alt="Mujer tumbada en una tabla inclinada de madera con los brazos extendidos, acompañada por un entrenador en un estudio de movimiento">
           <span class="svc-veil" aria-hidden="true"></span>
           <span class="svc-name">K-Stretch</span>
           <span class="svc-panel">
-            <span>Trabajo de las cadenas musculares en posiciones específicas, para una mayor conciencia corporal y un trabajo postural adaptado.</span>
+            <span>Entrenamiento postural y liberación miofascial.</span>
             <span class="svc-btn">Ver K-Stretch</span>
-          </span>
-        </a>
-        <a class="svc-card" href="https://tidycal.com/corporevivo/valoracion-inicial">
-          <img src="./assets/provisional-session-one-to-one-assessment.jpg" alt="Entrenadora conversando con un hombre mayor sentado en una colchoneta">
-          <span class="provisional">Foto provisional</span>
-          <span class="svc-veil" aria-hidden="true"></span>
-          <span class="svc-name">Valoración inicial</span>
-          <span class="svc-panel">
-            <span>El primer paso: conversar, conocer tu historia y explorar tu punto de partida.</span>
-            <span class="svc-btn">Reserva tu valoración inicial</span>
           </span>
         </a>
       </div>
@@ -839,66 +861,94 @@
         <div class="testi-left col-a">
           <div class="h-block" style="margin-bottom:var(--space-6)">
             <h2 id="testimonios-titulo">Casos de éxito</h2>
-            <p class="lead" style="margin-top:var(--space-4)">Historias reales, con el permiso de quien las cuenta.</p>
+            <p class="lead" style="margin-top:var(--space-4)">Historias contadas por sus protagonistas. Escucha en sus propias palabras cómo empezaron y qué ha cambiado, o lee las reseñas que han dejado en Google.</p>
           </div>
           <div class="testi-reel">
           <div class="mosaic">
             <article class="quote">
-              <blockquote>«Después de muchos años sin hacer nada pensaba que ya era tarde para empezar. En la valoración me sentí escuchada y sin ningún juicio.»</blockquote>
-              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Miren G., 52 años, vuelve al ejercicio después de años</span></cite>
+              <span class="stars" role="img" aria-label="5 de 5 estrellas">
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+              </span>
+              <blockquote>«Hace dos meses que comencé en Corporevivo y la experiencia está siendo muy reveladora. Poco a poco, voy tomando mayor conciencia de mi cuerpo, de cómo me muevo y de la importancia de fortalecerlo de manera global. Esto también se está reflejando en la práctica de otros deportes: soy más consciente de mis movimientos y de cómo ejecuto cada gesto, lo que me ayuda a prevenir posibles lesiones. Pero, sobre todo, estoy disfrutando más de cada actividad y sintiéndome cada vez más seguro y confiado en mis capacidades.»</blockquote>
+              <cite>Gabriel Malcorra</cite>
             </article>
             <article class="quote">
-              <blockquote>«Llegué con miedo a la rodilla y a estropear algo. Aquí cada ejercicio tiene su explicación y se adapta a cómo estoy cada día.»</blockquote>
-              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Jon A., 46 años, molestias de rodilla</span></cite>
-            </article>
-            <article class="quote wide">
-              <blockquote>«Jubilada, con ganas de cuidarme y de seguir activa. Me encanta el grupo pequeño y la calma con la que se trabaja. Sigo subiendo escaleras sin pensar y bailando en las bodas, pero mejor acompañada.»</blockquote>
-              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Ainhoa L., 68 años, jubilada activa</span></cite>
-            </article>
-            <article class="quote">
-              <blockquote>«Ya no me levanto rígido cada mañana.»</blockquote>
-              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Iker B., 39 años, rigidez matinal</span></cite>
-            </article>
-            <article class="quote">
-              <blockquote>«En el gimnasio me sentía un número. Aquí voy a mi ritmo y noto los avances semana a semana.»</blockquote>
-              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Maialen F., 44 años, dejaba el gimnasio cada mes</span></cite>
+              <span class="stars" role="img" aria-label="4 de 5 estrellas">
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon empty" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+              </span>
+              <blockquote>«Entrenamiento de movimiento corporal que dá un estímulo diferente a esas partes del cuerpo que de por sí los deportistas ya entrenamos pero de forma más mecánica. Se pone mucho foco al apoyo de pies (descalzos) y manos, y buena alineación de rodillas, cadera y columna. En resumen, consciencia corporal.»</blockquote>
+              <cite>Luis Gorospe</cite>
             </article>
             <article class="quote">
-              <blockquote>«Entiendo por fin por qué me dolía la espalda: trabajo sentado y nunca había aprendido a moverme.»</blockquote>
-              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Pello A., 58 años, trabajo de oficina</span></cite>
+              <span class="stars" role="img" aria-label="5 de 5 estrellas">
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+              </span>
+              <blockquote>«Cuando se comprende e integra el ejercicio físico no como deporte sino como salud integral. Un paso más elevado con gratitud hacia Jesús y todo su amor y dedicación al proceso»</blockquote>
+              <cite>María José Martín</cite>
             </article>
             <article class="quote">
-              <blockquote>«Entreno fuerza desde hace años, pero aquí entendí mi cadera y mi respiración; mis sesiones han mejorado.»</blockquote>
-              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Nerea T., 31 años, ya entrenaba en el gimnasio</span></cite>
-            </article>
-            <article class="quote">
-              <blockquote>«Con miedo a lesionarme llevaba dos años sin hacer apenas ejercicio. La valoración inicial me dio un punto de partida realista y, por primera vez, un plan que puedo sostener.»</blockquote>
-              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Unai S., 35 años, vuelta tras una lesión</span></cite>
-            </article>
-            <article class="quote">
-              <blockquote>«Con 71 años he recuperado el movimiento del hombro y la confianza para volver a nadar. Nadie me apura y cada sesión se adapta a cómo amanezco.»</blockquote>
-              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">José Mari R., 71 años, jubilado</span></cite>
-            </article>
-            <article class="quote wide">
-              <blockquote>«Me costaba bajar al suelo y levantarme, y había dejado de intentarlo. Ahora trabajo en el suelo cada semana, con calma y sin prisa, y he vuelto a jugar con mi nieta en el parque sin miedo a quedarme atrapada en el suelo. Nunca me he sentido un caso raro ni un número: cada ejercicio se explica, se entiende para qué sirve y se adapta a cómo amanezco ese día.»</blockquote>
-              <cite><span class="mock" title="Testimonio provisional (mock) — pendiente de recoger con consentimiento">Carmen M., 66 años, rigidez generalizada</span></cite>
+              <span class="stars" role="img" aria-label="5 de 5 estrellas">
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+                <svg class="star-icon filled" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z"/></svg>
+              </span>
+              <blockquote>«Es un espacio seguro de atención y cuidado. Jesus acompaña tu viaje con amor. Eskerrik asko!»</blockquote>
+              <cite>Ainara Roman</cite>
             </article>
           </div>
+          </div>
+          <div class="reviews-link">
+            <p class="reviews-summary">4,9 · 21 valoraciones en Google</p>
+            <p class="reviews-cta"><a href="https://www.google.com/maps/place/CORPOREVIVO/@43.3100782,-2.0046153,17z/data=!4m6!3m5!1s0xd51b1a50378a14d:0x5630ab77bad6d6a!8m2!3d43.3100782!4d-2.0046153!16s%2Fg%2F11wx8rm2kc" target="_blank" rel="noopener"><svg class="google-g" viewBox="0 0 48 48" width="18" height="18" role="presentation" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Ver todas las reseñas en Google</span></a></p>
           </div>
         </div>
         <div class="testi-right col-b">
           <div class="videos-rail" id="videos-rail">
             <div class="video-slot">
-              <span class="provisional video-tag">Vídeo provisional</span>
-              <img src="./assets/provisional-testimonials-background.jpg" alt="Personas de distintas edades estirando juntas en un estudio">
+              <img src="./assets/testimonials/fGnZ_eA4T8o.jpg" alt="Testimonio de Thalita">
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
             </div>
             <div class="video-slot">
-              <span class="provisional video-tag">Vídeo provisional</span>
-              <img src="./assets/provisional-session-small-group.jpg" alt="Grupo pequeño estirando en el suelo en un estudio de madera con luz natural">
+              <img src="./assets/testimonials/Gqn4ntUOhZw.jpg" alt="Testimonio de Ainari">
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
             </div>
             <div class="video-slot">
-              <span class="provisional video-tag">Vídeo provisional</span>
-              <img src="./assets/provisional-about-studio-placeholder.jpg" alt="Sala del estudio de madera con colchonetas preparadas y luz natural">
+              <img src="./assets/testimonials/d1LXK2brxUI.jpg" alt="Testimonio de Yosune">
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+            </div>
+            <div class="video-slot">
+              <img src="./assets/testimonials/-cSAZy5_gCQ.jpg" alt="Testimonio de Luis">
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+            </div>
+            <div class="video-slot">
+              <img src="./assets/testimonials/Vl9OPD_VDew.jpg" alt="Testimonio de Gabri">
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+            </div>
+            <div class="video-slot">
+              <img src="./assets/testimonials/08s6NphtGtY.jpg" alt="Testimonio de Maite">
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+            </div>
+            <div class="video-slot">
+              <img src="./assets/testimonials/u6e6K438mqk.jpg" alt="Testimonio de Oihana">
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+            </div>
+            <div class="video-slot">
+              <img src="./assets/testimonials/Ja-Uuv9tadM.jpg" alt="Testimonios">
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
             </div>
           </div>
           <p class="channel-cta"><a href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts">Ver más testimonios en el canal →</a></p>
@@ -918,7 +968,7 @@
     <div class="cierre-pin">
       <div class="cierre-inner">
         <h2 id="cierre-titulo">Da el primer paso</h2>
-        <a class="btn cierre-cta" href="https://tidycal.com/corporevivo/valoracion-inicial">Reserva tu valoración inicial</a>
+        <a class="btn cierre-cta" href="https://tidycal.com/corporevivo/valoracion-inicial">Reserva tu valoración inicial gratis</a>
       </div>
     </div>
   </section>
@@ -928,6 +978,13 @@
 <footer class="footer closing" id="pie">
   <div class="wrap">
     <div class="footer-call">
+      <address class="footer-contact">
+        <a class="footer-address" href="https://maps.app.goo.gl/bv62j5JbMxi23bSL8" target="_blank" rel="noopener">Zarautz Kalea, 33,<br>20018 Donostia / San Sebastián</a>
+        <p class="footer-address-note">Frente al polideportivo de Benta Berri</p>
+        <a href="tel:+34611130657">611 13 06 57</a>
+        <a href="https://wa.me/34611130657?text=Hola%20Jes%C3%BAs%2C%20te%20escribo%20desde%20la%20web%20de%20CorporeVivo.%20Llevo%20tiempo%20sin%20sentirme%20a%20gusto%20en%20mi%20cuerpo%20y%20nunca%20he%20encajado%20en%20un%20gimnasio.%20%C2%BFTe%20parece%20si%20hablamos%20de%20la%20valoraci%C3%B3n%20inicial%20gratuita%3F" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:jesus@corporevivo.com">jesus@corporevivo.com</a>
+      </address>
       <nav aria-label="Navegación del pie">
         <div class="footer-cols">
           <ul>
@@ -937,11 +994,13 @@
           <ul>
             <li><a href="#pendiente-sobre-mi" title="Página «Sobre mí» pendiente de diseño">Sobre mí</a></li>
             <li><a href="#pendiente-contacto" title="Página «Contacto» pendiente de diseño">Contacto</a></li>
-            <li><a href="https://tidycal.com/corporevivo/valoracion-inicial">Reservar</a></li>
+            <li><a href="https://tidycal.com/corporevivo/valoracion-inicial">Reserva tu valoración inicial gratis</a></li>
           </ul>
-          <ul>
-            <li><a href="https://www.instagram.com/corporevivo/">Instagram</a></li>
-            <li><a href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts">YouTube</a></li>
+          <ul class="footer-socials">
+            <li><a href="https://www.instagram.com/corporevivo/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>@corporevivo</a></li>
+            <li><a href="https://www.instagram.com/jesus_integral/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>@jesus_integral</a></li>
+            <li><a href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://wa.me/34611130657?text=Hola%20Jes%C3%BAs%2C%20te%20escribo%20desde%20la%20web%20de%20CorporeVivo.%20Llevo%20tiempo%20sin%20sentirme%20a%20gusto%20en%20mi%20cuerpo%20y%20nunca%20he%20encajado%20en%20un%20gimnasio.%20%C2%BFTe%20parece%20si%20hablamos%20de%20la%20valoraci%C3%B3n%20inicial%20gratuita%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a></li>
           </ul>
         </div>
       </nav>

@@ -5,7 +5,7 @@ review: pending-native
 title: "Aurkitu zure gorputza egin dezakeen guztia"
 subtitle: "Mugimendua, indarra eta kontzientzia elkartzen diren espazioa, hobeto mugi zaitezen."
 cta:
-  label: "Erreserbatu zure hasierako ebaluazioa"
+  label: "Erreserbatu zure hasierako ebaluazioa doan"
   href: "/eu/"
 secondary_cta:
   label: "Nola lantzen dugun"

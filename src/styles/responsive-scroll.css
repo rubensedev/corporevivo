@@ -81,78 +81,102 @@
     color: var(--photo-btn-ink);
   }
 
-  /* position: relative, so the script measures the pin's flow position. */
+  /* Testimonials: the pinned stage holds the title, the shorts rail and the
+     channel link in one screen, and the written reviews follow below the run.
+     The run is the stage's flow position plus the rail's horizontal travel. */
   html.fx [data-testimonials] {
     position: relative;
-    height: calc(100svh + 900px);
+    height: auto;
     padding-top: var(--padt);
+    padding-bottom: var(--padb);
   }
 
-  html.fx .testi-pin {
+  html.fx .testi-run {
+    position: relative;
+    height: calc(100svh + var(--testi-travel, 900px));
+  }
+
+  html.fx .testi-stage {
     position: sticky;
     top: 0;
     height: 100svh;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
     gap: var(--space-4);
     padding-top: calc(var(--nav) + var(--space-4));
+    padding-bottom: var(--space-4);
   }
 
-  html.fx .testi-pin .wrap.split,
-  html.fx .testi-left,
-  html.fx .testi-right {
-    display: contents;
+  html.fx .testi-stage > .wrap {
+    flex: none;
+  }
+
+  html.fx .testi-head {
+    margin-bottom: 0;
   }
 
   html.fx .videos-rail {
-    order: 1;
-    margin-inline: var(--gut);
+    flex: none;
+    margin-inline: 0;
+    padding-inline: var(--gut);
+    gap: var(--space-4);
     overflow: visible;
     padding-bottom: 0;
+    will-change: transform;
   }
 
-  html.fx .testi-reel {
-    order: 2;
-    flex: none;
-    margin-inline: var(--gut);
+  /* 9:16 shorts about 75vw wide, bounded by the small viewport height so the
+     title, the video and the channel link fit the pinned screen. --testi-fit is
+     measured by the script from the title and the channel link. */
+  html.fx .video-slot {
+    width: auto;
+    height: min(calc(75vw * 16 / 9), max(180px, calc(100svh - var(--testi-fit, 260px))));
   }
 
   html.fx .channel-cta {
-    order: 3;
+    flex: none;
+    margin-top: 0;
   }
 
-  /* 9:16 stills of about 260×460px, capped by the small viewport height and --testi-fit. */
-  html.fx .video-slot {
-    width: auto;
-    height: min(460px, calc(100svh - var(--nav) - var(--space-4) - var(--testi-fit, 250px)));
+  /* Written reviews below the pinned run: one horizontal strip of cards that
+     size to their text, about 78vw wide, with the page gutter. */
+  html.fx .testi-reviews .testi-reel {
+    flex: none;
+    margin-inline: 0;
+    overflow-x: auto;
+    padding-inline: var(--gut);
+    padding-block: var(--space-4);
   }
 
-  /* Quotes in one row; the cards size to their text, about 78vw wide. */
-  html.fx .mosaic {
+  html.fx .testi-reviews .mosaic {
     display: flex;
     align-items: flex-start;
     gap: var(--space-4);
     width: max-content;
   }
 
-  html.fx .quote {
+  html.fx .testi-reviews .quote {
     flex: none;
     width: min(78vw, 340px);
     margin-bottom: 0;
   }
 
-  html.fx .quote blockquote {
+  html.fx .testi-reviews .quote + .quote {
+    margin-top: 0;
+  }
+
+  html.fx .testi-reviews .quote blockquote {
     font-size: 14px;
   }
 
-  html.fx .quote.wide blockquote {
-    font-size: 15px;
+  html.fx .testi-reviews .quote cite {
+    margin-top: var(--space-3);
   }
 
-  html.fx .quote cite {
-    margin-top: var(--space-3);
+  html.fx .testi-reviews .reviews-link {
+    padding-inline: var(--gut);
+    padding-bottom: var(--space-8);
   }
 
   html.fx #cierre {
