@@ -169,6 +169,7 @@ html.fx .services-track {
 /* Cards fill the track height between 480px and 600px, at most two thirds of the pinned screen, at 10:13. */
 html.fx .svc-card {
   flex: none;
+  /* 200px reserves room for the heading block above the track (.services-head and its 24px margin) and the pin's 24px bottom padding. The ≤1024px reserve (250px) is independent, sized for the taller phone heading. */
   height: clamp(
     480px,
     min(

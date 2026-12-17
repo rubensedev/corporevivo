@@ -51,11 +51,11 @@ The landing's CSS is one file per section in `src/styles/`. The entry `site.css`
 | `who.css` | «Who it is for» |
 | `approach.css` | The approach column and its steps |
 | `services.css` | The service cards and the pinned run on desktop |
-| `testimonials.css` | The testimonials mosaic, the video rail and the pinned run |
+| `testimonials.css` | The testimonials mosaic, the video rail, the ≤1024px column release and the pinned run |
 | `closing.css` | The closing section and its pinned run |
 | `responsive-scroll.css` | The pinned runs restated for ≤1024 px, in svh, with the tap-open service cards |
 | `responsive-layout.css` | The narrower desktop, the ≤1024 px header and layout, the tablet photo frames |
 | `responsive-phone.css` | The phone rules (≤640 px) |
 | `motion.css` | The reduced-motion rule |
 
-A rule goes in the file of the section that owns the element; a rule that restates a section's behaviour for a smaller screen goes in a `responsive-*` file.
+A rule goes in the file of the section that owns the element; a rule that restates a section's behaviour for a smaller screen goes in a `responsive-*` file. The exception is `testimonials.css`, which keeps its ≤1024px column release between its base rules and its pinned run: the responsive files come after `closing.css` in the cascade, so moving the release there would change the built CSS order.
