@@ -1,5 +1,16 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { LANGS, LANGUAGE_PATHS, TIDYCAL, builtCss, copyFile, hasDecl, mediaCss, readPages } from './helpers/landing.mjs';
+import {
+  LANGS,
+  LANGUAGE_PATHS,
+  TIDYCAL,
+  builtCss,
+  copyFile,
+  declRules,
+  declValue,
+  hasDecl,
+  mediaCss,
+  readPages,
+} from './helpers/landing.mjs';
 
 let pages;
 
@@ -88,6 +99,46 @@ describe('closing section «Da el primer paso»', () => {
         'enhanceClosing',
       );
     }
+  });
+});
+
+// Owner L8: the closing CTA «Reserva tu valoración inicial gratis» was a huge
+// heading-sized nowrap line, cropped at both viewport sides on phones and
+// tablets. It must wrap inside the side gutters, at a clamped bold size that
+// fits the longest label (eu, 42 characters), with balanced lines.
+describe('closing CTA fits inside the viewport', () => {
+  it('the CTA wraps instead of staying on one nowrap line, with balanced lines', () => {
+    const rules = declRules(builtCss(), '.cierre-cta');
+    expect(
+      rules.some((d) => d.get('white-space') === 'nowrap'),
+      'no nowrap on the CTA',
+    ).toBe(false);
+    expect(
+      rules.some((d) => d.get('white-space') === 'normal'),
+      'the CTA can wrap inside the gutters',
+    ).toBe(true);
+    expect(
+      rules.some((d) => d.get('text-wrap') === 'balance'),
+      'wrapped lines are balanced',
+    ).toBe(true);
+  });
+
+  it('the CTA font size is a clamp whose maximum fits the longest label', () => {
+    const value = declValue(builtCss(), '#cierre', '--t-closing-cta') ?? '';
+    expect(value, 'the closing section owns the CTA font-size clamp').toMatch(/^clamp\(/);
+    const parts = value.match(/^clamp\(([^,]+),\s*([^,]+),\s*([^)]+)\)$/);
+    expect(parts, 'clamp(min, preferred, max)').not.toBeNull();
+    expect(parseFloat(parts[3]), 'the CTA font size max is capped at 72px or less').toBeLessThanOrEqual(72);
+    expect(parseFloat(parts[1]), 'the minimum size is readable on a 320px phone').toBeGreaterThanOrEqual(28);
+  });
+
+  it('the CTA stays inside the side gutters at every width', () => {
+    const inner = declValue(builtCss(), '.cierre-inner', 'width') ?? '';
+    expect(inner, 'the closing inner keeps the side gutters').toMatch(/var\(--gut\)/);
+    const maxWidths = declRules(builtCss(), '.cierre-cta')
+      .map((d) => d.get('max-width'))
+      .filter(Boolean);
+    expect(maxWidths, 'the CTA never exceeds its container').toContain('100%');
   });
 });
 

@@ -32,7 +32,7 @@ const EMAIL = 'jesus@corporevivo.com';
 // of odd/tasks/home-real-content.md (eu draft pending native). The message lives
 // in the 11-contact draft of each language and is URL-encoded by the component:
 // wa.me takes the international number without the plus, the same number as the
-// tel: link.
+// contact copy's phone_href.
 const WHATSAPP_MESSAGES = {
   es: 'Hola Jesús, te escribo desde la web de CorporeVivo. Llevo tiempo sin sentirme a gusto en mi cuerpo y nunca he encajado en un gimnasio. ¿Te parece si hablamos de la valoración inicial gratuita?',
   eu: 'Kaixo Jesús, CorporeVivo-ren webgunetik idazten dizut. Aspalditik ez naiz nire gorputzean gustura sentitzen, eta ez dut inoiz gimnasioan nire tokia aurkitu. Doako hasierako ebaluazioaz hitz egin dezakegu?',
@@ -80,7 +80,7 @@ describe('footer on every page', () => {
       footer().slice(footer().indexOf('class="footer-bottom"'), footer().indexOf('class="footer-name-row"'));
     const groups = () => footer().match(/<section class="footer-group"[\s\S]*?<\/section>/g) ?? [];
 
-    it(`/${lang}/: address lines open Google Maps in a new tab; phone is tel:, email is mailto:`, () => {
+    it(`/${lang}/: address lines open Google Maps in a new tab; the phone number links to WhatsApp, email is mailto:`, () => {
       const links = footerLinks(footer());
       // One Maps link spans both address lines, so assistive technology
       // announces a single link, not two links to the same place.
@@ -94,21 +94,35 @@ describe('footer on every page', () => {
         `/${lang}/: no second link to Maps`,
       ).toBe(1);
       expect(links.filter((link) => link.text === PHONE)).toEqual([
-        { href: 'tel:+34611130657', text: PHONE },
+        { href: WHATSAPP_URL(lang), target: '_blank', rel: 'noopener', text: PHONE },
       ]);
+      expect(
+        links.some((link) => (link.href ?? '').startsWith('tel:')),
+        `/${lang}/: no tel: link ships in the footer`,
+      ).toBe(false);
       expect(links.filter((link) => link.text === EMAIL)).toEqual([
         { href: `mailto:${EMAIL}`, text: EMAIL },
       ]);
     });
 
-    it(`/${lang}/: the phone keeps its tel: link and adds a WhatsApp link to the same number`, () => {
+    it(`/${lang}/: the visible phone number is the WhatsApp link, with no separate WhatsApp text link and no tel:`, () => {
       const contact = footer().match(/<address class="footer-contact">[\s\S]*?<\/address>/)?.[0] ?? '';
-      expect(footerLinks(contact).filter((link) => link.text === 'WhatsApp'), `/${lang}/: WhatsApp link in the contact block`).toEqual([
-        { href: WHATSAPP_URL(lang), target: '_blank', rel: 'noopener', text: 'WhatsApp' },
+      const links = footerLinks(contact);
+      expect(links.filter((link) => link.text === PHONE), `/${lang}/: the visible number links to WhatsApp`).toEqual([
+        { href: WHATSAPP_URL(lang), target: '_blank', rel: 'noopener', text: PHONE },
       ]);
-      expect(footerLinks(contact).filter((link) => link.href === 'tel:+34611130657'), `/${lang}/: the tel: link stays`).toEqual([
-        { href: 'tel:+34611130657', text: PHONE },
-      ]);
+      expect(links.map((link) => link.text), `/${lang}/: no standalone WhatsApp text link in the contact block`).not.toContain('WhatsApp');
+      expect(
+        links.some((link) => (link.href ?? '').startsWith('tel:')),
+        `/${lang}/: no tel: link in the contact block`,
+      ).toBe(false);
+      const anchor = contact.match(/<a\b[^>]*>611 13 06 57<\/a>/)?.[0] ?? '';
+      expect(anchor, `/${lang}/: the phone link renders`).not.toBe('');
+      const ariaLabel = anchor.match(/\saria-label="([^"]*)"/)?.[1] ?? '';
+      expect(ariaLabel, `/${lang}/: the accessible name says WhatsApp`).toContain('WhatsApp');
+      expect(ariaLabel, `/${lang}/: the accessible name carries the number`).toContain(PHONE);
+      expect(anchor, `/${lang}/: the phone link opens a new tab`).toContain('target="_blank"');
+      expect(anchor, `/${lang}/: the new tab is noopener`).toContain('rel="noopener"');
     });
 
     it(`/${lang}/: the WhatsApp message lives in the copy draft and both links carry the exact encoded href`, () => {
@@ -140,7 +154,7 @@ describe('footer on every page', () => {
         contact.indexOf('footer-address-note'),
       );
       expect(contact.indexOf('footer-address-note'), `/${lang}/: the note sits before the phone`).toBeLessThan(
-        contact.indexOf('tel:+34611130657'),
+        contact.indexOf(`>${PHONE}<`),
       );
       expect(contact.split(`href="${MAPS_URL}"`).length - 1, `/${lang}/: the address keeps its Maps link`).toBe(1);
       expect(footerLinks(contact).map((link) => link.text), `/${lang}/: the note is not a link`).not.toContain(

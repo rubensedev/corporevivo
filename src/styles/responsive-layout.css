@@ -172,6 +172,13 @@
     aspect-ratio: 4 / 3;
   }
 
+  /* The pinned card's button grows with a wrapped label instead of the fixed
+     48px height of the shared ≤1024px rules (owner L8). */
+  html.fx .svc-btn {
+    height: auto;
+    min-height: 48px;
+  }
+
   .quote + .quote {
     margin-top: var(--space-4);
   }

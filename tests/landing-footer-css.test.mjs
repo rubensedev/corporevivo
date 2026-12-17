@@ -7,6 +7,7 @@ import {
   effectScript,
   growsIn,
   hasDecl,
+  mediaCss,
   readPages,
   tracks,
 } from './helpers/landing.mjs';
@@ -86,6 +87,63 @@ describe('footer built CSS', () => {
   it('the footer logo is cut below its full height at every width (desktop, tablet and phone)', () => {
     const cuts = declRules(css, '.footer-name-row').map((d) => d.get('height') ?? '');
     expect(cuts.filter((h) => /^calc\(clamp\(/.test(h)).length, 'the cut at desktop/tablet and phone').toBeGreaterThanOrEqual(2);
+  });
+});
+
+// Owner L8: «Síguenos» must sit directly below «Actúa», left-aligned with it,
+// at every width: on desktop and tablet the groups are two columns (Explora |
+// Actúa with Síguenos under it); on phones they stack in one column.
+describe('footer groups layout: Síguenos under Actúa', () => {
+  // The minifier writes grid-area shorthand (row / column / span) and turns
+  // :nth-child(1) into :first-child, so read the placement out of either form.
+  const placement = (source, selector) => {
+    const rules = declRules(source, selector);
+    const area = rules.map((d) => d.get('grid-area')).find(Boolean);
+    if (area) {
+      const [rowStart, colStart, rowEnd] = area.replace(/\s+/g, '').split('/');
+      return { rowStart, colStart, rowEnd };
+    }
+    const row = rules.map((d) => d.get('grid-row')).find(Boolean) ?? 'auto';
+    const [rowStart, rowEnd] = row.split('/').map((part) => part.trim());
+    const colStart = rules.map((d) => d.get('grid-column')).find(Boolean) ?? 'auto';
+    return { rowStart, colStart, rowEnd };
+  };
+
+  it('the groups are a right-aligned two-column grid: Explora in column 1, Actúa above Síguenos in column 2', () => {
+    expect(declValue(css, '.footer-groups', 'display'), 'footer groups are a grid, not a wrapping flex row').toBe('grid');
+    expect(
+      tracks(declValue(css, '.footer-groups', 'grid-template-columns') ?? ''),
+      'two group columns (contact | Explora | Actúa with Síguenos below)',
+    ).toHaveLength(2);
+    expect(declValue(css, '.footer-groups', 'justify-content'), 'the group grid aligns to the right edge').toBe('flex-end');
+    const explore = placement(css, '.footer-group:first-child');
+    const actua = placement(css, '.footer-group:nth-child(2)');
+    const siguenos = placement(css, '.footer-group:nth-child(3)');
+    expect(explore, 'Explora in column 1, spanning both rows').toMatchObject({
+      colStart: '1',
+      rowStart: '1',
+      rowEnd: 'span2',
+    });
+    expect(actua, 'Actúa in column 2, first row').toMatchObject({ colStart: '2', rowStart: '1' });
+    expect(siguenos, 'Síguenos shares the Actúa column, second row').toMatchObject({ colStart: '2', rowStart: '2' });
+  });
+
+  it('on phones the groups stack in one column, Síguenos still below Actúa and left-aligned', () => {
+    const phone = mediaCss(css, (header) => header.includes('640px'));
+    expect(
+      declValue(phone, '.footer-groups', 'grid-template-columns') ?? '',
+      'phone: one column',
+    ).toMatch(/^(1fr|minmax\(0,\s*1fr\)|minmax\(0,\s*100%\))$/);
+    expect(
+      declValue(phone, '.footer-groups', 'justify-content'),
+      'phone: the groups fill the column from the left',
+    ).toBe('stretch');
+    const explore = placement(phone, '.footer-group:first-child');
+    const actua = placement(phone, '.footer-group:nth-child(2)');
+    const siguenos = placement(phone, '.footer-group:nth-child(3)');
+    for (const [name, spot] of [['Explora', explore], ['Actúa', actua], ['Síguenos', siguenos]]) {
+      expect(spot, `phone: ${name} in column 1, auto row`).toMatchObject({ colStart: '1', rowStart: 'auto' });
+    }
   });
 });
 

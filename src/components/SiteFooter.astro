@@ -1,21 +1,24 @@
 ---
 // Footer of every page, rendered by BaseLayout in the page's language: a contact
 // block on the left (the address opens Google Maps in a new tab, then the phone
-// and the email), three headed groups on the right (Explora, Actúa, Síguenos), a
-// thin divider and the bottom bar (the credit line, the language and theme
-// switchers, then the © line and the legal labels as plain text), and the big logo
-// cut by the page's bottom edge, with its reveal script. The copy comes from the
-// per-language contact draft (docs/knowledge/site-copy.md); eu and en are drafts,
-// and the eu draft keeps its pending-native marker.
+// number, which opens WhatsApp, and the email), three headed groups on the right
+// (Explora, Actúa with Síguenos directly under it, left-aligned), a thin divider
+// and the bottom bar (the credit line, the language and theme switchers, then the
+// © line and the legal labels as plain text), and the big logo cut by the page's
+// bottom edge, with its reveal script. The copy comes from the per-language
+// contact draft (docs/knowledge/site-copy.md); eu and en are drafts, and the eu
+// draft keeps its pending-native marker.
 //
 // Placeholder links: every section link points to the current language home, same
 // tab, until the pages exist. The booking button points to the language home in a new
 // tab with rel="noopener" until the TidyCal URL exists. The legal labels are plain text
 // until their pages exist; the online services are not listed yet.
 //
-// WhatsApp (#49, spec S9 of odd/tasks/home-real-content.md): the contact block and the
-// Síguenos group both open a chat with the studio's number (the same number as the
-// tel: link) carrying the draft's pre-filled message, URL-encoded here.
+// WhatsApp (#49, spec S9 of odd/tasks/home-real-content.md, owner L8): the visible
+// phone number in the contact block and the mark in the Síguenos group both open a
+// chat with the studio's number carrying the draft's pre-filled message, URL-encoded
+// here. The phone number is the WhatsApp link, not a tel: link; its accessible name
+// says it opens WhatsApp.
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import ThemeSwitcher from './ThemeSwitcher.astro';
 import InstagramMark from './icons/InstagramMark.astro';
@@ -42,9 +45,10 @@ if (!phoneHref || !whatsappMessage) {
   throw new Error(`footer copy for ${lang} is missing its phone_href or its whatsapp_message`);
 }
 const homePath = `/${lang}/`;
-// wa.me takes the international number without the plus; the tel: href carries it,
-// so both links read the number from the same place. The message is the language's
-// own draft, URL-encoded into the text parameter.
+// wa.me takes the international number without the plus; the copy's phone_href
+// carries it, so both links read the number from the same place. The message is the
+// language's own draft, URL-encoded into the text parameter. The phone_href is not
+// rendered as a tel: link (owner L8).
 const whatsappHref = `https://wa.me/${phoneHref.replace('tel:+', '')}?text=${encodeURIComponent(whatsappMessage)}`;
 // The credit line's `{author}` is the linked @rubensedev.
 const [creditBefore, creditAfter = ''] = footer.credit.split('{author}');
@@ -77,15 +81,20 @@ const footerScript = inlineScript([{ name: 'footer-logo.mjs', source: footerLogo
     <div class="footer-top">
       <!-- Contact block: the address lines open Google Maps in a new tab, and no Maps
            resource loads until the visitor follows them; under them sits the landmark
-           note as plain text, then the phone as a tel: link and WhatsApp to the same
-           number, the WhatsApp one and the email a mailto: link. -->
+           note as plain text, then the visible phone number as the WhatsApp link with
+           the pre-filled message (owner L8: no tel: link, no separate WhatsApp text
+           link), and the email as a mailto: link. -->
       <address class="footer-contact">
         <a class="footer-address" href={MAPS_URL} target="_blank" rel="noopener">{footer.address}<br />{footer.city}</a>
         <!-- Landmark note under the address, plain text (#49, spec S9). -->
         <p class="footer-address-note">{footer.address_note}</p>
-        <a href={phoneHref}>{phone}</a>
-        <!-- WhatsApp to the same number, with the pre-filled message. -->
-        <a href={whatsappHref} target="_blank" rel="noopener">{footer.whatsapp}</a>
+        <!-- The phone number links to WhatsApp; the accessible name says so. -->
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener"
+          aria-label={`${footer.whatsapp}: ${phone}`}
+        >{phone}</a>
         <a href={`mailto:${email}`}>{email}</a>
       </address>
       <!-- Site map in three headed groups. -->

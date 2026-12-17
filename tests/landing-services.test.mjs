@@ -9,6 +9,7 @@ import {
   copyFile,
   declValue,
   effectScript,
+  exactDeclRules,
   growsIn,
   hasDecl,
   mediaCss,
@@ -414,6 +415,56 @@ describe('services pinned on the title', () => {
       expect(fn, `/${lang}/: no sibling heading is measured any more`).not.toContain('previousElementSibling');
       expect(fn, `/${lang}/: the track measures its own overflow, not a fixed card count`).toContain('track.scrollWidth');
     }
+  });
+});
+
+// Owner L8: on the small card the long «Ver Entrenamiento bodyweight» label
+// wrapped inside a fully rounded, fixed-height pill with uneven padding. The
+// button must centre its text, grow with a wrapped label (no fixed height), keep
+// balanced padding and use a rounded rectangle instead of a full pill.
+describe('services card button fits long labels', () => {
+  it('the base button is a centred rounded rectangle that grows with a wrapped label', () => {
+    const base = exactDeclRules(css, '.svc-btn');
+    expect(base.length, 'the base .svc-btn rule exists').toBeGreaterThan(0);
+    expect(base.some((d) => d.has('height')), 'no fixed height clips a wrapped label').toBe(false);
+    expect(base.some((d) => d.get('min-height') === '48px'), 'a 48px minimum height keeps the single-line look').toBe(true);
+    expect(base.some((d) => d.get('justify-content') === 'center'), 'the label is centred horizontally').toBe(true);
+    expect(base.some((d) => d.get('text-align') === 'center'), 'wrapped lines are centred').toBe(true);
+    expect(
+      base.some((d) => /^var\(--r-(sm|md)\)$/.test(d.get('border-radius') ?? '')),
+      'rounded rectangle, not a full pill (--r-btn)',
+    ).toBe(true);
+    expect(
+      base.some((d) => d.get('padding-block') === 'var(--space-2)'),
+      'balanced vertical padding',
+    ).toBe(true);
+    expect(
+      base.some((d) => d.get('padding-inline') === 'var(--space-5)'),
+      'horizontal padding keeps the desktop look',
+    ).toBe(true);
+  });
+
+  it('the phone flat card keeps the same shape without fixing the height', () => {
+    const phone = mediaCss(css, (header) => header.includes('640px'));
+    const rules = exactDeclRules(phone, '.svc-btn');
+    expect(rules.length, 'the phone .svc-btn rule exists').toBeGreaterThan(0);
+    expect(rules.some((d) => d.has('height')), 'no fixed phone height clips a wrapped label').toBe(false);
+    expect(rules.some((d) => d.get('min-height') === '44px'), 'the phone keeps its 44px minimum height').toBe(true);
+    expect(
+      rules.some((d) => d.get('padding-inline') === 'var(--space-4)'),
+      'the phone horizontal padding matches the card inset',
+    ).toBe(true);
+  });
+
+  it('the pinned card at ≤1024px lets the button grow too', () => {
+    const tablet = mediaCss(css, (header) => header.includes('1024px'));
+    const rules = exactDeclRules(tablet, 'html.fx .svc-btn');
+    const heights = rules.map((d) => d.get('height')).filter(Boolean);
+    expect(heights.at(-1), 'the last pinned height is auto, not a fixed 48px').toBe('auto');
+    expect(
+      rules.some((d) => d.get('min-height') === '48px'),
+      'the pinned card keeps the 48px minimum height',
+    ).toBe(true);
   });
 });
 

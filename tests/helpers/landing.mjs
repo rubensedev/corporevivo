@@ -135,6 +135,16 @@ export function declRules(css, selector) {
     .map(([, , body]) => parseDecls(body));
 }
 
+// Like declRules, but only rules whose selector list names `selector` exactly,
+// with no scoped ancestor (`.svc-btn` does not match `html.fx .svc-btn`).
+export function exactDeclRules(css, selector) {
+  const want = squash(selector);
+  const matches = (part) => squash(part) === want;
+  return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter(([, list]) => list.split(',').some(matches))
+    .map(([, , body]) => parseDecls(body));
+}
+
 // Whether a rule for `selector` sets `prop` to a value matching `pattern`.
 export function hasDecl(css, selector, prop, pattern = /.*/) {
   return declRules(css, selector).some((d) => d.has(prop) && pattern.test(d.get(prop)));
