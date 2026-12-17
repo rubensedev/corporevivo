@@ -177,7 +177,15 @@ describe('footer on every page', () => {
         );
       });
       expect(footerLinks(sections[0]), `/${lang}/: site map links`).toEqual(
-        f.nav.map((text, i) => ({ href: i === f.nav.length - 1 ? `/${lang}/contacto/` : `/${lang}/`, text })),
+        f.nav.map((text) => ({
+          href:
+            text === 'FAQ'
+              ? `/${lang}/contacto/#preguntas`
+              : text === f.nav[f.nav.length - 1]
+                ? `/${lang}/contacto/`
+                : `/${lang}/`,
+          text,
+        })),
       );
       expect(footerLinks(sections[1]), `/${lang}/: booking placeholder`).toEqual([
         { href: `/${lang}/`, target: '_blank', rel: 'noopener', text: f.reservar },
@@ -288,6 +296,11 @@ describe('footer on the root page too', () => {
   it('the root page footer Contacto link goes to the real Contacto page /es/contacto/ (spec S10)', () => {
     const contact = footerLinks(footerOf(root)).find((link) => link.text === 'Contacto');
     expect(contact).toEqual({ href: '/es/contacto/', text: 'Contacto' });
+  });
+
+  it('the root page footer FAQ link goes to the FAQ section on the Contacto page (spec S17)', () => {
+    const faq = footerLinks(footerOf(root)).find((link) => link.text === 'FAQ');
+    expect(faq).toEqual({ href: '/es/contacto/#preguntas', text: 'FAQ' });
   });
 
   it('the root page loads the footer styles and the footer logo reveal', () => {

@@ -146,7 +146,7 @@ const homePath = `/${lang}/`;
                 <form class="wa-form" action={`https://wa.me/${whatsappNumber}`} method="get" target="_blank">
                   <label class="wa-label" for={`wa-message-${lang}`}>{whatsappLabel}</label>
                   <textarea class="wa-message" id={`wa-message-${lang}`} name="text" rows="4">{whatsappMessage}</textarea>
-                  <button class="btn btn-secondary channel-action" type="submit">{whatsappCta}</button>
+                  <button class="btn btn-secondary channel-action" type="submit"><WhatsAppMark />{whatsappCta}</button>
                 </form>
               </div>
             </li>

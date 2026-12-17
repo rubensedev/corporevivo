@@ -248,6 +248,38 @@ describe('Contacto layout from artboard 01 (spec S5)', () => {
     expect(css).toMatch(/\.map-open:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--bi-focus\)/s);
   });
 
+  it('the map action is overlaid inside the map figure on non-small screens and moves below on phones (spec S15)', () => {
+    for (const lang of LANGS) {
+      const map = mapOf(mainOf(pages[lang]));
+      const frameEnd = map.indexOf('</div>', map.indexOf('<div class="map-frame">'));
+      const actionsAt = map.indexOf('<div class="map-actions">');
+      expect(map, `/${lang}: map figure`).toContain('<figure class="map" data-contacto-map>');
+      expect(actionsAt, `/${lang}: map action sits inside the figure after the frame`).toBeGreaterThan(
+        frameEnd,
+      );
+      expect(map.indexOf('</figure>'), `/${lang}: map action inside the figure`).toBeGreaterThan(actionsAt);
+      expect(map, `/${lang}: map action link`).toContain(
+        `<a class="btn btn-secondary map-open" href="${MAPS_URL}" target="_blank" rel="noopener">${MAP_LINK[lang]}</a>`,
+      );
+    }
+    const css = readFileSync(join('src', 'styles', 'contacto.css'), 'utf8');
+    const baseActions = css.match(/^\.map-actions\s*\{([^}]*)\}/m)?.[1] ?? '';
+    expect(baseActions, 'desktop: map actions are out of flow over the map').toMatch(
+      /position:\s*absolute/,
+    );
+    expect(baseActions, 'desktop: map action sits inside the map frame corner').toMatch(
+      /top:\s*var\(--space-\d\)/,
+    );
+    expect(baseActions, 'desktop: map action sits inside the map frame corner').toMatch(
+      /right:\s*var\(--space-\d\)/,
+    );
+    const phone = css.slice(css.indexOf('@media (max-width: 640px)'));
+    const phoneActions = phone.match(/\.map-actions\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(phoneActions, 'phone: map action returns to flow below the map').toMatch(
+      /position:\s*static/,
+    );
+  });
+
   it('the Instagram icons sit in circles like the other channels', () => {
     for (const lang of LANGS) {
       const main = mainOf(pages[lang]);
@@ -293,6 +325,38 @@ describe('Contacto links point to the real page (spec S10)', () => {
       }
     });
   }
+});
+
+describe('footer FAQ link points at the Contacto FAQ section (spec S17)', () => {
+  it('each language Contacto footer FAQ link targets /{lang}/contacto/#preguntas', () => {
+    for (const lang of LANGS) {
+      const footer = pages[lang].match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+      const faq = footerLinks(footer).find((link) => link.text === 'FAQ');
+      expect(faq, `/${lang}: footer FAQ link`).toEqual({
+        href: `/${lang}/contacto/#preguntas`,
+        text: 'FAQ',
+      });
+    }
+  });
+
+  it('the FAQ footer target is a stable, language-independent id on the rendered FAQ section', () => {
+    for (const lang of LANGS) {
+      const section = pages[lang].match(/<section\b[^>]*class="contacto-faq alt"[^>]*>/)?.[0] ?? '';
+      expect(section, `/${lang}: FAQ section id`).toContain('id="preguntas"');
+      expect(faqSection(pages[lang]), `/${lang}: FAQ section with id preguntas`).not.toBe('');
+      const href = footerLinks(pages[lang]).find((link) => link.text === 'FAQ')?.href ?? '';
+      expect(href, `/${lang}: footer FAQ fragment matches the FAQ section id`).toBe(
+        `/${lang}/contacto/#preguntas`,
+      );
+    }
+  });
+
+  it('the FAQ anchor clears the fixed header through the repo scroll-padding-top rule', () => {
+    const layout = readFileSync(join('src', 'styles', 'layout.css'), 'utf8');
+    expect(layout, 'html scroll-padding keeps anchor targets below the fixed header').toMatch(
+      /html\s*\{[^}]*scroll-padding-top:\s*calc\(var\(--nav\)\s*\+\s*var\(--space-2\)\)/s,
+    );
+  });
 });
 
 describe('Contacto header hide/show behaves like the home (spec S11)', () => {
@@ -505,6 +569,56 @@ describe('Contacto contact facts and links (spec S6, S12)', () => {
     expect(css).toMatch(/\.wa-message\s*\{[^}]*width:\s*100%/s);
     expect(css).toMatch(/\.wa-message:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--bi-focus\)/s);
     expect(css).toMatch(/\.wa-form \.channel-action\s*\{[^}]*min-height:\s*44px/s);
+  });
+
+  it('the WhatsApp submit button uses the WhatsApp brand green and logo at WCAG AA contrast (spec S16)', () => {
+    for (const lang of LANGS) {
+      const button = contactSection(pages[lang]).match(/<button\b[^>]*>[\s\S]*?<\/button>/)?.[0] ?? '';
+      expect(button, `/${lang}: submit button keeps its class`).toContain(
+        '<button class="btn btn-secondary channel-action"',
+      );
+      expect(button, `/${lang}: reuses the Simple Icons WhatsApp mark`).toContain(
+        '<svg class="social-mark"',
+      );
+      expect(button, `/${lang}: WhatsApp mark path`).toContain('M17.472 14.382');
+      expect(button, `/${lang}: mark is decorative`).toContain('aria-hidden="true"');
+      expect(button, `/${lang}: accessible name stays the visible label`).toContain(
+        `</svg>${WHATSAPP_CTA[lang]}</button>`,
+      );
+      expect(button, `/${lang}: no aria-label overriding the visible name`).not.toContain('aria-label=');
+    }
+
+    const tokens = readFileSync(join('src', 'styles', 'tokens.css'), 'utf8');
+    const brand = tokens.match(/--wa-brand:\s*(#[0-9a-fA-F]{6})/)?.[1];
+    const ink = tokens.match(/--wa-on-brand:\s*(#[0-9a-fA-F]{6})/)?.[1];
+    expect(brand?.toLowerCase(), 'WhatsApp brand green token').toBe('#25d366');
+    expect(ink, 'ink token on the brand green').toBeTruthy();
+    const lum = (hex) => {
+      const channels = [1, 3, 5]
+        .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    };
+    const [light, dark] = [lum(brand), lum(ink)].sort((a, b) => b - a);
+    expect((light + 0.05) / (dark + 0.05), 'button text contrast >= 4.5:1').toBeGreaterThanOrEqual(4.5);
+
+    const css = readFileSync(join('src', 'styles', 'contacto.css'), 'utf8');
+    const submit = css.match(/\.wa-form \.channel-action\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(submit, 'brand background').toMatch(/background-color:\s*var\(--wa-brand\)/);
+    expect(submit, 'brand ink').toMatch(/color:\s*var\(--wa-on-brand\)/);
+    expect(submit, '44px minimum').toMatch(/min-height:\s*44px/);
+    expect(css, 'hover state consistent with the button layer').toMatch(
+      /\.wa-form \.channel-action:hover\s*\{[^}]*background-color:\s*var\(--wa-brand-hover\)[^}]*transform:\s*translateY\(-2px\)/s,
+    );
+    expect(css, 'press state consistent with the button layer').toMatch(
+      /\.wa-form \.channel-action:active\s*\{[^}]*background-color:\s*var\(--wa-brand-active\)[^}]*transform:\s*translateY\(0\)/s,
+    );
+    expect(css, 'visible focus ring').toMatch(
+      /\.wa-form \.channel-action:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--bi-focus\)/s,
+    );
+    expect(css, 'icon sized inside the button').toMatch(
+      /\.wa-form \.channel-action svg\s*\{[^}]*width:\s*20px/s,
+    );
   });
 
   it('the venue block shows street and district only plus the landmark note', () => {

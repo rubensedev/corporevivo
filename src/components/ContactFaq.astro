@@ -21,7 +21,8 @@ if (!title || !intro || !faqLink || !faqWhatsappMessage || !faq || !phoneHref) {
 }
 
 // The intro sentence carries the link label; split it so the words stay in the
-// copy draft and the link opens the FAQ WhatsApp message.
+// copy draft and the link opens the FAQ WhatsApp message. The section id
+// #preguntas is stable across languages: the footer FAQ link targets it (spec S17).
 const linkAt = intro.indexOf(faqLink);
 if (linkAt < 0) throw new Error(`contact FAQ intro for ${lang} must contain its faq_link label`);
 const before = intro.slice(0, linkAt);

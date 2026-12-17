@@ -16,17 +16,20 @@ import type { Language } from '../i18n/language.ts';
 
 interface Props {
   lang: Language;
+  isHome?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, isHome = false } = Astro.props;
 
-// UI strings in the language of the current page: Método, Servicios, Sobre mí,
-// Contacto. The eu labels are drafts pending native review.
+// UI strings in the language of the current page: Inicio (inner pages only),
+// Método, Servicios, Sobre mí, Contacto. The eu labels are drafts pending native
+// review.
 const LABELS = {
   es: {
     skip: 'Saltar al contenido',
     menu: 'Menú',
     home: 'CorporeVivo, inicio',
+    homeLink: 'Inicio',
     approach: 'Método',
     services: 'Servicios',
     about: 'Sobre mí',
@@ -36,6 +39,7 @@ const LABELS = {
     skip: 'Saltatu edukira',
     menu: 'Menua',
     home: 'CorporeVivo, hasiera',
+    homeLink: 'Hasiera',
     approach: 'Metodoa',
     services: 'Zerbitzuak',
     about: 'Niri buruz',
@@ -45,6 +49,7 @@ const LABELS = {
     skip: 'Skip to content',
     menu: 'Menu',
     home: 'CorporeVivo, home',
+    homeLink: 'Home',
     approach: 'Method',
     services: 'Services',
     about: 'About me',
@@ -54,9 +59,12 @@ const LABELS = {
 const label = LABELS[lang];
 
 // Método, Servicios and Sobre mí keep the placeholder language home until
-// their pages exist; Contacto goes to the real Contacto page (spec S10).
+// their pages exist; Contacto goes to the real Contacto page (spec S10). On
+// every inner page the left group opens with the Home link (spec S14) while
+// the logo keeps linking to the home (the top anchor on the home itself).
 const homePath = `/${lang}/`;
 const contactPath = `/${lang}/contacto/`;
+const logoHref = isHome ? '#top' : homePath;
 
 // The script ships inside the header element, before the hero markup: called at parse
 // time it would find no #top, and the bar would stay opaque over the photo. Without
@@ -75,12 +83,14 @@ const headerScript = inlineScript(
   <div class="wrap">
     <!-- Navigation: Contacto goes to the real Contacto page (spec S10);
          Método, Servicios and Sobre mí keep the language-home placeholder
-         until their pages exist. -->
+         until their pages exist. Home opens the left group on every inner page
+         (spec S14); the home hides it because the logo links home. -->
     <ul class="site-nav-group site-nav-group--start">
+      {!isHome && <li><a href={homePath}>{label.homeLink}</a></li>}
       <li><a href={homePath}>{label.approach}</a></li>
       <li><a href={homePath}>{label.services}</a></li>
     </ul>
-    <a class="site-logo" href="#top" aria-label={label.home} aria-current="page">
+    <a class="site-logo" href={logoHref} aria-label={label.home} aria-current={isHome ? 'page' : undefined}>
       <!-- Colour logo on the opaque bar; one-ink light logo over the hero, where the
            colour logo does not reach 3:1 against a photo. -->
       <img class="logo-light" src={logoLight.src} alt="" width="1005" height="136" />
@@ -106,6 +116,7 @@ const headerScript = inlineScript(
        language switcher. -->
   <nav id="mobile-menu" class="mobile-menu" aria-label={label.menu}>
     <ul class="menu-list">
+      {!isHome && <li><a href={homePath}>{label.homeLink}</a></li>}
       <li><a href={homePath}>{label.approach}</a></li>
       <li><a href={homePath}>{label.services}</a></li>
       <li><a href={homePath}>{label.about}</a></li>

@@ -47,9 +47,18 @@ if (!phoneHref || !whatsappMessage) {
 }
 const homePath = `/${lang}/`;
 // Every section link keeps the language-home placeholder except Contacto,
-// which now goes to the real Contacto page (spec S10 of odd/tasks/contacto-page.md).
+// which now goes to the real Contacto page (spec S10 of odd/tasks/contacto-page.md),
+// and FAQ, which goes to the FAQ section of that page (spec S17). The section id
+// is the stable, language-independent #preguntas rendered by ContactFaq.astro.
 const contactPath = `/${lang}/contacto/`;
+const faqPath = `${contactPath}#preguntas`;
 const CONTACT_LABEL = { es: 'Contacto', eu: 'Kontaktua', en: 'Contact' };
+const FAQ_LABEL = { es: 'FAQ', eu: 'FAQ', en: 'FAQ' };
+const navHref = (label: string) => {
+  if (label === CONTACT_LABEL[lang]) return contactPath;
+  if (label === FAQ_LABEL[lang]) return faqPath;
+  return homePath;
+};
 // wa.me takes the international number without the plus; the copy's phone_href
 // carries it, so both links read the number from the same place. The message is the
 // language's own draft, URL-encoded into the text parameter. The phone_href is not
@@ -107,10 +116,11 @@ const footerScript = inlineScript([{ name: 'footer-logo.mjs', source: footerLogo
         <section class="footer-group">
           <h2 class="footer-group-title">{footer.groups[0]}</h2>
           <ul>
-            <!-- Navigation: Contacto goes to the real Contacto page (spec S10);
-                 the other links keep the language-home placeholder, same tab. -->
+            <!-- Navigation: Contacto goes to the real Contacto page (spec S10),
+                 FAQ to its FAQ section (spec S17); the other links keep the
+                 language-home placeholder, same tab. -->
             {footer.nav.map((label: string) => (
-              <li><a href={label === CONTACT_LABEL[lang] ? contactPath : homePath}>{label}</a></li>
+              <li><a href={navHref(label)}>{label}</a></li>
             ))}
           </ul>
         </section>

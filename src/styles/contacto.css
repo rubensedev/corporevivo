@@ -147,6 +147,31 @@
 
 .wa-form .channel-action {
   min-height: 44px;
+  border-color: var(--wa-brand);
+  background-color: var(--wa-brand);
+  color: var(--wa-on-brand);
+}
+
+.wa-form .channel-action:hover {
+  border-color: var(--wa-brand-hover);
+  background-color: var(--wa-brand-hover);
+  color: var(--wa-on-brand);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.wa-form .channel-action:active {
+  border-color: var(--wa-brand-active);
+  background-color: var(--wa-brand-active);
+  color: var(--wa-on-brand);
+  transform: translateY(0);
+}
+
+.wa-form .channel-action svg {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
 }
 
 .wa-form .channel-action:focus-visible {
@@ -268,6 +293,10 @@
 }
 
 .map-actions {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
@@ -321,6 +350,9 @@ html:has(.contacto):has(:focus-visible) {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+/* The footer FAQ link targets #preguntas; the global
+   html { scroll-padding-top: calc(var(--nav) + var(--space-2)) } in layout.css
+   keeps the heading clear of the fixed header on arrival. */
 .contacto-faq {
   padding-top: var(--padt);
   padding-bottom: var(--padb);
@@ -464,6 +496,7 @@ html:has(.contacto):has(:focus-visible) {
   }
 
   .map-actions {
+    position: static;
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-3);
