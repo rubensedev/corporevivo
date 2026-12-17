@@ -145,7 +145,9 @@ html.fx .services-pin {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* Anchor the heading at the pin top: plain center pushes overflowing
+     children above the top, where overflow: hidden clipped the title. */
+  justify-content: flex-start;
 }
 
 html.fx .services-pin > .wrap {
@@ -157,7 +159,8 @@ html.fx .services-head {
 }
 
 html.fx .services-track {
-  flex: none;
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   align-items: center;
   gap: var(--space-5);
@@ -178,6 +181,8 @@ html.fx .svc-card {
     ),
     600px
   );
+  /* Never taller than the track left under the heading. */
+  max-height: 100%;
   width: auto;
   aspect-ratio: 10 / 13;
 }

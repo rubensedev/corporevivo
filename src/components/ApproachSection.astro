@@ -10,7 +10,7 @@
 // its resting state (the dots simply stay off), as in the artboard.
 import type { CollectionEntry } from 'astro:content';
 import type { Language } from '../i18n/language.ts';
-import approachPhoto from '../assets/photos/provisional/provisional-approach-breathing-outdoors.jpg?url';
+import approachPhoto from '../assets/photos/provisional/section2.webp?url';
 import scrollProgressSource from '../scripts/scroll-progress.mjs?raw';
 import approachStepsSource from '../scripts/approach-steps.mjs?raw';
 import { inlineScript } from '../scripts/inline-module.ts';
@@ -23,13 +23,13 @@ interface Props {
 const { approach, lang } = Astro.props;
 
 
-// Alt text from the photography draft table (docs/knowledge/photography.md);
-// the Basque draft keeps its pending-native-review status like the rest of
-// the eu copy.
+// Alt text from the photography draft table (docs/knowledge/photography.md),
+// describing the owner's section2 photo; the Basque draft keeps its
+// pending-native-review status like the rest of the eu copy.
 const APPROACH_ALT = {
-  es: 'Dos personas adultas respirando con calma, sentadas sobre colchonetas al aire libre',
-  eu: 'Bi heldu lasai arnasten, kanpoan matetan eserita',
-  en: 'Two adults breathing calmly, seated on mats outdoors',
+  es: 'Grupo de personas sentadas y arrodilladas sobre colchonetas en un estudio de movimiento',
+  eu: 'Pertsona-talde bat matetan eserita eta belauniko, mugimendu-estudio batean',
+  en: 'A group of people sitting and kneeling on mats in a movement studio',
 };
 
 // The body prose is plain sentences (site-copy.md); the artboard shows a
@@ -64,7 +64,7 @@ const approachScript = inlineScript(
           {paragraphs.map((paragraph: string) => <p>{paragraph}</p>)}
         </div>
         <div class="photo approach-photo">
-          <img src={approachPhoto} alt={APPROACH_ALT[lang]} width="1600" height="2400" loading="lazy" />
+          <img src={approachPhoto} alt={APPROACH_ALT[lang]} width="1512" height="2688" loading="lazy" />
         </div>
       </div>
     </div>

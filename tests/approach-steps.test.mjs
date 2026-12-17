@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activeStepIndex } from '../src/scripts/approach-steps.mjs';
+import { activeStepIndex, stepFromProgress } from '../src/scripts/approach-steps.mjs';
 
 // The approach step marker: which step's dot is lit for the current scroll.
 // The read line is 45 % of the viewport height; the viewport here is 800 px,
@@ -33,5 +33,25 @@ describe('approach step markers', () => {
 
   it('with no section element (sectionBottom null) only the step tops decide', () => {
     expect(activeStepIndex({ stepTops: [-900, 500], viewportHeight, sectionBottom: null })).toBe(0);
+  });
+});
+
+// The step mapping the scroll uses: progress 0..1 through the five steps gives
+// five equal bands, so a coarse scroll sweep still reaches every step in order.
+describe('stepFromProgress', () => {
+  it('reaches every step 1..5 in order when progress sweeps 0..1 in coarse increments', () => {
+    const seen = [];
+    for (let i = 0; i <= 10; i++) {
+      const index = stepFromProgress(i / 10, 5);
+      if (seen[seen.length - 1] !== index) seen.push(index);
+    }
+    expect(seen).toEqual([0, 1, 2, 3, 4]);
+  });
+
+  it('also hits every step at a quarter-step sweep and keeps the ends clamped', () => {
+    expect([0, 0.25, 0.5, 0.75, 1].map((p) => stepFromProgress(p, 5))).toEqual([0, 1, 2, 3, 4]);
+    expect(stepFromProgress(-0.5, 5)).toBe(0);
+    expect(stepFromProgress(1.5, 5)).toBe(4);
+    expect(stepFromProgress(0.5, 1)).toBe(0);
   });
 });

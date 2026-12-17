@@ -1,11 +1,11 @@
 ---
 // "Who it is for" (the no-encajo-en-el-gimnasio manifest), from the chosen
 // artboard: statement, a "for you if" checklist with tick marks, the
-// not-for lines behind a rule, and the provisional photo in the right
-// column. All text comes from the 02-who-it-is-for copy drafts.
+// not-for lines behind a rule, and the owner's photo in the right column.
+// All text comes from the 02-who-it-is-for copy drafts.
 import type { CollectionEntry } from 'astro:content';
 import type { Language } from '../i18n/language.ts';
-import whoPhoto from '../assets/photos/provisional/provisional-who-its-for-senior-woman-mat.jpg?url';
+import whoPhoto from '../assets/photos/provisional/section1.webp?url';
 
 interface Props {
   who: CollectionEntry<'copy'>;
@@ -14,13 +14,13 @@ interface Props {
 
 const { who, lang } = Astro.props;
 
-// Alt text from the photography draft table (docs/knowledge/photography.md);
-// the Basque draft keeps its pending-native-review status like the rest of
-// the eu copy.
+// Alt text from the photography draft table (docs/knowledge/photography.md),
+// describing the owner's section1 photo; the Basque draft keeps its
+// pending-native-review status like the rest of the eu copy.
 const WHO_ALT = {
-  es: 'Mujer mayor de cabello gris realizando un ejercicio de suelo sobre una colchoneta en un estudio con luz natural',
-  eu: 'Eremu grisadun emakume nagusi bat mat batean ariketa egiten, argi naturala duen estudio batean',
-  en: 'An older woman with grey hair doing a floor exercise on a mat in a natural-light studio',
+  es: 'Hombre de pie sobre una colchoneta, con una kettlebell levantada por encima de la cabeza, en un estudio de movimiento',
+  eu: 'Gizon bat zutik mat batean, kettlebell bat buruaren gainetik altxatuta, mugimendu-estudio batean',
+  en: 'A man standing on a mat with a kettlebell raised overhead in a movement studio',
 };
 
 // Checklist labels in the page language. The Basque label is a draft and
@@ -61,7 +61,7 @@ const prose = paragraphs.slice(1);
       </div>
     </div>
     <div class="photo col-b">
-      <img src={whoPhoto} alt={WHO_ALT[lang]} width="1500" height="2250" loading="lazy" />
+      <img src={whoPhoto} alt={WHO_ALT[lang]} width="1664" height="2386" loading="lazy" />
     </div>
   </div>
 </section>

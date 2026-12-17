@@ -7,3 +7,11 @@
 # domain (#36) does not match this rule and stays indexable.
 https://:worker.:account.workers.dev/*
   X-Robots-Tag: noindex
+
+# Favicon files keep stable, unhashed names: let browsers cache them for a
+# day, then revalidate so a replaced logo is picked up.
+/favicon*
+  Cache-Control: public, max-age=86400
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400

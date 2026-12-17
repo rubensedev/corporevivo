@@ -217,11 +217,25 @@ describe('services pinned on the title', () => {
     }
   });
 
-  it('the pinned block is a column: the title on top, the track below it, the cards centred', () => {
+  it('the pinned block is a column: the title anchored on top, the track taking the rest and centring the cards', () => {
     expect(hasDecl(css, 'html.fx .services-pin', 'display', /^flex$/), 'the pin is a flex box').toBe(true);
     expect(hasDecl(css, 'html.fx .services-pin', 'flex-direction', /^column$/), 'the pin stacks its title and track').toBe(true);
-    expect(hasDecl(css, 'html.fx .services-pin', 'justify-content', /^center$/), 'the title and cards are centred in the pinned screen').toBe(true);
-    expect(growsIn(css, 'html.fx .services-track'), 'the track keeps its natural height under the title').toBe(false);
+    expect(hasDecl(css, 'html.fx .services-pin', 'justify-content', /^(flex-start|start|safe center)$/), 'the title starts at the pin top instead of centring overflow above it').toBe(true);
+    expect(growsIn(css, 'html.fx .services-track'), 'the track takes the height left under the title').toBe(true);
+    expect(hasDecl(css, 'html.fx .services-track', 'min-height', /^0/), 'the track can shrink to the remaining height').toBe(true);
+  });
+
+  // Owner S4: the title disappeared behind the pin's overflow: hidden when the
+  // centred flex column was taller than the pinned screen. The heading must
+  // never be pushed above the pin top (every width 360-1920) and the cards are
+  // capped by the track so they cannot grow into the title.
+  it('the pin cannot clip the heading above its top when heading and cards are taller than the pinned screen', () => {
+    expect(hasDecl(css, 'html.fx .services-pin', 'justify-content', /^center$/), 'plain center would push the overflow above the pin top').toBe(false);
+    expect(hasDecl(css, 'html.fx .svc-card', 'max-height', /^100%$/), 'cards are capped by the track they sit in').toBe(true);
+    expect(hasDecl(css, 'html.fx .services-pin > .wrap', 'flex', /^(none|0 0 auto)$/), 'the heading block never shrinks').toBe(true);
+    expect(hasDecl(css, 'html.fx .services-head', 'margin-bottom', /./), 'the heading keeps its gap to the track').toBe(true);
+    const tablet = mediaCss(css, (header) => header.includes('1024px'));
+    expect(declValue(tablet, 'html.fx .services-pin', 'justify-content'), 'the tablet/phone pin keeps the safe anchor').not.toBe('center');
   });
 
   // The card height follows the screen height and is bounded (a clamp), on

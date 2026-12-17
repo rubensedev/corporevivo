@@ -4,7 +4,7 @@ Provisional stock photos for the landing (#11) and the plan to replace them with
 
 ## Provisional status
 
-Every file under `src/assets/photos/provisional/` is a temporary stand-in, chosen by the agent with the owner's delegated approval (task log L1: "#11, lo dejo a tu criterio, ya lo sustituiremos después"). They exist to give the design work (#7, #12–#15) real imagery to work with. They are not the site's photography.
+Every stock file under `src/assets/photos/provisional/` is a temporary stand-in, chosen by the agent with the owner's delegated approval (task log L1: "#11, lo dejo a tu criterio, ya lo sustituiremos después"). They exist to give the design work (#7, #12–#15) real imagery to work with. They are not the site's photography. The owner's real photos also live in that folder (`section1.webp`, `section2.webp` and the service photos): those are final owner photos, listed below, not stock stand-ins.
 
 **The rule: no provisional photo remains at launch.** The owner already has a photo shoot booked ("tengo ya sesión de fotos", [landing-product.md](landing-product.md)); when its photos are integrated, every provisional file is deleted and its credits row removed.
 
@@ -19,8 +19,6 @@ Retrieved on 2026-12-13, each at ~1600 px wide JPEG (the `provisional-who-its-fo
 | File | Section | Photographer | Source | Licence |
 | --- | --- | --- | --- | --- |
 | `provisional-hero-adults-studio-stretch.jpg` | Services card: Ground (#13; former hero stand-in, superseded by the artboard reference photo) | Mikhail Nilov | [pexels.com/photo/…7500321](https://www.pexels.com/photo/elderly-man-and-woman-doing-leg-stretching-exercise-on-yoga-mat-7500321/) | [Pexels License](https://www.pexels.com/license/) |
-| `provisional-who-its-for-senior-woman-mat.jpg` | Who it is for | Yan Krukau | [pexels.com/photo/…8436937](https://www.pexels.com/photo/elderly-woman-sitting-on-yoga-mat-8436937/) | [Pexels License](https://www.pexels.com/license/) |
-| `provisional-approach-breathing-outdoors.jpg` | Approach / method | Vlada Karpovich | [pexels.com/photo/…8940009](https://www.pexels.com/photo/photo-of-people-meditating-8940009/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-session-kettlebells-pair.jpg` | Services card: Functional+ (PNM) (#13); sessions: strength (kettlebells) | Anastasia Shuraeva | [pexels.com/photo/…4945525](https://www.pexels.com/photo/a-couple-exercising-outdoors-4945525/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-session-clubbells-placeholder.jpg` | Sessions: clubbells | — | generated placeholder, no third-party content | n/a |
 | `provisional-session-stretching-mat.jpg` | Services card: K-Stretch (#13); sessions: stretching | Ron Lach | [pexels.com/photo/…10223015](https://www.pexels.com/photo/close-up-on-woman-stretching-on-mat-10223015/) | [Pexels License](https://www.pexels.com/license/) |
@@ -40,6 +38,15 @@ The services cards use the five provisional photos the artboard's `#servicios` s
 
 The testimonials section «Casos de éxito» (#14) keeps the artboard's right column: three 9:16 slots previewing the channel's video testimonials, using the provisional stills above (`provisional-testimonials-background.jpg`, `provisional-session-small-group.jpg`, `provisional-about-studio-placeholder.jpg`) — all three were already in `src/assets/photos/provisional/`, so nothing was copied from `design/landing/assets/`. No video embed ships (spec S3 of odd/tasks/home-sections.md; #33 tracks the embeds), so the slots carry no play control, and their alt text is the draft table above, in each language; for the third slot the artboard's alt («Sala del estudio de madera con colchonetas preparadas y luz natural») differs from the table's draft, and the table wins. When the owner's shoot or the videos land, the stills give way to the real imagery (#33).
 
+## Owner photos
+
+Real photos from the owner's shoot (issue #49). They are not provisional stock and stay in the site. The service photos (`ground`, `bodyweight`, `functional+`, `clubbells`, `yoga`, `kstretch`) arrive with T2; the two section photos below are integrated in T1.
+
+| File | Section | es | en | eu (draft, pending review) |
+| --- | --- | --- | --- | --- |
+| `section1.webp` | Who it is for | Hombre de pie sobre una colchoneta, con una kettlebell levantada por encima de la cabeza, en un estudio de movimiento | A man standing on a mat with a kettlebell raised overhead in a movement studio | Gizon bat zutik mat batean, kettlebell bat buruaren gainetik altxatuta, mugimendu-estudio batean *(pending review)* |
+| `section2.webp` | Approach / method | Grupo de personas sentadas y arrodilladas sobre colchonetas en un estudio de movimiento | A group of people sitting and kneeling on mats in a movement studio | Pertsona-talde bat matetan eserita eta belauniko, mugimendu-estudio batean *(pending review)* |
+
 ## Known gap: clubbells
 
 No on-brand licensed photo of clubbells (Indian clubs) could be found: the only matches on the free stock libraries are jugglers' props or a street wrestler with traditional *mugdars* — neither fits the calm, natural-light studio brand.
@@ -53,8 +60,6 @@ Spanish is the source; English is an agent draft; Basque is an unreviewed agent 
 | File | es (source) | en (draft) | eu (draft, pending review) |
 | --- | --- | --- | --- |
 | `provisional-hero-adults-studio-stretch.jpg` | Dos personas de mediana edad estirando en colchonetas en un estudio luminoso con grandes ventanas | Two adults in their fifties stretching on mats in a bright studio with tall windows | Bi heldu matetan luzatzen estudio argitsu batean, leiho altuekin *(pending review)* |
-| `provisional-who-its-for-senior-woman-mat.jpg` | Mujer mayor de cabello gris realizando un ejercicio de suelo sobre una colchoneta en un estudio con luz natural | An older woman with grey hair doing a floor exercise on a mat in a natural-light studio | Eremu grisadun emakume nagusi bat mat batean ariketa egiten, argi naturala duen estudio batean *(pending review)* |
-| `provisional-approach-breathing-outdoors.jpg` | Dos personas adultas respirando con calma, sentadas sobre colchonetas al aire libre | Two adults breathing calmly, seated on mats outdoors | Bi heldu lasai arnasten, kanpoan matetan eserita *(pending review)* |
 | `provisional-session-kettlebells-pair.jpg` | Dos adultos entrenando con kettlebells al aire libre | Two adults training with kettlebells outdoors | Bi heldu kettlebell-ekin entrenatzen kanpoan *(pending review)* |
 | `provisional-session-stretching-mat.jpg` | Primer plano de una mujer adulta estirando la pierna sobre una colchoneta | Close-up of an adult woman stretching her leg on a mat | Emakume heldu bat hanka luzatzen mat batean, hurbiletik *(pending review)* |
 | `provisional-session-clubbells-placeholder.jpg` | Marcador de posición: par de clubbells (palos indios) dibujados sobre un fondo neutro cálido, con el texto «PLACEHOLDER — Clubbells» y «Foto pendiente de la sesión de CorporeVivo» | Placeholder: a drawn pair of clubbells (Indian clubs) on a warm neutral background, with the text "PLACEHOLDER — Clubbells" and "Foto pendiente de la sesión de CorporeVivo" | Lekuz izendatzailea: clubbell-marrazki bat (klube indiarrak) hondo neutral bero baten gainean, «PLACEHOLDER — Clubbells» eta «Foto pendiente de la sesión de CorporeVivo» testuekin *(pending review)* |

@@ -223,6 +223,56 @@ describe('approach steps spaced from the photo on mobile', () => {
   });
 });
 
+// The owner's real photos replace the provisional stock in the who-it-is-for and
+// approach sections (S2, S6 of odd/tasks/home-real-content.md), with alt text
+// describing what they show and object-position that keeps the people in frame.
+describe('real section photos: who-it-is-for and approach', () => {
+  const WHO_ALT = {
+    es: 'Hombre de pie sobre una colchoneta, con una kettlebell levantada por encima de la cabeza, en un estudio de movimiento',
+    eu: 'Gizon bat zutik mat batean, kettlebell bat buruaren gainetik altxatuta, mugimendu-estudio batean',
+    en: 'A man standing on a mat with a kettlebell raised overhead in a movement studio',
+  };
+  const APPROACH_ALT = {
+    es: 'Grupo de personas sentadas y arrodilladas sobre colchonetas en un estudio de movimiento',
+    eu: 'Pertsona-talde bat matetan eserita eta belauniko, mugimendu-estudio batean',
+    en: 'A group of people sitting and kneeling on mats in a movement studio',
+  };
+
+  const whoPhoto = (html) => html.match(/<div class="photo col-b">[\s\S]*?<\/div>/)?.[0] ?? '';
+  const approachPhoto = (html) => html.match(/<div class="photo approach-photo">[\s\S]*?<\/div>/)?.[0] ?? '';
+
+  it('every language uses the owner photos instead of the provisional stock', () => {
+    for (const lang of LANGS) {
+      expect(whoPhoto(pages[lang]), `/${lang}: who photo is section1`).toContain('section1');
+      expect(whoPhoto(pages[lang]), `/${lang}: old who stock is gone`).not.toContain('who-its-for');
+      expect(approachPhoto(pages[lang]), `/${lang}: approach photo is section2`).toContain('section2');
+      expect(approachPhoto(pages[lang]), `/${lang}: old approach stock is gone`).not.toContain('approach-breathing');
+    }
+  });
+
+  it('every language describes the real photos in its alt text', () => {
+    for (const lang of LANGS) {
+      expect(whoPhoto(pages[lang]), `/${lang}: who alt`).toContain(`alt="${WHO_ALT[lang]}"`);
+      expect(approachPhoto(pages[lang]), `/${lang}: approach alt`).toContain(`alt="${APPROACH_ALT[lang]}"`);
+    }
+  });
+
+  it('the photos declare their real pixel dimensions', () => {
+    for (const lang of LANGS) {
+      expect(whoPhoto(pages[lang]), `/${lang}: who dimensions`).toContain('width="1664" height="2386"');
+      expect(approachPhoto(pages[lang]), `/${lang}: approach dimensions`).toContain('width="1512" height="2688"');
+    }
+  });
+
+  it('object-position keeps the people in frame on desktop, tablet and phone', () => {
+    expect(hasDecl(css, '.split>.photo img', 'object-position', /^50% 35%$/), 'who photo position').toBe(true);
+    expect(hasDecl(css, '.approach-photo img', 'object-position', /^50% 65%$/), 'approach photo position').toBe(true);
+    const tablet = mediaCss(css, (header) => header.includes('641px') && header.includes('1024px'));
+    expect(hasDecl(tablet, '.split>.photo img', 'object-position', /^50% 25%$/), 'who tablet band').toBe(true);
+    expect(hasDecl(tablet, '.approach-photo img', 'object-position', /^50% 65%$/), 'approach tablet band').toBe(true);
+  });
+});
+
 // At tablet widths the who-it-is-for and approach photos fill their column in a
 // height-bounded frame; the phone keeps its own frames. Tick rows («Para ti si»)
 // have air.
