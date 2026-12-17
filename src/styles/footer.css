@@ -50,6 +50,13 @@
   color: var(--bi-on-ext-1);
 }
 
+/* Landmark note under the address (#49, spec S9): plain text, quieter than the
+   links it sits between. */
+.footer-address-note {
+  margin: 0;
+  color: color-mix(in srgb, var(--bi-on-ext-1) 65%, transparent);
+}
+
 .footer-groups {
   display: flex;
   flex-wrap: wrap;
@@ -141,6 +148,18 @@
 
 .footer .footer-social:hover {
   transform: translateY(-2px);
+}
+
+/* The two Instagram accounts (#49, spec S9) show their handle beside the mark so
+   the two links are told apart; the mark keeps the icon links' size. */
+.footer .footer-social-account {
+  gap: var(--space-2);
+}
+
+.footer .footer-social-handle {
+  font-size: var(--t-small);
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .footer-bottom {

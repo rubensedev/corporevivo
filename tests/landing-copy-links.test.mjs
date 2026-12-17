@@ -94,3 +94,48 @@ describe('booking CTA is a home-link placeholder, new tab', () => {
     }
   });
 });
+
+// Spec S10 of odd/tasks/home-real-content.md (#49): the booking CTAs say the
+// assessment is free, with the same wording in each language, and nothing else
+// is claimed free (the trial session and the guide belong to #50). The link
+// targets stay the placeholder language-home links.
+describe('the three booking CTAs claim the free initial assessment (S10)', () => {
+  const LABELS = {
+    es: 'Reserva tu valoración inicial gratis',
+    eu: 'Erreserbatu zure hasierako ebaluazioa doan',
+    en: 'Book your free initial assessment',
+  };
+
+  it('hero, closing section and footer booking CTA carry the same free-claim label in each language', () => {
+    for (const lang of LANGS) {
+      const hero = copyFile(lang, '01-hero');
+      const contact = copyFile(lang, '11-contact');
+      expect(hero.ctaLabel, `/${lang}/: hero CTA label`).toBe(LABELS[lang]);
+      expect(contact.ctaLabel, `/${lang}/: closing CTA label`).toBe(LABELS[lang]);
+      // Exactly the three booking CTAs: hero, closing section and footer «Actúa».
+      expect(
+        pages[lang].split(LABELS[lang]).length - 1,
+        `/${lang}/: the free-claim label renders on the hero, the closing CTA and the footer button`,
+      ).toBe(3);
+      // The free-claim label is copy, not a mock: neither draft lists it in mocks:.
+      expect(hero.raw.match(/^mocks:\s*(.*)$/m)?.[1] ?? '', `/${lang}/: hero label not mocked`).not.toContain('label');
+      expect(contact.raw.match(/^mocks:\s*(.*)$/m)?.[1] ?? '', `/${lang}/: contact label not mocked`).not.toContain('label');
+    }
+  });
+
+  it('only the free initial assessment is claimed free: no session or guide is', () => {
+    for (const lang of LANGS) {
+      // The three CTA labels and every href (the WhatsApp message inside its
+      // wa.me href repeats «gratuita») are removed: nothing else may claim free.
+      // The 05-prices mock and the 09-faq drafts are not rendered yet.
+      const page = pages[lang]
+        .split(LABELS[lang])
+        .join('')
+        .replace(/href="[^"]*"/g, 'href=""');
+      // Whole words only: the eu word «ondoan» (next to) contains «doan».
+      expect(page, `/${lang}/: no other free claim in the built page`).not.toMatch(
+        /\b(gratis|gratuita|gratuito|free|doan|dohain)\b/i,
+      );
+    }
+  });
+});

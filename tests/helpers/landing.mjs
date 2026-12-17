@@ -29,6 +29,8 @@ export function copyFile(lang, name) {
     ctaLabel: scalar('label'),
     ctaHref: scalar('href'),
     anchor: scalar('anchor'),
+    whatsappMessage: scalar('whatsapp_message'),
+    addressNote: scalar('address_note'),
   };
 }
 

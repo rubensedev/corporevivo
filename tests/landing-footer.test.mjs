@@ -17,16 +17,35 @@ beforeAll(() => {
 const MAPS_URL = 'https://maps.app.goo.gl/bv62j5JbMxi23bSL8';
 const GITHUB_URL = 'https://github.com/rubensedev';
 const INSTAGRAM_URL = 'https://www.instagram.com/corporevivo/';
+const INSTAGRAM_JESUS_URL = 'https://www.instagram.com/jesus_integral/';
 const YOUTUBE_URL = 'https://www.youtube.com/@CORPOREVIVO-j6d/shorts';
 const ADDRESS_LINES = ['Zarautz Kalea, 33', '20018 Donostia / San Sebastián'];
+const ADDRESS_NOTE = {
+  es: 'Frente al polideportivo de Benta Berri',
+  eu: 'Benta Berri kiroldegiaren parean',
+  en: 'Opposite the Benta Berri sports centre',
+};
 const PHONE = '611 13 06 57';
 const EMAIL = 'jesus@corporevivo.com';
+
+// The pre-filled WhatsApp message of the footer links, es verbatim from spec S9
+// of odd/tasks/home-real-content.md (eu draft pending native). The message lives
+// in the 11-contact draft of each language and is URL-encoded by the component:
+// wa.me takes the international number without the plus, the same number as the
+// tel: link.
+const WHATSAPP_MESSAGES = {
+  es: 'Hola Jesús, te escribo desde la web de CorporeVivo. Llevo tiempo sin sentirme a gusto en mi cuerpo y nunca he encajado en un gimnasio. ¿Te parece si hablamos de la valoración inicial gratuita?',
+  eu: 'Kaixo Jesús, CorporeVivo-ren webgunetik idazten dizut. Aspalditik ez naiz nire gorputzean gustura sentitzen, eta ez dut inoiz gimnasioan nire tokia aurkitu. Doako hasierako ebaluazioaz hitz egin dezakegu?',
+  en: "Hi Jesús, I'm writing from the CorporeVivo website. I haven't felt at home in my body for a while, and I've never really fitted in at a gym. Could we talk about the free initial assessment?",
+};
+const WHATSAPP_URL = (lang) =>
+  `https://wa.me/34611130657?text=${encodeURIComponent(WHATSAPP_MESSAGES[lang])}`;
 
 const FOOTER = {
   es: {
     groups: ['Explora', 'Actúa', 'Síguenos'],
     nav: ['Inicio', 'Método', 'Servicios', 'Sobre mí', 'FAQ', 'Contacto'],
-    reservar: 'Reserva ahora',
+    reservar: 'Reserva tu valoración inicial gratis',
     copyright: '© CorporeVivo · Estudio de movimiento en Donostia.',
     legal: ['Aviso legal', 'Privacidad'],
     credit: 'Con mucho ❤️, de {author}',
@@ -35,7 +54,7 @@ const FOOTER = {
   eu: {
     groups: ['Arakatu', 'Hasi', 'Jarraitu gaitzazu'],
     nav: ['Hasiera', 'Metodoa', 'Zerbitzuak', 'Niri buruz', 'FAQ', 'Kontaktua'],
-    reservar: 'Erreserbatu orain',
+    reservar: 'Erreserbatu zure hasierako ebaluazioa doan',
     copyright: '© CorporeVivo · Donostiako mugimendu estudioa.',
     legal: ['Lege-oharra', 'Pribatutasuna'],
     credit: 'Maitasun handiz ❤️, {author}',
@@ -44,7 +63,7 @@ const FOOTER = {
   en: {
     groups: ['Explore', 'Get started', 'Follow us'],
     nav: ['Home', 'Method', 'Services', 'About me', 'FAQ', 'Contact'],
-    reservar: 'Book now',
+    reservar: 'Book your free initial assessment',
     copyright: '© CorporeVivo · Movement studio in Donostia.',
     legal: ['Legal notice', 'Privacy'],
     credit: 'Made with lots of ❤️ by {author}',
@@ -82,6 +101,53 @@ describe('footer on every page', () => {
       ]);
     });
 
+    it(`/${lang}/: the phone keeps its tel: link and adds a WhatsApp link to the same number`, () => {
+      const contact = footer().match(/<address class="footer-contact">[\s\S]*?<\/address>/)?.[0] ?? '';
+      expect(footerLinks(contact).filter((link) => link.text === 'WhatsApp'), `/${lang}/: WhatsApp link in the contact block`).toEqual([
+        { href: WHATSAPP_URL(lang), target: '_blank', rel: 'noopener', text: 'WhatsApp' },
+      ]);
+      expect(footerLinks(contact).filter((link) => link.href === 'tel:+34611130657'), `/${lang}/: the tel: link stays`).toEqual([
+        { href: 'tel:+34611130657', text: PHONE },
+      ]);
+    });
+
+    it(`/${lang}/: the WhatsApp message lives in the copy draft and both links carry the exact encoded href`, () => {
+      expect(copyFile(lang, '11-contact').whatsappMessage, `/${lang}/: the draft carries the message`).toBe(
+        WHATSAPP_MESSAGES[lang],
+      );
+      const links = footerLinks(footer()).filter((link) => (link.href ?? '').startsWith('https://wa.me/'));
+      expect(links, `/${lang}/: one link in the contact block, one in Síguenos`).toHaveLength(2);
+      for (const link of links) {
+        expect(link.href, `/${lang}/: the exact wa.me href`).toBe(WHATSAPP_URL(lang));
+        expect(link.target, `/${lang}/: WhatsApp opens a new tab`).toBe('_blank');
+        expect(link.rel, `/${lang}/: the new tab is noopener`).toBe('noopener');
+        const encoded = link.href.split('?text=')[1];
+        expect(decodeURIComponent(encoded), `/${lang}/: the encoded message decodes to the copy`).toBe(
+          WHATSAPP_MESSAGES[lang],
+        );
+      }
+    });
+
+    it(`/${lang}/: the landmark note sits under the address as plain text, the address keeps its Maps link`, () => {
+      const contact = footer().match(/<address class="footer-contact">[\s\S]*?<\/address>/)?.[0] ?? '';
+      expect(copyFile(lang, '11-contact').addressNote, `/${lang}/: the draft carries the note`).toBe(
+        ADDRESS_NOTE[lang],
+      );
+      expect(contact, `/${lang}/: the note renders as a plain paragraph`).toContain(
+        `<p class="footer-address-note">${ADDRESS_NOTE[lang]}</p>`,
+      );
+      expect(contact.indexOf(ADDRESS_LINES.join('<br>')), `/${lang}/: the note follows the address`).toBeLessThan(
+        contact.indexOf('footer-address-note'),
+      );
+      expect(contact.indexOf('footer-address-note'), `/${lang}/: the note sits before the phone`).toBeLessThan(
+        contact.indexOf('tel:+34611130657'),
+      );
+      expect(contact.split(`href="${MAPS_URL}"`).length - 1, `/${lang}/: the address keeps its Maps link`).toBe(1);
+      expect(footerLinks(contact).map((link) => link.text), `/${lang}/: the note is not a link`).not.toContain(
+        ADDRESS_NOTE[lang],
+      );
+    });
+
     it(`/${lang}/: the contact block sits before the link groups`, () => {
       expect(footer().indexOf(`>${ADDRESS_LINES[0]}<br>`)).toBeLessThan(
         footer().indexOf('<section class="footer-group"'),
@@ -102,10 +168,13 @@ describe('footer on every page', () => {
       expect(footerLinks(sections[1]), `/${lang}/: booking placeholder`).toEqual([
         { href: `/${lang}/`, target: '_blank', rel: 'noopener', text: f.reservar },
       ]);
-      // Social links are icon-only: named by aria-label, not text.
+      // The two Instagram accounts show their handle as visible text so they can be
+      // told apart; YouTube and WhatsApp stay icon-only, named by aria-label.
       expect(footerLinks(sections[2]), `/${lang}/: social links`).toEqual([
-        { href: INSTAGRAM_URL, target: '_blank', rel: 'noopener', text: '' },
+        { href: INSTAGRAM_URL, target: '_blank', rel: 'noopener', text: '@corporevivo' },
+        { href: INSTAGRAM_JESUS_URL, target: '_blank', rel: 'noopener', text: '@jesus_integral' },
         { href: YOUTUBE_URL, target: '_blank', rel: 'noopener', text: '' },
+        { href: WHATSAPP_URL(lang), target: '_blank', rel: 'noopener', text: '' },
       ]);
     });
 
@@ -190,7 +259,7 @@ describe('footer on the root page too', () => {
     const footer = footerOf(root);
     expect(footer, 'root: the footer exists').not.toBe('');
     expect(footer).toContain('id="pie"');
-    expect(footer).toContain('Reserva ahora');
+    expect(footer).toContain('Reserva tu valoración inicial gratis');
     expect(footer.match(/<input\b[^>]*name="tema"[^>]*>/g) ?? []).toHaveLength(3);
     expect(footer).toContain('language-switcher');
     expect(footer).toContain('class="footer-name-row"');
@@ -217,7 +286,6 @@ describe('footer on the root page too', () => {
 // The footer's icon theme switch, the email, the booking button and the white
 // social marks.
 describe('footer icons, email, booking button and social marks', () => {
-  const SOCIAL_LABELS = ['Instagram', 'YouTube'];
   const EMAIL_NEW = 'jesus@corporevivo.com';
 
   for (const lang of LANGS) {
@@ -249,23 +317,56 @@ describe('footer icons, email, booking button and social marks', () => {
       expect(copyFile(lang, '11-contact').raw).toMatch(/^mocks: \[cta\.href\]$/m);
     });
 
-    it(`/${lang}/: Reserva ahora is the styled primary button, same placeholder target`, () => {
+    it(`/${lang}/: the booking button is the styled primary button with the free-claim label, same placeholder target`, () => {
       expect(groups()[1], `/${lang}/: booking button in the Actúa group`).toContain(
         `<a class="footer-cta" href="/${lang}/" target="_blank" rel="noopener">${f.reservar}</a>`,
       );
     });
 
-    it(`/${lang}/: Instagram and YouTube are white icon links named by aria-label, marks aria-hidden`, () => {
+    it(`/${lang}/: Síguenos carries the two Instagram accounts, YouTube and WhatsApp, marks aria-hidden`, () => {
       const social = groups()[2] ?? '';
-      SOCIAL_LABELS.forEach((label, i) => {
-        const href = [INSTAGRAM_URL, YOUTUBE_URL][i];
-        expect(social, `/${lang}/: ${label} link`).toContain(
-          `<a class="footer-social" href="${href}" target="_blank" rel="noopener" aria-label="${label}">`,
-        );
-      });
+      const anchors = social.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? [];
+      expect(anchors, `/${lang}/: four social links`).toHaveLength(4);
+      const open = (anchor) => anchor.slice(0, anchor.indexOf('>') + 1);
+      const inner = (anchor) => anchor.slice(anchor.indexOf('>') + 1, anchor.length - '</a>'.length);
+      const mark = (html) => html.match(/<svg\b[\s\S]*?<\/svg>/)?.[0] ?? '';
+
+      const [igStudio, igJesus, youtube, whatsapp] = anchors;
+      // The two Instagram links share the same mark and are told apart by the
+      // handle: visible label and accessible name both carry it.
+      expect(open(igStudio), `/${lang}/: @corporevivo link`).toContain(`href="${INSTAGRAM_URL}"`);
+      expect(open(igStudio), `/${lang}/: @corporevivo accessible name carries the handle`).toContain(
+        'aria-label="Instagram @corporevivo"',
+      );
+      expect(inner(igStudio), `/${lang}/: @corporevivo visible label`).toContain(
+        '<span class="footer-social-handle">@corporevivo</span>',
+      );
+      expect(open(igJesus), `/${lang}/: @jesus_integral link`).toContain(`href="${INSTAGRAM_JESUS_URL}"`);
+      expect(open(igJesus), `/${lang}/: @jesus_integral accessible name carries the handle`).toContain(
+        'aria-label="Instagram @jesus_integral"',
+      );
+      expect(inner(igJesus), `/${lang}/: @jesus_integral visible label`).toContain(
+        '<span class="footer-social-handle">@jesus_integral</span>',
+      );
+      expect(mark(inner(igStudio)), `/${lang}/: both Instagram links carry the same mark`).not.toBe('');
+      expect(mark(inner(igJesus)), `/${lang}/: same mark in both accounts`).toBe(mark(inner(igStudio)));
+
+      // YouTube and WhatsApp are icon-only, named by aria-label.
+      expect(open(youtube), `/${lang}/: YouTube link`).toContain(`href="${YOUTUBE_URL}"`);
+      expect(open(youtube), `/${lang}/: YouTube accessible name`).toContain('aria-label="YouTube"');
+      expect(inner(youtube).replace(/<[^>]+>/g, '').trim(), `/${lang}/: YouTube link is icon-only`).toBe('');
+      expect(open(whatsapp), `/${lang}/: WhatsApp link`).toContain(`href="${WHATSAPP_URL(lang)}"`);
+      expect(open(whatsapp), `/${lang}/: WhatsApp accessible name`).toContain('aria-label="WhatsApp"');
+      expect(inner(whatsapp).replace(/<[^>]+>/g, '').trim(), `/${lang}/: WhatsApp link is icon-only`).toBe('');
+
+      for (const [i, anchor] of anchors.entries()) {
+        expect(open(anchor), `/${lang}/: social link ${i} opens a new tab`).toContain('target="_blank"');
+        expect(open(anchor), `/${lang}/: social link ${i} is noopener`).toContain('rel="noopener"');
+        expect(mark(inner(anchor)), `/${lang}/: social link ${i} carries a mark`).not.toBe('');
+      }
       const svgs = social.match(/<svg\b[^>]*>/g) ?? [];
-      expect(svgs, `/${lang}/: one mark per link`).toHaveLength(2);
-      for (const tag of svgs) expect(tag).toContain('aria-hidden="true"');
+      expect(svgs, `/${lang}/: one mark per link`).toHaveLength(4);
+      for (const tag of svgs) expect(tag, `/${lang}/: the mark is hidden from assistive tech`).toContain('aria-hidden="true"');
     });
 
   }

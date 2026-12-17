@@ -12,7 +12,7 @@ beforeAll(() => {
 // draft keeps its pending-native marker). The copy (title, CTA label) comes from
 // the per-language 11-contact copy draft.
 const CLOSING = {
-  es: { title: 'Da el primer paso', cta: 'Reserva tu valoración inicial' },
+  es: { title: 'Da el primer paso', cta: 'Reserva tu valoración inicial gratis' },
 };
 
 function closingSection(html) {

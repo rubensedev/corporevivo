@@ -147,6 +147,11 @@ const copy = defineCollection({
     phone: z.string().optional(),
     phone_href: z.string().optional(),
     email: z.string().optional(),
+    // Pre-filled WhatsApp message of the footer's WhatsApp links (#49, spec S9
+    // of odd/tasks/home-real-content.md): the visitor's own first-person
+    // message, URL-encoded by the footer for the wa.me link. Only the
+    // 11-contact draft sets it.
+    whatsapp_message: z.string().optional(),
     // Footer of every page (#38, spec S1–S7 of odd/tasks/footer-theme.md,
     // rendered by BaseLayout from the 11-contact draft): the three group
     // headings, the six site-map labels, the booking label, the social
@@ -159,7 +164,11 @@ const copy = defineCollection({
         reservar: z.string(),
         instagram: z.string(),
         youtube: z.string(),
+        // The WhatsApp mark's accessible name and the contact block's WhatsApp
+        // link text (#49, spec S9), and the landmark note under the address.
+        whatsapp: z.string(),
         address: z.string(),
+        address_note: z.string(),
         city: z.string(),
         copyright: z.string(),
         legal: z.array(z.string()),
