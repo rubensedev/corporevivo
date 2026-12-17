@@ -60,11 +60,13 @@ const label = LABELS[lang];
 
 // Método, Servicios and Sobre mí keep the placeholder language home until
 // their pages exist; Contacto goes to the real Contacto page (spec S10). On
-// every inner page the left group opens with the Home link (spec S14) while
-// the logo keeps linking to the home (the top anchor on the home itself).
+// every inner page the left group opens with the Home link (spec S14), the
+// only header way to the language home. The centred logo always scrolls to
+// the top of the current page through `#top` (spec S20, superseding S18):
+// the home's hero carries that id, every other page its own target.
 const homePath = `/${lang}/`;
 const contactPath = `/${lang}/contacto/`;
-const logoHref = isHome ? '#top' : homePath;
+const logoHref = '#top';
 
 // The script ships inside the header element, before the hero markup: called at parse
 // time it would find no #top, and the bar would stay opaque over the photo. Without
@@ -84,7 +86,8 @@ const headerScript = inlineScript(
     <!-- Navigation: Contacto goes to the real Contacto page (spec S10);
          Método, Servicios and Sobre mí keep the language-home placeholder
          until their pages exist. Home opens the left group on every inner page
-         (spec S14); the home hides it because the logo links home. -->
+         (spec S14) and is the header's way home; it is hidden on the home.
+         The logo links `#top` everywhere (spec S20). -->
     <ul class="site-nav-group site-nav-group--start">
       {!isHome && <li><a href={homePath}>{label.homeLink}</a></li>}
       <li><a href={homePath}>{label.approach}</a></li>

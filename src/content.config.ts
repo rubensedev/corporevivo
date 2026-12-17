@@ -206,6 +206,9 @@ const copy = defineCollection({
     street: z.string().optional(),
     district: z.string().optional(),
     maps_url: z.string().optional(),
+    // YouTube channel URL of the Contacto Redes block (spec S19 of
+    // odd/tasks/contacto-page.md), from the 10-location draft.
+    youtube: z.string().optional(),
     map_link: z.string().optional(),
     map_embed: z.string().optional(),
     map_iframe_title: z.string().optional(),

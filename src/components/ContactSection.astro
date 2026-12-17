@@ -2,7 +2,8 @@
 // Contacto page, first section (#56, specs S1, S2, S5, S6, S8, S9, S12):
 // heading «Contacto» with the place in the lead, the channels card (WhatsApp
 // as an editable pre-filled form that works without JS, email, phone, both
-// Instagram accounts in circles like the other channels), the booking card
+// Instagram accounts and the YouTube channel in circles like the other
+// channels), the booking card
 // with the free and no-obligation initial assessment copy (the title carries
 // the claim, S13, so no note line repeats it) and its home-placeholder CTA,
 // and the visit column with the street/district address, the landmark note, the
@@ -16,6 +17,7 @@
 import LucideIcon from './icons/LucideIcon.astro';
 import InstagramMark from './icons/InstagramMark.astro';
 import WhatsAppMark from './icons/WhatsAppMark.astro';
+import YouTubeMark from './icons/YouTubeMark.astro';
 import { mapEmbedUrl } from '../scripts/contacto-map.mjs';
 import type { CollectionEntry } from 'astro:content';
 import type { Language } from '../i18n/language.ts';
@@ -53,6 +55,7 @@ const {
   district,
   address,
   maps_url: mapsUrl,
+  youtube: youtubeUrl,
   map_link: mapLink,
   map_embed: mapEmbed,
   map_iframe_title: mapIframeTitle,
@@ -84,6 +87,7 @@ if (
   !district ||
   !address ||
   !mapsUrl ||
+  !youtubeUrl ||
   !mapLink ||
   !mapEmbed ||
   !mapIframeTitle ||
@@ -120,6 +124,16 @@ const INSTAGRAM_ACCOUNTS = [
   { handle: '@corporevivo', url: 'https://www.instagram.com/corporevivo/' },
   { handle: '@jesus_integral', url: 'https://www.instagram.com/jesus_integral/' },
 ];
+
+// YouTube channel of the Redes block (spec S19): the URL comes from the
+// 10-location `youtube` field, kept at the channel root (not /shorts).
+const YOUTUBE_HANDLE = '@CORPOREVIVO-j6d';
+const YOUTUBE_CHANNEL_URL = `https://www.youtube.com/${YOUTUBE_HANDLE}`;
+if (youtubeUrl !== YOUTUBE_CHANNEL_URL) {
+  throw new Error(
+    `contact location copy for ${lang}: youtube must point to the channel root ${YOUTUBE_CHANNEL_URL}`,
+  );
+}
 
 // Booking CTA placeholder, as on the home: the final TidyCal URL (#16) and
 // conversion landing (#50) do not exist yet, so the CTA opens the current
@@ -184,6 +198,17 @@ const homePath = `/${lang}/`;
                 </li>
               ))
             }
+            <li>
+              <a
+                href={youtubeUrl}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${footer.youtube} ${YOUTUBE_HANDLE}`}
+              >
+                <span class="channel-icon" aria-hidden="true"><YouTubeMark /></span>
+                <span>{YOUTUBE_HANDLE}</span>
+              </a>
+            </li>
           </ul>
         </div>
         <div class="booking-card">

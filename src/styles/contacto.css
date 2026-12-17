@@ -34,6 +34,10 @@
 
 .contacto-col--visit {
   grid-column: 7 / 13;
+  /* Match the channels card's border and top padding so «Dónde estamos» starts
+     on the same top line as «Formas de contacto» inside the card (spec S19). */
+  border-top: 1px solid transparent;
+  padding-top: var(--space-6);
 }
 
 .contacto-card {
@@ -354,6 +358,9 @@ html:has(.contacto):has(:focus-visible) {
    html { scroll-padding-top: calc(var(--nav) + var(--space-2)) } in layout.css
    keeps the heading clear of the fixed header on arrival. */
 .contacto-faq {
+  /* The shared main > section rule sets min-height: 900px; without this reset
+     the three questions left a large empty band under them (spec S19). */
+  min-height: 0;
   padding-top: var(--padt);
   padding-bottom: var(--padb);
 }
@@ -454,6 +461,11 @@ html:has(.contacto):has(:focus-visible) {
   .contacto-col--main,
   .contacto-col--visit {
     grid-column: auto;
+  }
+
+  .contacto-col--visit {
+    border-top: 0;
+    padding-top: 0;
   }
 
   .faq-layout {

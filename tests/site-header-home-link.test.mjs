@@ -5,8 +5,9 @@ import { DIST, LANGS, menuOf } from './helpers/landing.mjs';
 
 // Spec S14 of odd/tasks/contacto-page.md (owner L13): every page except the
 // home shows a Home link in the header (desktop bar and mobile menu) pointing
-// at that language's home; the home itself hides it because the logo links
-// home. The header links keep the current language.
+// at that language's home; the home itself hides it because the logo scrolls
+// to the top of the page (spec S20). The header links keep the current
+// language.
 const HOME_LINK = { es: 'Inicio', eu: 'Hasiera', en: 'Home' };
 const APPROACH_LINK = { es: 'Método', eu: 'Metodoa', en: 'Method' };
 
@@ -56,9 +57,14 @@ describe('Home link in the header on inner pages (spec S14)', () => {
       expect(menuOf(contactPages[lang]), `/${lang}: Home is in the mobile menu`).toContain(home);
     });
 
-    it(`/${lang}/contacto/: the logo still links to that language's home`, () => {
+    it(`/${lang}/contacto/: the Home link is the header's way home, not the logo`, () => {
       const logo = headerOf(contactPages[lang]).match(/<a class="site-logo"[^>]*>/)?.[0] ?? '';
-      expect(logo, `/${lang}: the logo links home on an inner page`).toContain(`href="/${lang}/"`);
+      expect(logo, `/${lang}: the logo does not navigate home on an inner page`).not.toContain(
+        `href="/${lang}/"`,
+      );
+      expect(desktopBar(contactPages[lang]), `/${lang}: the Home link is the way home`).toContain(
+        anchor(HOME_LINK[lang], lang),
+      );
     });
 
     it(`/${lang}/ (home): the header does not show the Home link`, () => {
@@ -80,36 +86,55 @@ describe('Home link in the header on inner pages (spec S14)', () => {
   });
 });
 
-// Spec S18 (owner L15, verbatim: "If I click on header logo just go to top"):
-// on an inner page the header logo navigates to the language home; on the
-// homes it keeps scrolling to the top through the hero's `#top` anchor. The
-// old markup put `href="#top"` on every page, which only scrolls to the top of
-// the page the visitor is already on (there is no `#top` element on Contacto).
+// Spec S20 (owner L17, verbatim: "Header: the logo always scroll to the top of
+// the current page, only on inner pages display Home on the header to go to
+// home"), superseding S18: the logo links `#top` on the home and on inner
+// pages, so every page carries a `#top` target of its own; the Home link
+// (spec S14) is the only header way to the language home. The home keeps
+// `aria-current="page"` on the logo, an inner page carries none.
 const logoTag = (html) => headerOf(html).match(/<a class="site-logo"[^>]*>/)?.[0] ?? '';
+const topTargets = (html) => html.match(/id="top"/g) ?? [];
 
-describe('Header logo link (spec S18)', () => {
+describe('Header logo link (spec S20)', () => {
   for (const lang of LANGS) {
-    it(`/${lang}/contacto/: the logo navigates to /${lang}/ and no header link points at #top`, () => {
+    it(`/${lang}/contacto/: the logo scrolls to the top of this page through its #top target`, () => {
       const html = contactPages[lang];
       const logo = logoTag(html);
-      expect(logo, `/${lang}: the inner-page logo links the language home`).toContain(
-        `href="/${lang}/"`,
-      );
+      expect(logo, `/${lang}: the inner-page logo links #top`).toContain('href="#top"');
       expect(logo, `/${lang}: the inner-page logo is not marked as the current page`).not.toContain(
         'aria-current',
       );
-      expect(headerOf(html), `/${lang}: no header anchor on the inner page is #top`).not.toContain(
-        'href="#top"',
+      expect(topTargets(html), `/${lang}: the Contacto page carries one #top target`).toHaveLength(1);
+      // The target sits above every section of the page, so the click scrolls to
+      // the very top of the document and not to a block halfway down.
+      const target = html.search(/id="top"/);
+      const firstSection = html.search(/<section\b/);
+      expect(firstSection, `/${lang}: the page renders sections`).toBeGreaterThan(-1);
+      expect(
+        target,
+        `/${lang}: the #top target comes before the first section of the page`,
+      ).toBeLessThan(firstSection);
+    });
+
+    it(`/${lang}/contacto/: the skip link and the FAQ anchor stay intact`, () => {
+      const html = contactPages[lang];
+      expect(html, `/${lang}: the skip link still points at the main content`).toContain(
+        'href="#contenido"',
+      );
+      expect(html, `/${lang}: the main content keeps its id`).toContain('id="contenido"');
+      expect(html, `/${lang}: the FAQ section keeps its #preguntas anchor`).toContain(
+        'id="preguntas"',
       );
     });
 
-    it(`/${lang}/ (home): the logo still scrolls to the top of the home`, () => {
+    it(`/${lang}/ (home): the logo keeps #top, aria-current="page" and the hero's #top target`, () => {
       const home = readFileSync(join(DIST, lang, 'index.html'), 'utf8');
       const logo = logoTag(home);
       expect(logo, `/${lang}: the home logo keeps the #top anchor`).toContain('href="#top"');
       expect(logo, `/${lang}: the home logo is the current page`).toContain('aria-current="page"');
-      expect(home, `/${lang}: the home carries the #top element the logo points at`).toContain(
-        'id="top"',
+      expect(topTargets(home), `/${lang}: the home carries its one #top target`).toHaveLength(1);
+      expect(home, `/${lang}: the home's hero is the #top target`).toContain(
+        '<section class="hero" id="top"',
       );
     });
   }

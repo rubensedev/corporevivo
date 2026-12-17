@@ -11,7 +11,7 @@ district: "Antiguo–Benta Berri, Donostia / San Sebastián"
 maps_url: "https://maps.app.goo.gl/7YbRJiiqREWFkVAf8"
 map_link: "Open in Google Maps"
 instagram: "https://www.instagram.com/corporevivo/"
-youtube: "https://www.youtube.com/@CORPOREVIVO-j6d/shorts"
+youtube: "https://www.youtube.com/@CORPOREVIVO-j6d"
 # Opening hours of the studio from the owner's Google listing (#56, spec S8).
 hours_title: "Opening hours"
 hours:

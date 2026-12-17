@@ -112,6 +112,8 @@ const EMAIL = 'jesus@corporevivo.com';
 const MAPS_URL = 'https://maps.app.goo.gl/7YbRJiiqREWFkVAf8';
 const INSTAGRAM_STUDIO = 'https://www.instagram.com/corporevivo/';
 const INSTAGRAM_JESUS = 'https://www.instagram.com/jesus_integral/';
+const YOUTUBE_CHANNEL = 'https://www.youtube.com/@CORPOREVIVO-j6d';
+const YOUTUBE_HANDLE = '@CORPOREVIVO-j6d';
 
 let pages;
 
@@ -280,16 +282,92 @@ describe('Contacto layout from artboard 01 (spec S5)', () => {
     );
   });
 
-  it('the Instagram icons sit in circles like the other channels', () => {
+  it('the social icons sit in circles like the other channels (spec S19)', () => {
     for (const lang of LANGS) {
       const main = mainOf(pages[lang]);
       const socials = main.match(/<ul class="social-inline">[\s\S]*?<\/ul>/)?.[0] ?? '';
       expect(socials, `/${lang}: two Instagram accounts`).toContain(INSTAGRAM_STUDIO);
       expect(socials).toContain(INSTAGRAM_JESUS);
-      expect(socials.match(/<span class="channel-icon" aria-hidden="true"><svg/g) ?? [], `/${lang}: two circled icons`).toHaveLength(2);
+      expect(socials.match(/<span class="channel-icon" aria-hidden="true"><svg/g) ?? [], `/${lang}: three circled icons`).toHaveLength(3);
       expect(socials).toContain('aria-label="Instagram @corporevivo"');
       expect(socials).toContain('aria-label="Instagram @jesus_integral"');
     }
+  });
+
+  it('the Redes block lists the YouTube channel with its handle, mark and same new-tab link treatment (spec S19)', () => {
+    for (const lang of LANGS) {
+      const main = mainOf(pages[lang]);
+      const socials = main.match(/<ul class="social-inline">[\s\S]*?<\/ul>/)?.[0] ?? '';
+      const youtube = socials.match(/<a\b[^>]*href="https:\/\/www\.youtube\.com\/@CORPOREVIVO-j6d"[\s\S]*?<\/a>/)?.[0] ?? '';
+      expect(youtube, `/${lang}: YouTube channel link`).not.toBe('');
+      const open = youtube.match(/<a\b[^>]*>/)?.[0] ?? '';
+      expect(attrOf(open, 'href'), `/${lang}: channel root, not /shorts`).toBe(YOUTUBE_CHANNEL);
+      expect(attrOf(open, 'target'), `/${lang}: opens in a new tab like Instagram`).toBe('_blank');
+      expect(attrOf(open, 'rel'), `/${lang}: same rel as Instagram`).toBe('noopener');
+      expect(attrOf(open, 'aria-label'), `/${lang}: accessible name uses the YouTube label and handle`).toBe(
+        `YouTube ${YOUTUBE_HANDLE}`,
+      );
+      expect(youtube, `/${lang}: circle icon reuses YouTubeMark`).toContain(
+        '<span class="channel-icon" aria-hidden="true"><svg class="social-mark"',
+      );
+      expect(youtube, `/${lang}: Simple Icons YouTube path`).toContain('M23.498 6.186');
+      expect(youtube, `/${lang}: visible handle label`).toContain(`<span>${YOUTUBE_HANDLE}</span>`);
+      expect(socials, `/${lang}: no /shorts URL in Redes`).not.toContain('/shorts');
+    }
+  });
+
+  it('the location drafts and copy schema carry the YouTube channel root (spec S19)', () => {
+    for (const lang of LANGS) {
+      const raw = readFileSync(join('src', 'content', 'copy', lang, '10-location.md'), 'utf8');
+      const youtube = raw.match(/^youtube:\s*"?([^"\n]+)"?\s*$/m)?.[1];
+      expect(youtube, `/${lang}: 10-location youtube field`).toBe(YOUTUBE_CHANNEL);
+    }
+    const schema = readFileSync(join('src', 'content.config.ts'), 'utf8');
+    expect(schema, 'copy schema keeps the youtube field').toMatch(/\byoutube:\s*z\.string\(\)/);
+  });
+});
+
+describe('Contacto S19 layout fixes', () => {
+  it('the two Contacto column titles share one top line on desktop and the offset resets when stacked (spec S19)', () => {
+    const css = readFileSync(join('src', 'styles', 'contacto.css'), 'utf8');
+    const card = css.match(/^\.contacto-card\s*\{([^}]*)\}/m)?.[1] ?? '';
+    const visit = css.match(/^\.contacto-col--visit\s*\{([^}]*)\}/m)?.[1] ?? '';
+    // The left title starts after the card border (1px) and padding (--space-6).
+    expect(card).toMatch(/border:\s*1px solid var\(--bi-border\)/);
+    expect(card).toMatch(/padding:\s*var\(--space-6\)/);
+    // The right column carries the same border and top padding, so both headings
+    // start on the same line (the invisible border does not paint).
+    expect(visit).toMatch(/border-top:\s*1px solid transparent/);
+    expect(visit).toMatch(/padding-top:\s*var\(--space-6\)/);
+    const stacked = css.slice(css.indexOf('@media (max-width: 1024px)'));
+    const reset = [...stacked.matchAll(/\.contacto-col--visit\s*\{([^}]*)\}/g)]
+      .map((m) => m[1])
+      .join('\n');
+    expect(reset, 'stacked layout does not add the desktop offset').toMatch(/padding-top:\s*0/);
+    expect(reset, 'stacked layout does not add the desktop offset').toMatch(/border-top:\s*0/);
+  });
+
+  it('the FAQ section is only as tall as its content plus the normal section rhythm (spec S19)', () => {
+    const css = readFileSync(join('src', 'styles', 'contacto.css'), 'utf8');
+    const faq = css.match(/^\.contacto-faq\s*\{([^}]*)\}/m)?.[1] ?? '';
+    expect(faq, 'resets the shared 900px minimum that left a large empty band').toMatch(
+      /min-height:\s*0/,
+    );
+    expect(faq, 'same top rhythm as the other Contacto section').toMatch(
+      /padding-top:\s*var\(--padt\)/,
+    );
+    expect(faq, 'same bottom rhythm as the other Contacto section').toMatch(
+      /padding-bottom:\s*var\(--padb\)/,
+    );
+    const layout = readFileSync(join('src', 'styles', 'layout.css'), 'utf8');
+    expect(layout, 'the shared section rule is the cause this override targets').toMatch(
+      /main > section\s*\{[^}]*min-height:\s*900px/s,
+    );
+    const html = pages.es;
+    expect(html, 'FAQ anchor id stays stable').toContain('id="preguntas"');
+    expect(layout, 'anchor targets stay under the fixed header').toMatch(
+      /html\s*\{[^}]*scroll-padding-top:\s*calc\(var\(--nav\)\s*\+\s*var\(--space-2\)\)/s,
+    );
   });
 });
 
