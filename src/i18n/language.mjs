@@ -13,6 +13,11 @@
 // `document` but are never called at import time; the pure functions they wrap
 // are what the tests cover.
 
+// The central slug table (#58, spec S2): the same file the routes, the header,
+// the footer and the sitemap read. The inliner composes it ahead of this module
+// and drops the import line, so the browser runs one table, never a copy.
+import { PAGE_SLUGS, pageBySlug } from './slugs.mjs';
+
 // Rule for an ordered list of device language tags (navigator.languages /
 // Accept-Language order, most preferred first): walk the list and decide on
 // the first tag that maps to a supported rule — eu* → eu, es* or one of
@@ -61,16 +66,23 @@ function pickRedirectPath({ manualChoice = null, languages = [] } = {}) {
   return LANGUAGE_PATHS[resolveLanguage(languages)];
 }
 
-// The switcher's path mapping (spec S5): the equivalent page of `path` in
-// `targetLang`. The language is the first path segment (`/es/…`), and inner
-// pages keep the same slug in every language, so only that segment changes —
-// future inner pages keep working without changes here. Returns null for a
-// path outside the language routes or an unsupported target language.
+// The switcher's path mapping (spec S5 of odd/tasks/i18n.md; the translated
+// slugs of spec S4 of #58): the equivalent page of `path` in `targetLang`. The
+// language is the first path segment (`/es/…`), and the slug of a page the
+// central table translates (src/i18n/slugs.mjs) is swapped for the target
+// language's slug — the es slug of Contact becomes the eu one and then the en
+// one.
+// An inner page with no table row keeps its slug, so future pages keep working
+// without changes here. Returns null for a path outside the language routes or
+// an unsupported target language.
 function switchPath({ path, targetLang }) {
   if (!LANGUAGE_PATHS[targetLang]) return null;
   const segments = String(path).split('/');
-  if (!LANGUAGE_PATHS[segments[1]]) return null;
+  const sourceLang = segments[1];
+  if (!LANGUAGE_PATHS[sourceLang]) return null;
   segments[1] = targetLang;
+  const page = pageBySlug(sourceLang, segments[2]);
+  if (page) segments[2] = PAGE_SLUGS[page][targetLang];
   return segments.join('/');
 }
 

@@ -1,7 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { DIST, LANGS, copyFile, footerLinks, footerOf, readPages } from './helpers/landing.mjs';
+import {
+  DIST,
+  LANGS,
+  contactPath,
+  copyFile,
+  footerLinks,
+  footerOf,
+  readPages,
+} from './helpers/landing.mjs';
 
 let pages;
 
@@ -180,9 +188,9 @@ describe('footer on every page', () => {
         f.nav.map((text) => ({
           href:
             text === 'FAQ'
-              ? `/${lang}/contacto/#preguntas`
+              ? `${contactPath(lang)}#preguntas`
               : text === f.nav[f.nav.length - 1]
-                ? `/${lang}/contacto/`
+                ? contactPath(lang)
                 : `/${lang}/`,
           text,
         })),
@@ -295,12 +303,12 @@ describe('footer on the root page too', () => {
 
   it('the root page footer Contacto link goes to the real Contacto page /es/contacto/ (spec S10)', () => {
     const contact = footerLinks(footerOf(root)).find((link) => link.text === 'Contacto');
-    expect(contact).toEqual({ href: '/es/contacto/', text: 'Contacto' });
+    expect(contact).toEqual({ href: contactPath('es'), text: 'Contacto' });
   });
 
   it('the root page footer FAQ link goes to the FAQ section on the Contacto page (spec S17)', () => {
     const faq = footerLinks(footerOf(root)).find((link) => link.text === 'FAQ');
-    expect(faq).toEqual({ href: '/es/contacto/#preguntas', text: 'FAQ' });
+    expect(faq).toEqual({ href: `${contactPath('es')}#preguntas`, text: 'FAQ' });
   });
 
   it('the root page loads the footer styles and the footer logo reveal', () => {

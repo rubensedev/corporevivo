@@ -11,6 +11,7 @@ import ThemeSwitcher from './ThemeSwitcher.astro';
 import logoColour from '../assets/brand/master-lockup-horizontal.svg';
 import logoLight from '../assets/brand/one-color-light.svg';
 import siteHeaderSource from '../scripts/site-header.mjs?raw';
+import { pagePath } from '../i18n/slugs.mjs';
 import { inlineScript } from '../scripts/inline-module.ts';
 import type { Language } from '../i18n/language.ts';
 
@@ -59,13 +60,15 @@ const LABELS = {
 const label = LABELS[lang];
 
 // Método, Servicios and Sobre mí keep the placeholder language home until
-// their pages exist; Contacto goes to the real Contacto page (spec S10). On
-// every inner page the left group opens with the Home link (spec S14), the
+// their pages exist; Contacto goes to the real Contacto page of this language
+// at its translated slug (spec S10 of odd/tasks/contacto-page.md, and spec S6
+// of #58: the path comes from the central slug table, never a hard-coded one).
+// On every inner page the left group opens with the Home link (spec S14), the
 // only header way to the language home. The centred logo always scrolls to
 // the top of the current page through `#top` (spec S20, superseding S18):
 // the home's hero carries that id, every other page its own target.
 const homePath = `/${lang}/`;
-const contactPath = `/${lang}/contacto/`;
+const contactPath = pagePath(lang, 'contact');
 const logoHref = '#top';
 
 // The script ships inside the header element, before the hero markup: called at parse
@@ -83,11 +86,12 @@ const headerScript = inlineScript(
 <header class="nav">
   <a class="skip" href="#contenido">{label.skip}</a>
   <div class="wrap">
-    <!-- Navigation: Contacto goes to the real Contacto page (spec S10);
-         Método, Servicios and Sobre mí keep the language-home placeholder
-         until their pages exist. Home opens the left group on every inner page
-         (spec S14) and is the header's way home; it is hidden on the home.
-         The logo links `#top` everywhere (spec S20). -->
+    <!-- Navigation: Contacto goes to the real Contacto page of this language
+         (spec S10), at the slug the central table translates (#58); Método,
+         Servicios and Sobre mí keep the language-home placeholder until their
+         pages exist. Home opens the left group on every inner page (spec S14)
+         and is the header's way home; it is hidden on the home. The logo links
+         `#top` everywhere (spec S20). -->
     <ul class="site-nav-group site-nav-group--start">
       {!isHome && <li><a href={homePath}>{label.homeLink}</a></li>}
       <li><a href={homePath}>{label.approach}</a></li>

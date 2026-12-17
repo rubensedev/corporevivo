@@ -1,5 +1,13 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { LANGS, LANGUAGE_PATHS, builtCss, declRules, hasDecl, readPages } from './helpers/landing.mjs';
+import {
+  LANGS,
+  LANGUAGE_PATHS,
+  builtCss,
+  contactPath,
+  declRules,
+  hasDecl,
+  readPages,
+} from './helpers/landing.mjs';
 
 let pages;
 
@@ -16,7 +24,8 @@ describe('navigation: Contacto goes to the real page, the rest to the language h
     eu: ['Metodoa', 'Zerbitzuak', 'Niri buruz', 'Kontaktua'],
     en: ['Method', 'Services', 'About me', 'Contact'],
   };
-  const contactHref = (lang) => `/${lang}/contacto/`;
+  // Contact goes to the real page at that language's translated slug (#58, S1).
+  const contactHref = (lang) => contactPath(lang);
 
   // Desktop bar minus the mobile-menu panel: the panel lives inside the
   // header element too, so it must not leak switcher entries into the bar.

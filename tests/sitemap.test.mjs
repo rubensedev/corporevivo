@@ -10,6 +10,10 @@ const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 // domain is decided.
 const SITE = 'https://corporevivo.com';
 
+// The Contact page of each language at its translated slug (#58, spec S1),
+// pinned literally here so the sitemap cannot drift from the decided slugs.
+const CONTACT_PATHS = { es: '/es/contacto/', eu: '/eu/harremana/', en: '/en/contact/' };
+
 let xml;
 let htmlFiles;
 
@@ -46,15 +50,21 @@ describe('built sitemap.xml', () => {
 
   it('lists every language URL exactly once, from the same language source as the pages', () => {
     const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-    const expected = Object.values(LANGUAGE_PATHS).map((path) => new URL(path, SITE).href);
+    const expected = [...Object.values(LANGUAGE_PATHS), ...Object.values(CONTACT_PATHS)].map(
+      (path) => new URL(path, SITE).href,
+    );
     for (const url of expected) {
       expect(locs.filter((loc) => loc === url)).toHaveLength(1);
     }
     expect(locs).toEqual(expected);
   });
 
-  it('gives each language URL hreflang alternates for all three languages plus x-default → root', () => {
-    for (const block of urlBlocks(xml)) {
+  it('gives each home URL hreflang alternates for all three languages plus x-default → root', () => {
+    const homeBlocks = urlBlocks(xml).filter((block) =>
+      Object.values(LANGUAGE_PATHS).some((path) => block.includes(`<loc>${new URL(path, SITE).href}</loc>`)),
+    );
+    expect(homeBlocks, 'one block per language home').toHaveLength(Object.keys(LANGUAGE_PATHS).length);
+    for (const block of homeBlocks) {
       for (const [lang, path] of Object.entries(LANGUAGE_PATHS)) {
         expect(block).toContain(
           `<xhtml:link rel="alternate" hreflang="${lang}" href="${new URL(path, SITE).href}"/>`,
@@ -63,6 +73,37 @@ describe('built sitemap.xml', () => {
       expect(block).toContain(
         `<xhtml:link rel="alternate" hreflang="x-default" href="${new URL('/', SITE).href}"/>`,
       );
+    }
+  });
+
+  // #58 (spec S5): the sitemap lists the Contact page in each language, with
+  // alternates for the three translated Contact URLs plus x-default → the es
+  // Contact page, the same x-default the pages themselves declare.
+  it('lists the Contact page in each language with its translated alternates and x-default', () => {
+    const contactBlocks = urlBlocks(xml).filter((block) =>
+      Object.values(CONTACT_PATHS).some((path) =>
+        block.includes(`<loc>${new URL(path, SITE).href}</loc>`),
+      ),
+    );
+    expect(contactBlocks, 'one block per translated Contact URL').toHaveLength(
+      Object.keys(CONTACT_PATHS).length,
+    );
+    for (const block of contactBlocks) {
+      for (const [lang, path] of Object.entries(CONTACT_PATHS)) {
+        expect(block).toContain(
+          `<xhtml:link rel="alternate" hreflang="${lang}" href="${new URL(path, SITE).href}"/>`,
+        );
+      }
+      expect(block).toContain(
+        `<xhtml:link rel="alternate" hreflang="x-default" href="${new URL(CONTACT_PATHS.es, SITE).href}"/>`,
+      );
+    }
+  });
+
+  it('does not list the old untranslated eu and en Contact URLs', () => {
+    for (const old of ['/eu/contacto/', '/en/contacto/']) {
+      expect(xml).not.toContain(`<loc>${new URL(old, SITE).href}</loc>`);
+      expect(xml).not.toContain(`href="${new URL(old, SITE).href}"`);
     }
   });
 

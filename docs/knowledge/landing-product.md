@@ -48,7 +48,7 @@ Prices and schedule live in Servicios. Owner, verbatim (2026-12-14):
 
 **Primary CTA and the navigation:** the navigation carries no CTA ("El cta no irá aquí"). «Reserva tu valoración inicial gratis» stays reachable from every page: it lives in the hero of Inicio and in the closing/reserve section of every other page. The exact placement per page is pending the design.
 
-Proposed routes per language, following [ADR 0002](../adr/0002-landing-architecture.md)'s `/es/`, `/eu/`, `/en/` routing — **proposed, pending owner approval**:
+Routes per language, following [ADR 0002](../adr/0002-landing-architecture.md)'s `/es/`, `/eu/`, `/en/` prefix and the translated slugs of [ADR 0005](../adr/0005-translated-slugs.md). The Contacto slugs are decided by #56/#58 and built; the other inner pages are **proposed, pending owner approval** and are added as one row of the central slug table each (`src/i18n/slugs.mjs`, [landing-behaviour.md](landing-behaviour.md#routes-and-translated-slugs)):
 
 | Page | es | eu | en |
 | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Proposed routes per language, following [ADR 0002](../adr/0002-landing-architect
 | Método | `/es/metodo/` | `/eu/metodoa/` | `/en/method/` |
 | Servicios | `/es/servicios/` | `/eu/zerbitzuak/` | `/en/services/` |
 | Sobre mí | `/es/sobre-mi/` | `/eu/niri-buruz/` | `/en/about/` |
-| Contacto | `/es/contacto/` | `/eu/contacto/` | `/en/contacto/` |
+| Contacto (built: `/es/contacto/`, `/eu/harremana/`, `/en/contact/`) | `/es/contacto/` | `/eu/harremana/` | `/en/contact/` |
 
 ## Primary CTA
 

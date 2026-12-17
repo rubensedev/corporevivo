@@ -9,6 +9,13 @@ export const DIST = fileURLToPath(new URL('../../dist/', import.meta.url));
 export const LANGS = ['es', 'eu', 'en'];
 export const LANGUAGE_PATHS = { es: '/es/', eu: '/eu/', en: '/en/' };
 
+// The translated Contact slug of each language (spec S1 of
+// odd/tasks/translated-routes.md), pinned literally here so a change to the
+// central table (src/i18n/slugs.mjs) breaks the tests that read the built pages.
+export const CONTACT_SLUGS = { es: 'contacto', eu: 'harremana', en: 'contact' };
+export const contactPath = (lang) => `/${lang}/${CONTACT_SLUGS[lang]}/`;
+export const contactFile = (lang) => join(DIST, lang, CONTACT_SLUGS[lang], 'index.html');
+
 // The booking CTA is a placeholder until the real TidyCal URL exists: every
 // built CTA links to the current language's home in a new tab. The TidyCal URL
 // must not ship before then (docs/knowledge/site-copy.md).

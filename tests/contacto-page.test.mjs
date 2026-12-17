@@ -1,7 +1,16 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { DIST, LANGS, TIDYCAL, copyFile, footerLinks } from './helpers/landing.mjs';
+import {
+  CONTACT_SLUGS,
+  DIST,
+  LANGS,
+  TIDYCAL,
+  contactFile,
+  contactPath,
+  copyFile,
+  footerLinks,
+} from './helpers/landing.mjs';
 
 // Contacto page (#56, specs S1, S2, S5, S6, S7, S8 and T3's S3, S4, S9-S12):
 // routes in es/eu/en, copy from src/content, real contact facts, exactly the
@@ -9,9 +18,10 @@ import { DIST, LANGS, TIDYCAL, copyFile, footerLinks } from './helpers/landing.m
 // the default-loaded studio map, the editable WhatsApp message, real Contacto
 // navigation links and the shared header hide/show at the footer.
 
-const CONTACTO_FILES = Object.fromEntries(
-  LANGS.map((lang) => [lang, join(DIST, lang, 'contacto', 'index.html')]),
-);
+// Each language's Contact page lives at its own translated slug (#58, spec S1):
+// es /es/contacto/, eu /eu/harremana/, en /en/contact/.
+const CONTACTO_FILES = Object.fromEntries(LANGS.map((lang) => [lang, contactFile(lang)]));
+const CONTACTO_PATH = Object.fromEntries(LANGS.map((lang) => [lang, contactPath(lang)]));
 
 const PAGE_TITLE = { es: 'Contacto', eu: 'Kontaktua', en: 'Contact' };
 const FAQ_TITLE = {
@@ -149,22 +159,31 @@ beforeAll(() => {
 
 describe('Contacto routes in es, eu and en', () => {
   for (const lang of LANGS) {
-    it(`/${lang}/contacto/ is built as a full page in ${lang}`, () => {
-      expect(existsSync(CONTACTO_FILES[lang]), `dist/${lang}/contacto/index.html exists`).toBe(true);
+    it(`/${lang}/${CONTACT_SLUGS[lang]}/ is built as a full page in ${lang}`, () => {
+      expect(
+        existsSync(CONTACTO_FILES[lang]),
+        `dist/${lang}/${CONTACT_SLUGS[lang]}/index.html exists`,
+      ).toBe(true);
       const html = pages[lang];
       expect(html).toContain(`<html lang="${lang}"`);
       expect(html).toContain(`<h1 id="contacto-title">${PAGE_TITLE[lang]}</h1>`);
       expect(html.match(/<h1\b/g) ?? [], `/${lang}: one h1`).toHaveLength(1);
       expect(html).toContain('<header class="nav">');
       expect(html).toContain('<footer class="footer" id="pie">');
-      // hreflang alternates for the Contacto page.
+      // hreflang alternates for the Contacto page, each at its translated slug.
       for (const alt of LANGS) {
-        expect(html).toContain(`hreflang="${alt}" href="https://corporevivo.com/${alt}/contacto/"`);
+        expect(html).toContain(
+          `hreflang="${alt}" href="https://corporevivo.com/${alt}/${CONTACT_SLUGS[alt]}/"`,
+        );
       }
+      expect(html, `/${lang}: x-default is the es Contacto page`).toContain(
+        'hreflang="x-default" href="https://corporevivo.com/es/contacto/"',
+      );
     });
   }
 
   it('/es/contacto/ heading is only «Contacto» and the place sits in the lead below', () => {
+    // The es slug stays /es/contacto/ (spec S1).
     const main = mainOf(pages.es);
     expect(main).toContain('<h1 id="contacto-title">Contacto</h1>');
     expect(main).toContain(
@@ -381,7 +400,7 @@ describe('Contacto links point to the real page (spec S10)', () => {
   const footerOf = (html) => html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
 
   for (const lang of LANGS) {
-    it(`/${lang}/: header desktop, mobile menu and footer Contacto links go to /${lang}/contacto/ on the home and on the Contacto page`, () => {
+    it(`/${lang}/: header desktop, mobile menu and footer Contacto links go to ${CONTACTO_PATH[lang]} on the home and on the Contacto page`, () => {
       const home = readFileSync(join(DIST, lang, 'index.html'), 'utf8');
       const contact = CONTACT_LABEL[lang];
       for (const [name, html] of [
@@ -390,15 +409,15 @@ describe('Contacto links point to the real page (spec S10)', () => {
       ]) {
         const barLink = barOf(html).match(new RegExp(`<a\\b([^>]*)>${contact}<`))?.[1] ?? '';
         expect(barLink, `/${name} ${lang}: desktop header Contacto link`).toContain(
-          `href="/${lang}/contacto/"`,
+          `href="${CONTACTO_PATH[lang]}"`,
         );
         const menuLink = menuOf(html).match(new RegExp(`<a\\b([^>]*)>${contact}<`))?.[1] ?? '';
         expect(menuLink, `/${name} ${lang}: mobile menu Contacto link`).toContain(
-          `href="/${lang}/contacto/"`,
+          `href="${CONTACTO_PATH[lang]}"`,
         );
         const footerLink = footerOf(html).match(new RegExp(`<a\\b([^>]*)>${contact}<`))?.[1] ?? '';
         expect(footerLink, `/${name} ${lang}: footer Contacto link`).toContain(
-          `href="/${lang}/contacto/"`,
+          `href="${CONTACTO_PATH[lang]}"`,
         );
       }
     });
@@ -406,12 +425,12 @@ describe('Contacto links point to the real page (spec S10)', () => {
 });
 
 describe('footer FAQ link points at the Contacto FAQ section (spec S17)', () => {
-  it('each language Contacto footer FAQ link targets /{lang}/contacto/#preguntas', () => {
+  it('each language Contacto footer FAQ link targets the Contacto page of that language plus #preguntas', () => {
     for (const lang of LANGS) {
       const footer = pages[lang].match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
       const faq = footerLinks(footer).find((link) => link.text === 'FAQ');
       expect(faq, `/${lang}: footer FAQ link`).toEqual({
-        href: `/${lang}/contacto/#preguntas`,
+        href: `${CONTACTO_PATH[lang]}#preguntas`,
         text: 'FAQ',
       });
     }
@@ -424,7 +443,7 @@ describe('footer FAQ link points at the Contacto FAQ section (spec S17)', () => 
       expect(faqSection(pages[lang]), `/${lang}: FAQ section with id preguntas`).not.toBe('');
       const href = footerLinks(pages[lang]).find((link) => link.text === 'FAQ')?.href ?? '';
       expect(href, `/${lang}: footer FAQ fragment matches the FAQ section id`).toBe(
-        `/${lang}/contacto/#preguntas`,
+        `${CONTACTO_PATH[lang]}#preguntas`,
       );
     }
   });
