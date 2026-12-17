@@ -7,14 +7,16 @@ beforeAll(() => {
   pages = readPages();
 });
 
-// The header shows four nav links, and each one goes to the current language's
-// home: a placeholder until the dedicated pages exist.
-describe('navigation to the language home, all four nav links', () => {
+// The header shows four nav links: Contacto goes to the real Contacto page
+// (spec S10 of odd/tasks/contacto-page.md); Método, Servicios and Sobre mí keep
+// the language-home placeholder until their pages exist.
+describe('navigation: Contacto goes to the real page, the rest to the language home', () => {
   const NAV = {
     es: ['Método', 'Servicios', 'Sobre mí', 'Contacto'],
     eu: ['Metodoa', 'Zerbitzuak', 'Niri buruz', 'Kontaktua'],
     en: ['Method', 'Services', 'About me', 'Contact'],
   };
+  const contactHref = (lang) => `/${lang}/contacto/`;
 
   // Desktop bar minus the mobile-menu panel: the panel lives inside the
   // header element too, so it must not leak switcher entries into the bar.
@@ -27,15 +29,15 @@ describe('navigation to the language home, all four nav links', () => {
     return html.match(/<nav id="mobile-menu"[\s\S]*?<\/nav>/)?.[0] ?? '';
   }
 
-  it('the desktop header bar shows the four links, each to the current language home', () => {
+  it('the desktop header bar shows the four links with Contacto to the real page', () => {
     for (const lang of LANGS) {
       const bar = desktopBar(pages[lang]);
+      const contact = NAV[lang][3];
       for (const label of NAV[lang]) {
         const link = bar.match(new RegExp(`<a\\b([^>]*)>${label}<`))?.[1];
         expect(link, `/lang: nav link ${label} renders`).toBeTruthy();
-        expect(link, `/lang: ${label} links to the language home`).toContain(
-          `href="${LANGUAGE_PATHS[lang]}"`,
-        );
+        const expected = label === contact ? contactHref(lang) : LANGUAGE_PATHS[lang];
+        expect(link, `/lang: ${label} links to ${expected}`).toContain(`href="${expected}"`);
         expect(link, `/lang: ${label} is not an in-page anchor`).not.toContain(
           'href="#',
         );
@@ -43,22 +45,23 @@ describe('navigation to the language home, all four nav links', () => {
     }
   });
 
-  it('the mobile menu shows the same four links to the language home', () => {
+  it('the mobile menu shows the same four links with Contacto to the real page', () => {
     for (const lang of LANGS) {
       const panel = menuPanel(pages[lang]);
+      const contact = NAV[lang][3];
       for (const label of NAV[lang]) {
         const link = panel.match(new RegExp(`<a\\b([^>]*)>${label}<`))?.[1];
         expect(link, `/lang: menu link ${label} renders`).toBeTruthy();
-        expect(link, `/lang: ${label} links to the language home`).toContain(
-          `href="${LANGUAGE_PATHS[lang]}"`,
-        );
+        const expected = label === contact ? contactHref(lang) : LANGUAGE_PATHS[lang];
+        expect(link, `/lang: ${label} links to ${expected}`).toContain(`href="${expected}"`);
       }
     }
   });
 
-  it('no nav entry points at the not-yet-built pages', () => {
+  it('no nav entry points at the not-yet-built pages (Método, Servicios, Sobre mí)', () => {
     for (const lang of LANGS) {
-      expect(pages[lang]).not.toMatch(/metodo\/|servicios\/|sobre-mi\/|contacto\//);
+      expect(pages[lang]).not.toMatch(/metodo\/|servicios\/|sobre-mi\//);
+      expect(pages[lang], `/${lang}/: Contacto link is real`).toContain(contactHref(lang));
     }
   });
 });

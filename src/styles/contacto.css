@@ -1,5 +1,5 @@
 /* Contacto page (#56, specs S1, S2, S5, S6, S8): contact channels card,
-   booking card, visit (address, static map facade, hours card) and FAQ.
+   booking card, visit (address, default-loaded map iframe, hours card) and FAQ.
    Tokens come from tokens.css and layout.css; the page uses the shared
    section, wrap and button rhythm. */
 
@@ -111,14 +111,47 @@
   line-height: 1.5;
 }
 
-.wa-preview {
+.wa-form {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  width: 100%;
   max-width: 46ch;
+}
+
+.wa-label {
+  color: var(--bi-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.wa-message {
+  width: 100%;
+  min-height: 96px;
   padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--bi-border);
   border-radius: var(--r-md);
   background-color: var(--bi-surface-alt);
   color: var(--bi-text);
+  font: inherit;
   font-size: 15px;
   line-height: 1.5;
+  resize: vertical;
+}
+
+.wa-message:focus-visible {
+  outline: 2px solid var(--bi-focus);
+  outline-offset: 2px;
+}
+
+.wa-form .channel-action {
+  min-height: 44px;
+}
+
+.wa-form .channel-action:focus-visible {
+  outline: 2px solid var(--bi-focus);
+  outline-offset: 2px;
 }
 
 .channel-link {
@@ -234,39 +267,19 @@
   background-color: var(--bi-surface-alt);
 }
 
-.map-facade {
-  position: absolute;
-  inset: 0;
-}
-
-.map-art {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 .map-actions {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: var(--space-5);
-  left: 0;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-3);
-  padding-inline: var(--space-4);
-}
-
-.map-load:focus-visible {
-  outline: 2px solid var(--bi-focus);
-  outline-offset: 2px;
 }
 
 .map-open {
   background-color: var(--bi-background);
+}
+
+.map-open:focus-visible {
+  outline: 2px solid var(--bi-focus);
+  outline-offset: 2px;
 }
 
 .map-iframe {
@@ -281,80 +294,6 @@
    the smooth-scroll runway applied to anchor navigation). */
 html:has(.contacto):has(:focus-visible) {
   scroll-behavior: auto;
-}
-
-.map-ground {
-  fill: var(--bi-surface-alt);
-}
-
-.map-block {
-  fill: var(--bi-surface);
-  stroke: var(--bi-border);
-  stroke-width: 1.5;
-}
-
-.map-park {
-  fill: color-mix(in srgb, var(--bi-success-200) 55%, var(--bi-background));
-  stroke: color-mix(in srgb, var(--bi-success-500) 40%, var(--bi-border));
-  stroke-width: 1.5;
-}
-
-.map-road-edge {
-  fill: none;
-  stroke: var(--bi-border);
-  stroke-linecap: round;
-}
-
-.map-road {
-  fill: none;
-  stroke: var(--bi-background);
-  stroke-linecap: round;
-}
-
-.map-studio {
-  fill: color-mix(in srgb, var(--bi-primary-100) 70%, var(--bi-surface));
-  stroke: var(--bi-primary);
-  stroke-width: 2;
-}
-
-.map-pin-halo {
-  fill: var(--bi-primary);
-  opacity: 0.22;
-}
-
-.map-pin {
-  fill: var(--bi-primary);
-  stroke: var(--bi-neutral-950);
-  stroke-width: 2;
-}
-
-.map-pin-dot {
-  fill: var(--bi-neutral-950);
-}
-
-.map-tag {
-  fill: var(--bi-neutral-950);
-}
-
-.map-label {
-  fill: var(--bi-text-muted);
-  font-family: var(--font-text);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.map-label-landmark {
-  fill: var(--bi-success-700);
-}
-
-.map-label-alt {
-  font-size: 11px;
-  font-weight: 400;
-}
-
-.map-label-pin {
-  fill: var(--bi-on-ext-1);
-  font-size: 14px;
 }
 
 .hours {
@@ -525,13 +464,9 @@ html:has(.contacto):has(:focus-visible) {
   }
 
   .map-actions {
-    position: static;
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-3);
-    padding: var(--space-4);
-    border-radius: var(--r-lg);
-    background-color: var(--bi-surface-alt);
   }
 
   .faq .answer {

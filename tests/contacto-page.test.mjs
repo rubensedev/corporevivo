@@ -3,10 +3,11 @@ import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { DIST, LANGS, TIDYCAL, copyFile, footerLinks } from './helpers/landing.mjs';
 
-// Contacto page (#56, T1, specs S1, S2, S5, S6, S7, S8): routes in es/eu/en,
-// copy from src/content, real contact facts, exactly the owner's three FAQs,
-// opening hours from the owner's listing, no mock values and nothing loaded
-// from a third party on page load.
+// Contacto page (#56, specs S1, S2, S5, S6, S7, S8 and T3's S3, S4, S9-S12):
+// routes in es/eu/en, copy from src/content, real contact facts, exactly the
+// owner's three FAQs, opening hours from the owner's listing, no mock values,
+// the default-loaded studio map, the editable WhatsApp message, real Contacto
+// navigation links and the shared header hide/show at the footer.
 
 const CONTACTO_FILES = Object.fromEntries(
   LANGS.map((lang) => [lang, join(DIST, lang, 'contacto', 'index.html')]),
@@ -28,12 +29,20 @@ const MAP_LINK = {
   eu: 'Ireki Google Maps-en',
   en: 'Open in Google Maps',
 };
-const MAP_LOAD = {
-  es: 'Cargar mapa',
-  eu: 'Kargatu mapa',
-  en: 'Load map',
+const MAP_IFRAME_TITLE = {
+  es: 'Mapa de Google: el estudio CorporeVivo en Zarautz Kalea, frente al polideportivo de Benta Berri',
+  eu: 'Google Mapa: CorporeVivo estudioa Zarautz Kalean, Benta Berri kiroldegiaren parean',
+  en: 'Google map: the CorporeVivo studio on Zarautz Kalea, opposite the Benta Berri sports centre',
 };
 const ADDRESS = 'Zarautz Kalea, 33, 20018 Donostia / San Sebastián, Gipuzkoa';
+const MAP_QUERY = 'CORPOREVIVO Zarautz Kalea Antiguo–Benta Berri, Donostia / San Sebastián';
+const MAP_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;
+const WHATSAPP_LABEL = { es: 'Tu mensaje', eu: 'Zure mezua', en: 'Your message' };
+const WHATSAPP_CTA = {
+  es: 'Escribir por WhatsApp',
+  eu: 'Idatzi WhatsApp bidez',
+  en: 'Write on WhatsApp',
+};
 const HOURS = {
   es: [
     ['Lunes a viernes', '10:00–20:00'],
@@ -87,7 +96,7 @@ const FAQ_WHATSAPP_URL = (lang) =>
 const PHONE = '611 13 06 57';
 const PHONE_HREF = 'tel:+34611130657';
 const EMAIL = 'jesus@corporevivo.com';
-const MAPS_URL = 'https://maps.app.goo.gl/bv62j5JbMxi23bSL8';
+const MAPS_URL = 'https://maps.app.goo.gl/7YbRJiiqREWFkVAf8';
 const INSTAGRAM_STUDIO = 'https://www.instagram.com/corporevivo/';
 const INSTAGRAM_JESUS = 'https://www.instagram.com/jesus_integral/';
 
@@ -104,7 +113,12 @@ const decodeHtml = (text) =>
     .replace(/&#39;/g, "'")
     .replace(/&#34;|&quot;/g, '"')
     .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>');
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+const attrOf = (tag, name) => {
+  const value = tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+  return value === undefined ? undefined : decodeHtml(value);
+};
 const faqRows = (html) =>
   [...faqSection(html).matchAll(/<details\b[\s\S]*?<summary>([\s\S]*?)<\/summary>[\s\S]*?<div class="answer"><p>([\s\S]*?)<\/p><\/div>[\s\S]*?<\/details>/g)].map(
     (m) => [decodeHtml(m[1]), decodeHtml(m[2])],
@@ -168,58 +182,39 @@ describe('Contacto layout from artboard 01 (spec S5)', () => {
     expect(main).toContain('La valoración inicial es gratuita y sin compromiso.');
   });
 
-  it('the map is a static studio-location facade with a clear T2 seam and no Google load', () => {
+  it('the studio map iframe loads by default with the CORPOREVIVO place and the Maps link (spec S9)', () => {
     for (const lang of LANGS) {
       const main = mainOf(pages[lang]);
       const map = mapOf(main);
-      expect(map, `/${lang}: map facade`).toContain('data-contacto-map');
-      expect(map, `/${lang}: static SVG map`).toContain('<svg');
-      expect(map, `/${lang}: map labelled as an image`).toMatch(/role="img"[^>]*aria-label=/);
-      expect(map, `/${lang}: studio pin label`).toContain('>CorporeVivo<');
-      expect(map, `/${lang}: street label`).toContain('>Zarautz Kalea<');
-      expect(map, `/${lang}: T2 seam comment`).toContain('T2');
-      expect(map, `/${lang}: maps link`).toContain(`href="${MAPS_URL}"`);
-      expect(map, `/${lang}: maps link label`).toContain(`>${MAP_LINK[lang]}<`);
-      expect(map, `/${lang}: no iframe on load`).not.toContain('<iframe');
-    }
-  });
-
-  it('the map facade offers the localized «Cargar mapa» button and keeps the Google Maps link', () => {
-    for (const lang of LANGS) {
-      const map = mapOf(pages[lang]);
-      const button = map.match(/<button\b[^>]*data-map-load[^>]*>[\s\S]*?<\/button>/)?.[0] ?? '';
-      expect(button, `/${lang}: real button`).not.toBe('');
-      expect(button, `/${lang}: button type`).toContain('type="button"');
-      expect(button, `/${lang}: address seam for the embed`).toContain(`data-map-address="${ADDRESS}"`);
-      expect(button, `/${lang}: iframe title seam`).toMatch(/data-map-title="[^"]+"/);
-      expect(button, `/${lang}: localized label`).toContain(`>${MAP_LOAD[lang]}</button>`);
-      expect(map, `/${lang}: maps link stays`).toContain(
+      expect(map, `/${lang}: map block`).toContain('data-contacto-map');
+      const iframe = map.match(/<iframe\b[^>]*>/)?.[0] ?? '';
+      expect(iframe, `/${lang}: iframe is in the HTML on load`).not.toBe('');
+      expect(main.indexOf('<iframe'), `/${lang}: iframe sits inside the figure`).toBeGreaterThan(main.indexOf('<figure class="map"'));
+      expect(attrOf(iframe, 'src'), `/${lang}: default embed URL carries the place name, street and district`).toBe(
+        MAP_EMBED_URL,
+      );
+      expect(attrOf(iframe, 'src'), `/${lang}: no coordinates published`).not.toMatch(/43\.3|-2\.00|@-?\d/);
+      expect(attrOf(iframe, 'title'), `/${lang}: localized iframe title`).toBe(MAP_IFRAME_TITLE[lang]);
+      expect(iframe, `/${lang}: lazy iframe`).toContain('loading="lazy"');
+      expect(attrOf(iframe, 'referrerpolicy'), `/${lang}: referrer policy`).toBe('no-referrer-when-downgrade');
+      // The click-to-load facade, button and script are gone.
+      expect(map, `/${lang}: no facade SVG`).not.toContain('<svg');
+      expect(map, `/${lang}: no load button`).not.toContain('<button');
+      expect(map, `/${lang}: no map_load copy`).not.toContain('Cargar mapa');
+      expect(map, `/${lang}: no map_load copy`).not.toContain('Kargatu mapa');
+      expect(map, `/${lang}: no map_load copy`).not.toContain('Load map');
+      expect(inlineScripts(pages[lang]).some((s) => s.includes('enhanceContactoMap')), `/${lang}: no map script`).toBe(false);
+      // The no-iframe fallback link stays, pointing at the owner's location link.
+      expect(map, `/${lang}: maps fallback link`).toContain(
         `<a class="btn btn-secondary map-open" href="${MAPS_URL}" target="_blank" rel="noopener">${MAP_LINK[lang]}</a>`,
       );
     }
   });
 
-  it('the map button has a visible focus ring', () => {
+  it('the map iframe fills the frame and its fallback link has a visible focus ring', () => {
     const css = readFileSync(join('src', 'styles', 'contacto.css'), 'utf8');
-    expect(css).toMatch(/\.map-load:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--bi-focus\)/s);
-  });
-
-  it('the map script creates the lazy iframe only inside the click handler', () => {
-    for (const lang of LANGS) {
-      const script = inlineScripts(pages[lang]).find((s) => s.includes('function enhanceContactoMap')) ?? '';
-      expect(script, `/${lang}: map click-to-load script`).not.toBe('');
-      for (const token of [
-        "addEventListener('click'",
-        "createElement('iframe')",
-        'mapEmbedUrl(address)',
-        "loading = 'lazy'",
-        "referrerPolicy = 'no-referrer-when-downgrade'",
-        '.title =',
-        '.src =',
-      ]) {
-        expect(script, `/${lang}: map script carries ${token}`).toContain(token);
-      }
-    }
+    expect(css).toMatch(/\.map-iframe\s*\{[^}]*width:\s*100%;[^}]*height:\s*100%/s);
+    expect(css).toMatch(/\.map-open:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--bi-focus\)/s);
   });
 
   it('the Instagram icons sit in circles like the other channels', () => {
@@ -231,6 +226,56 @@ describe('Contacto layout from artboard 01 (spec S5)', () => {
       expect(socials.match(/<span class="channel-icon" aria-hidden="true"><svg/g) ?? [], `/${lang}: two circled icons`).toHaveLength(2);
       expect(socials).toContain('aria-label="Instagram @corporevivo"');
       expect(socials).toContain('aria-label="Instagram @jesus_integral"');
+    }
+  });
+});
+
+describe('Contacto links point to the real page (spec S10)', () => {
+  const CONTACT_LABEL = { es: 'Contacto', eu: 'Kontaktua', en: 'Contact' };
+  const barOf = (html) => {
+    const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
+    return header.replace(/<nav id="mobile-menu"[\s\S]*?<\/nav>/, '');
+  };
+  const menuOf = (html) => html.match(/<nav id="mobile-menu"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  const footerOf = (html) => html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+
+  for (const lang of LANGS) {
+    it(`/${lang}/: header desktop, mobile menu and footer Contacto links go to /${lang}/contacto/ on the home and on the Contacto page`, () => {
+      const home = readFileSync(join(DIST, lang, 'index.html'), 'utf8');
+      const contact = CONTACT_LABEL[lang];
+      for (const [name, html] of [
+        ['home', home],
+        ['contacto', pages[lang]],
+      ]) {
+        const barLink = barOf(html).match(new RegExp(`<a\\b([^>]*)>${contact}<`))?.[1] ?? '';
+        expect(barLink, `/${name} ${lang}: desktop header Contacto link`).toContain(
+          `href="/${lang}/contacto/"`,
+        );
+        const menuLink = menuOf(html).match(new RegExp(`<a\\b([^>]*)>${contact}<`))?.[1] ?? '';
+        expect(menuLink, `/${name} ${lang}: mobile menu Contacto link`).toContain(
+          `href="/${lang}/contacto/"`,
+        );
+        const footerLink = footerOf(html).match(new RegExp(`<a\\b([^>]*)>${contact}<`))?.[1] ?? '';
+        expect(footerLink, `/${name} ${lang}: footer Contacto link`).toContain(
+          `href="/${lang}/contacto/"`,
+        );
+      }
+    });
+  }
+});
+
+describe('Contacto header hide/show behaves like the home (spec S11)', () => {
+  it('the shared header script hides at the footer when the page has no closing section', () => {
+    for (const lang of LANGS) {
+      const html = pages[lang];
+      const script = inlineScripts(html).find((s) => s.includes('function enhanceSiteHeader')) ?? '';
+      expect(script, `/${lang}: shared header script ships`).not.toBe('');
+      expect(script, `/${lang}: falls back to the footer #pie as hide threshold`).toMatch(
+        /getElementById\('cierre'\)\s*\|\|\s*document\.getElementById\('pie'\)/,
+      );
+      expect(script, `/${lang}: same desktop-only hide as the home`).toMatch(/min-width:\s*1025px/);
+      expect(html, `/${lang}: no closing section`).not.toContain('id="cierre"');
+      expect(html, `/${lang}: footer carries #pie`).toContain('<footer class="footer" id="pie">');
     }
   });
 });
@@ -349,26 +394,59 @@ describe('Contacto opening hours (spec S8)', () => {
   });
 });
 
-describe('Contacto contact facts and links (spec S6)', () => {
-  it('the channels carry the repo phone, email and personal WhatsApp message', () => {
+describe('Contacto contact facts and links (spec S6, S12)', () => {
+  it('the channels carry the repo phone and email, and WhatsApp is an editable pre-filled form', () => {
     for (const lang of LANGS) {
-      const main = mainOf(pages[lang]);
-      const links = footerLinks(main);
-      expect(
-        links.filter((link) => link.href === WHATSAPP_URL(lang)),
-        `/${lang}: WhatsApp link uses the personal message from the home`,
-      ).toHaveLength(1);
+      const section = contactSection(pages[lang]);
+      const links = footerLinks(section);
       expect(links.filter((link) => link.href === `mailto:${EMAIL}`)).toEqual([
         { href: `mailto:${EMAIL}`, target: undefined, rel: undefined, text: EMAIL },
       ]);
       expect(links.filter((link) => link.href === PHONE_HREF)).toEqual([
         { href: PHONE_HREF, target: undefined, rel: undefined, text: PHONE },
       ]);
-      const wa = links.find((link) => link.href === WHATSAPP_URL(lang));
-      expect(wa.target).toBe('_blank');
-      expect(wa.rel).toBe('noopener');
-      expect(decodeURIComponent(wa.href.split('?text=')[1])).toBe(WHATSAPP_MESSAGES[lang]);
+      expect(
+        links.filter((link) => (link.href ?? '').startsWith('https://wa.me/')),
+        `/${lang}: no wa.me anchor in the channels: the message is a form`,
+      ).toHaveLength(0);
+
+      const form = section.match(/<form\b[^>]*>[\s\S]*?<\/form>/)?.[0] ?? '';
+      expect(form, `/${lang}: WhatsApp form`).not.toBe('');
+      const formTag = form.match(/<form\b[^>]*>/)?.[0] ?? '';
+      expect(attrOf(formTag, 'action'), `/${lang}: form submits to the studio number`).toBe(
+        'https://wa.me/34611130657',
+      );
+      expect(attrOf(formTag, 'method'), `/${lang}: GET form works without JS`).toBe('get');
+
+      const textarea = form.match(/<textarea\b[^>]*>[\s\S]*?<\/textarea>/)?.[0] ?? '';
+      expect(textarea, `/${lang}: editable textarea`).not.toBe('');
+      const textareaTag = textarea.slice(0, textarea.indexOf('>') + 1);
+      expect(attrOf(textareaTag, 'name'), `/${lang}: textarea submits as text`).toBe('text');
+      const id = attrOf(textareaTag, 'id');
+      expect(id, `/${lang}: textarea has an id for its label`).toBeTruthy();
+      const value = decodeHtml(textarea.slice(textarea.indexOf('>') + 1, textarea.length - '</textarea>'.length));
+      expect(value, `/${lang}: pre-filled personal message`).toBe(WHATSAPP_MESSAGES[lang]);
+      expect(value, `/${lang}: no guillemets around the editable message`).not.toMatch(/[«»]/);
+
+      const label = form.match(/<label\b[^>]*>[\s\S]*?<\/label>/)?.[0] ?? '';
+      expect(label, `/${lang}: visible label`).not.toBe('');
+      expect(attrOf(label, 'for'), `/${lang}: label bound to textarea`).toBe(id);
+      expect(label, `/${lang}: label copy`).toContain(WHATSAPP_LABEL[lang]);
+
+      const button = form.match(/<button\b[^>]*>[\s\S]*?<\/button>/)?.[0] ?? '';
+      expect(attrOf(button, 'type'), `/${lang}: submit button`).toBe('submit');
+      expect(button, `/${lang}: localized button label`).toContain(`>${WHATSAPP_CTA[lang]}</button>`);
+
+      expect(section, `/${lang}: quoted read-only preview gone`).not.toContain('wa-preview');
+      expect(section, `/${lang}: no blockquote`).not.toContain('<blockquote');
     }
+  });
+
+  it('the WhatsApp form has an editable field style, focus ring and 44px button', () => {
+    const css = readFileSync(join('src', 'styles', 'contacto.css'), 'utf8');
+    expect(css).toMatch(/\.wa-message\s*\{[^}]*width:\s*100%/s);
+    expect(css).toMatch(/\.wa-message:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--bi-focus\)/s);
+    expect(css).toMatch(/\.wa-form \.channel-action\s*\{[^}]*min-height:\s*44px/s);
   });
 
   it('the venue block shows street and district only plus the landmark note', () => {
@@ -399,7 +477,7 @@ describe('Contacto contact facts and links (spec S6)', () => {
   });
 });
 
-describe('Contacto has no mock values and loads nothing third-party on load', () => {
+describe('Contacto has no mock values and loads only the studio map iframe on page view (spec S9)', () => {
   it('no artboard mock value ships', () => {
     for (const lang of LANGS) {
       const html = pages[lang];
@@ -409,25 +487,27 @@ describe('Contacto has no mock values and loads nothing third-party on load', ()
     }
   });
 
-  it('no third-party request URL or embedded resource is in the HTML on load', () => {
+  it('the default-loaded map iframe is the only embedded third-party resource', () => {
     for (const lang of LANGS) {
       const html = pages[lang];
-      expect(html, `/${lang}: no iframe`).not.toMatch(/<iframe\b/i);
-      expect(html, `/${lang}: no maps embed`).not.toContain('maps.googleapis.com');
-      expect(html, `/${lang}: no maps output=embed`).not.toMatch(/google\.com\/maps[^"']*output=embed/i);
+      expect(html.match(/<iframe\b/gi) ?? [], `/${lang}: one map iframe`).toHaveLength(1);
+      expect(html, `/${lang}: no maps API script`).not.toContain('maps.googleapis.com');
       expect(html, `/${lang}: no external script`).not.toMatch(/<script\b[^>]*\bsrc\s*=/i);
       expect(html, `/${lang}: no external image`).not.toMatch(/<img\b[^>]*\bsrc="https?:\/\//i);
       expect(html, `/${lang}: no external stylesheet`).not.toMatch(/<link\b[^>]*rel="stylesheet"[^>]*href="https?:\/\//i);
       expect(html, `/${lang}: no preconnect to a third party`).not.toMatch(/rel="preconnect"[^>]*href="https?:\/\//i);
+      const iframe = html.match(/<iframe\b[^>]*>/i)?.[0] ?? '';
+      expect(attrOf(iframe, 'src'), `/${lang}: iframe src is the expected keyless embed`).toBe(MAP_EMBED_URL);
     }
   });
 
-  it('no resource attribute points at Google on load; only an <a> may link to Google', () => {
+  it('only an <a> and the one map iframe may point at Google', () => {
     for (const lang of LANGS) {
       const html = pages[lang];
       const tags = html.match(/<(?!\/)[^>]+>/g) ?? [];
       for (const tag of tags) {
         if (/^<a\b/i.test(tag)) continue;
+        if (/^<iframe\b/i.test(tag) && attrOf(tag, 'src') === MAP_EMBED_URL) continue;
         for (const match of tag.matchAll(/\b(?:href|src|srcset|poster|data-src)\s*=\s*"([^"]*)"/g)) {
           expect(
             match[1],

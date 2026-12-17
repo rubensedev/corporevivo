@@ -177,7 +177,7 @@ describe('footer on every page', () => {
         );
       });
       expect(footerLinks(sections[0]), `/${lang}/: site map links`).toEqual(
-        f.nav.map((text) => ({ href: `/${lang}/`, text })),
+        f.nav.map((text, i) => ({ href: i === f.nav.length - 1 ? `/${lang}/contacto/` : `/${lang}/`, text })),
       );
       expect(footerLinks(sections[1]), `/${lang}/: booking placeholder`).toEqual([
         { href: `/${lang}/`, target: '_blank', rel: 'noopener', text: f.reservar },
@@ -283,6 +283,11 @@ describe('footer on the root page too', () => {
   it('the root page language switcher links to each language home, not to an empty href', () => {
     const footer = footerOf(root);
     expect(footerLinks(footer).filter((link) => ['Español', 'Euskara', 'English'].includes(link.text)).map((link) => link.href)).toEqual(['/es/', '/eu/', '/en/']);
+  });
+
+  it('the root page footer Contacto link goes to the real Contacto page /es/contacto/ (spec S10)', () => {
+    const contact = footerLinks(footerOf(root)).find((link) => link.text === 'Contacto');
+    expect(contact).toEqual({ href: '/es/contacto/', text: 'Contacto' });
   });
 
   it('the root page loads the footer styles and the footer logo reveal', () => {

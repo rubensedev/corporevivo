@@ -16,12 +16,16 @@ Read until `## Log`; the Log records the owner's words and decisions.
   - Q2 "¿Qué diferencia a CorporeVivo de un gimnasio tradicional?" A2 "Aquí no vienes únicamente a entrenar. Te acompaño a recuperar una mejor relación con tu cuerpo a través del movimiento consciente, combinando fuerza, movilidad, respiración y educación corporal para mejorar tu bienestar y tu calidad de vida."
   - Q3 "¿Cómo sé cuál es el acompañamiento más adecuado para mí?" A3 "Todo comienza con una primera valoración. En esa sesión analizaremos tus necesidades, objetivos y punto de partida para recomendarte el nivel de acompañamiento que mejor se adapte a ti, respetando siempre tu ritmo y tus circunstancias."
 - S8 — Opening hours, from the owner's screenshot (Google listing): Monday 10 am–8 pm, Tuesday 10 am–8 pm, Wednesday 10 am–8 pm, Thursday 10 am–8 pm, Friday 10 am–8 pm, Saturday Closed, Sunday Closed.
+- S9 — «that is the location, map should be loaded by default»: the Contacto map loads by default (no click), showing THIS place (https://maps.app.goo.gl/7YbRJiiqREWFkVAf8 resolves to the place «CORPOREVIVO» in Donostia). This supersedes the click-to-load part of S1/#56 by the owner's order, recorded as such; privacy consequence: Google loads on page view.
+- S10 — «If I click on contact it not redirects to contact page»: every Contacto link in header (desktop and mobile menu) and footer, in es/eu/en, goes to the real page /{lang}/contacto/ (also from the root page and the home).
+- S11 — «header should be behave like in home, when reaching the footer it hides, scrolling up it displays»: the Contacto page header behaves exactly like the home's.
+- S12 — «Whatsapp input should be an input, to edit the message before sending it»: the WhatsApp message is an editable input (textarea) pre-filled with the personal message; the visitor edits it and sends it through the WhatsApp button.
 
 ## Tasks
 
 - T1 — S1,S2,S5,S6,S7,S8: content in src/content (es source, eu/en drafts) + route src/pages/[lang]/contacto.astro with contact, booking and hours cards, FAQ; tests; route: gentle-ai-worker. Commit: 21b3201
-- T2 — S1,S5: click-to-load studio map facade (nothing from Google until the click) and FAQPage JSON-LD; tests; route: gentle-ai-worker. Commit:
-- T3 — S3,S4: replace the Contacto placeholder links in header and footer in es/eu/en, document behaviour in docs/knowledge/landing-behaviour.md (+ router row only if a new doc), full checks; route: gentle-ai-worker. Commit:
+- T2 — S1,S5: click-to-load studio map facade (nothing from Google until the click) and FAQPage JSON-LD; tests; route: gentle-ai-worker. Commit: 9a78a8e
+- T3 — S3,S4,S9,S10,S11,S12: replace the Contacto placeholder links in header and footer in es/eu/en, default-loaded studio map, editable WhatsApp message, Contacto header hide/show at the footer, document behaviour in docs/knowledge/landing-behaviour.md (+ router row only if a new doc), full checks; route: gentle-ai-worker. Commit:
 - T4 — S4: verification in a real browser at 360, 390, 820, 1440, light and dark, es/eu/en; route: parent + gentle-ai-worker. Commit:
 
 ## Log
@@ -33,3 +37,8 @@ Read until `## Log`; the Log records the owner's words and decisions.
 - L5: the owner's message with S6, S7, S8 above (phone and email from the repo; FAQ texts; hours screenshot).
 - L6: artboard design/contacto/ (01-dos-columnas.html chosen; 02 and 03 discarded) committed as 62e2391.
 - L7: T2 done — click-to-load studio map facade inside `[data-contacto-map]` (localized native «Cargar mapa» button, focus ring, lazy iframe built from the published `10-location` address with title and `referrerpolicy`; nothing from Google until the click, Maps link kept, no-JS keeps the facade) and per-language FAQPage JSON-LD generated from the three `09-faq` entries; tests, `docs/knowledge/landing-behaviour.md` Contacto and the `tests/no-scripts.test.mjs` allowlist updated.
+- L8 (owner, verbatim): "https://maps.app.goo.gl/7YbRJiiqREWFkVAf8 that is the location, map should be loaded by default
+If I click on contact it not redirects to contact page
+header should be behave like in home, when reaching the footer it hides, scrolling up it displays"
+- L9 (owner, verbatim): "Whatsapp input should be an input, to edit the message before sending it" (owner screenshot: the WhatsApp channel row of the contact card, with the pre-filled message shown as a read-only quoted box above the «Escribir por WhatsApp» button).
+- L10: S9–S12 recorded from the owner's feedback (L8, L9); S9 supersedes the click-to-load part of S1/#56 (Google loads on page view); T3 now covers S3, S4 and S9–S12; T2 commit 9a78a8e recorded.

@@ -53,8 +53,10 @@ const LABELS = {
 };
 const label = LABELS[lang];
 
-// Placeholder destination: every nav link goes to the current language's home.
+// Método, Servicios and Sobre mí keep the placeholder language home until
+// their pages exist; Contacto goes to the real Contacto page (spec S10).
 const homePath = `/${lang}/`;
+const contactPath = `/${lang}/contacto/`;
 
 // The script ships inside the header element, before the hero markup: called at parse
 // time it would find no #top, and the bar would stay opaque over the photo. Without
@@ -71,9 +73,9 @@ const headerScript = inlineScript(
 <header class="nav">
   <a class="skip" href="#contenido">{label.skip}</a>
   <div class="wrap">
-    <!-- Placeholder navigation: every link goes to the current language's home
-         until the dedicated pages exist (Servicios, Sobre mí, Contacto; Método's
-         page is not built either). -->
+    <!-- Navigation: Contacto goes to the real Contacto page (spec S10);
+         Método, Servicios and Sobre mí keep the language-home placeholder
+         until their pages exist. -->
     <ul class="site-nav-group site-nav-group--start">
       <li><a href={homePath}>{label.approach}</a></li>
       <li><a href={homePath}>{label.services}</a></li>
@@ -86,7 +88,7 @@ const headerScript = inlineScript(
     </a>
     <ul class="site-nav-group site-nav-group--end">
       <li><a href={homePath}>{label.about}</a></li>
-      <li><a href={homePath}>{label.contact}</a></li>
+      <li><a href={contactPath}>{label.contact}</a></li>
     </ul>
     <button
       class="menu-btn"
@@ -107,7 +109,7 @@ const headerScript = inlineScript(
       <li><a href={homePath}>{label.approach}</a></li>
       <li><a href={homePath}>{label.services}</a></li>
       <li><a href={homePath}>{label.about}</a></li>
-      <li><a href={homePath}>{label.contact}</a></li>
+      <li><a href={contactPath}>{label.contact}</a></li>
     </ul>
     <div class="menu-theme">
       <ThemeSwitcher lang={lang} name="tema-menu" />

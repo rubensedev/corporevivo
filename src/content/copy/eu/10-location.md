@@ -10,13 +10,8 @@ neighborhood: "Antiguo–Benta Berri, Donostia"
 # 11-contact footer.address_note.
 street: "Zarautz Kalea"
 district: "Antiguo–Benta Berri, Donostia / San Sebastián"
-maps_url: "https://maps.app.goo.gl/bv62j5JbMxi23bSL8"
+maps_url: "https://maps.app.goo.gl/7YbRJiiqREWFkVAf8"
 map_link: "Ireki Google Maps-en"
-map:
-  aria: "Plano eskematikoa: CorporeVivo estudioa Zarautz Kalean dago, Benta Berri kiroldegiaren ondoan"
-  street: "Zarautz Kalea"
-  landmark: "Benta Berri kiroldegia"
-  studio: "CorporeVivo"
 instagram: "https://www.instagram.com/corporevivo/"
 youtube: "https://www.youtube.com/@CORPOREVIVO-j6d/shorts"
 # Opening hours of the studio from the owner's Google listing (#56, spec S8);
@@ -29,13 +24,12 @@ hours:
     hours: "Itxita"
   - day: "Igandea"
     hours: "Itxita"
-# Click-to-load studio map (#56, T2): the button label and iframe title,
-# localized (eu draft pending native review), and the embed URL built from
-# the published address above (the short link cannot be embedded; no
-# coordinates are added).
-map_load: "Kargatu mapa"
+# Studio map (#56, T3 spec S9): loaded by default in an iframe (owner L8:
+# "map should be loaded by default"); the embed URL is built from the Google
+# place name plus the published street/district (no coordinates) and the
+# maps.app.goo.gl short link stays the «Abrir en Google Maps» fallback.
 map_iframe_title: "Google Mapa: CorporeVivo estudioa Zarautz Kalean, Benta Berri kiroldegiaren parean"
-map_embed: "https://www.google.com/maps?q=Zarautz%20Kalea%2C%2033%2C%2020018%20Donostia%20%2F%20San%20Sebasti%C3%A1n%2C%20Gipuzkoa&output=embed"
+map_embed: "https://www.google.com/maps?q=CORPOREVIVO%20Zarautz%20Kalea%20Antiguo%E2%80%93Benta%20Berri%2C%20Donostia%20%2F%20San%20Sebasti%C3%A1n&output=embed"
 ---
 
 Estudioa Donostiako Antiguo–Benta Berri auzoan dago: **Zarautz Kalea, 33, 20018 Donostia / San Sebastián**.

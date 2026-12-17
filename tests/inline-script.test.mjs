@@ -7,7 +7,6 @@ import testimonialsTrackSource from '../src/scripts/testimonials-track.mjs?raw';
 import closingBubbleSource from '../src/scripts/closing-bubble.mjs?raw';
 import siteHeaderSource from '../src/scripts/site-header.mjs?raw';
 import footerLogoSource from '../src/scripts/footer-logo.mjs?raw';
-import contactoMapSource from '../src/scripts/contacto-map.mjs?raw';
 
 // The inline scripts, composed from the real module files the way their components
 // compose them: the shared helper first, then the component module, then the entry call.
@@ -50,10 +49,6 @@ const footerScript = inlineScript(
   [{ name: 'footer-logo.mjs', source: footerLogoSource }],
   ['enhanceFooterName();'],
 );
-const contactoMapScript = inlineScript(
-  [{ name: 'contacto-map.mjs', source: contactoMapSource }],
-  ['enhanceContactoMap();'],
-);
 
 describe('composed inline scripts', () => {
   for (const [label, script, entry] of [
@@ -63,7 +58,6 @@ describe('composed inline scripts', () => {
     ['closing', closingScript, 'enhanceClosing'],
     ['header', headerScript, 'enhanceSiteHeader'],
     ['footer', footerScript, 'enhanceFooterName'],
-    ['contacto map', contactoMapScript, 'enhanceContactoMap'],
   ]) {
     it(`${label}: no export statement reaches the browser`, () => {
       expect(script).not.toMatch(/^export\b/m);

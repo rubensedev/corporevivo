@@ -56,7 +56,7 @@ Proposed routes per language, following [ADR 0002](../adr/0002-landing-architect
 | Método | `/es/metodo/` | `/eu/metodoa/` | `/en/method/` |
 | Servicios | `/es/servicios/` | `/eu/zerbitzuak/` | `/en/services/` |
 | Sobre mí | `/es/sobre-mi/` | `/eu/niri-buruz/` | `/en/about/` |
-| Contacto | `/es/contacto/` | `/eu/kontaktua/` | `/en/contact/` |
+| Contacto | `/es/contacto/` | `/eu/contacto/` | `/en/contacto/` |
 
 ## Primary CTA
 

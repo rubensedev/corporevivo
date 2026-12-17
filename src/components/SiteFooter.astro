@@ -10,9 +10,10 @@
 // draft keeps its pending-native marker.
 //
 // Placeholder links: every section link points to the current language home, same
-// tab, until the pages exist. The booking button points to the language home in a new
-// tab with rel="noopener" until the TidyCal URL exists. The legal labels are plain text
-// until their pages exist; the online services are not listed yet.
+// tab, until the pages exist; Contacto already points at its real page (spec S10).
+// The booking button points to the language home in a new tab with rel="noopener"
+// until the TidyCal URL exists. The legal labels are plain text until their pages
+// exist; the online services are not listed yet.
 //
 // WhatsApp (#49, spec S9 of odd/tasks/home-real-content.md, owner L8): the visible
 // phone number in the contact block and the mark in the Síguenos group both open a
@@ -45,6 +46,10 @@ if (!phoneHref || !whatsappMessage) {
   throw new Error(`footer copy for ${lang} is missing its phone_href or its whatsapp_message`);
 }
 const homePath = `/${lang}/`;
+// Every section link keeps the language-home placeholder except Contacto,
+// which now goes to the real Contacto page (spec S10 of odd/tasks/contacto-page.md).
+const contactPath = `/${lang}/contacto/`;
+const CONTACT_LABEL = { es: 'Contacto', eu: 'Kontaktua', en: 'Contact' };
 // wa.me takes the international number without the plus; the copy's phone_href
 // carries it, so both links read the number from the same place. The message is the
 // language's own draft, URL-encoded into the text parameter. The phone_href is not
@@ -102,10 +107,10 @@ const footerScript = inlineScript([{ name: 'footer-logo.mjs', source: footerLogo
         <section class="footer-group">
           <h2 class="footer-group-title">{footer.groups[0]}</h2>
           <ul>
-            <!-- Placeholder navigation: the dedicated pages do not exist yet, so every
-                 link goes to the current language's home, same tab. -->
+            <!-- Navigation: Contacto goes to the real Contacto page (spec S10);
+                 the other links keep the language-home placeholder, same tab. -->
             {footer.nav.map((label: string) => (
-              <li><a href={homePath}>{label}</a></li>
+              <li><a href={label === CONTACT_LABEL[lang] ? contactPath : homePath}>{label}</a></li>
             ))}
           </ul>
         </section>

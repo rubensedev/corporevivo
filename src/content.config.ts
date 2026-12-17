@@ -187,6 +187,7 @@ const copy = defineCollection({
     channels_title: z.string().optional(),
     whatsapp_detail: z.string().optional(),
     whatsapp_cta: z.string().optional(),
+    whatsapp_label: z.string().optional(),
     email_title: z.string().optional(),
     email_detail: z.string().optional(),
     phone_title: z.string().optional(),
@@ -206,16 +207,7 @@ const copy = defineCollection({
     maps_url: z.string().optional(),
     map_link: z.string().optional(),
     map_embed: z.string().optional(),
-    map_load: z.string().optional(),
     map_iframe_title: z.string().optional(),
-    map: z
-      .object({
-        aria: z.string(),
-        street: z.string(),
-        landmark: z.string(),
-        studio: z.string(),
-      })
-      .optional(),
     hours_title: z.string().optional(),
     hours: z.array(z.object({ day: z.string(), hours: z.string() })).optional(),
     faq_link: z.string().optional(),

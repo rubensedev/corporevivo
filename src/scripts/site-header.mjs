@@ -51,7 +51,9 @@ function enhanceSiteHeader() {
 
   // Desktop only (≥ 1025 px): below it the bar never hides. The class is re-checked on
   // every scroll frame, because an intersection observer misses the exact crossing.
-  const closing = document.getElementById('cierre');
+  // The threshold is the home's closing section (#cierre); a page without one
+  // (Contacto) hides once the shared footer (#pie) reaches the top instead.
+  const closing = document.getElementById('cierre') || document.getElementById('pie');
   if (header && closing && 'requestAnimationFrame' in window) {
     const desktop = window.matchMedia('(min-width: 1025px)');
     let hideTicking = false;

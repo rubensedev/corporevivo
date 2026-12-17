@@ -58,7 +58,7 @@ Section-specific structured fields, which the section issues will render as list
 | 07-about | `person` (`name`, `role`, `photo_caption`), `credentials` (list) |
 | 08-testimonials | `intro`, `video_cta`, `video_url`, `reviews_cta`, `reviews_url`, `rating_summary` (the reviews live in the `testimonials` collection and the videos in the `videos` collection, see below) |
 | 09-faq | `intro`, `faq` (list of `q`, `a`) |
-| 10-location | `address`, `neighborhood`, `maps_url`, `instagram`, `youtube`, `map_embed` |
+| 10-location | `address`, `neighborhood`, `street`, `district`, `maps_url`, `map_link`, `map_iframe_title`, `map_embed`, `instagram`, `youtube` |
 | 11-contact | `cta` (`label`, `href`), `phone`, `phone_href`, `whatsapp_message`, `email`, `instagram`, `address`, `footer` (`groups`, `nav`, `reservar`, `instagram`, `youtube`, `whatsapp`, `address`, `address_note`, `city`, `copyright`, `legal`, `credit`; the footer of every page, see below) |
 
 The Markdown body carries the narrative prose of each section; the frontmatter carries the structured data. The services card texts are short blurbs in the `sessions` collection; the `04-sessions` body elaborates for the future Servicios page.
@@ -175,7 +175,6 @@ The booking CTAs built so far (the hero of #12; `01-hero.md` `cta.href`; the clo
 | Languages (09 `faq`) | Spanish and Basque; English on request | the languages the sessions are taught in |
 | Owner name (07-about `person`) | Iker Etxeberria (an invented mock name) | the owner's real name |
 | Photo caption (07-about `person.photo_caption`) | "Iker Etxeberria, en el estudio de CorporeVivo (foto provisional)" | the caption after the real photo shoot |
-| Map (10-location `map_embed`) | the Google Maps link https://maps.app.goo.gl/bv62j5JbMxi23bSL8 as a stand-in | the cookieless interactive embed, delivered with #15 |
 
 **No mock value remains at launch.** Before launch the owner confirms or replaces every value in the table above; a file stops being mocked only when its `mocks:` key is updated or removed with it. Find the files that still declare mocks:
 
@@ -189,7 +188,7 @@ These are confirmed, not placeholders:
 
 - Address: Zarautz Kalea, 33, 20018 Donostia / San Sebastián (Antiguo–Benta Berri).
 - Instagram: https://www.instagram.com/corporevivo/ (@corporevivo) and https://www.instagram.com/jesus_integral/ (@jesus_integral)
-- Google Maps: https://maps.app.goo.gl/bv62j5JbMxi23bSL8
+- Google Maps: https://maps.app.goo.gl/bv62j5JbMxi23bSL8 (footer, hero) and https://maps.app.goo.gl/7YbRJiiqREWFkVAf8 (Contacto page, owner L8 of [contacto-page](../../odd/tasks/contacto-page.md)); both resolve to the same CORPOREVIVO place in Donostia.
 - YouTube: https://www.youtube.com/@CORPOREVIVO-j6d/shorts
 The eight real video testimonials (Log L4 of [home-real-content](../../odd/tasks/home-real-content.md)): TESTIMONIO THALITA `fGnZ_eA4T8o`, AINARI `Gqn4ntUOhZw`, YOSUNE `d1LXK2brxUI`, LUIS `-cSAZy5_gCQ`, GABRI `Vl9OPD_VDew`, MAITE `08s6NphtGtY`, OIHANA `u6e6K438mqk`, TESTIMONIOS `Ja-Uuv9tadM`.
 - Google reviews: [CORPOREVIVO on Google Maps](https://www.google.com/maps/place/CORPOREVIVO/@43.3100782,-2.0046153,17z/data=!4m6!3m5!1s0xd51b1a50378a14d:0x5630ab77bad6d6a!8m2!3d43.3100782!4d-2.0046153!16s%2Fg%2F11wx8rm2kc), 4.9 average and 21 ratings (owner-supplied screenshots, Log L3 of [home-real-content](../../odd/tasks/home-real-content.md)); the nine published reviews are reproduced verbatim in Spanish.

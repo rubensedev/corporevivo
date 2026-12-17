@@ -1,38 +1,15 @@
-// Contacto page click-to-load studio map, inlined by ContactSection.astro.
-// Only function declarations at the top level: every inline script on a page
-// shares one global scope. Nothing loads from Google until the visitor clicks
-// «Cargar mapa»; the embed URL is built from the already-published studio
-// address in 10-location.md (the maps.app.goo.gl short link cannot be embedded).
+// Contacto page studio map (#56, T3 spec S9): build-time helper, not shipped to
+// the browser (the map iframe is rendered by ContactSection.astro and loads on
+// page view, owner L8 "map should be loaded by default").
+//
+// The keyless Google Maps embed URL is built from the Google place name plus
+// the already-published street and district; no coordinates are added. The
+// maps.app.goo.gl short link cannot be embedded and stays the fallback link.
 
-// Keyless Google Maps embed URL of one address. The address is encoded whole,
-// so punctuation or accents cannot break the query; no coordinates are added.
-function mapEmbedUrl(address) {
-  const query = String(address || '').trim();
-  if (!query) throw new Error('mapEmbedUrl: an address is required');
-  return 'https://www.google.com/maps?q=' + encodeURIComponent(query) + '&output=embed';
+function mapEmbedUrl(query) {
+  const value = String(query || '').trim();
+  if (!value) throw new Error('mapEmbedUrl: a query is required');
+  return 'https://www.google.com/maps?q=' + encodeURIComponent(value) + '&output=embed';
 }
 
-function enhanceContactoMap() {
-  const frame = document.querySelector('[data-contacto-map]');
-  if (!frame) return;
-  const button = frame.querySelector('[data-map-load]');
-  if (!button) return;
-  // A native button, so click, tap and Enter/Space all fire this handler.
-  button.addEventListener('click', () => {
-    const address = button.getAttribute('data-map-address');
-    if (!address) return;
-    const iframe = document.createElement('iframe');
-    iframe.className = 'map-iframe';
-    iframe.src = mapEmbedUrl(address);
-    iframe.title = button.getAttribute('data-map-title') || '';
-    iframe.loading = 'lazy';
-    iframe.referrerPolicy = 'no-referrer-when-downgrade';
-    iframe.setAttribute('allowfullscreen', '');
-    const facade = frame.querySelector('.map-facade');
-    if (facade) facade.replaceWith(iframe);
-    else frame.insertBefore(iframe, frame.firstChild);
-    button.remove();
-  });
-}
-
-export { enhanceContactoMap, mapEmbedUrl };
+export { mapEmbedUrl };

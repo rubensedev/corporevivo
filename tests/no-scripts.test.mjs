@@ -19,8 +19,10 @@ function walk(dir) {
 // (transparent-over-hero header and mobile menu), the approach step markers, the
 // hero-entrance head line (one synchronous line that sets html.m-enter before
 // the first paint), and the services, testimonials, closing and footer-logo
-// scripts (the pinned .fx runs), the Contacto click-to-load map script and the
-// Contacto FAQPage JSON-LD data script. The markers identify each script.
+// scripts (the pinned .fx runs) and the Contacto FAQPage JSON-LD data script.
+// The Contacto map loads in a plain iframe and its WhatsApp message is a
+// no-JS form, so the page ships no map script (specs S9, S12). The markers
+// identify each script.
 const ALLOWED_SCRIPTS = [
   { file: 'index.html', description: 'root language detection', marker: 'detectRedirect', count: 1 },
   { file: join('es', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher', count: 1 },
@@ -60,19 +62,16 @@ const ALLOWED_SCRIPTS = [
   { file: join('es', 'contacto', 'index.html'), description: 'site header (nav + mobile menu)', marker: 'enhanceSiteHeader', count: 1 },
   { file: join('es', 'contacto', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
   { file: join('es', 'contacto', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher', count: 1 },
-  { file: join('es', 'contacto', 'index.html'), description: 'contacto map click-to-load', marker: 'enhanceContactoMap', count: 1 },
   { file: join('es', 'contacto', 'index.html'), description: 'FAQPage JSON-LD', marker: 'FAQPage', count: 1 },
   { file: join('eu', 'contacto', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
   { file: join('eu', 'contacto', 'index.html'), description: 'site header (nav + mobile menu)', marker: 'enhanceSiteHeader', count: 1 },
   { file: join('eu', 'contacto', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
   { file: join('eu', 'contacto', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher', count: 1 },
-  { file: join('eu', 'contacto', 'index.html'), description: 'contacto map click-to-load', marker: 'enhanceContactoMap', count: 1 },
   { file: join('eu', 'contacto', 'index.html'), description: 'FAQPage JSON-LD', marker: 'FAQPage', count: 1 },
   { file: join('en', 'contacto', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
   { file: join('en', 'contacto', 'index.html'), description: 'site header (nav + mobile menu)', marker: 'enhanceSiteHeader', count: 1 },
   { file: join('en', 'contacto', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
   { file: join('en', 'contacto', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher', count: 1 },
-  { file: join('en', 'contacto', 'index.html'), description: 'contacto map click-to-load', marker: 'enhanceContactoMap', count: 1 },
   { file: join('en', 'contacto', 'index.html'), description: 'FAQPage JSON-LD', marker: 'FAQPage', count: 1 },
 ];
 

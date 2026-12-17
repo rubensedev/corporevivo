@@ -1,12 +1,12 @@
 ---
-// Contacto page, first section (#56, specs S1, S2, S5, S6, S8): heading
-// «Contacto» with the place in the lead, the channels card (WhatsApp with the
-// home's pre-filled personal message, email, phone, both Instagram accounts in
-// circles like the other channels), the booking card with the free initial
-// assessment copy and its home-placeholder CTA, and the visit column with the
-// street/district address, the landmark note, the click-to-load studio-location
-// map facade (T2: nothing loads from Google until «Cargar mapa») and the
-// opening-hours card.
+// Contacto page, first section (#56, specs S1, S2, S5, S6, S8, S9, S12):
+// heading «Contacto» with the place in the lead, the channels card (WhatsApp
+// as an editable pre-filled form that works without JS, email, phone, both
+// Instagram accounts in circles like the other channels), the booking card
+// with the free initial assessment copy and its home-placeholder CTA, and the
+// visit column with the street/district address, the landmark note, the
+// studio-location map loaded by default (S9, owner L8) and the opening-hours
+// card.
 //
 // All visible copy comes from the per-language contact (11-contact) and
 // location (10-location) drafts. Phone, WhatsApp number, email, address note
@@ -15,9 +15,7 @@
 import LucideIcon from './icons/LucideIcon.astro';
 import InstagramMark from './icons/InstagramMark.astro';
 import WhatsAppMark from './icons/WhatsAppMark.astro';
-import contactoMapSource from '../scripts/contacto-map.mjs?raw';
 import { mapEmbedUrl } from '../scripts/contacto-map.mjs';
-import { inlineScript } from '../scripts/inline-module.ts';
 import type { CollectionEntry } from 'astro:content';
 import type { Language } from '../i18n/language.ts';
 
@@ -34,6 +32,7 @@ const {
   channels_title: channelsTitle,
   whatsapp_detail: whatsappDetail,
   whatsapp_cta: whatsappCta,
+  whatsapp_label: whatsappLabel,
   email_title: emailTitle,
   email_detail: emailDetail,
   phone_title: phoneTitle,
@@ -55,9 +54,7 @@ const {
   maps_url: mapsUrl,
   map_link: mapLink,
   map_embed: mapEmbed,
-  map_load: mapLoad,
   map_iframe_title: mapIframeTitle,
-  map,
   hours_title: hoursTitle,
   hours,
 } = location.data;
@@ -68,6 +65,7 @@ if (
   !channelsTitle ||
   !whatsappDetail ||
   !whatsappCta ||
+  !whatsappLabel ||
   !emailTitle ||
   !emailDetail ||
   !phoneTitle ||
@@ -87,9 +85,7 @@ if (
   !mapsUrl ||
   !mapLink ||
   !mapEmbed ||
-  !mapLoad ||
   !mapIframeTitle ||
-  !map ||
   !hoursTitle ||
   !hours
 ) {
@@ -98,26 +94,24 @@ if (
   );
 }
 
-// The embed URL is owned by the published address (10-location.md): a
-// maps.app.goo.gl short link cannot be embedded. The draft's map_embed must
-// carry the same URL the click-to-load script builds; a drift fails the build.
-if (mapEmbed !== mapEmbedUrl(address)) {
+// The embed URL is owned by the Google place name plus the published
+// street/district (10-location.md): no coordinates are added, and a draft
+// whose map_embed drifts fails the build. The map loads by default in the
+// page's own iframe (spec S9, owner L8); the short Maps link stays the
+// fallback anchor.
+const GOOGLE_PLACE_NAME = 'CORPOREVIVO';
+const expectedMapEmbed = mapEmbedUrl(`${GOOGLE_PLACE_NAME} ${street} ${district}`);
+if (mapEmbed !== expectedMapEmbed) {
   throw new Error(
-    `contact location copy for ${lang}: map_embed must equal the embed URL built from address`,
+    `contact location copy for ${lang}: map_embed must equal the embed URL built from the place name, street and district`,
   );
 }
 
-// The studio map click-to-load script, inlined by the build helper
-// (src/scripts/inline-module.ts), the same single-source approach as the
-// other component scripts.
-const contactoMapScript = inlineScript(
-  [{ name: 'contacto-map.mjs', source: contactoMapSource }],
-  ['enhanceContactoMap();'],
-);
-
-// WhatsApp links carry the same personal pre-filled message as the footer,
-// built from the same copy fields (phone_href digits + whatsapp_message).
-const whatsappHref = `https://wa.me/${phoneHref.replace('tel:+', '')}?text=${encodeURIComponent(whatsappMessage)}`;
+// The WhatsApp channel is a plain GET form to wa.me, so it works without JS:
+// the number comes from phone_href (the single source of the digits) and the
+// textarea pre-fills the personal message from the copy draft. The visitor can
+// edit it before submitting.
+const whatsappNumber = phoneHref.replace('tel:+', '');
 
 // Real facts (docs/knowledge/site-copy.md, "Real facts already used"): the two
 // Instagram accounts, the same links the footer ships.
@@ -148,8 +142,11 @@ const homePath = `/${lang}/`;
               <div class="channel-body">
                 <h3 class="channel-title">{footer.whatsapp}</h3>
                 <p class="channel-detail">{whatsappDetail}</p>
-                <blockquote class="wa-preview"><p>«{whatsappMessage}»</p></blockquote>
-                <a class="btn btn-secondary channel-action" href={whatsappHref} target="_blank" rel="noopener">{whatsappCta}</a>
+                <form class="wa-form" action={`https://wa.me/${whatsappNumber}`} method="get" target="_blank">
+                  <label class="wa-label" for={`wa-message-${lang}`}>{whatsappLabel}</label>
+                  <textarea class="wa-message" id={`wa-message-${lang}`} name="text" rows="4">{whatsappMessage}</textarea>
+                  <button class="btn btn-secondary channel-action" type="submit">{whatsappCta}</button>
+                </form>
               </div>
             </li>
             <li class="channel">
@@ -204,63 +201,20 @@ const homePath = `/${lang}/`;
           <p class="visit-note">{footer.address_note}</p>
         </address>
         <figure class="map" data-contacto-map>
-          <!-- T1/T2: static studio-location facade; nothing loads from Google.
-               The T2 native «Cargar mapa» button swaps the SVG facade for a
-               lazy Google Maps iframe of the studio; the Google Maps link is
-               only a link and stays without script. -->
+          <!-- T3 / spec S9: the studio map loads by default (owner L8: "map
+               should be loaded by default"), showing the CORPOREVIVO place.
+               Google loads on page view; the link below stays the no-iframe
+               fallback to the owner's Maps location. -->
           <div class="map-frame">
-            <div class="map-facade">
-              <svg
-                class="map-art"
-                viewBox="0 0 720 440"
-                role="img"
-                aria-label={map.aria}
-                preserveAspectRatio="xMidYMid slice"
-              >
-                <rect class="map-ground" width="720" height="440"></rect>
-                <g class="map-block">
-                  <rect x="24" y="24" width="296" height="186" rx="6"></rect>
-                  <rect x="370" y="24" width="160" height="186" rx="6"></rect>
-                  <rect x="24" y="263" width="296" height="87" rx="6"></rect>
-                  <rect x="370" y="263" width="160" height="87" rx="6"></rect>
-                  <rect x="580" y="263" width="116" height="87" rx="6"></rect>
-                  <rect x="24" y="378" width="296" height="38" rx="6"></rect>
-                  <rect x="370" y="378" width="160" height="38" rx="6"></rect>
-                  <rect x="580" y="378" width="116" height="38" rx="6"></rect>
-                </g>
-                <rect class="map-park" x="580" y="24" width="116" height="186" rx="6"></rect>
-                <text class="map-label map-label-landmark" x="638" y="108" text-anchor="middle">{map.landmark}</text>
-                <text class="map-label map-label-alt" x="638" y="126" text-anchor="middle">Benta Berri</text>
-                <g>
-                  <path class="map-road-edge" d="M0 250h720" stroke-width="34"></path>
-                  <path class="map-road" d="M0 250h720" stroke-width="28"></path>
-                  <path class="map-road-edge" d="M350 0v440" stroke-width="26"></path>
-                  <path class="map-road" d="M350 0v440" stroke-width="20"></path>
-                  <path class="map-road-edge" d="M0 370h720" stroke-width="18"></path>
-                  <path class="map-road" d="M0 370h720" stroke-width="13"></path>
-                </g>
-                <text class="map-label" x="24" y="230">{map.street}</text>
-                <rect class="map-studio" x="110" y="266" width="160" height="84" rx="6"></rect>
-                <g transform="translate(-60 46)">
-                  <circle class="map-pin-halo" cx="250" cy="250" r="19"></circle>
-                  <path class="map-pin" d="M250 234c-9.4 0-17 7.6-17 17 0 12.2 17 27 17 27s17-14.8 17-27c0-9.4-7.6-17-17-17z"></path>
-                  <circle class="map-pin-dot" cx="250" cy="251" r="5.5"></circle>
-                </g>
-                <g>
-                  <rect class="map-tag" x="136" y="234" width="108" height="30" rx="15"></rect>
-                  <text class="map-label map-label-pin" x="190" y="254" text-anchor="middle">{map.studio}</text>
-                </g>
-              </svg>
-            </div>
+            <iframe
+              class="map-iframe"
+              src={mapEmbed}
+              title={mapIframeTitle}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
           </div>
           <div class="map-actions">
-            <button
-              type="button"
-              class="btn btn-secondary map-load"
-              data-map-load
-              data-map-address={address}
-              data-map-title={mapIframeTitle}
-            >{mapLoad}</button>
             <a class="btn btn-secondary map-open" href={mapsUrl} target="_blank" rel="noopener">{mapLink}</a>
           </div>
         </figure>
@@ -281,5 +235,3 @@ const homePath = `/${lang}/`;
     </div>
   </div>
 </section>
-
-<script is:inline set:html={contactoMapScript}></script>
