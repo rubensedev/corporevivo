@@ -8,6 +8,7 @@ import {
   writeStoredTheme,
 } from '../src/theme/theme.mjs';
 import themeSource from '../src/theme/theme.mjs?raw';
+import { inlineScript } from '../src/scripts/inline-module.ts';
 
 // Theme choice. The module
 // is the one body the build inlines into every page's <head> (its trailing
@@ -184,7 +185,7 @@ describe('the switch: one copy or two, one choice', () => {
 
 describe('inlined body', () => {
   it('the module body, without its export statement, compiles as a classic inline script', () => {
-    const body = themeSource.replace(/^export \{[\s\S]*?\};\s*$/m, '').trim();
+    const body = inlineScript([{ name: 'theme.mjs', source: themeSource }], []);
     expect(body).not.toMatch(/^export\b/m);
     expect(() => new Function(body)).not.toThrow();
   });

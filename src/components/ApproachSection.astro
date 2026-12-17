@@ -11,6 +11,7 @@
 import approachPhoto from '../assets/photos/provisional/provisional-approach-breathing-outdoors.jpg?url';
 import scrollProgressSource from '../scripts/scroll-progress.mjs?raw';
 import approachStepsSource from '../scripts/approach-steps.mjs?raw';
+import { inlineScript } from '../scripts/inline-module.ts';
 
 const { approach, lang } = Astro.props;
 
@@ -26,13 +27,17 @@ const APPROACH_ALT = {
 
 // The body prose is plain sentences (site-copy.md); the artboard shows a
 // single body paragraph under the subtitle.
-const paragraphs = approach.body.trim().split(/\n\s*\n/).map((p) => p.trim());
+const paragraphs = approach.body.trim().split(/\n\s*\n/).map((p: string) => p.trim());
 
 // The step markers' script: the shared scroll helper, then the component module,
-// each with its trailing export statement stripped, then the entry call. Built
-// like the theme and language scripts, so the browser runs the tested code.
-const moduleBody = (source) => source.replace(/^export \{[\s\S]*?\};\s*$/m, '').trim();
-const approachScript = `${moduleBody(scrollProgressSource)}\n${moduleBody(approachStepsSource)}\nenhanceApproachSteps();`;
+// composed by the build helper (src/scripts/inline-module.ts), then the entry call.
+const approachScript = inlineScript(
+  [
+    { name: 'scroll-progress.mjs', source: scrollProgressSource },
+    { name: 'approach-steps.mjs', source: approachStepsSource },
+  ],
+  ['enhanceApproachSteps();'],
+);
 ---
 
 <section id={approach.data.anchor} data-approach aria-labelledby="approach-title">
@@ -42,7 +47,7 @@ const approachScript = `${moduleBody(scrollProgressSource)}\n${moduleBody(approa
         <h2 id="approach-title">{approach.data.title}</h2>
         <p class="lead approach-lead">{approach.data.subtitle}</p>
         <div class="approach-copy">
-          {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          {paragraphs.map((paragraph: string) => <p>{paragraph}</p>)}
         </div>
         <div class="photo approach-photo">
           <img src={approachPhoto} alt={APPROACH_ALT[lang]} width="1600" height="2400" loading="lazy" />
@@ -52,7 +57,7 @@ const approachScript = `${moduleBody(scrollProgressSource)}\n${moduleBody(approa
     <div class="approach-steps">
       <ol class="steps" data-approach-steps>
         {
-          approach.data.steps.map((step, i) => (
+          approach.data.steps.map((step: { title: string; description: string }, i: number) => (
             <li class="step">
               <span class="idx">{String(i + 1).padStart(2, '0')} /</span>
               <h3>{step.title}</h3>

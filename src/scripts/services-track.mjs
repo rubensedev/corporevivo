@@ -3,12 +3,16 @@
 // aria-expanded tells screen readers which card is open.
 
 function enhanceServicesTrack() {
+  const PIN_RUN_PX = 900;
   const section = document.querySelector('[data-services]');
   const track = document.querySelector('[data-services-track]');
   if (!section || !track) return;
   const desktop = window.matchMedia('(min-width: 1025px)').matches;
   if (!motionAllowed({ reducedMotion: prefersReducedMotion(), hasRaf: 'requestAnimationFrame' in window })) return;
   document.documentElement.classList.add('fx');
+  // The pinned run is not limited to desktop: below the breakpoint the same pinned
+  // CSS runs in svh units, so the mobile URL bar cannot change its height. A card
+  // has no hover there, so the tap reveal is wired instead.
   if (!desktop) {
     const cards = [...track.querySelectorAll('.svc-card')];
     const closeCard = (card) => {
@@ -49,16 +53,17 @@ function enhanceServicesTrack() {
   followScroll(() => {
     // The pin is the first child, so its flow position is the section's top
     // padding. pin.offsetTop is avoided: while stuck it includes the stick
-    // offset, and the section would grow every frame.
+    // offset, and the section would grow every frame. The section holds that
+    // flow position, the run and the pin's own height.
     const pinTop = parseFloat(getComputedStyle(section).paddingTop) || 0;
     const stick = parseFloat(getComputedStyle(pin).top) || 0;
-    const height = Math.round(pinTop + 900 + pin.offsetHeight);
+    const height = Math.round(pinTop + PIN_RUN_PX + pin.offsetHeight);
     if (Math.abs(section.offsetHeight - height) > 1) section.style.height = height + 'px';
     const progress = runProgress({
       startLine: stick,
       sectionTop: section.getBoundingClientRect().top,
       paddingTop: pinTop,
-      length: 900,
+      length: PIN_RUN_PX,
     });
     const max = Math.max(track.scrollWidth - track.clientWidth, 0);
     track.style.transform = 'translateX(' + (-progress * max) + 'px)';

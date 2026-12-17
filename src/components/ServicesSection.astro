@@ -26,6 +26,7 @@
 // state of this markup and of site.css.
 import scrollProgressSource from '../scripts/scroll-progress.mjs?raw';
 import servicesTrackSource from '../scripts/services-track.mjs?raw';
+import { inlineScript } from '../scripts/inline-module.ts';
 
 const { sessions, cards, lang } = Astro.props;
 
@@ -34,18 +35,22 @@ const homePath = `/${lang}/`;
 // The provisional photos of the artboard (docs/knowledge/photography.md),
 // resolved at build time from src/assets/photos/provisional/: the session
 // content names its photo file, so a photo swap stays a content-only change.
-const photoFiles = import.meta.glob('../assets/photos/provisional/*.jpg', {
+const photoFiles = import.meta.glob<string>('../assets/photos/provisional/*.jpg', {
   query: '?url',
   import: 'default',
   eager: true,
 });
-const photoUrl = (file) => photoFiles[`../assets/photos/provisional/${file}`];
+const photoUrl = (file: string): string => photoFiles[`../assets/photos/provisional/${file}`];
 
-// The track script: the shared scroll helper, then the component module, each
-// with its trailing export statement stripped, then the entry call. Built like
-// the theme and language scripts, so the browser runs the tested code.
-const moduleBody = (source) => source.replace(/^export \{[\s\S]*?\};\s*$/m, '').trim();
-const servicesScript = `${moduleBody(scrollProgressSource)}\n${moduleBody(servicesTrackSource)}\nenhanceServicesTrack();`;
+// The track script: the shared scroll helper, then the component module, composed
+// by the build helper (src/scripts/inline-module.ts), then the entry call.
+const servicesScript = inlineScript(
+  [
+    { name: 'scroll-progress.mjs', source: scrollProgressSource },
+    { name: 'services-track.mjs', source: servicesTrackSource },
+  ],
+  ['enhanceServicesTrack();'],
+);
 ---
 
 <section id={sessions.data.anchor} data-services aria-labelledby="services-title">
@@ -68,7 +73,7 @@ const servicesScript = `${moduleBody(scrollProgressSource)}\n${moduleBody(servic
            action: until the TidyCal URL exists (#16) it points to the
            current language home in a new tab with rel="noopener". -->
       {
-        cards.map((card, i) => (
+        cards.map((card: { name: string; blurb: string; link_label: string; alt: string; photo: string; booking?: boolean }, i: number) => (
           <a
             class="svc-card"
             href={homePath}

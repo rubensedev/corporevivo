@@ -1,0 +1,59 @@
+import { describe, expect, it } from 'vitest';
+import { inlineScript } from '../src/scripts/inline-module.ts';
+import approachStepsSource from '../src/scripts/approach-steps.mjs?raw';
+import scrollProgressSource from '../src/scripts/scroll-progress.mjs?raw';
+import servicesTrackSource from '../src/scripts/services-track.mjs?raw';
+
+// The approach and services inline scripts, composed from the real module files
+// the way their components compose them: the shared helper first, then the
+// component module, then the entry call.
+const approachScript = inlineScript(
+  [
+    { name: 'scroll-progress.mjs', source: scrollProgressSource },
+    { name: 'approach-steps.mjs', source: approachStepsSource },
+  ],
+  ['enhanceApproachSteps();'],
+);
+const servicesScript = inlineScript(
+  [
+    { name: 'scroll-progress.mjs', source: scrollProgressSource },
+    { name: 'services-track.mjs', source: servicesTrackSource },
+  ],
+  ['enhanceServicesTrack();'],
+);
+
+describe('composed approach and services inline scripts', () => {
+  for (const [label, script, entry] of [
+    ['approach', approachScript, 'enhanceApproachSteps'],
+    ['services', servicesScript, 'enhanceServicesTrack'],
+  ]) {
+    it(`${label}: no export statement reaches the browser`, () => {
+      expect(script).not.toMatch(/^export\b/m);
+    });
+
+    it(`${label}: ${entry} is defined once and called once`, () => {
+      expect(script.match(new RegExp(`^function ${entry}\\(`, 'gm'))).toHaveLength(1);
+      expect(script.split('\n').filter((line) => line === `${entry}();`)).toHaveLength(1);
+    });
+
+    it(`${label}: the script parses as a classic script`, () => {
+      expect(() => new Function(script)).not.toThrow();
+    });
+  }
+});
+
+describe('inlineScript', () => {
+  it('joins the module bodies, their trailing export statement stripped, then the entry calls', () => {
+    const source = 'function a() {}\nexport { a };\n';
+    expect(inlineScript([{ name: 'm.mjs', source }], ['a();'])).toBe('function a() {}\na();');
+  });
+
+  it('throws, naming the module, when a source has no trailing export statement', () => {
+    expect(() => inlineScript([{ name: 'bad.mjs', source: 'function a() {}' }], [])).toThrow(/bad\.mjs/);
+  });
+
+  it('throws, naming the module, when an export statement remains after stripping', () => {
+    const source = 'function a() {}\nexport { a };\nexport const b = 1;';
+    expect(() => inlineScript([{ name: 'twice.mjs', source }], [])).toThrow(/twice\.mjs/);
+  });
+});

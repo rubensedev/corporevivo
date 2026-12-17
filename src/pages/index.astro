@@ -1,5 +1,6 @@
 ---
 import languageSource from '../i18n/language.mjs?raw';
+import { inlineScript } from '../scripts/inline-module.ts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 // Root `/` device-language detection, spec S3 of odd/tasks/i18n.md. Single
@@ -9,10 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 // remembered manual choice (localStorage key `corporevivo:language`, written
 // by the T2 switcher) wins over detection; the plain links below keep the
 // page reachable for crawlers and visitors without JS (spec S6).
-const moduleBody = languageSource
-  .replace(/^export \{[\s\S]*?\};\s*$/m, '')
-  .trim();
-const detectScript = `${moduleBody}\ndetectRedirect();`;
+const detectScript = inlineScript([{ name: 'language.mjs', source: languageSource }], ['detectRedirect();']);
 ---
 
 <BaseLayout title="CorporeVivo">

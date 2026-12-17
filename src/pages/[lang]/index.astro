@@ -9,6 +9,7 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import WhoItIsFor from '../../components/WhoItIsFor.astro';
 import { LANGUAGE_PATHS } from '../../i18n/language.mjs';
 import languageSource from '../../i18n/language.mjs?raw';
+import { inlineScript } from '../../scripts/inline-module.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 // One full static page per language at /es/, /eu/ and /en/ (spec S2). The
@@ -34,16 +35,13 @@ const lang = Astro.params.lang;
 // It carries the current section anchor on the switcher links and remembers
 // the manual choice on click (spec S5); the plain links in the header keep
 // the page fully working without JS.
-const moduleBody = languageSource
-  .replace(/^export \{[\s\S]*?\};\s*$/m, '')
-  .trim();
-const switcherScript = `${moduleBody}\nenhanceSwitcher();`;
+const switcherScript = inlineScript([{ name: 'language.mjs', source: languageSource }], ['enhanceSwitcher();']);
 
 // hreflang alternates need absolute URLs, hence the provisional site origin
 // (decision D2). x-default points to the root `/`, which detects the device
 // language and shows every crawler and no-JS visitor a real page listing all
 // three languages.
-const href = (path) => new URL(path, Astro.site).href;
+const href = (path: string) => new URL(path, Astro.site).href;
 
 const homeSections = await getCollection(
   'copy',
@@ -52,7 +50,7 @@ const homeSections = await getCollection(
       entry.data.section,
     ) && entry.data.lang === lang,
 );
-const section = (name) => homeSections.find((entry) => entry.data.section === name);
+const section = (name: string) => homeSections.find((entry) => entry.data.section === name);
 const hero = section('hero');
 const who = section('who-it-is-for');
 const approach = section('approach');

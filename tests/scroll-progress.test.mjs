@@ -3,6 +3,7 @@ import { clamp01, motionAllowed, runProgress } from '../src/scripts/scroll-progr
 import approachStepsSource from '../src/scripts/approach-steps.mjs?raw';
 import scrollProgressSource from '../src/scripts/scroll-progress.mjs?raw';
 import servicesTrackSource from '../src/scripts/services-track.mjs?raw';
+import { inlineScript } from '../src/scripts/inline-module.ts';
 
 // The shared scroll helper's pure parts. The modules are inlined at build time
 // (their trailing export statement stripped, the helper first, then the
@@ -52,8 +53,12 @@ describe('motionAllowed', () => {
 
 describe('inlined bodies', () => {
   it('the helper and both component modules compile as classic inline scripts, export statements stripped', () => {
-    for (const source of [scrollProgressSource, approachStepsSource, servicesTrackSource]) {
-      const body = source.replace(/^export \{[\s\S]*?\};\s*$/m, '').trim();
+    for (const [name, source] of [
+      ['scroll-progress.mjs', scrollProgressSource],
+      ['approach-steps.mjs', approachStepsSource],
+      ['services-track.mjs', servicesTrackSource],
+    ]) {
+      const body = inlineScript([{ name, source }], []);
       expect(body).not.toMatch(/^export\b/m);
       expect(() => new Function(body)).not.toThrow();
     }
