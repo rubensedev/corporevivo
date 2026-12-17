@@ -65,18 +65,6 @@ function enhanceClosing() {
   const readTheme = () => {
     tintaTitulo = token('--cierre-tinta');
   };
-  if ('MutationObserver' in window) {
-    new MutationObserver(() => {
-      readTheme();
-      update();
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  }
-  const scheme = window.matchMedia('(prefers-color-scheme: dark)');
-  const onScheme = () => {
-    readTheme();
-    update();
-  };
-  if (scheme.addEventListener) scheme.addEventListener('change', onScheme);
   const update = () => {
     const pc = closingProgress({
       sectionTop: section.getBoundingClientRect().top,
@@ -98,7 +86,8 @@ function enhanceClosing() {
     const mezclaTitulo = clamp01((pc - 0.2) / 0.25);
     titulo.style.color = lerpColor(tintaTitulo, tostado, mezclaTitulo);
     // The CTA enters with the bubble, then rises to the vertical centre and stays
-    // fully visible while the section is pinned. The rise is measured from its natural
+    // fully visible while the section is pinned, so its brush-black ink keeps its 6.9:1
+    // contrast over the orange. The rise is measured from its natural
     // position (offsetTop is unaffected by its own transform). When the pin releases,
     // the CTA leaves with the page like a normal element.
     const ca = clamp01(pc / 0.35);
@@ -112,6 +101,18 @@ function enhanceClosing() {
     const mezcla = clamp01((pc - 0.78) / 0.12);
     cta.style.color = lerpColor(tinta, crema, mezcla);
   };
+  if ('MutationObserver' in window) {
+    new MutationObserver(() => {
+      readTheme();
+      update();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+  const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const onScheme = () => {
+    readTheme();
+    update();
+  };
+  if (scheme.addEventListener) scheme.addEventListener('change', onScheme);
   followScroll(update);
   // Content heights settle once the fonts finish loading; the next frame corrects them.
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(update));

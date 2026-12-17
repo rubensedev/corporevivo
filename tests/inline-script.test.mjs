@@ -5,6 +5,8 @@ import scrollProgressSource from '../src/scripts/scroll-progress.mjs?raw';
 import servicesTrackSource from '../src/scripts/services-track.mjs?raw';
 import testimonialsTrackSource from '../src/scripts/testimonials-track.mjs?raw';
 import closingBubbleSource from '../src/scripts/closing-bubble.mjs?raw';
+import siteHeaderSource from '../src/scripts/site-header.mjs?raw';
+import footerLogoSource from '../src/scripts/footer-logo.mjs?raw';
 
 // The inline scripts, composed from the real module files the way their components
 // compose them: the shared helper first, then the component module, then the entry call.
@@ -36,6 +38,17 @@ const closingScript = inlineScript(
   ],
   ['enhanceClosing();'],
 );
+const headerScript = inlineScript(
+  [{ name: 'site-header.mjs', source: siteHeaderSource }],
+  [
+    "if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhanceSiteHeader);",
+    'else enhanceSiteHeader();',
+  ],
+);
+const footerScript = inlineScript(
+  [{ name: 'footer-logo.mjs', source: footerLogoSource }],
+  ['enhanceFooterName();'],
+);
 
 describe('composed inline scripts', () => {
   for (const [label, script, entry] of [
@@ -43,6 +56,8 @@ describe('composed inline scripts', () => {
     ['services', servicesScript, 'enhanceServicesTrack'],
     ['testimonials', testimonialsScript, 'enhanceTestimonials'],
     ['closing', closingScript, 'enhanceClosing'],
+    ['header', headerScript, 'enhanceSiteHeader'],
+    ['footer', footerScript, 'enhanceFooterName'],
   ]) {
     it(`${label}: no export statement reaches the browser`, () => {
       expect(script).not.toMatch(/^export\b/m);
@@ -50,7 +65,7 @@ describe('composed inline scripts', () => {
 
     it(`${label}: ${entry} is defined once and called once`, () => {
       expect(script.match(new RegExp(`^function ${entry}\\(`, 'gm'))).toHaveLength(1);
-      expect(script.split('\n').filter((line) => line === `${entry}();`)).toHaveLength(1);
+      expect(script.match(new RegExp(`\\b${entry}\\(\\);`, 'g'))).toHaveLength(1);
     });
 
     it(`${label}: the script parses as a classic script`, () => {

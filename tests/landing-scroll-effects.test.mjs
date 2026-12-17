@@ -17,7 +17,7 @@ describe('desktop scroll refinements', () => {
     for (const lang of LANGS) {
       const page = pages[lang];
       expect(page, `/${lang}: the hide threshold is the closing section`).toContain("getElementById('cierre')");
-      expect(page, `/${lang}: hidden once its top reaches the viewport top`).toMatch(/getBoundingClientRect\(\)\.top\s*<=\s*0/);
+      expect(page, `/${lang}: hidden once its top reaches the viewport top`).toMatch(/closingTop\s*<=\s*0/);
       expect(page, `/${lang}: the direction tracks the scroll offset`).toMatch(/lastY/);
       expect(page, `/${lang}: scroll down hides and any scroll up shows`).toMatch(/\bgoingDown\b/);
       expect(page, `/${lang}: an open mobile menu is never hidden`).toMatch(/menu-open/);
