@@ -1,0 +1,39 @@
+# Sobre mí page (#55)
+
+Branch `feat/55-sobre-mi` from `develop` (after the #58 merge d7825c4). Read until `## Log`; the Log records the owner's words and decisions.
+
+## Specs
+
+- S1 — Issue #55 scope, verbatim: "Design and build the page, in es, eu and en (rules of #8), on the confirmed brand and home direction (`design/landing/02-bloques-limpios.html`, `design/system.md`)." Process, verbatim: "Artboards first with the `gentle-design` skill and the `design-taste-frontend` skill (3 directions by default, desktop light first); the owner picks one." Then: "Build it in Astro with copy in `src/content/` (es source, eu and en drafts), reusing the header, footer and tokens; every booking CTA reads «gratis» only where true and links as the home does (the conversion landing is #50)." "Real photos, videos and data from the owner; no mock value at launch (`docs/knowledge/site-copy.md`)." "Header and footer navigation point to the real page (replace the placeholder links)." "Responsive checks at 360, 390, 820 and 1440 px in a real browser; `nub run check`, tests, build and `node tools/check-docs.mjs` pass; behaviour documented in `docs/knowledge/landing-behaviour.md`."
+- S2 — The route uses the translated slug table of #58 (`src/i18n/slugs.mjs`): a new row `about` with es `sobre-mi` (the issue's `/{lang}/sobre-mi`), eu `niri-buruz` and en `about` (drafts, eu pending native review). No new route file: `[lang]/[page].astro`.
+- S3 — Owner's minimum content, verbatim (es source):
+  Heading block: "Experiencia, formación y acompañamiento."
+  Credentials, one per line (the owner's ✅ marks, rendered as a designed list, not emoji):
+  - Técnico Superior en Actividades Físicas y Deportivas
+  - Especialización en preparación física y nutrición deportiva.
+  - Practicante experimentado de Yoga Iyengar (8 años).
+  - Instructor oficial de Ground y Clubbells.
+  - Experto en reeducación postural.
+  - Máster en Programación Neuromotriz (PNM).
+  - Formación en coaching holístico y naturopatía.
+  - Más de 3 años de experiencia acompañando a personas. Mi compromiso: ofrecerte un acompañamiento cercano, profesional y adaptado a tu punto de partida.
+- S4 — Philosophy text, verbatim (es):
+  "Mi relación con el movimiento va mucho más allá del entrenamiento.
+  A lo largo de mi recorrido he explorado diferentes disciplinas, metodologías y herramientas para comprender mejor el cuerpo y sus posibilidades.
+  Mi formación y experiencia en preparación física, programación neuromotriz, Ground, Clubbells y trabajo corporal me han permitido construir una forma propia de acompañar a las personas.
+  Pero, sobre todo, sigo aprendiendo desde la práctica, la experimentación y la curiosidad.
+  Porque para mí, desarrollar el poder no consiste únicamente en ganar fuerza. Consiste en ampliar nuestras posibilidades, recuperar confianza y vivir con mayor libertad. Los cambios se construyen con continuidad."
+- S5 — "At least 6 pictures of myself with a copy each (mock it for now, pictures and copy)": at least six photographs of Jesús, each with its own short copy; mocked for now (stand-in pictures from the repo's provisional photos, mock copy marked as mock in the artboard/content comment, never presented as real data at launch).
+- S6 — "Also at least three videos from the youtube channel, they are shorts too: presentación cv, espacio, testimonios (which is a compilation video)": three video slots (vertical Shorts format): «Presentación CV», «Espacio», «Testimonios» (a compilation). Channel https://www.youtube.com/@CORPOREVIVO-j6d. Mock thumbnails until the owner gives the video ids; reuse the home's video component/approach (`src/content/videos.yaml`, TestimonialsSection) rather than a new player.
+- S7 — Owner's goal, verbatim: "That section should be stunning and give the user a strong sense of authority from someone that has a wide experience in the matter". Authority comes from structure and craft (credentials made prominent, proof, real photos and videos), never from invented facts, figures, reviews or logos.
+- S8 — The tasteskill rules of the repo apply to the artboards and the build (`.agents/skills/design-taste-frontend/SKILL.md`): kind declared, copy first, dealt hero/palette/moments, no caption under images, equal edges, real icons, never violet, one section per screen. Gate caveat from #56: the checker reports false positives on this repo (waiver cap 5, `.taste-skill/` is gitignored; Chrome profiles go to the OS temp folder, never the repo).
+
+## Tasks
+
+- T1 — S1, S3-S8: three artboards (desktop light first) under `design/sobre-mi/` with the gentle-design and taste skills, all data mocked as above; the owner picks one; then record the chosen artboard. Route: gentle-ai-worker. Commit:
+- T2 — S1-S7: build the page in Astro from the chosen artboard (es source, eu/en drafts), slug row, header/footer links, tests, docs. Route: gentle-ai-worker. Commit: (after the owner picks)
+
+## Log
+
+- L1 (owner, verbatim): "- Experiencia, formación y acompañamiento. ✅ Técnico Superior en Actividades Físicas y Deportivas ✅ Especialización en preparación física y nutrición deportiva. ✅ Practicante experimentado de Yoga Iyengar (8 años). ✅ Instructor oficial de Ground y Clubbells. ✅ Experto en reeducación postural. ✅ Máster en Programación Neuromotriz (PNM). ✅ Formación en coaching holístico y naturopatía. ✅ Más de 3 años de experiencia acompañando a personas. Mi compromiso: ofrecerte un acompañamiento cercano, profesional y adaptado a tu punto de partida. - At least 6 pictures of myself with a copy each (mock it for now, pictures and copy) - Mi relación con el movimiento va mucho más allá del entrenamiento. [...philosophy text, S4...] - Also at least three videos from the youtube channel, they are shorts too: presentación cv, espacio, testimonios (which is a compilation video). That is the minimum info I want for about me section, before starting code. Answer me questions I've asked and ask me if you need something. If you need more data, mock it. That section should be stunning and give the user a strong sense of authority from someone that has a wide experience in the matter"
+- L2: "You can merge and continue" — #59 merged (d7825c4); #55 started (approved: "Approve issue"). Artboards first, no code until the owner picks one.
