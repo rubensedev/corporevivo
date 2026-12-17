@@ -1,0 +1,28 @@
+{
+  "title": "CorporeVivo — Sobre mí page",
+  "brief": "Three desktop light artboards (1440×900) for the Sobre mí page (issue #55, ODD odd/tasks/sobre-mi-page.md T1, specs S1–S8, plus the owner's decision of the Log: the whole personal story of src/content/copy/es/07-about.md goes on the page verbatim, first name «Jesús» only). Every artboard is self-contained: local fonts (design/contacto/fonts), the repo's real header (Inicio, Método, Servicios / logo / Sobre mí, Contacto), the built dark footer, the orange close band and the booking CTA «Reserva ahora» (placeholder to /es/, target _blank, as documented in docs/knowledge/site-copy.md until TidyCal #16 arrives), brand tokens from src/styles/tokens.css and typography from src/styles/base.css (code wins over design/system.md). Kind: service (site-kind other, page-type service) — the page presents the person being hired; the studio's door belongs to the Inicio; consistent with the home through the brand's components, tokens and CTA. Copy: the owner's words verbatim (S3 heading and eight credentials, S4 philosophy, S6 three video titles, 07-about.md story), section headings and leads as MOCK, every mock value marked <!-- MOCK -->. Six chapters of Jesús each with their own short copy, paired with the picture (text beside it, text above it, or the dealt photo-chapters panel), never a caption under the image; three vertical 9:16 YouTube Shorts slots (Presentación CV, Espacio, Testimonios) linking to the channel. Photographs and thumbnails are provisional stand-ins copied into design/sobre-mi/assets/ (provisional webp, testimonials jpg). No violet, no effects or shaders. Directions differ in composition, not colour: 01 editorial ledger with a full-bleed photo hero and the philosophy's closing sentence as the dealt word-highlight moment; 02 credentials first with a split hero whose portrait develops (picture-develops) and a 4×2 credential wall; 03 continuous narrative with a cinema-frame film hero, the dealt photo-chapters moment and the credentials as a closing proof band. Hero deals: assets/layout/deal.mjs --type service --has photo,film → photo, split, film in order. Moment deals: scripts/moments.mjs pick --page service|place --fits statement|section,statement --photo → word-highlight (01), picture-develops (02), photo-chapters (03). The moments are vendored inside design/sobre-mi/assets/moments/ so the artboards load them same-origin.",
+  "feature": "odd/tasks/sobre-mi-page.md",
+  "artboards": [
+    {
+      "file": "01-ledger-editorial.html",
+      "title": "01 · Ledger editorial",
+      "tradeoff": "Hero photo: a full-bleed stand-in photograph of Jesús with the owner's h1 in a solid box on the page ground (deal: photo). Then the eight credentials as a numbered ledger 01–08 at 26px (1 screen), six chapters in a two-column ledger with each text block beside its 3:4 photo (2 screens), the philosophy in two columns plus its closing sentence as a large statement with the dealt word-highlight moment (1 screen), the story with a paired chapter (1 screen), three 9:16 shorts with the channel column (1 screen), the orange close and the built footer. Strongest editorial read and the fastest scan of the eight credentials; the most text-led of the three, and the photo chapters are a plain ledger here rather than a scroll moment. 9 screens at 1440x900.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-credenciales-primero.html",
+      "title": "02 · Credenciales primero",
+      "tradeoff": "Hero split: the owner's h1 on span-5 and a 628×716 portrait on span-6 whose picture develops once (the dealt picture-develops moment, film look). Then the eight credentials first as a 4×2 wall of equal-height tiles grouped by Formación / Práctica / Acompañamiento (1 screen), the story with a paired chapter (1 screen), six chapters in a three-column grid with the text above its 4:5 photo (2 screens), the philosophy with its h2 on the left and the paragraphs at 24/34 on the right (1 screen), the channel column plus three 9:16 shorts (1 screen), the orange close and the built footer. The most direct proof-first path — credentials before anything else and the strongest portrait; the credential wall's tiles only carry the copy the owner gives (tile 08 is nine lines at 302px). 9 screens at 1440x900.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-relato-continuo.html",
+      "title": "03 · Relato continuo",
+      "tradeoff": "Hero film: a 1280×716 cinema frame with the stand-in poster, the owner's h1 in a box of the inverse ground and a play disc that goes to the channel's short «Presentación CV» (deal: film). Then the story as one continuous narrative at 30px (2 screens), four chapters with the dealt photo-chapters moment — one big frame at a time and the chapter in a panel on the photo's lower-left corner (4 screens live), two more chapters in a 2-up with the text above their 4:3 photos (1 screen), the philosophy as a 28px narrative on a 50ch measure (1 screen), three 9:16 shorts with the heading in the fourth column (1 screen), the eight credentials as a closing proof band on the alternate ground (1 screen), the orange close and the built footer. The most narrative and the longest page; the film hero's play control has no video id behind it yet (it links to the channel's shorts), and photo-chapters needs the moment script to be the scroll story it is designed to be. 13 screens at 1440x900.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}
