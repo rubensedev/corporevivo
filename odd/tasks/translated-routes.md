@@ -15,7 +15,7 @@ Branch `feat/58-translated-routes` from `develop` (after 28a2f87). Read until `#
 
 ## Tasks
 
-- T1 — S1-S8: slug table + `[lang]/[page]` route + switcher + links + sitemap/hreflang + tests + docs + ADR; route: gentle-ai-worker. Commit:
+- T1 — S1-S8: slug table + `[lang]/[page]` route + switcher + links + sitemap/hreflang + tests + docs + ADR; route: gentle-ai-worker. Commit: 6e65f10 (verified by gentle-ai-verify, all S1-S8 pass; native review review-23404c12fa26c2f3 approved, 3 advisory suggestions; PR #59)
 
 ## Log
 
