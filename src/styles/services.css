@@ -1,0 +1,182 @@
+/* html.fx (set by the script on desktop, no reduced motion) pins the heading and sweeps the cards sideways. */
+.services-head .lead {
+  margin-top: var(--space-4);
+}
+
+.services-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.svc-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background-color: var(--bi-surface-alt);
+  text-decoration: none;
+  color: var(--bi-on-ext-1);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.svc-card:hover {
+  transform: translateY(-2px);
+}
+
+.svc-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter var(--dur-slow) var(--ease-out);
+}
+
+.svc-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bi-neutral-950) 0%, transparent) 45%,
+    color-mix(in srgb, var(--bi-neutral-950) 55%, transparent)
+  );
+}
+
+/* Uniform veil with the panel open keeps the 18px blurb at AA contrast. Hover is pointer-only: a tap's sticky hover must not reopen a card. */
+.svc-card:focus-visible .svc-veil {
+  background: color-mix(in srgb, var(--bi-neutral-950) 72%, transparent);
+}
+
+@media (hover: hover) {
+  .svc-card:hover .svc-veil {
+    background: color-mix(in srgb, var(--bi-neutral-950) 72%, transparent);
+  }
+
+  .svc-card:hover .svc-btn {
+    background: var(--bi-background);
+    color: var(--photo-btn-ink);
+  }
+
+  .svc-card:hover img {
+    filter: blur(5px) brightness(0.6);
+  }
+
+  .svc-card:hover .svc-panel {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.svc-name {
+  position: absolute;
+  left: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 2;
+  color: var(--bi-on-ext-1);
+  font-size: var(--t-h3);
+}
+
+.svc-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.svc-blurb {
+  max-width: 34ch;
+  text-shadow: 0 1px 8px color-mix(in srgb, var(--bi-neutral-950) 60%, transparent);
+}
+
+.svc-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding-inline: var(--space-5);
+  border-radius: var(--r-btn);
+  border: 1px solid color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
+  color: var(--bi-on-ext-1);
+  font-family: var(--font-text);
+  font-size: 16px;
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.svc-card:focus-visible .svc-btn {
+  background: var(--bi-background);
+  color: var(--photo-btn-ink);
+}
+
+.svc-card:focus-visible img {
+  filter: blur(5px) brightness(0.6);
+}
+
+.svc-card:focus-visible .svc-panel {
+  opacity: 1;
+  transform: none;
+}
+
+/* Pinned run: the script measures the pin's flow position and sets the section height (padding + 900px + one screen). */
+html.fx [data-services] {
+  position: relative;
+  min-height: 0;
+  padding: var(--padt) 0 0;
+}
+
+html.fx .services-pin {
+  /* Sticks just below the fixed header. */
+  --services-stick: calc(var(--nav) + var(--space-5));
+
+  position: sticky;
+  top: var(--services-stick);
+  height: calc(100vh - var(--services-stick));
+  padding-bottom: var(--space-5);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+html.fx .services-pin > .wrap {
+  flex: none;
+}
+
+html.fx .services-head {
+  margin-bottom: var(--space-5);
+}
+
+html.fx .services-track {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  grid-template-columns: none;
+  padding-left: var(--services-inset);
+  will-change: transform;
+}
+
+/* Cards fill the track height between 480px and 600px, at most two thirds of the pinned screen, at 10:13. */
+html.fx .svc-card {
+  flex: none;
+  height: clamp(
+    480px,
+    min(
+      calc((100svh - var(--services-stick)) * 0.66),
+      calc(100svh - var(--services-stick) - 200px)
+    ),
+    600px
+  );
+  width: auto;
+  aspect-ratio: 10 / 13;
+}

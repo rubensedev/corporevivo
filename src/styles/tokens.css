@@ -134,12 +134,7 @@
   --bi-on-ext-1: #ffffff;
 }
 
-/* Automatic dark mode (issue #9, spec S8 of odd/tasks/footer-theme.md): the
-   device's dark preference applies the kit's dark palette (brand-identity kit
-   A, tokens.css, the same values as the block above) unless the visitor chose
-   light. The light exclusion is the artboard's (design/landing/02-bloques-
-   limpios.html): the head script's data-theme attribute, and the checked light
-   radio of the no-script switch (name "tema", the footer copy). */
+/* Automatic dark mode: the device's dark preference applies the dark palette unless the visitor chose light. The light exclusion: the head script's data-theme attribute and the checked light radio of the no-script switch (name "tema"). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not(:has(input[name="tema"][value="light"]:checked)) {
     color-scheme: dark;
@@ -164,10 +159,7 @@
   }
 }
 
-/* No-script dark choice (issue #9): with no script the checked dark radio of
-   the footer switch (name "tema", by name and value so each copy of the group
-   matches) applies the dark palette for the visit; the choice is not
-   remembered without script. */
+/* No-script dark choice: the checked dark radio of the footer switch (name "tema", matched by name and value) applies the dark palette for the visit. It is not remembered without script. */
 html:has(input[name="tema"][value="dark"]:checked) {
   color-scheme: dark;
   --bi-background: #160d08;

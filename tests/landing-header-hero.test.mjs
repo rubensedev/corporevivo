@@ -143,7 +143,7 @@ describe('hero height follows the screen', () => {
 });
 
 // The logo links to #top, the hero section is the #top target, and the page
-// scrolls smoothly (reduced motion turns that off in site.css).
+// scrolls smoothly (reduced motion turns that off in motion.css).
 describe('logo returns to the top', () => {
   it('the logo links to #top and the hero section is the #top target', () => {
     for (const lang of LANGS) {

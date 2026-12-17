@@ -1,0 +1,171 @@
+/* ≤1024px restates the pinned runs in svh: the mobile URL bar cannot break the pinned heights. */
+@media (max-width: 1024px) {
+  html.fx .services-pin {
+    height: calc(100svh - var(--services-stick));
+  }
+
+  html.fx .services-track {
+    padding-left: var(--gut);
+  }
+
+  html.fx .svc-card {
+    position: relative;
+    flex: none;
+    width: min(78vw, 400px);
+    /* 400px minimum: the heading block is taller on a phone. */
+    height: clamp(400px, min(64svh, calc(100svh - var(--services-stick) - 250px)), 520px);
+    aspect-ratio: auto;
+    border: 0;
+    background-color: var(--bi-surface-alt);
+  }
+
+  html.fx .svc-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  html.fx .svc-veil {
+    display: block;
+  }
+
+  html.fx .svc-name {
+    position: absolute;
+    left: var(--space-5);
+    bottom: var(--space-5);
+    padding: 0;
+    color: var(--bi-on-ext-1);
+  }
+
+  html.fx .svc-panel {
+    position: absolute;
+    inset: 0;
+    padding: var(--space-6);
+    gap: var(--space-4);
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  html.fx .svc-blurb {
+    max-width: 34ch;
+    color: inherit;
+    text-shadow: 0 1px 8px color-mix(in srgb, var(--bi-neutral-950) 60%, transparent);
+  }
+
+  html.fx .svc-btn {
+    height: 48px;
+    padding-inline: var(--space-5);
+    font-size: 16px;
+    color: var(--bi-on-ext-1);
+    border-color: color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
+  }
+
+  /* Tap-open card: the same look as the desktop hover. */
+  html.fx .svc-card.svc-open .svc-veil {
+    background: color-mix(in srgb, var(--bi-neutral-950) 72%, transparent);
+  }
+
+  html.fx .svc-card.svc-open img {
+    filter: blur(5px) brightness(0.6);
+  }
+
+  html.fx .svc-card.svc-open .svc-panel {
+    opacity: 1;
+    transform: none;
+  }
+
+  html.fx .svc-card.svc-open .svc-btn {
+    background: var(--bi-background);
+    color: var(--photo-btn-ink);
+  }
+
+  /* position: relative, so the script measures the pin's flow position. */
+  html.fx [data-testimonials] {
+    position: relative;
+    height: calc(100svh + 900px);
+    padding-top: var(--padt);
+  }
+
+  html.fx .testi-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--space-4);
+    padding-top: calc(var(--nav) + var(--space-4));
+  }
+
+  html.fx .testi-pin .wrap.split,
+  html.fx .testi-left,
+  html.fx .testi-right {
+    display: contents;
+  }
+
+  html.fx .videos-rail {
+    order: 1;
+    margin-inline: var(--gut);
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  html.fx .testi-reel {
+    order: 2;
+    flex: none;
+    margin-inline: var(--gut);
+  }
+
+  html.fx .channel-cta {
+    order: 3;
+  }
+
+  /* 9:16 stills of about 260×460px, capped by the small viewport height and --testi-fit. */
+  html.fx .video-slot {
+    width: auto;
+    height: min(460px, calc(100svh - var(--nav) - var(--space-4) - var(--testi-fit, 250px)));
+  }
+
+  /* Quotes in one row; the cards size to their text, about 78vw wide. */
+  html.fx .mosaic {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    width: max-content;
+  }
+
+  html.fx .quote {
+    flex: none;
+    width: min(78vw, 340px);
+    margin-bottom: 0;
+  }
+
+  html.fx .quote blockquote {
+    font-size: 14px;
+  }
+
+  html.fx .quote.wide blockquote {
+    font-size: 15px;
+  }
+
+  html.fx .quote cite {
+    margin-top: var(--space-3);
+  }
+
+  html.fx #cierre {
+    height: calc(100svh + 900px);
+  }
+
+  html.fx .cierre-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  html.fx .cierre-inner {
+    height: 100svh;
+  }
+}

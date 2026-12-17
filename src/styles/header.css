@@ -1,0 +1,217 @@
+/* The language switcher is not in the bar: the mobile menu and the footer hold it. */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: var(--nav);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  background-color: var(--bi-background);
+  border-bottom: 1px solid var(--bi-border);
+  transition: background var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out);
+}
+
+/* Darkens the photo under the bar, never the links or the logo. */
+.nav::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 200px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+  background: var(--nav-veil);
+}
+
+/* Over the hero the veil keeps the light links and logo at AA contrast. Without script the bar stays opaque. */
+.nav.nav--hero {
+  background-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.nav.nav--hero::before {
+  opacity: 1;
+}
+
+/* Hides on scroll down past who-it-is-for, at ≥1025px only. Focus inside the bar keeps it visible; without script it never hides. */
+.nav--hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.nav:focus-within {
+  transform: none;
+  opacity: 1;
+}
+
+.nav .wrap {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.site-logo {
+  display: block;
+  justify-self: center;
+}
+
+.site-logo img {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.site-logo .logo-light {
+  display: var(--logo-light-ink);
+}
+
+.site-logo .logo-colour {
+  display: var(--logo-colour);
+}
+
+.nav--hero .site-logo .logo-light {
+  display: block;
+}
+
+.nav--hero .site-logo .logo-colour {
+  display: none;
+}
+
+.site-nav-group {
+  display: flex;
+  gap: var(--space-5);
+  list-style: none;
+  white-space: nowrap;
+  align-items: center;
+  justify-self: start;
+}
+
+.site-nav-group.site-nav-group--end {
+  justify-self: end;
+}
+
+.site-nav-group a {
+  color: var(--bi-text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  background: var(--link-draw) left bottom / 0 1.5px no-repeat;
+  transition: background-size var(--dur) var(--ease-out);
+}
+
+.site-nav-group a:hover {
+  background-size: 100% 1.5px;
+  text-decoration: none;
+}
+
+.nav--hero .site-nav-group a {
+  color: var(--bi-on-ext-1);
+}
+
+.nav--hero a:focus-visible {
+  outline-color: var(--bi-on-ext-1);
+}
+
+/* The panel is display:none on desktop: it creates no layer there. */
+.menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--bi-border);
+  border-radius: var(--r-sm);
+  background-color: transparent;
+  color: var(--bi-text);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.menu-btn:hover {
+  border-color: var(--bi-text);
+}
+
+.menu-btn svg {
+  display: block;
+}
+
+.menu-btn .i-close {
+  display: none;
+}
+
+.nav.menu-open .menu-btn .i-close {
+  display: block;
+}
+
+.nav.menu-open .menu-btn .i-open {
+  display: none;
+}
+
+.nav--hero .menu-btn {
+  color: var(--bi-on-ext-1);
+  border-color: color-mix(in srgb, var(--bi-on-ext-1) 55%, transparent);
+}
+
+/* Open menu: solid bar even over the hero, so the logo and button ink stay readable. */
+.nav.menu-open {
+  background-color: var(--bi-background);
+  border-bottom-color: var(--bi-border);
+}
+
+.nav.menu-open::before {
+  opacity: 0;
+}
+
+.nav.menu-open .site-logo .logo-light {
+  display: var(--logo-light-ink);
+}
+
+.nav.menu-open .site-logo .logo-colour {
+  display: var(--logo-colour);
+}
+
+.nav.menu-open .menu-btn {
+  color: var(--bi-text);
+  border-color: var(--bi-border);
+}
+
+.nav.menu-open .menu-btn:focus-visible,
+.nav.menu-open a:focus-visible {
+  outline-color: var(--bi-focus);
+}
+
+.mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  background-color: var(--bi-background);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out), visibility 0s var(--dur);
+}
+
+.nav.menu-open .mobile-menu {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+html.menu-open-scroll {
+  overflow: hidden;
+}

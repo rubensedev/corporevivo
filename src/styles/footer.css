@@ -1,0 +1,312 @@
+/* Dark on every page. The logo row is 0.78 of the letters' box, so about 75 %
+   of them shows above the page's bottom edge. */
+.footer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bi-neutral-950);
+  color: var(--bi-on-ext-1);
+  padding-top: var(--padt);
+  padding-bottom: 0;
+  overflow-x: clip;
+}
+
+/* 100vh is the fallback for browsers without svh. */
+@supports (min-height: 100svh) {
+  .footer {
+    min-height: 100svh;
+  }
+}
+
+.footer > .wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  flex: 1 1 auto;
+  align-content: center;
+  gap: var(--space-8);
+  padding-bottom: var(--space-7);
+}
+
+.footer-contact {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  font-style: normal;
+  font-size: var(--t-small);
+}
+
+.footer-contact a {
+  color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
+}
+
+.footer-contact a:hover {
+  color: var(--bi-on-ext-1);
+}
+
+.footer-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-8);
+  justify-content: flex-end;
+}
+
+.footer-group {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.footer-group-title {
+  margin: 0;
+  font-size: var(--t-label);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--bi-on-ext-1) 60%, transparent);
+}
+
+.footer-group ul {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  font-size: 15px;
+  align-content: start;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-groups a {
+  color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
+}
+
+.footer-groups a:hover {
+  color: var(--bi-on-ext-1);
+}
+
+/* Scoped under .footer so it beats the quiet link rules of .footer-groups. */
+.footer .footer-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding-inline: var(--space-5);
+  border-radius: var(--r-btn);
+  background-color: var(--bi-primary);
+  color: var(--bi-on-primary);
+  font-family: var(--font-text);
+  font-size: var(--t-body);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.footer .footer-cta:hover,
+.footer .footer-cta:focus-visible {
+  background-color: var(--bi-primary-700);
+  color: var(--bi-on-primary);
+  text-decoration: none;
+}
+
+.footer .footer-cta:hover {
+  transform: translateY(-2px);
+}
+
+.footer .footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.footer .footer-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--bi-on-ext-1);
+  opacity: 0.8;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.footer .footer-social:hover,
+.footer .footer-social:focus-visible {
+  opacity: 1;
+  text-decoration: none;
+}
+
+.footer .footer-social:hover {
+  transform: translateY(-2px);
+}
+
+.footer-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-top: auto;
+  padding-block: var(--space-5);
+  border-top: 1px solid color-mix(in srgb, var(--bi-on-ext-1) 20%, transparent);
+}
+
+.footer-credit {
+  justify-self: start;
+}
+
+.footer-centre {
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.footer-credit,
+.footer-legal,
+.footer-legal-links {
+  margin: 0;
+  font-size: var(--t-small);
+  color: color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
+}
+
+.footer-credit a {
+  color: var(--bi-on-ext-1);
+}
+
+.footer-switches {
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+/* theme-switcher.css uses the page's text inks; the footer overrides them. */
+.footer .theme-switch-label {
+  color: color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);
+}
+
+.footer .theme-opt {
+  color: var(--bi-on-ext-1);
+}
+
+.footer-address {
+  color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
+}
+
+.footer-address:hover {
+  color: var(--bi-on-ext-1);
+}
+
+.footer .language-switcher {
+  font-size: var(--t-small);
+}
+
+.footer .language-switcher a {
+  color: color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent);
+}
+
+.footer-contact a,
+.footer-groups a,
+.footer .language-switcher a {
+  text-decoration: none;
+}
+
+.footer-contact a:hover,
+.footer-contact a:focus-visible,
+.footer-groups a:hover,
+.footer-groups a:focus-visible,
+.footer .language-switcher a:hover,
+.footer .language-switcher a:focus-visible {
+  text-decoration: underline;
+}
+
+.footer .language-switcher a[aria-current='page'] {
+  color: var(--bi-on-ext-1);
+}
+
+/* Edge to edge; the row is 0.78 of the letters' box and clips the rest. */
+.footer-name-row {
+  margin-top: var(--space-8);
+  display: grid;
+  justify-items: center;
+  width: 100vw;
+  margin-inline: var(--footer-bleed);
+  height: calc(clamp(120px, 14.2vw, 204px) * 0.78);
+  overflow: hidden;
+}
+
+/* The symbol's ink is 0.69 of its viewBox with a 14.5% bottom margin: 1.02em tall, dropped 0.148em onto the baseline. */
+.footer-mark-w {
+  display: inline-block;
+  height: 1.02em;
+  vertical-align: -0.148em;
+  margin-right: var(--footer-mark-gap);
+}
+
+.footer-mark {
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: brightness(0) invert(1) url('#tinta-opaca');
+}
+
+.footer-name {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 48, 'wdth' 100;
+  /* 6.79em of total width: 14.2vw leaves a margin each side at 1440px. */
+  font-size: clamp(120px, 14.2vw, 204px);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--bi-on-ext-1);
+  letter-spacing: -0.01em;
+  user-select: none;
+}
+
+/* The hidden start state exists only under the armed class the script adds. */
+.footer-name span {
+  display: inline-block;
+  opacity: 1;
+}
+
+/* --d (0 at the centre, 1 outermost) is set by the script to stagger the pieces outward. */
+.footer-name--armed > span,
+.footer-name--armed > .footer-mark-w {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.footer-name--armed > span {
+  filter: blur(6px);
+}
+
+/* The blur joins the ink filter chain, so the pictogram keeps its white ink. */
+.footer-name--armed > .footer-mark-w {
+  filter: brightness(0) invert(1) url('#tinta-opaca') blur(6px);
+}
+
+/* Runs on a clock, not on scroll: the page ends here. */
+.footer-name--armed.is-in > span,
+.footer-name--armed.is-in > .footer-mark-w {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--d, 0) * 350ms);
+}
+
+.footer-name--armed.is-in > span {
+  filter: blur(0);
+}
+
+.footer-name--armed.is-in > .footer-mark-w {
+  filter: brightness(0) invert(1) url('#tinta-opaca') blur(0);
+}
