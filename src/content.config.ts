@@ -1,5 +1,6 @@
 import { file, glob } from 'astro/loaders';
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 
 // Content collections per ADR 0002: sessions, prices, schedule, FAQ and
 // testimonials. Copy drafts for the page sections live in src/content/copy/

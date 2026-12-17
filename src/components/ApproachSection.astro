@@ -8,10 +8,17 @@
 // verbatim from the artboard (2026-12-14 owner request "Do the same for the
 // next section"). Without script or with reduced motion everything reads in
 // its resting state (the dots simply stay off), as in the artboard.
+import type { CollectionEntry } from 'astro:content';
+import type { Language } from '../i18n/language.ts';
 import approachPhoto from '../assets/photos/provisional/provisional-approach-breathing-outdoors.jpg?url';
 import scrollProgressSource from '../scripts/scroll-progress.mjs?raw';
 import approachStepsSource from '../scripts/approach-steps.mjs?raw';
 import { inlineScript } from '../scripts/inline-module.ts';
+
+interface Props {
+  approach: CollectionEntry<'copy'>;
+  lang: Language;
+}
 
 const { approach, lang } = Astro.props;
 
@@ -26,8 +33,15 @@ const APPROACH_ALT = {
 };
 
 // The body prose is plain sentences (site-copy.md); the artboard shows a
-// single body paragraph under the subtitle.
-const paragraphs = approach.body.trim().split(/\n\s*\n/).map((p: string) => p.trim());
+// single body paragraph under the subtitle. The schema keeps these fields
+// optional, so the section fails the build when the draft lacks one.
+const approachBody = approach.body;
+const steps = approach.data.steps;
+const cta = approach.data.cta;
+if (!approachBody || !steps || !cta) {
+  throw new Error(`approach copy for ${lang} is incomplete: body, steps, cta`);
+}
+const paragraphs = approachBody.trim().split(/\n\s*\n/).map((p: string) => p.trim());
 
 // The step markers' script: the shared scroll helper, then the component module,
 // composed by the build helper (src/scripts/inline-module.ts), then the entry call.
@@ -57,7 +71,7 @@ const approachScript = inlineScript(
     <div class="approach-steps">
       <ol class="steps" data-approach-steps>
         {
-          approach.data.steps.map((step: { title: string; description: string }, i: number) => (
+          steps.map((step: { title: string; description: string }, i: number) => (
             <li class="step">
               <span class="idx">{String(i + 1).padStart(2, '0')} /</span>
               <h3>{step.title}</h3>
@@ -69,7 +83,7 @@ const approachScript = inlineScript(
       <!-- Closing link from the artboard («Conoce el método →», owner on #12,
            2026-12-15). Placeholder like the nav links (S3): it points to the
            current language home until the method page exists. -->
-      <p class="steps-cta"><a href={approach.data.cta.href}>{approach.data.cta.label}</a></p>
+      <p class="steps-cta"><a href={cta.href}>{cta.label}</a></p>
     </div>
   </div>
 </section>

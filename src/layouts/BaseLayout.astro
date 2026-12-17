@@ -12,11 +12,12 @@ import '../styles/site.css';
 import themeSource from '../theme/theme.mjs?raw';
 import { inlineScript } from '../scripts/inline-module.ts';
 import SiteFooter from '../components/SiteFooter.astro';
+import type { Language } from '../i18n/language.ts';
 
 interface Props {
   title: string;
   description?: string;
-  lang?: string;
+  lang?: Language;
 }
 
 const { title, description, lang = 'es' } = Astro.props;

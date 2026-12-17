@@ -8,6 +8,11 @@
 // keep this component self-contained (markup + src/styles/switcher.css) so
 // the design can move and restyle it in one place.
 import { switchPath } from '../i18n/language.mjs';
+import type { Language } from '../i18n/language.ts';
+
+interface Props {
+  lang: Language;
+}
 
 const LANGUAGES = [
   { code: 'es', name: 'Español' },

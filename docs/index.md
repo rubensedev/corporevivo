@@ -8,6 +8,7 @@ Read this before searching anything else. Every question has exactly one owning 
 | --- | --- |
 | What is this project? | [README.md](../README.md) |
 | How do I write or register a document? | [writing-docs.md](knowledge/writing-docs.md) |
+| How do I write TypeScript here? (naming, types, imports, errors, `any`) | [typescript.md](knowledge/typescript.md) |
 | Why was decision X taken? | [0001-record-architecture-decisions.md](adr/0001-record-architecture-decisions.md) |
 | Which stack and architecture does the site use? | [0002-landing-architecture.md](adr/0002-landing-architecture.md) |
 | Why own CSS instead of Tailwind? | [0003-styling-approach.md](adr/0003-styling-approach.md) |

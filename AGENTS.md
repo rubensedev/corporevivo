@@ -15,6 +15,7 @@ Do not explore the repository to guess where a policy lives. If the router canno
 - Never read, print, copy or commit secrets: environment files, keys, tokens, credentials.
 - Never rewrite published history, force-push a shared branch, or delete data without explicit permission.
 - Never claim a check passed unless you ran it and saw the result.
+- No implicit `any`; `nub run check` must pass.
 - Keep changes reviewable. If a change cannot be reviewed in one sitting, it is two changes.
 - A document that contradicts the code is a defect in the document. The code wins.
 
@@ -57,6 +58,7 @@ This project uses [nub](https://nubjs.com) to run scripts and manage packages (n
 
 - `nub install` — install dependencies (frozen in CI: `nub install --frozen-lockfile`)
 - `nub run build` — build the site
+- `nub run check` — type-check the site (astro check)
 - `nub run lint` — lint the CSS
 - `nub run test` — run the tests
 - `nub run dev` — start the dev server on http://localhost:4321
@@ -83,5 +85,6 @@ Pinning matters: a CLI older than `baseVersion` refuses to run, and an unpinned 
 
 - The behaviour works, and you observed it working.
 - The checks that cover it run and pass.
+- `nub run check` passes.
 - Documentation and the router are updated in the same change.
 - Nothing unrelated was reformatted, renamed or deleted.

@@ -22,6 +22,13 @@
 // The strings follow the language of the page; the eu strings are drafts
 // pending native review, like the rest of the eu copy.
 import LucideIcon from './icons/LucideIcon.astro';
+import type { Language } from '../i18n/language.ts';
+
+interface Props {
+  lang: Language;
+  name: string;
+  iconOnly?: boolean;
+}
 
 const LABELS = {
   es: { group: 'Tema', device: 'Automático', light: 'Claro', dark: 'Oscuro' },
@@ -30,11 +37,13 @@ const LABELS = {
 };
 
 // Choice → Lucide icon: Monitor follows the device, Sun is light, Moon dark.
+// `as const` keeps both the radio values and the icon names literal, so the
+// label lookup and the icon prop are checked against them.
 const CHOICES = [
   { choice: 'device', icon: 'monitor' },
   { choice: 'light', icon: 'sun' },
   { choice: 'dark', icon: 'moon' },
-];
+] as const;
 
 const { lang, name, iconOnly = false } = Astro.props;
 const label = LABELS[lang];

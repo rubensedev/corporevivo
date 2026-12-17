@@ -26,6 +26,8 @@ jobs:
         run: nub install --frozen-lockfile
       - name: build
         run: nub run build
+      - name: check
+        run: nub run check
       - name: lint
         run: nub run lint
       - name: test

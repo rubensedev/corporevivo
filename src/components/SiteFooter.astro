@@ -20,10 +20,18 @@ import YouTubeMark from './icons/YouTubeMark.astro';
 // footer's CSS filter chain.
 import footerMark from '../assets/brand/symbol-only.svg';
 import footerLogoSource from '../scripts/footer-logo.mjs?raw';
+import type { CollectionEntry } from 'astro:content';
+import type { Language } from '../i18n/language.ts';
 import { inlineScript } from '../scripts/inline-module.ts';
+
+interface Props {
+  copy: CollectionEntry<'copy'>;
+  lang: Language;
+}
 
 const { copy, lang } = Astro.props;
 const footer = copy.data.footer;
+if (!footer) throw new Error(`footer copy for ${lang} is missing its footer block`);
 const { phone, phone_href: phoneHref, email } = copy.data;
 const homePath = `/${lang}/`;
 // The credit line's `{author}` is the linked @rubensedev.

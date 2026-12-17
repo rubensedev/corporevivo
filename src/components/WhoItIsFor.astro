@@ -3,7 +3,14 @@
 // artboard: statement, a "for you if" checklist with tick marks, the
 // not-for lines behind a rule, and the provisional photo in the right
 // column. All text comes from the 02-who-it-is-for copy drafts.
+import type { CollectionEntry } from 'astro:content';
+import type { Language } from '../i18n/language.ts';
 import whoPhoto from '../assets/photos/provisional/provisional-who-its-for-senior-woman-mat.jpg?url';
+
+interface Props {
+  who: CollectionEntry<'copy'>;
+  lang: Language;
+}
 
 const { who, lang } = Astro.props;
 
@@ -24,8 +31,15 @@ const KICKERS = { es: 'Para ti si', eu: 'Norentzat', en: 'For you if' };
 // the statement, the rest are prose paragraphs. The closing line behind the
 // not-for rule is the frontmatter not_for text (spec S9 of
 // odd/tasks/landing-header-hero.md, 2026-12-14 owner request): the former
-// closing paragraph was retired from the copy drafts.
-const paragraphs = who.body.trim().split(/\n\s*\n/).map((p) => p.trim());
+// closing paragraph was retired from the copy drafts. The schema keeps the
+// body and the two lists optional, so the section fails the build when the
+// draft lacks one.
+const whoBody = who.body;
+const { fits, not_for: notFor } = who.data;
+if (!whoBody || !fits || !notFor) {
+  throw new Error(`who-it-is-for copy for ${lang} is incomplete: body, fits, not_for`);
+}
+const paragraphs = whoBody.trim().split(/\n\s*\n/).map((p) => p.trim());
 const statement = paragraphs[0];
 const prose = paragraphs.slice(1);
 ---
@@ -40,10 +54,10 @@ const prose = paragraphs.slice(1);
       {prose.map((paragraph) => <p>{paragraph}</p>)}
       <p class="fits-kicker">{KICKERS[lang]}</p>
       <ul class="fits">
-        {who.data.fits.map((fit) => <li><span class="tick" aria-hidden="true"></span>{fit}</li>)}
+        {fits.map((fit) => <li><span class="tick" aria-hidden="true"></span>{fit}</li>)}
       </ul>
       <div class="not-for">
-        {who.data.not_for.map((line) => <p class="small">{line}</p>)}
+        {notFor.map((line) => <p class="small">{line}</p>)}
       </div>
     </div>
     <div class="photo col-b">

@@ -8,6 +8,7 @@ import TestimonialsSection from '../../components/TestimonialsSection.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import WhoItIsFor from '../../components/WhoItIsFor.astro';
 import { LANGUAGE_PATHS } from '../../i18n/language.mjs';
+import type { Language } from '../../i18n/language.ts';
 import languageSource from '../../i18n/language.mjs?raw';
 import { inlineScript } from '../../scripts/inline-module.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -27,7 +28,15 @@ export function getStaticPaths() {
   return Object.entries(LANGUAGE_PATHS).map(([lang]) => ({ params: { lang } }));
 }
 
-const lang = Astro.params.lang;
+// The router parameter is a plain string; the language routes are the keys of
+// LANGUAGE_PATHS, so anything else is a route the build never generates.
+function isLanguage(value: string | undefined): value is Language {
+  return value !== undefined && Object.hasOwn(LANGUAGE_PATHS, value);
+}
+
+const langParam = Astro.params.lang;
+if (!isLanguage(langParam)) throw new Error(`unknown language route: ${langParam}`);
+const lang = langParam;
 
 // Language switcher script (T2, decision D1): same single-source approach as
 // the root detection script — the tested module is inlined at build time by

@@ -11,9 +11,18 @@
 // licensed provisional stock photo provisional-hero-adults-studio-stretch.jpg
 // is still available in the same folder as the replacement). Recorded in
 // docs/knowledge/site-copy.md.
+import type { CollectionEntry } from 'astro:content';
+import type { Language } from '../i18n/language.ts';
 import heroPhoto from '../assets/photos/provisional/mock-hero-reference.jpg?url';
 
+interface Props {
+  hero: CollectionEntry<'copy'>;
+  lang: Language;
+}
+
 const { hero, lang } = Astro.props;
+const { cta } = hero.data;
+if (!cta) throw new Error(`hero copy for ${lang} is missing its cta`);
 
 // Alt text describing the photo actually shown (artboard alt, adapted);
 // the Basque draft keeps its pending-native-review status like the rest of
@@ -50,8 +59,8 @@ const MAPS_URL = 'https://maps.app.goo.gl/bv62j5JbMxi23bSL8';
            home in a new tab, already exercising the final target
            behaviour. The href comes from the copy draft's cta.href, still
            listed in the file's mocks: key (docs/knowledge/site-copy.md). -->
-      <a class="btn btn-primary" href={hero.data.cta.href} target="_blank" rel="noopener">
-        {hero.data.cta.label}
+      <a class="btn btn-primary" href={cta.href} target="_blank" rel="noopener">
+        {cta.label}
       </a>
     </div>
     <p class="hero-address">
