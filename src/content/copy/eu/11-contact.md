@@ -29,11 +29,13 @@ email_detail: "Zalantza luzeagoetarako edo lasai idatzi nahi baduzu."
 phone_title: "Telefonoa"
 phone_detail: "Telefonoz hitz egitea nahiago baduzu."
 socials_title: "Sare sozialak"
+# The booking title carries the free-and-no-obligation wording the note used to
+# say (owner L11, spec S13 of odd/tasks/contacto-page.md); eu draft pending
+# native review.
 booking:
-  title: "Hasierako balorazioa doan"
+  title: "Hasierako balorazioa doakoa eta konpromisorik gabekoa"
   lead: "Lehen urratsa ez da gehiago egitea. Zeure buruari entzuten hastea da."
   body: "Zure gorputza zaintzea, mugikortasuna hobetzea edo mugimenduan konfiantza berreskuratzea nahi baduzu, ezagutzen has gaitezke."
-  note: "Hasierako balorazioa doakoa eta konpromisorik gabekoa da."
 # Footer (#pie), common to every page (#38): draft pending native review.
 footer:
   groups: ["Arakatu", "Hasi", "Jarraitu gaitzazu"]

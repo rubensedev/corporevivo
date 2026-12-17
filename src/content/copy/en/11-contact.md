@@ -28,11 +28,12 @@ email_detail: "For longer questions, or if you would rather write at your own pa
 phone_title: "Phone"
 phone_detail: "If you would rather talk on the phone."
 socials_title: "Social"
+# The booking title carries the free-and-no-obligation wording the note used to
+# say (owner L11, spec S13 of odd/tasks/contacto-page.md).
 booking:
-  title: "Free initial assessment"
+  title: "Free initial assessment, with no obligation"
   lead: "The first step is not to do more. It is to start listening to yourself."
   body: "If you want to look after your body, improve your mobility or regain confidence in movement, we can start by getting to know each other."
-  note: "The initial assessment is free and with no obligation."
 # Footer (#pie), common to every page (#38).
 footer:
   groups: ["Explore", "Get started", "Follow us"]

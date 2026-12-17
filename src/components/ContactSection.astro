@@ -3,8 +3,9 @@
 // heading «Contacto» with the place in the lead, the channels card (WhatsApp
 // as an editable pre-filled form that works without JS, email, phone, both
 // Instagram accounts in circles like the other channels), the booking card
-// with the free initial assessment copy and its home-placeholder CTA, and the
-// visit column with the street/district address, the landmark note, the
+// with the free and no-obligation initial assessment copy (the title carries
+// the claim, S13, so no note line repeats it) and its home-placeholder CTA,
+// and the visit column with the street/district address, the landmark note, the
 // studio-location map loaded by default (S9, owner L8) and the opening-hours
 // card.
 //
@@ -189,7 +190,6 @@ const homePath = `/${lang}/`;
           <h3 class="contacto-card-title">{booking.title}</h3>
           <p class="booking-lead">{booking.lead}</p>
           <p>{booking.body}</p>
-          <p class="booking-note small">{booking.note}</p>
           <a class="btn btn-primary" href={homePath} target="_blank" rel="noopener">{cta.label}</a>
         </div>
       </div>

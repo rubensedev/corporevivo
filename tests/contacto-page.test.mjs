@@ -35,6 +35,19 @@ const MAP_IFRAME_TITLE = {
   en: 'Google map: the CorporeVivo studio on Zarautz Kalea, opposite the Benta Berri sports centre',
 };
 const ADDRESS = 'Zarautz Kalea, 33, 20018 Donostia / San Sebastián, Gipuzkoa';
+// Owner L11 (odd/tasks/contacto-page.md S13): the booking title carries «sin
+// compromiso» in every language; eu and en keep the wording of their former
+// note (the eu draft stays pending native review).
+const BOOKING_TITLE = {
+  es: 'Valoración inicial gratuita y sin compromiso',
+  eu: 'Hasierako balorazioa doakoa eta konpromisorik gabekoa',
+  en: 'Free initial assessment, with no obligation',
+};
+const BOOKING_NOTE = {
+  es: 'La valoración inicial es gratuita y sin compromiso.',
+  eu: 'Hasierako balorazioa doakoa eta konpromisorik gabekoa da.',
+  en: 'The initial assessment is free and with no obligation.',
+};
 const MAP_QUERY = 'CORPOREVIVO Zarautz Kalea Antiguo–Benta Berri, Donostia / San Sebastián';
 const MAP_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;
 const WHATSAPP_LABEL = { es: 'Tu mensaje', eu: 'Zure mezua', en: 'Your message' };
@@ -174,12 +187,30 @@ describe('Contacto layout from artboard 01 (spec S5)', () => {
     }
   });
 
-  it('/es/ carries the owner booking copy verbatim', () => {
+  it('the booking title says «sin compromiso» in every language (spec S13)', () => {
+    for (const lang of LANGS) {
+      const main = mainOf(pages[lang]);
+      expect(main, `/${lang}: booking title`).toContain(
+        `<h3 class="contacto-card-title">${BOOKING_TITLE[lang]}</h3>`,
+      );
+    }
+    expect(mainOf(pages.es), 'es: the old title without «sin compromiso» is gone').not.toContain(
+      '<h3 class="contacto-card-title">Valoración inicial gratuita</h3>',
+    );
+  });
+
+  it('the redundant booking note is gone now the title carries it (spec S13)', () => {
+    for (const lang of LANGS) {
+      const main = mainOf(pages[lang]);
+      expect(main, `/${lang}: no booking-note element`).not.toContain('booking-note');
+      expect(main, `/${lang}: the note text is not repeated`).not.toContain(BOOKING_NOTE[lang]);
+    }
+  });
+
+  it('/es/ carries the owner booking lead and body verbatim (spec S5)', () => {
     const main = mainOf(pages.es);
-    expect(main).toContain('<h3 class="contacto-card-title">Valoración inicial gratuita</h3>');
     expect(main).toContain('<p class="booking-lead">El primer paso no es hacer más. Es empezar a escucharte.</p>');
     expect(main).toContain('Si quieres cuidar tu cuerpo, mejorar tu movilidad o recuperar confianza en el movimiento, podemos empezar por conocerte.');
-    expect(main).toContain('La valoración inicial es gratuita y sin compromiso.');
   });
 
   it('the studio map iframe loads by default with the CORPOREVIVO place and the Maps link (spec S9)', () => {

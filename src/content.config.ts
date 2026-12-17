@@ -193,12 +193,13 @@ const copy = defineCollection({
     phone_title: z.string().optional(),
     phone_detail: z.string().optional(),
     socials_title: z.string().optional(),
+    // Booking card of the Contacto page (spec S13, owner L11): the title carries
+    // the free and no-obligation claim, so the separate note line is gone.
     booking: z
       .object({
         title: z.string(),
         lead: z.string(),
         body: z.string(),
-        note: z.string(),
       })
       .optional(),
     address: z.string().optional(),

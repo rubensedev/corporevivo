@@ -20,12 +20,13 @@ Read until `## Log`; the Log records the owner's words and decisions.
 - S10 — «If I click on contact it not redirects to contact page»: every Contacto link in header (desktop and mobile menu) and footer, in es/eu/en, goes to the real page /{lang}/contacto/ (also from the root page and the home).
 - S11 — «header should be behave like in home, when reaching the footer it hides, scrolling up it displays»: the Contacto page header behaves exactly like the home's.
 - S12 — «Whatsapp input should be an input, to edit the message before sending it»: the WhatsApp message is an editable input (textarea) pre-filled with the personal message; the visitor edits it and sends it through the WhatsApp button.
+- S13 — Owner, verbatim (with a screenshot of the booking card showing the title «Valoración inicial gratuita», the lead «El primer paso no es hacer más. Es empezar a escucharte.», the body and the small note «La valoración inicial es gratuita y sin compromiso.»): "Add sin compromiso to the title". The booking card title in es reads «Valoración inicial gratuita y sin compromiso»; eu and en drafts carry the equivalent title in their note's wording (eu «Hasierako balorazioa doakoa eta konpromisorik gabekoa», keeping `review: pending-native`; en "Free initial assessment, with no obligation"). The small note line repeated the title, so it is removed (`booking.note`, its paragraph and schema field).
 
 ## Tasks
 
 - T1 — S1,S2,S5,S6,S7,S8: content in src/content (es source, eu/en drafts) + route src/pages/[lang]/contacto.astro with contact, booking and hours cards, FAQ; tests; route: gentle-ai-worker. Commit: 21b3201
 - T2 — S1,S5: click-to-load studio map facade (nothing from Google until the click) and FAQPage JSON-LD; tests; route: gentle-ai-worker. Commit: 9a78a8e
-- T3 — S3,S4,S9,S10,S11,S12: replace the Contacto placeholder links in header and footer in es/eu/en, default-loaded studio map, editable WhatsApp message, Contacto header hide/show at the footer, document behaviour in docs/knowledge/landing-behaviour.md (+ router row only if a new doc), full checks; route: gentle-ai-worker. Commit:
+- T3 — S3,S4,S9,S10,S11,S12: replace the Contacto placeholder links in header and footer in es/eu/en, default-loaded studio map, editable WhatsApp message, Contacto header hide/show at the footer, document behaviour in docs/knowledge/landing-behaviour.md (+ router row only if a new doc), full checks; route: gentle-ai-worker. Commit: 2bb0864
 - T4 — S4: verification in a real browser at 360, 390, 820, 1440, light and dark, es/eu/en; route: parent + gentle-ai-worker. Commit:
 
 ## Log
@@ -42,3 +43,4 @@ If I click on contact it not redirects to contact page
 header should be behave like in home, when reaching the footer it hides, scrolling up it displays"
 - L9 (owner, verbatim): "Whatsapp input should be an input, to edit the message before sending it" (owner screenshot: the WhatsApp channel row of the contact card, with the pre-filled message shown as a read-only quoted box above the «Escribir por WhatsApp» button).
 - L10: S9–S12 recorded from the owner's feedback (L8, L9); S9 supersedes the click-to-load part of S1/#56 (Google loads on page view); T3 now covers S3, S4 and S9–S12; T2 commit 9a78a8e recorded.
+- L11 (owner, verbatim, with a screenshot of the Contacto booking card showing title «Valoración inicial gratuita», lead «El primer paso no es hacer más. Es empezar a escucharte.», body and note «La valoración inicial es gratuita y sin compromiso.»): "Add sin compromiso to the title" — recorded as S13.

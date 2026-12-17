@@ -28,11 +28,12 @@ email_detail: "Para dudas más largas o si prefieres escribir con calma."
 phone_title: "Teléfono"
 phone_detail: "Si prefieres hablar por teléfono."
 socials_title: "Redes"
+# The booking title carries «y sin compromiso» (owner L11, spec S13 of
+# odd/tasks/contacto-page.md); the old separate note line repeated it and is gone.
 booking:
-  title: "Valoración inicial gratuita"
+  title: "Valoración inicial gratuita y sin compromiso"
   lead: "El primer paso no es hacer más. Es empezar a escucharte."
   body: "Si quieres cuidar tu cuerpo, mejorar tu movilidad o recuperar confianza en el movimiento, podemos empezar por conocerte."
-  note: "La valoración inicial es gratuita y sin compromiso."
 # Footer (#pie), common to every page (#38, odd/tasks/footer-theme.md S3-S7).
 footer:
   groups: ["Explora", "Actúa", "Síguenos"]
