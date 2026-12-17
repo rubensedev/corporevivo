@@ -1,0 +1,237 @@
+---
+// Contacto page, first section (#56, specs S1, S2, S5, S6, S8, S9, S12):
+// heading «Contacto» with the place in the lead, the channels card (WhatsApp
+// as an editable pre-filled form that works without JS, email, phone, both
+// Instagram accounts in circles like the other channels), the booking card
+// with the free and no-obligation initial assessment copy (the title carries
+// the claim, S13, so no note line repeats it) and its home-placeholder CTA,
+// and the visit column with the street/district address, the landmark note, the
+// studio-location map loaded by default (S9, owner L8) and the opening-hours
+// card.
+//
+// All visible copy comes from the per-language contact (11-contact) and
+// location (10-location) drafts. Phone, WhatsApp number, email, address note
+// and social accounts are the real facts already used by the header, footer
+// and hero; no artboard mock values ship.
+import LucideIcon from './icons/LucideIcon.astro';
+import InstagramMark from './icons/InstagramMark.astro';
+import WhatsAppMark from './icons/WhatsAppMark.astro';
+import { mapEmbedUrl } from '../scripts/contacto-map.mjs';
+import type { CollectionEntry } from 'astro:content';
+import type { Language } from '../i18n/language.ts';
+
+interface Props {
+  contact: CollectionEntry<'copy'>;
+  location: CollectionEntry<'copy'>;
+  lang: Language;
+}
+
+const { contact, location, lang } = Astro.props;
+const {
+  page_title: pageTitle,
+  page_lead: pageLead,
+  channels_title: channelsTitle,
+  whatsapp_detail: whatsappDetail,
+  whatsapp_cta: whatsappCta,
+  whatsapp_label: whatsappLabel,
+  email_title: emailTitle,
+  email_detail: emailDetail,
+  phone_title: phoneTitle,
+  phone_detail: phoneDetail,
+  socials_title: socialsTitle,
+  booking,
+  phone,
+  phone_href: phoneHref,
+  email,
+  whatsapp_message: whatsappMessage,
+  cta,
+  footer,
+} = contact.data;
+const {
+  title: visitTitle,
+  street,
+  district,
+  address,
+  maps_url: mapsUrl,
+  map_link: mapLink,
+  map_embed: mapEmbed,
+  map_iframe_title: mapIframeTitle,
+  hours_title: hoursTitle,
+  hours,
+} = location.data;
+
+if (
+  !pageTitle ||
+  !pageLead ||
+  !channelsTitle ||
+  !whatsappDetail ||
+  !whatsappCta ||
+  !whatsappLabel ||
+  !emailTitle ||
+  !emailDetail ||
+  !phoneTitle ||
+  !phoneDetail ||
+  !socialsTitle ||
+  !booking ||
+  !phone ||
+  !phoneHref ||
+  !email ||
+  !whatsappMessage ||
+  !cta ||
+  !footer ||
+  !visitTitle ||
+  !street ||
+  !district ||
+  !address ||
+  !mapsUrl ||
+  !mapLink ||
+  !mapEmbed ||
+  !mapIframeTitle ||
+  !hoursTitle ||
+  !hours
+) {
+  throw new Error(
+    `contact page copy for ${lang} is incomplete: page, channels, booking, contact, visit, map or hours fields`,
+  );
+}
+
+// The embed URL is owned by the Google place name plus the published
+// street/district (10-location.md): no coordinates are added, and a draft
+// whose map_embed drifts fails the build. The map loads by default in the
+// page's own iframe (spec S9, owner L8); the short Maps link stays the
+// fallback anchor.
+const GOOGLE_PLACE_NAME = 'CORPOREVIVO';
+const expectedMapEmbed = mapEmbedUrl(`${GOOGLE_PLACE_NAME} ${street} ${district}`);
+if (mapEmbed !== expectedMapEmbed) {
+  throw new Error(
+    `contact location copy for ${lang}: map_embed must equal the embed URL built from the place name, street and district`,
+  );
+}
+
+// The WhatsApp channel is a plain GET form to wa.me, so it works without JS:
+// the number comes from phone_href (the single source of the digits) and the
+// textarea pre-fills the personal message from the copy draft. The visitor can
+// edit it before submitting.
+const whatsappNumber = phoneHref.replace('tel:+', '');
+
+// Real facts (docs/knowledge/site-copy.md, "Real facts already used"): the two
+// Instagram accounts, the same links the footer ships.
+const INSTAGRAM_ACCOUNTS = [
+  { handle: '@corporevivo', url: 'https://www.instagram.com/corporevivo/' },
+  { handle: '@jesus_integral', url: 'https://www.instagram.com/jesus_integral/' },
+];
+
+// Booking CTA placeholder, as on the home: the final TidyCal URL (#16) and
+// conversion landing (#50) do not exist yet, so the CTA opens the current
+// language's home in a new tab.
+const homePath = `/${lang}/`;
+---
+
+<section class="contacto" id="contacto" aria-labelledby="contacto-title">
+  <div class="wrap">
+    <div class="contacto-head">
+      <h1 id="contacto-title">{pageTitle}</h1>
+      <p class="lead">{pageLead}</p>
+    </div>
+    <div class="contacto-grid">
+      <div class="contacto-col contacto-col--main">
+        <div class="contacto-card contacto-card--channels">
+          <h2 class="contacto-section-title" id="channels-title">{channelsTitle}</h2>
+          <ul class="channels" aria-labelledby="channels-title">
+            <li class="channel">
+              <span class="channel-icon" aria-hidden="true"><WhatsAppMark /></span>
+              <div class="channel-body">
+                <h3 class="channel-title">{footer.whatsapp}</h3>
+                <p class="channel-detail">{whatsappDetail}</p>
+                <form class="wa-form" action={`https://wa.me/${whatsappNumber}`} method="get" target="_blank">
+                  <label class="wa-label" for={`wa-message-${lang}`}>{whatsappLabel}</label>
+                  <textarea class="wa-message" id={`wa-message-${lang}`} name="text" rows="4">{whatsappMessage}</textarea>
+                  <button class="btn btn-secondary channel-action" type="submit"><WhatsAppMark />{whatsappCta}</button>
+                </form>
+              </div>
+            </li>
+            <li class="channel">
+              <span class="channel-icon" aria-hidden="true"><LucideIcon name="mail" /></span>
+              <div class="channel-body">
+                <h3 class="channel-title">{emailTitle}</h3>
+                <p class="channel-detail">{emailDetail}</p>
+                <a class="channel-link" href={`mailto:${email}`}>{email}</a>
+              </div>
+            </li>
+            <li class="channel">
+              <span class="channel-icon" aria-hidden="true"><LucideIcon name="phone" /></span>
+              <div class="channel-body">
+                <h3 class="channel-title">{phoneTitle}</h3>
+                <p class="channel-detail">{phoneDetail}</p>
+                <a class="channel-link num" href={phoneHref}>{phone}</a>
+              </div>
+            </li>
+          </ul>
+          <h3 class="channel-title contactos-socials-title">{socialsTitle}</h3>
+          <ul class="social-inline">
+            {
+              INSTAGRAM_ACCOUNTS.map((account) => (
+                <li>
+                  <a
+                    href={account.url}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`${footer.instagram} ${account.handle}`}
+                  >
+                    <span class="channel-icon" aria-hidden="true"><InstagramMark /></span>
+                    <span>{account.handle}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="booking-card">
+          <h3 class="contacto-card-title">{booking.title}</h3>
+          <p class="booking-lead">{booking.lead}</p>
+          <p>{booking.body}</p>
+          <a class="btn btn-primary" href={homePath} target="_blank" rel="noopener">{cta.label}</a>
+        </div>
+      </div>
+      <div class="contacto-col contacto-col--visit">
+        <h2 class="contacto-section-title" id="visit-title">{visitTitle}</h2>
+        <address class="visit-address">
+          <p class="visit-street">{street}</p>
+          <p>{district}</p>
+          <p class="visit-note">{footer.address_note}</p>
+        </address>
+        <figure class="map" data-contacto-map>
+          <!-- T3 / spec S9: the studio map loads by default (owner L8: "map
+               should be loaded by default"), showing the CORPOREVIVO place.
+               Google loads on page view; the link below stays the no-iframe
+               fallback to the owner's Maps location. -->
+          <div class="map-frame">
+            <iframe
+              class="map-iframe"
+              src={mapEmbed}
+              title={mapIframeTitle}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+          <div class="map-actions">
+            <a class="btn btn-secondary map-open" href={mapsUrl} target="_blank" rel="noopener">{mapLink}</a>
+          </div>
+        </figure>
+        <div class="contacto-card contacto-card--hours">
+          <h2 class="contacto-section-title" id="hours-title">{hoursTitle}</h2>
+          <dl class="hours" aria-labelledby="hours-title">
+            {
+              hours.map((row: { day: string; hours: string }) => (
+                <div class="hours-row">
+                  <dt>{row.day}</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

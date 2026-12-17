@@ -181,3 +181,11 @@ html:has(input[name="tema"][value="dark"]:checked) {
   --bi-ext-1: #777777;
   --bi-on-ext-1: #ffffff;
 }
+
+/* Third-party WhatsApp brand colour for the Contacto submit button (odd/tasks/contacto-page.md S16). Not part of the brand-identity palette: #160d08 on #25d366 is 9.67:1 (WCAG AA), hover 8.48:1 and press 7.10:1. */
+:root {
+  --wa-brand: #25d366;
+  --wa-brand-hover: #1fc65c;
+  --wa-brand-active: #18b554;
+  --wa-on-brand: #160d08;
+}

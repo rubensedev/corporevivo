@@ -1,0 +1,50 @@
+---
+// Contacto page FAQ section (#56, spec S5 + S7): heading, the intro sentence
+// with «escríbeme por WhatsApp» inline linking to wa.me with the FAQ lead
+// message (not displayed), and the three owner-provided questions as
+// details/summary rows. Copy comes from the per-language 09-faq draft.
+import type { CollectionEntry } from 'astro:content';
+import type { Language } from '../i18n/language.ts';
+
+interface Props {
+  faqCopy: CollectionEntry<'copy'>;
+  contact: CollectionEntry<'copy'>;
+  lang: Language;
+}
+
+const { faqCopy, contact, lang } = Astro.props;
+const { title, intro, faq_link: faqLink, faq_whatsapp_message: faqWhatsappMessage, faq } = faqCopy.data;
+const { phone_href: phoneHref } = contact.data;
+
+if (!title || !intro || !faqLink || !faqWhatsappMessage || !faq || !phoneHref) {
+  throw new Error(`contact FAQ copy for ${lang} is incomplete: title, intro, faq_link, faq_whatsapp_message, faq`);
+}
+
+// The intro sentence carries the link label; split it so the words stay in the
+// copy draft and the link opens the FAQ WhatsApp message. The section id
+// #preguntas is stable across languages: the footer FAQ link targets it (spec S17).
+const linkAt = intro.indexOf(faqLink);
+if (linkAt < 0) throw new Error(`contact FAQ intro for ${lang} must contain its faq_link label`);
+const before = intro.slice(0, linkAt);
+const after = intro.slice(linkAt + faqLink.length);
+const faqWhatsappHref = `https://wa.me/${phoneHref.replace('tel:+', '')}?text=${encodeURIComponent(faqWhatsappMessage)}`;
+---
+
+<section class="contacto-faq alt" id="preguntas" aria-labelledby="faq-title">
+  <div class="wrap faq-layout">
+    <div class="faq-head">
+      <h2 id="faq-title">{title}</h2>
+      <p class="lead faq-lead">{before}<a href={faqWhatsappHref} target="_blank" rel="noopener">{faqLink}</a>{after}</p>
+    </div>
+    <div class="faq">
+      {
+        faq.map((item: { q: string; a: string }, i: number) => (
+          <details open={i === 0}>
+            <summary>{item.q}</summary>
+            <div class="answer"><p>{item.a}</p></div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

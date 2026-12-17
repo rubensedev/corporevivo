@@ -2,23 +2,17 @@
 section: faq
 lang: es
 title: "Preguntas frecuentes"
-intro: "Lo que más nos preguntan antes de dar el primer paso."
+intro: "Si no encuentras tu duda, escríbeme por WhatsApp y la miramos."
+faq_link: "escríbeme por WhatsApp"
+# Pre-filled WhatsApp message of the FAQ lead link (#56, spec S5): not
+# displayed, URL-encoded into the wa.me link.
+faq_whatsapp_message: "Hola Jesús, ¿me puedes resolver una duda sobre CorporeVivo?"
+# Owner-provided FAQ (#56, spec S7), verbatim in Spanish.
 faq:
-  - q: "¿Necesito experiencia previa o una forma física concreta?"
-    a: "No. No hace falta experiencia deportiva ni partir de una condición física determinada: lo importante es encontrar un punto de partida adecuado al tuyo."
-  - q: "Tengo una lesión o molestias, ¿puedo entrenar?"
-    a: "La valoración inicial existe justo para eso: conocer tu historia y tus circunstancias antes de proponer nada. Cada sesión se adapta a tu punto de partida y, si tu situación requiere otro profesional, lo veremos con claridad."
-  - q: "¿Qué pasa en la valoración inicial?"
-    a: "Es un espacio para conversar y conocernos: tu historia, cómo te encuentras, qué te preocupa y qué te gustaría conseguir. Después exploramos tu punto de partida y construimos una propuesta con sentido para tu momento vital."
-  - q: "¿Cuántas personas hay por sesión?"
-    a: "Se trabaja en grupos reducidos, para poder observar, orientar y adaptar cada ejercicio sin perder la riqueza de compartir la sesión con otras personas. Trabajamos con un máximo de 6 personas por grupo."
-  - q: "¿Qué ropa necesito?"
-    a: "Ropa cómoda con la que puedas moverte con libertad; en el trabajo de suelo, el propio cuerpo es la herramienta principal. Detalles como el calzado los vemos en la primera sesión. Si prefieres trabajar descalzo o con calzado fino para el trabajo de suelo, también es una opción habitual."
-  - q: "¿En qué idiomas puedo entrenar?"
-    a: "Las sesiones se imparten en español y en euskera, y también en inglés si lo necesitas: indícalo al reservar."
-  - q: "¿Cuánto cuesta?"
-    a: "Los formatos y precios están en la sección de precios. La valoración inicial es gratuita y es la puerta de entrada a cualquiera de ellos."
-  - q: "¿Cómo reservo?"
-    a: "Reserva tu valoración inicial desde el botón de reserva de esta página o directamente en https://tidycal.com/corporevivo/valoracion-inicial."
-mocks: [faq]
+  - q: "¿Necesito estar en buena forma para empezar?"
+    a: "No. En CorporeVivo cada proceso se adapta al punto de partida de cada persona. No importa tu edad, experiencia o condición física actual. Lo importante es tener la disposición de empezar y comprometerte con tu proceso."
+  - q: "¿Qué diferencia a CorporeVivo de un gimnasio tradicional?"
+    a: "Aquí no vienes únicamente a entrenar. Te acompaño a recuperar una mejor relación con tu cuerpo a través del movimiento consciente, combinando fuerza, movilidad, respiración y educación corporal para mejorar tu bienestar y tu calidad de vida."
+  - q: "¿Cómo sé cuál es el acompañamiento más adecuado para mí?"
+    a: "Todo comienza con una primera valoración. En esa sesión analizaremos tus necesidades, objetivos y punto de partida para recomendarte el nivel de acompañamiento que mejor se adapte a ti, respetando siempre tu ritmo y tus circunstancias."
 ---

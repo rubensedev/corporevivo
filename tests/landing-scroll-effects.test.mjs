@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { LANGS, builtCss, effectScript, hasDecl, readPages } from './helpers/landing.mjs';
+import { DIST, LANGS, builtCss, effectScript, hasDecl, readPages } from './helpers/landing.mjs';
 
 let pages;
 let css;
@@ -17,7 +19,9 @@ describe('desktop scroll refinements', () => {
     for (const lang of LANGS) {
       const page = pages[lang];
       expect(page, `/${lang}: the hide threshold is the closing section`).toContain("getElementById('cierre')");
-      expect(page, `/${lang}: hidden once its top reaches the viewport top`).toMatch(/closingTop\s*<=\s*0/);
+      expect(page, `/${lang}: hidden once its top reaches the viewport top (0 px home threshold)`).toMatch(
+        /function barHidden\(\{ closingTop, threshold = 0,[\s\S]*?closingTop <= threshold/,
+      );
       expect(page, `/${lang}: the direction tracks the scroll offset`).toMatch(/lastY/);
       expect(page, `/${lang}: scroll down hides and any scroll up shows`).toMatch(/\bgoingDown\b/);
       expect(page, `/${lang}: an open mobile menu is never hidden`).toMatch(/menu-open/);
@@ -25,6 +29,20 @@ describe('desktop scroll refinements', () => {
     }
     expect(hasDecl(css, '.nav--hidden', 'transform', /translateY\(-100%\)/), 'the hidden state slides the bar away').toBe(true);
     expect(hasDecl(css, '.nav:focus-within', 'transform', /^none$/), 'keyboard focus inside the header shows it').toBe(true);
+  });
+
+  it('the Contacto page header hides at the footer with the reachable footer rule, like the home at the closing section (spec S11)', () => {
+    for (const lang of LANGS) {
+      const contacto = readFileSync(join(DIST, lang, 'contacto', 'index.html'), 'utf8');
+      const script = effectScript(contacto, 'enhanceSiteHeader');
+      expect(script, `/${lang}: shared header hide script ships`).not.toBe('');
+      expect(script, `/${lang}: no closing section there, so the footer is the hide threshold`).toMatch(
+        /getElementById\('cierre'\)\s*\|\|\s*document\.getElementById\('pie'\)/,
+      );
+      expect(contacto, `/${lang}: Contacto has no closing section`).not.toContain('id="cierre"');
+      expect(contacto, `/${lang}: the footer carries the #pie id`).toContain('<footer class="footer" id="pie">');
+      expect(script, `/${lang}: same desktop-only hide as the home`).toMatch(/min-width:\s*1025px/);
+    }
   });
 
   it('the services pin holds the cards just below the header', () => {

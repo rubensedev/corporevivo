@@ -1,0 +1,508 @@
+/* Contacto page (#56, specs S1, S2, S5, S6, S8): contact channels card,
+   booking card, visit (address, default-loaded map iframe, hours card) and FAQ.
+   Tokens come from tokens.css and layout.css; the page uses the shared
+   section, wrap and button rhythm. */
+
+.contacto {
+  padding-top: var(--padt);
+  padding-bottom: var(--padb);
+}
+
+.contacto-head {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 820px;
+  margin-bottom: var(--space-8);
+}
+
+.contacto-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-8) var(--space-5);
+  align-items: start;
+}
+
+.contacto-col {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+
+.contacto-col--main {
+  grid-column: 1 / 7;
+}
+
+.contacto-col--visit {
+  grid-column: 7 / 13;
+}
+
+.contacto-card {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  padding: var(--space-6);
+  background-color: var(--bi-surface);
+  border: 1px solid var(--bi-border);
+  border-radius: var(--r-lg);
+}
+
+.contacto-section-title {
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--font-display-weight);
+}
+
+.contacto-card-title {
+  font-family: var(--font-text);
+  font-size: var(--t-lead);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.channels {
+  display: grid;
+  list-style: none;
+}
+
+.channel {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--bi-border);
+}
+
+.channel-body {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.channel-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--bi-border);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--bi-text);
+}
+
+.channel-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.channel-title {
+  font-family: var(--font-text);
+  font-size: var(--t-lead);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.channel-detail {
+  max-width: 46ch;
+  color: var(--bi-text-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.wa-form {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  width: 100%;
+  max-width: 46ch;
+}
+
+.wa-label {
+  color: var(--bi-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.wa-message {
+  width: 100%;
+  min-height: 96px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--bi-border);
+  border-radius: var(--r-md);
+  background-color: var(--bi-surface-alt);
+  color: var(--bi-text);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.wa-message:focus-visible {
+  outline: 2px solid var(--bi-focus);
+  outline-offset: 2px;
+}
+
+.wa-form .channel-action {
+  min-height: 44px;
+  border-color: var(--wa-brand);
+  background-color: var(--wa-brand);
+  color: var(--wa-on-brand);
+}
+
+.wa-form .channel-action:hover {
+  border-color: var(--wa-brand-hover);
+  background-color: var(--wa-brand-hover);
+  color: var(--wa-on-brand);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.wa-form .channel-action:active {
+  border-color: var(--wa-brand-active);
+  background-color: var(--wa-brand-active);
+  color: var(--wa-on-brand);
+  transform: translateY(0);
+}
+
+.wa-form .channel-action svg {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.wa-form .channel-action:focus-visible {
+  outline: 2px solid var(--bi-focus);
+  outline-offset: 2px;
+}
+
+.channel-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--t-lead);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.channel-link:hover {
+  color: var(--bi-link);
+}
+
+.channel-action {
+  margin-top: var(--space-2);
+}
+
+.btn-secondary {
+  border: 1px solid var(--bi-border);
+  background-color: var(--bi-background);
+  color: var(--bi-text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--bi-text);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+.contactos-socials-title {
+  margin-top: var(--space-2);
+}
+
+.social-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: 16px;
+  list-style: none;
+}
+
+.social-inline a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  color: var(--bi-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.social-inline a:hover {
+  color: var(--bi-link);
+}
+
+.booking-card {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-6);
+  background-color: var(--bi-surface);
+  border: 1px solid var(--bi-border);
+  border-radius: var(--r-lg);
+}
+
+.booking-card p {
+  max-width: 52ch;
+  color: var(--bi-text-muted);
+}
+
+.booking-card .booking-lead {
+  color: var(--bi-text);
+  font-size: var(--t-lead);
+  line-height: 1.4;
+}
+
+.visit-address {
+  display: grid;
+  gap: var(--space-2);
+  font-style: normal;
+}
+
+.visit-street {
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: var(--font-display-weight);
+  line-height: var(--lh-h3);
+}
+
+.visit-note {
+  color: var(--bi-text-muted);
+}
+
+.map {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.map-frame {
+  position: relative;
+  aspect-ratio: 720 / 440;
+  overflow: hidden;
+  border: 1px solid var(--bi-border);
+  border-radius: var(--r-lg);
+  background-color: var(--bi-surface-alt);
+}
+
+.map-actions {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.map-open {
+  background-color: var(--bi-background);
+}
+
+.map-open:focus-visible {
+  outline: 2px solid var(--bi-focus);
+  outline-offset: 2px;
+}
+
+.map-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Keyboard focus scrolls at once on the Contacto page (Tab must not wait for
+   the smooth-scroll runway applied to anchor navigation). */
+html:has(.contacto):has(:focus-visible) {
+  scroll-behavior: auto;
+}
+
+.hours {
+  display: grid;
+  max-width: 440px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.hours-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--bi-border);
+}
+
+.hours-row dt {
+  color: var(--bi-text-muted);
+}
+
+.hours-row dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* The footer FAQ link targets #preguntas; the global
+   html { scroll-padding-top: calc(var(--nav) + var(--space-2)) } in layout.css
+   keeps the heading clear of the fixed header on arrival. */
+.contacto-faq {
+  padding-top: var(--padt);
+  padding-bottom: var(--padb);
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-6) var(--space-5);
+  align-items: start;
+}
+
+.faq-head {
+  display: grid;
+  grid-column: 1 / 5;
+  gap: var(--space-4);
+}
+
+.faq-layout .faq {
+  grid-column: 5 / 13;
+}
+
+.faq {
+  display: grid;
+}
+
+.faq details {
+  border-top: 1px solid var(--bi-border);
+}
+
+.faq details:last-child {
+  border-bottom: 1px solid var(--bi-border);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 56px;
+  padding: var(--space-4) 0;
+  color: var(--bi-text);
+  cursor: pointer;
+  font-size: var(--t-body);
+  font-weight: 600;
+  line-height: 1.35;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-right: var(--space-1);
+  border-right: 2px solid var(--bi-text-muted);
+  border-bottom: 2px solid var(--bi-text-muted);
+  transform: rotate(45deg);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.faq details[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.faq summary:hover {
+  color: var(--bi-link);
+}
+
+.faq summary:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--bi-focus);
+  outline-offset: -2px;
+}
+
+.contacto-faq h2 {
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+}
+
+.faq .answer {
+  max-width: 62ch;
+  padding: 0 var(--space-8) var(--space-5) 0;
+  color: var(--bi-text);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+@media (max-width: 1024px) {
+  .contacto-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .contacto-col--main,
+  .contacto-col--visit {
+    grid-column: auto;
+  }
+
+  .faq-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .faq-head,
+  .faq-layout .faq {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .contacto-head {
+    margin-bottom: var(--space-7);
+  }
+
+  .contacto-grid {
+    gap: var(--space-7);
+  }
+
+  .contacto-card,
+  .booking-card {
+    padding: var(--space-5);
+  }
+
+  .channel {
+    grid-template-columns: 40px 1fr;
+    gap: var(--space-3);
+  }
+
+  .channel-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .map-actions {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .faq .answer {
+    padding-right: 0;
+  }
+}

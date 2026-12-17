@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import ContactSection from '../../components/ContactSection.astro';
+import ContactFaq from '../../components/ContactFaq.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { LANGUAGE_PATHS } from '../../i18n/language.mjs';
+import type { Language } from '../../i18n/language.ts';
+import languageSource from '../../i18n/language.mjs?raw';
+import { inlineScript } from '../../scripts/inline-module.ts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// Contacto page (#56, T1, T2 and T3): /es/contacto/, /eu/contacto/ and
+// /en/contacto/. One route per language, the language keys of LANGUAGE_PATHS
+// (same source as the language pages and sitemap). Copy comes from the 09-faq,
+// 10-location and 11-contact per-language drafts (src/content/copy/<lang>/);
+// the footer and header come from BaseLayout and SiteHeader. T2 added the
+// FAQPage JSON-LD in the head, generated from the same 09-faq entries the FAQ
+// section renders. T3 (specs S9-S12) makes the studio map load by default in
+// ContactSection (Google loads on page view), turns the WhatsApp message into
+// an editable no-JS form, points the header/footer Contacto links at this page
+// and gives the shared header the footer #pie hide threshold here.
+export function getStaticPaths() {
+  return Object.entries(LANGUAGE_PATHS).map(([lang]) => ({ params: { lang } }));
+}
+
+function isLanguage(value: string | undefined): value is Language {
+  return value !== undefined && Object.hasOwn(LANGUAGE_PATHS, value);
+}
+
+const langParam = Astro.params.lang;
+if (!isLanguage(langParam)) throw new Error(`unknown language route: ${langParam}`);
+const lang = langParam;
+
+// Language switcher script, same single-source approach as the language home:
+// keeps the current section anchor and remembers the manual choice.
+const switcherScript = inlineScript([{ name: 'language.mjs', source: languageSource }], ['enhanceSwitcher();']);
+
+const href = (path: string) => new URL(path, Astro.site).href;
+
+const pageEntries = await getCollection(
+  'copy',
+  (entry) =>
+    ['contact', 'location', 'faq'].includes(entry.data.section) && entry.data.lang === lang,
+);
+const section = (name: string) => pageEntries.find((entry) => entry.data.section === name);
+const contact = section('contact');
+const location = section('location');
+const faqCopy = section('faq');
+if (!contact || !location || !faqCopy) {
+  throw new Error(`contact page copy incomplete for ${lang}: contact, location, faq`);
+}
+const title = contact.data.page_title;
+const description = contact.data.page_lead;
+if (!title || !description) {
+  throw new Error(`contact page copy for ${lang} is missing page_title or page_lead`);
+}
+
+// FAQPage structured data (#17): generated from the exact same 09-faq entries
+// the FAQ section renders, so the schema text can never drift from the page.
+const faq = faqCopy.data.faq;
+if (!faq || faq.length === 0) {
+  throw new Error(`contact page copy for ${lang} is missing the FAQ entries of its JSON-LD`);
+}
+const faqJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item: { q: string; a: string }) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+}).replace(/</g, '\\u003c');
+---
+
+<BaseLayout lang={lang} title={title} description={description}>
+  <Fragment slot="head">
+    {Object.entries(LANGUAGE_PATHS).map(([altLang]) => (
+      <link rel="alternate" hreflang={altLang} href={href(`/${altLang}/contacto/`)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={href('/es/contacto/')} />
+    <script type="application/ld+json" is:inline set:html={faqJsonLd}></script>
+  </Fragment>
+  <SiteHeader lang={lang} />
+  <main id="contenido">
+    <ContactSection contact={contact} location={location} lang={lang} />
+    <ContactFaq faqCopy={faqCopy} contact={contact} lang={lang} />
+  </main>
+  <script is:inline set:html={switcherScript}></script>
+</BaseLayout>

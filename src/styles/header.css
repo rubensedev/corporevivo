@@ -58,7 +58,9 @@
 }
 
 .site-logo {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   justify-self: center;
 }
 

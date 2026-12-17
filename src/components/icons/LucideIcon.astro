@@ -4,12 +4,16 @@
 // (https://lucide.dev, © Lucide Contributors); the paths are the Lucide
 // 1.2 outline set (@iconify-json/lucide), as in the repository icon kit
 // (.agents/skills/design-taste-frontend/assets/icons/demo/ui-*.svg).
-// Only the three the theme switch uses: monitor (Automático), sun (Claro),
-// moon (Oscuro). The icon is decorative: the radio's label names it.
+// The theme switch uses monitor (Automático), sun (Claro) and moon (Oscuro);
+// the Contacto page channels use mail and phone. Every icon is decorative:
+// the control around it carries the accessible name.
 const PATHS = {
   monitor: '<rect width="20" height="14" x="2" y="3" rx="2" /><path d="M8 21h8m-4-4v4" />',
   sun: '<circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />',
   moon: '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />',
+  // Contacto page channels (#56): email and phone.
+  mail: '<rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z" />',
 };
 
 type IconName = keyof typeof PATHS;

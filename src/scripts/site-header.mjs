@@ -14,10 +14,27 @@ function nextGoingDown({ y, lastY, goingDown }) {
   return goingDown;
 }
 
-// The bar hides once the closing section's top has reached the viewport top (0 px)
-// while scrolling down. A focused header link or an open mobile menu keeps it visible.
-function barHidden({ closingTop, goingDown, focused, menuOpen }) {
-  return closingTop <= 0 && goingDown && !focused && !menuOpen;
+// The bar hides once the threshold element's top has reached the threshold line
+// (the home's closing section uses the viewport top, 0 px) while scrolling down.
+// A focused header link or an open mobile menu keeps it visible.
+function barHidden({ closingTop, threshold = 0, goingDown, focused, menuOpen }) {
+  return closingTop <= threshold && goingDown && !focused && !menuOpen;
+}
+
+// Contacto has no closing section (#cierre): its threshold is the shared footer
+// (#pie), which is at least one viewport tall (footer.css min-height: 100vh). At
+// maximum scroll its top reaches only ~+0.2 px, so the 0 px home rule never hid
+// the bar on common desktop viewports (800, 900, 1080 px tall). The footer rule
+// hides once the footer has risen into the top half of the viewport, which every
+// viewport height reaches while the footer fills the screen.
+function footerBarHidden({ footerTop, viewportHeight, goingDown, focused, menuOpen }) {
+  return barHidden({
+    closingTop: footerTop,
+    threshold: viewportHeight / 2,
+    goingDown,
+    focused,
+    menuOpen,
+  });
 }
 
 // Focus group of the mobile menu: the button, then the panel's links and inputs.
@@ -51,8 +68,11 @@ function enhanceSiteHeader() {
 
   // Desktop only (≥ 1025 px): below it the bar never hides. The class is re-checked on
   // every scroll frame, because an intersection observer misses the exact crossing.
-  const closing = document.getElementById('cierre');
+  // The threshold is the home's closing section (#cierre); a page without one
+  // (Contacto) uses the shared footer (#pie) with the reachable footer rule.
+  const closing = document.getElementById('cierre') || document.getElementById('pie');
   if (header && closing && 'requestAnimationFrame' in window) {
+    const usesFooter = closing.id !== 'cierre';
     const desktop = window.matchMedia('(min-width: 1025px)');
     let hideTicking = false;
     let lastY = window.pageYOffset;
@@ -66,7 +86,16 @@ function enhanceSiteHeader() {
       const closingTop = closing.getBoundingClientRect().top;
       const focused = header.contains(document.activeElement);
       const menuOpen = header.classList.contains('menu-open');
-      header.classList.toggle('nav--hidden', barHidden({ closingTop, goingDown, focused, menuOpen }));
+      const hidden = usesFooter
+        ? footerBarHidden({
+            footerTop: closingTop,
+            viewportHeight: window.innerHeight,
+            goingDown,
+            focused,
+            menuOpen,
+          })
+        : barHidden({ closingTop, goingDown, focused, menuOpen });
+      header.classList.toggle('nav--hidden', hidden);
     };
     const onHideScroll = () => {
       const y = window.pageYOffset;
@@ -124,4 +153,4 @@ function enhanceSiteHeader() {
   if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
 }
 
-export { barHidden, enhanceSiteHeader, heroCoversBar, menuTabTarget, nextGoingDown };
+export { barHidden, enhanceSiteHeader, footerBarHidden, heroCoversBar, menuTabTarget, nextGoingDown };
