@@ -3,10 +3,11 @@ import { inlineScript } from '../src/scripts/inline-module.ts';
 import approachStepsSource from '../src/scripts/approach-steps.mjs?raw';
 import scrollProgressSource from '../src/scripts/scroll-progress.mjs?raw';
 import servicesTrackSource from '../src/scripts/services-track.mjs?raw';
+import testimonialsTrackSource from '../src/scripts/testimonials-track.mjs?raw';
+import closingBubbleSource from '../src/scripts/closing-bubble.mjs?raw';
 
-// The approach and services inline scripts, composed from the real module files
-// the way their components compose them: the shared helper first, then the
-// component module, then the entry call.
+// The inline scripts, composed from the real module files the way their components
+// compose them: the shared helper first, then the component module, then the entry call.
 const approachScript = inlineScript(
   [
     { name: 'scroll-progress.mjs', source: scrollProgressSource },
@@ -21,11 +22,27 @@ const servicesScript = inlineScript(
   ],
   ['enhanceServicesTrack();'],
 );
+const testimonialsScript = inlineScript(
+  [
+    { name: 'scroll-progress.mjs', source: scrollProgressSource },
+    { name: 'testimonials-track.mjs', source: testimonialsTrackSource },
+  ],
+  ['enhanceTestimonials();'],
+);
+const closingScript = inlineScript(
+  [
+    { name: 'scroll-progress.mjs', source: scrollProgressSource },
+    { name: 'closing-bubble.mjs', source: closingBubbleSource },
+  ],
+  ['enhanceClosing();'],
+);
 
-describe('composed approach and services inline scripts', () => {
+describe('composed inline scripts', () => {
   for (const [label, script, entry] of [
     ['approach', approachScript, 'enhanceApproachSteps'],
     ['services', servicesScript, 'enhanceServicesTrack'],
+    ['testimonials', testimonialsScript, 'enhanceTestimonials'],
+    ['closing', closingScript, 'enhanceClosing'],
   ]) {
     it(`${label}: no export statement reaches the browser`, () => {
       expect(script).not.toMatch(/^export\b/m);
