@@ -1,23 +1,125 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-type="place">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contacto · CorporeVivo, estudio de movimiento en Donostia</title>
 <script>
-  (function () {
-    var t = null;
-    try { var q = new URLSearchParams(location.search).get('theme'); if (q === 'dark' || q === 'light') t = q; } catch (e) {}
-    if (!t) { try { var s = localStorage.getItem('cv-theme'); if (s === 'dark' || s === 'light') t = s; } catch (e) {} }
-    if (t) document.documentElement.setAttribute('data-theme', t);
-  })();
-</script>
-<meta name="description" content="Contacto de CorporeVivo en Donostia: WhatsApp, correo, teléfono, dirección frente al polideportivo de Benta Berri, horario y preguntas frecuentes. Boceto de diseño, no página de producción.">
-<meta property="og:title" content="Contacto · CorporeVivo">
-<meta property="og:description" content="Escríbeme por WhatsApp, correo o teléfono, o pásate por el estudio en Antiguo–Benta Berri, Donostia.">
+// Theme choice for CorporeVivo — issue #9, spec S8 of odd/tasks/footer-theme.md.
+//
+// Pure ESM module: no import-time side effects. The unit tests import it
+// directly; at build time its body is inlined verbatim (its single trailing
+// export statement stripped) into the <head> of every page, with the entry
+// call `applyStoredTheme()` appended, so the browser runs byte-for-byte the
+// logic the tests cover. It follows the same contract as
+// src/i18n/language.mjs.
+//
+// Three choices, as on the artboard (design/landing/02-bloques-limpios.html):
+//   - 'device' (Automático): no data-theme attribute, so the CSS follows the
+//     device's prefers-color-scheme (src/styles/tokens.css, site.css);
+//   - 'light' and 'dark': data-theme="light" or "dark" on <html>.
+// The remembered choice lives in localStorage under THEME_STORAGE_KEY. Only
+// light and dark are written; Automático removes the key, so a later visit
+// follows the device again.
+
+const THEME_STORAGE_KEY = 'corporevivo:theme';
+
+// Any value that is not a known choice means "follow the device".
+function normalizeThemeChoice(value) {
+  return value === 'light' || value === 'dark' ? value : 'device';
+}
+
+// The remembered choice. No storage (blocked, or the access itself threw) or
+// an unreadable value means no remembered choice: the device decides.
+function readStoredTheme(storage) {
+  if (!storage) return 'device';
+  try {
+    return normalizeThemeChoice(storage.getItem(THEME_STORAGE_KEY));
+  } catch {
+    return 'device';
+  }
+}
+
+// Remembers a light or dark choice; Automático clears it. A storage that is
+// unavailable (private mode, blocked) still lets the switch work for this visit.
+function writeStoredTheme(storage, choice) {
+  if (!storage) return;
+  try {
+    if (normalizeThemeChoice(choice) === 'device') {
+      storage.removeItem(THEME_STORAGE_KEY);
+    } else {
+      storage.setItem(THEME_STORAGE_KEY, choice);
+    }
+  } catch {
+    // Storage unavailable: the choice applies to this page only.
+  }
+}
+
+// Sets or removes the data-theme attribute on the root element.
+function applyThemeChoice(root, choice) {
+  const value = normalizeThemeChoice(choice);
+  if (value === 'device') {
+    root.removeAttribute('data-theme');
+  } else {
+    root.setAttribute('data-theme', value);
+  }
+}
+
+// Wires the theme radios on the page. Each radio carries its choice in
+// data-theme-choice. The radios are one group whatever their number: the
+// mobile menu's copy, and the footer's when it lands, both show the same
+// choice. The checked state starts from the applied choice (the root's
+// data-theme, set by the head script before paint); a change applies it,
+// remembers it and checks the same option in every copy. Assigning `checked`
+// fires no change event, so the sync cannot recurse.
+function bindThemeSwitches({ root, radios, storage }) {
+  const sync = (choice) => {
+    for (const radio of radios) {
+      radio.checked = radio.getAttribute('data-theme-choice') === choice;
+    }
+  };
+  sync(normalizeThemeChoice(root.getAttribute('data-theme')));
+  for (const radio of radios) {
+    radio.addEventListener('change', () => {
+      if (!radio.checked) return;
+      const choice = normalizeThemeChoice(radio.getAttribute('data-theme-choice'));
+      applyThemeChoice(root, choice);
+      writeStoredTheme(storage, choice);
+      sync(choice);
+    });
+  }
+}
+
+// The browser's localStorage, or null when the page cannot reach it.
+function browserStorage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+// Runs in the browser from the head script, before the first paint.
+function applyStoredTheme() {
+  applyThemeChoice(document.documentElement, readStoredTheme(browserStorage()));
+}
+
+// Runs in the browser once the DOM is parsed (the head script registers it):
+// every switch copy on the page is wired, one copy or several.
+function enhanceThemeSwitches() {
+  bindThemeSwitches({
+    root: document.documentElement,
+    radios: [...document.querySelectorAll('input[data-theme-choice]')],
+    storage: browserStorage(),
+  });
+}
+applyStoredTheme();
+document.addEventListener('DOMContentLoaded', enhanceThemeSwitches);</script>
+<title>Contacto</title>
+<meta name="description" content="Escríbeme por WhatsApp, correo o teléfono, o pásate por el estudio. Estamos en Donostia, frente al polideportivo de Benta Berri.">
+<meta property="og:title" content="Contacto">
+<meta property="og:description" content="Escríbeme por WhatsApp, correo o teléfono, o pásate por el estudio. Estamos en Donostia, frente al polideportivo de Benta Berri.">
 <meta property="og:type" content="website">
 <link rel="icon" href="./assets/master-symbol.svg" type="image/svg+xml">
-<meta name="theme-color" content="#ef7c13">
 <style>
   @font-face{
     font-family:"Bricolage Grotesque Variable";
@@ -29,684 +131,407 @@
     src:url("./fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
     font-weight:200 900;font-display:swap;
   }
-  :root{
-    color-scheme:light;
-    --bi-background:#ffffff; --bi-surface:#fcfaf8; --bi-surface-alt:#f5f2f1; --bi-border:#e9e5e3;
-    --bi-text:#241912; --bi-text-muted:#5e534b;
-    --bi-primary:#ef7c13; --bi-on-primary:#160d08; --bi-accent:#f9b217; --bi-on-accent:#160d08;
-    --bi-link:#a25107; --bi-focus:#c4640a;
-    --bi-ext-1:#1e1e1e; --bi-on-ext-1:#ffffff;
-    --bi-neutral-400:#a89f9a; --bi-neutral-700:#4b3e36; --bi-neutral-950:#160d08;
-    --bi-primary-50:#fff5f0; --bi-primary-700:#a25107; --bi-primary-900:#703603;
-    --font-display:"Bricolage Grotesque Variable","Bricolage Grotesque",sans-serif;
-    --font-text:"Source Sans 3 Variable","Source Sans 3",sans-serif;
-    --t-display:64px; --lh-display:1.05;
-    --t-h2:40px; --lh-h2:1.1;
-    --t-h3:28px; --lh-h3:1.2;
-    --t-lead:20px; --lh-lead:1.5;
-    --t-body:18px; --lh-body:1.5;
-    --t-small:14px; --lh-small:1.45; --ls-small:0.010em;
-    --t-label:13px;
-    --t-type:clamp(44px, 6vw, 88px);
-    --tnum:tabular-nums lining-nums;
-    --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px;
-    --space-7:48px; --space-8:64px; --space-9:96px; --space-10:128px;
-    --nav:72px; --padt:120px; --padb:72px; --gut:80px; --hgap:48px;
-    --r-sm:8px; --r-md:12px; --r-lg:20px; --r-btn:999px;
-    --dur-fast:150ms; --dur:250ms; --dur-slow:400ms;
-    --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
-    --accent-ink:var(--bi-primary-700);
-    --note-ink:var(--bi-neutral-700);
-    --photo-btn-ink:var(--bi-on-primary);
-    --logo-light-ink:none; --logo-colour:block;
-  }
-  [data-theme="dark"]{
-    color-scheme:dark;
-    --bi-background:#160d08; --bi-surface:#241912; --bi-surface-alt:#342922; --bi-border:#4b3e36;
-    --bi-text:#f5f2f1; --bi-text-muted:#a89f9a;
-    --bi-link:#ef7c13; --bi-focus:#ef7c13;
-    --bi-ext-1:#777777; --bi-on-ext-1:#ffffff;
-    --accent-ink:var(--bi-primary);
-    --note-ink:var(--bi-text-muted);
-    --photo-btn-ink:var(--bi-text);
-    --logo-light-ink:block; --logo-colour:none;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]):not(:has(input[name="tema"][value="light"]:checked)){
-      color-scheme:dark;
-      --bi-background:#160d08; --bi-surface:#241912; --bi-surface-alt:#342922; --bi-border:#4b3e36;
-      --bi-text:#f5f2f1; --bi-text-muted:#a89f9a;
-      --bi-link:#ef7c13; --bi-focus:#ef7c13;
-      --bi-ext-1:#777777; --bi-on-ext-1:#ffffff;
-      --accent-ink:var(--bi-primary);
-      --note-ink:var(--bi-text-muted);
-      --photo-btn-ink:var(--bi-text);
-      --logo-light-ink:block; --logo-colour:none;
-    }
-  }
-  html:has(input[name="tema"][value="dark"]:checked){
-    color-scheme:dark;
-    --bi-background:#160d08; --bi-surface:#241912; --bi-surface-alt:#342922; --bi-border:#4b3e36;
-    --bi-text:#f5f2f1; --bi-text-muted:#a89f9a;
-    --bi-link:#ef7c13; --bi-focus:#ef7c13;
-    --bi-ext-1:#777777; --bi-on-ext-1:#ffffff;
-    --accent-ink:var(--bi-primary);
-    --note-ink:var(--bi-text-muted);
-    --photo-btn-ink:var(--bi-text);
-    --logo-light-ink:block; --logo-colour:none;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-padding-top:calc(var(--nav) + var(--space-2))}
-  body{
-    background:var(--bi-background);color:var(--bi-text);
-    font-family:var(--font-text);font-size:var(--t-body);line-height:var(--lh-body);
-  }
-  .wrap{width:min(100% - 2 * var(--gut), 1280px);margin-inline:auto}
-  main{padding-top:var(--nav)}
-  h1,h2,h3{font-family:var(--font-display);font-weight:600;font-variation-settings:"opsz" 48,"wdth" 100}
-  h1{font-size:var(--t-display);line-height:var(--lh-display);letter-spacing:0}
-  h2{font-size:var(--t-h2);line-height:var(--lh-h2)}
-  h3{font-size:var(--t-h3);line-height:var(--lh-h3)}
-  .lead{font-size:var(--t-lead);line-height:var(--lh-lead);color:var(--bi-text-muted)}
-  .small{font-size:var(--t-small);line-height:var(--lh-small);letter-spacing:var(--ls-small)}
-  .num{font-variant-numeric:var(--tnum)}
-  a{color:var(--bi-link);text-decoration:none}
-  a:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
-  :focus-visible{outline:2px solid var(--bi-focus);outline-offset:2px;border-radius:2px}
-  .skip{position:absolute;left:var(--gut);top:var(--space-4);width:1px;height:1px;overflow:hidden;
-    clip-path:inset(50%);white-space:nowrap;background:var(--bi-background);color:var(--bi-text);z-index:100}
-  .skip:focus{clip-path:none;width:auto;height:auto;padding:var(--space-3) var(--space-4);outline-offset:-2px}
-  img{display:block;max-width:100%}
-  section{padding-top:var(--padt);padding-bottom:var(--padb)}
-  .alt{background:var(--bi-surface-alt)}
-  .page-head{max-width:820px;display:grid;gap:var(--space-4);margin-bottom:var(--space-8)}
-  .section-h{font-size:var(--t-h3);line-height:var(--lh-h3);font-family:var(--font-display)}
-  .card-title{font-family:var(--font-text);font-size:var(--t-lead);line-height:1.3;font-weight:600}
-  .visit-address{font-style:normal;display:grid;gap:var(--space-2)}
-  .visit-street{font-family:var(--font-display);font-weight:600;font-size:var(--t-h3);line-height:var(--lh-h3)}
-  .visit-note{color:var(--bi-text-muted)}
-  .visit-sub{font-size:var(--t-lead);line-height:1.4}
-  .type-moment{font-family:var(--font-display);font-weight:600;font-variation-settings:"opsz" 48,"wdth" 100;
-    font-size:var(--t-type);line-height:1.02;letter-spacing:-0.03em;overflow-wrap:anywhere}
-  .type-moment a{color:inherit;text-decoration:underline;text-decoration-color:var(--bi-border);
-    text-decoration-thickness:0.06em;text-underline-offset:0.08em;
-    transition:text-decoration-color var(--dur-fast) var(--ease-out)}
-  .type-moment a:hover{text-decoration-color:var(--bi-text)}
-  .channel-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bi-surface-alt);
-    border:1px solid var(--bi-border);color:var(--bi-text);flex:none}
-  .channel-icon svg{display:block}
-  .wa-preview{padding:var(--space-3) var(--space-4);background:var(--bi-surface-alt);border-radius:var(--r-md);
-    font-size:15px;line-height:1.5;color:var(--bi-text-muted);max-width:46ch}
-  .social-inline{list-style:none;display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);font-size:16px}
-  .social-inline a{display:inline-flex;align-items:center;gap:var(--space-2);color:var(--bi-text);font-weight:500;min-height:44px}
-  .social-inline a:hover{color:var(--bi-link)}
-  .social-inline svg{width:20px;height:20px;flex:none}
-  .hours{display:grid;grid-template-columns:auto 1fr;font-size:16px;line-height:1.5;max-width:440px}
-  .hours dt,.hours dd{padding:var(--space-3) 0;border-top:1px solid var(--bi-border)}
-  .hours dt{color:var(--bi-text-muted);padding-right:var(--space-4)}
-  .hours dd{text-align:right;font-variant-numeric:var(--tnum)}
-  .hours dt:last-of-type,.hours dd:last-of-type{border-bottom:1px solid var(--bi-border)}
-  .faq{display:grid}
-  .faq-col{display:grid}
-  .faq details{border-top:1px solid var(--bi-border)}
-  .faq-col details:last-child{border-bottom:1px solid var(--bi-border)}
-  .faq details:last-child{border-bottom:1px solid var(--bi-border)}
-  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);
-    padding:var(--space-4) 0;min-height:56px;font-size:var(--t-body);font-weight:600;color:var(--bi-text);line-height:1.35}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"";flex:none;width:11px;height:11px;border-right:2px solid var(--bi-text-muted);
-    border-bottom:2px solid var(--bi-text-muted);transform:rotate(45deg);margin-right:4px;
-    transition:transform var(--dur-fast) var(--ease-out)}
-  .faq details[open] summary::after{transform:rotate(-135deg)}
-  .faq summary:hover{color:var(--bi-link)}
-  .faq summary:focus-visible{outline-offset:-2px;border-radius:2px}
-  .faq .answer{padding:0 var(--space-8) var(--space-5) 0;max-width:62ch;font-size:16px;line-height:1.55;color:var(--bi-text-muted)}
-  .map{margin:0;display:grid;gap:var(--space-3)}
-  .map-frame{position:relative;aspect-ratio:720/440;border:1px solid var(--bi-border);border-radius:var(--r-lg);
-    overflow:hidden;background:var(--bi-surface-alt)}
-  .map-facade{position:absolute;inset:0}
-  .map-art{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .map-actions{position:absolute;left:0;right:0;bottom:var(--space-5);display:flex;justify-content:center;padding-inline:var(--space-4)}
-  .map-load{background:var(--bi-background)}
-  .map-iframe{display:block;width:100%;height:100%;border:0}
-  .map-note{color:var(--bi-text-muted)}
-  .map-note a{color:var(--bi-link)}
-  .booking-card{display:grid;gap:var(--space-3);justify-items:start;background:var(--bi-surface);
-    border:1px solid var(--bi-border);border-radius:var(--r-lg);padding:var(--space-6)}
-  .booking-card p{color:var(--bi-text-muted);max-width:52ch}
-  .booking-card .booking-lead{color:var(--bi-text);font-size:var(--t-lead);line-height:1.4}
-  .closing-band{min-height:0;background:var(--bi-primary);color:var(--bi-on-primary);padding-top:var(--space-9);padding-bottom:var(--space-9)}
-  .closing-band .wrap{display:grid;justify-items:center;text-align:center;gap:var(--space-6)}
-  .closing-band h2{color:var(--bi-primary-900)}
-  .closing-band .btn{background:var(--bi-on-primary);color:var(--bi-on-ext-1)}
-  .closing-band .btn:hover{background:var(--bi-neutral-950)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
-    min-height:48px;padding-block:var(--space-3);padding-inline:var(--space-5);border-radius:var(--r-btn);
-    line-height:1.25;text-align:center;
-    font-family:var(--font-text);font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;
-    transition:transform var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
-  .btn-primary{background:var(--bi-primary);color:var(--bi-on-primary);border:none}
-  .btn-primary:hover{background:var(--bi-primary-700);color:var(--bi-on-ext-1);transform:translateY(-2px);text-decoration:none}
-  .btn-primary:active{transform:translateY(0)}
-  .btn-secondary{background:transparent;color:var(--bi-text);border:1px solid var(--bi-border)}
-  .btn-secondary:hover{border-color:var(--bi-text);transform:translateY(-2px);text-decoration:none}
-  .btn-secondary:active{transform:translateY(0)}
-  .nav{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:50;
-    display:flex;align-items:center;
-    background:var(--bi-background);border-bottom:1px solid var(--bi-border);
-    transition:background var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out)}
-  .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--space-6)}
-  .nav-logo{display:block;justify-self:center}
-  .nav-logo img{height:30px;width:auto;display:block}
-  .nav-logo .nav-logo-light{display:var(--logo-light-ink)}
-  .nav-logo .nav-logo-dark{display:var(--logo-colour)}
-  .nav-group{display:flex;gap:var(--space-5);list-style:none;white-space:nowrap;margin:0;align-items:center}
-  .nav-left{justify-self:start}
-  .nav-right{justify-self:end}
-  .nav-group a{color:var(--bi-text);font-size:15px;font-weight:500;text-decoration:none;
-    background:linear-gradient(currentColor,currentColor) left bottom / 0 1.5px no-repeat;
-    transition:background-size var(--dur) var(--ease-out)}
-  .nav-group a:hover{background-size:100% 1.5px;text-decoration:none}
-  .nav-group a[aria-current="page"]{background-size:100% 1.5px}
-  .menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;flex:none;
-    border:1px solid var(--bi-border);border-radius:var(--r-sm);background:transparent;color:var(--bi-text);cursor:pointer;
-    transition:border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
-  .menu-btn:hover{border-color:var(--bi-text)}
-  .menu-btn svg{display:block}
-  .menu-btn .i-close{display:none}
-  .nav.menu-open .menu-btn .i-close{display:block}
-  .nav.menu-open .menu-btn .i-open{display:none}
-  .nav.menu-open .nav-logo-light{display:var(--logo-light-ink)}
-  .nav.menu-open .nav-logo-dark{display:var(--logo-colour)}
-  .nav.menu-open .menu-btn{color:var(--bi-text);border-color:var(--bi-border)}
-  .nav.menu-open .menu-btn:focus-visible{outline-color:var(--bi-focus)}
-  .menu-foco-pointer :focus{outline:none}
-  .menu-movil{display:none;position:absolute;top:100%;left:0;right:0;z-index:1;background:var(--bi-background);
-    visibility:hidden;opacity:0;transform:translateY(-8px);
-    transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-out),visibility 0s var(--dur)}
-  .nav.menu-open .menu-movil{visibility:visible;opacity:1;transform:none;
-    transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-out)}
-  .footer{background:var(--bi-neutral-950);color:var(--bi-on-ext-1);
-    padding-top:var(--padt);padding-bottom:0;overflow:hidden}
-  .footer-call{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-8);align-items:start;
-    padding-bottom:var(--space-6)}
-  .footer-contact{display:grid;justify-items:start;gap:var(--space-2);font-style:normal;font-size:var(--t-small)}
-  .footer-contact a{color:color-mix(in srgb,var(--bi-on-ext-1) 80%,transparent)}
-  .footer-contact a:hover{color:var(--bi-on-ext-1)}
-  .footer-address-note{color:color-mix(in srgb,var(--bi-on-ext-1) 65%,transparent)}
-  .footer-cols{display:flex;gap:var(--space-8);justify-content:flex-end}
-  .footer-cols ul{list-style:none;display:grid;gap:var(--space-2);font-size:15px;align-content:start}
-  .footer-cols a{color:color-mix(in srgb,var(--bi-on-ext-1) 80%,transparent)}
-  .footer-cols a:hover{color:var(--bi-on-ext-1)}
-  .footer-socials a{display:inline-flex;align-items:center;gap:var(--space-2)}
-  .footer-cols svg{width:20px;height:20px;flex:none}
-  .footer-legal{color:color-mix(in srgb,var(--bi-on-ext-1) 75%,transparent);font-size:var(--t-small);max-width:62ch;display:grid;gap:var(--space-2)}
-  .footer-legal-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-6)}
-  .theme-switch{display:flex;align-items:center;gap:var(--space-3)}
-  .theme-switch-label{font-size:var(--t-label);letter-spacing:var(--ls-small);color:color-mix(in srgb,var(--bi-on-ext-1) 75%,transparent)}
-  .theme-opts{display:flex;gap:var(--space-4)}
-  .theme-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;
-    font-size:var(--t-label);color:color-mix(in srgb,var(--bi-on-ext-1) 80%,transparent)}
-  .theme-opts label:hover{color:var(--bi-on-ext-1)}
-  .theme-opts input{accent-color:var(--bi-primary);width:13px;height:13px;margin:0;cursor:pointer}
-  .theme-opts input:focus-visible{outline:2px solid var(--bi-focus);outline-offset:2px}
-  .footer-name-row{position:relative;margin-top:var(--space-8);display:grid;justify-items:center;
-    width:100vw;margin-inline:calc(50% - 50vw);
-    height:calc(clamp(120px,14.2vw,204px) * 0.63);overflow:hidden}
-  @media (min-width:1025px){
-    .footer-name-row{height:calc(clamp(120px,14.2vw,204px) * 0.85)}
-  }
-  .footer-mark-w{display:inline-block;height:1.02em;vertical-align:-0.148em;margin-right:.14em}
-  .footer-mark{display:block;height:100%;width:auto;
-    filter:brightness(0) invert(1) url(#tinta-opaca)}
-  .footer-name{position:relative;font-family:var(--font-display);font-weight:600;
-    font-variation-settings:"opsz" 48,"wdth" 100;
-    font-size:clamp(120px,14.2vw,204px);line-height:1;white-space:nowrap;color:var(--bi-on-ext-1);
-    letter-spacing:-0.01em;user-select:none}
-  @media (max-width:1240px){
-    .nav .wrap{gap:var(--space-4)}
-    .nav-logo img{height:26px}
-    .nav-group{gap:var(--space-3)}
-    .nav-group a{font-size:13px}
-  }
-  @media (max-width:1024px){
-    :root{--gut:24px}
-    .nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);position:relative;z-index:2}
-    .nav-group{display:none}
-    .menu-btn{display:inline-flex}
-    .menu-movil{display:block;height:calc(100vh - var(--nav));padding:var(--space-4) var(--gut) var(--space-9);overflow:auto}
-    .menu-list{list-style:none}
-    .menu-list a{display:flex;align-items:center;min-height:56px;font-size:17px;font-weight:600;
-      color:var(--bi-text);text-decoration:none;border-bottom:1px solid var(--bi-border)}
-    .menu-list a:hover{color:var(--bi-link);text-decoration:none}
-    .menu-list a:focus-visible{outline-offset:-2px}
-    .menu-theme{margin-top:var(--space-6);display:block}
-    .menu-theme .theme-switch-label{display:block;margin-bottom:var(--space-2);color:var(--bi-text-muted)}
-    .menu-theme .theme-opts{display:grid;gap:8px}
-    .menu-theme .theme-opts label{min-height:44px;justify-content:flex-start;font-size:15px;color:var(--bi-text)}
-    .menu-theme .theme-opts input{width:18px;height:18px}
-    .nav.menu-open{background:var(--bi-background);border-bottom-color:var(--bi-border);transform:none;opacity:1}
-    html.menu-abierto{overflow:hidden}
-    section{min-height:0}
-    .footer-call{grid-template-columns:1fr}
-    .footer-cols{justify-content:flex-start;flex-wrap:wrap}
-    .footer-name{margin-top:var(--space-7)}
-  }
-  @media (max-width:640px){
-    :root{
-      --nav:56px; --padt:72px; --padb:48px; --hgap:24px;
-      --t-display:38px; --t-h2:30px; --t-h3:22px; --t-lead:18px; --t-body:16px;
-      --t-type:clamp(38px, 11vw, 54px);
-    }
-    .btn{width:100%;min-height:48px}
-    .map-load{width:auto;padding-inline:var(--space-5)}
-    .footer-cols{flex-direction:column;gap:var(--space-6)}
-    .footer-cols a{display:inline-block;padding:var(--space-3) 0}
-    .footer-legal-line{flex-direction:column;align-items:flex-start;gap:var(--space-3)}
-    .theme-opts{flex-wrap:wrap;gap:var(--space-2) var(--space-5)}
-    .theme-opts label{min-height:44px}
-    .theme-opts input{width:18px;height:18px}
-    .footer-name{font-size:clamp(40px, 13.4vw, 120px)}
-    .footer-name-row{height:calc(clamp(40px, 13.4vw, 120px) * 0.63);margin-top:var(--space-7)}
-    .faq .answer{padding-right:0}
-  }
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto}
-    *,*::before,*::after{animation:none!important;transition:none!important}
-  }
-  /* Dirección 01 · Dos columnas: contacto directo a la izquierda, visita y mapa a la derecha;
-     preguntas frecuentes en dos columnas (título + acordeón). */
-  .intro-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-8) var(--space-5);align-items:start}
-  .col-contact{grid-column:1/7;display:grid;gap:var(--space-5);align-content:start}
-  .col-visit{grid-column:7/13;display:grid;gap:var(--space-5);align-content:start}
-  .side-title{margin-top:var(--space-2)}
-  .contact-card{display:grid;gap:var(--space-4);align-content:start;background:var(--bi-surface);
-    border:1px solid var(--bi-border);border-radius:var(--r-lg);padding:var(--space-6)}
-  .channels{list-style:none;display:grid}
-  .channel{display:grid;grid-template-columns:44px 1fr;gap:var(--space-4);padding-block:var(--space-5);border-bottom:1px solid var(--bi-border)}
-  .channel-body{display:grid;gap:var(--space-2);justify-items:start}
-  .channel-detail{color:var(--bi-text-muted);font-size:16px;line-height:1.5;max-width:46ch}
-  .channel-link{font-size:var(--t-lead);font-weight:600;min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
-  .channel-action{margin-top:var(--space-2)}
-  .faq-layout{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-6) var(--space-5);align-items:start}
-  .faq-head{grid-column:1/5;display:grid;gap:var(--space-4)}
-  .faq-layout .faq{grid-column:5/13}
-  @media (max-width:1024px){
-    .intro-grid{grid-template-columns:1fr;gap:var(--space-8)}
-    .col-contact,.col-visit{grid-column:auto}
-    .faq-layout{grid-template-columns:1fr;gap:var(--space-6)}
-    .faq-head,.faq-layout .faq{grid-column:auto}
-  }
-  @media (max-width:640px){
-    .page-head{margin-bottom:var(--space-7)}
-    .intro-grid{gap:var(--space-7)}
-    .contact-card{padding:var(--space-5)}
-    .channel{grid-template-columns:40px 1fr;gap:var(--space-3)}
-    .channel-icon{width:40px;height:40px}
-  }
+:root{color-scheme:light;--bi-brand-1:#ef7c13;--bi-brand-2:#f9b217;--bi-brand-3:#1e1e1e;--bi-primary-50:#fff5f0;--bi-primary-100:#ffebdf;--bi-primary-200:#fed7bf;--bi-primary-300:#feba8e;--bi-primary-400:#fc9345;--bi-primary-500:#ef7c13;--bi-primary-600:#c4640a;--bi-primary-700:#a25107;--bi-primary-800:#854204;--bi-primary-900:#703603;--bi-primary-950:#421d01;--bi-neutral-50:#fcfaf8;--bi-neutral-100:#f5f2f1;--bi-neutral-200:#e9e5e3;--bi-neutral-300:#d8d3d0;--bi-neutral-400:#a89f9a;--bi-neutral-500:#7c706a;--bi-neutral-600:#5e534b;--bi-neutral-700:#4b3e36;--bi-neutral-800:#342922;--bi-neutral-900:#241912;--bi-neutral-950:#160d08;--bi-accent-50:#fff7e7;--bi-accent-100:#ffebc7;--bi-accent-200:#fed488;--bi-accent-300:#f9b217;--bi-accent-400:#dc9711;--bi-accent-500:#c8850d;--bi-accent-600:#a86a09;--bi-accent-700:#8e5506;--bi-accent-800:#784504;--bi-accent-900:#673803;--bi-accent-950:#401e02;--bi-success-50:#ecfcf5;--bi-success-100:#d6f8eb;--bi-success-200:#98f4d5;--bi-success-300:#66e2bc;--bi-success-400:#3fc6a0;--bi-success-500:#2bb28e;--bi-success-600:#0d9373;--bi-success-700:#08795e;--bi-success-800:#06644d;--bi-success-900:#045440;--bi-success-950:#073025;--bi-warning-50:#fbf8e5;--bi-warning-100:#f8f0c6;--bi-warning-200:#f3e081;--bi-warning-300:#e1c85c;--bi-warning-400:#c9aa37;--bi-warning-500:#b69625;--bi-warning-600:#9f760a;--bi-warning-700:#895d06;--bi-warning-800:#754a06;--bi-warning-900:#643c0b;--bi-warning-950:#3c210e;--bi-danger-50:#fff5f3;--bi-danger-100:#ffe9e6;--bi-danger-200:#fed3cd;--bi-danger-300:#feb2a8;--bi-danger-400:#fe8477;--bi-danger-500:#f86156;--bi-danger-600:#e0312e;--bi-danger-700:#b4312b;--bi-danger-800:#922c27;--bi-danger-900:#7a2520;--bi-danger-950:#471713;--bi-info-50:#f2f8ff;--bi-info-100:#e3f0ff;--bi-info-200:#c7e2fe;--bi-info-300:#9ecdfe;--bi-info-400:#66b2fd;--bi-info-500:#3e9ef7;--bi-info-600:#2681d2;--bi-info-700:#196aaf;--bi-info-800:#125792;--bi-info-900:#0f487a;--bi-info-950:#0c2a46;--bi-ext-1-50:#f7f7f7;--bi-ext-1-100:#eee;--bi-ext-1-200:#ddd;--bi-ext-1-300:#c5c5c5;--bi-ext-1-400:#a8a8a8;--bi-ext-1-500:#949494;--bi-ext-1-600:#777;--bi-ext-1-700:#5f5f5f;--bi-ext-1-800:#4b4b4b;--bi-ext-1-900:#3d3d3d;--bi-ext-1-950:#1e1e1e;--bi-background:#fff;--bi-surface:#fcfaf8;--bi-surface-alt:#f5f2f1;--bi-border:#e9e5e3;--bi-text:#241912;--bi-text-muted:#5e534b;--bi-primary:#ef7c13;--bi-on-primary:#160d08;--bi-accent:#f9b217;--bi-on-accent:#160d08;--bi-link:#a25107;--bi-focus:#c4640a;--bi-success:#08795e;--bi-warning:#895d06;--bi-danger:#b4312b;--bi-info:#196aaf;--bi-ext-1:#1e1e1e;--bi-on-ext-1:#fff}[data-theme=dark]{color-scheme:dark;--bi-background:#160d08;--bi-surface:#241912;--bi-surface-alt:#342922;--bi-border:#4b3e36;--bi-text:#f5f2f1;--bi-text-muted:#a89f9a;--bi-primary:#ef7c13;--bi-on-primary:#160d08;--bi-accent:#f9b217;--bi-on-accent:#160d08;--bi-link:#ef7c13;--bi-focus:#ef7c13;--bi-success:#3fc6a0;--bi-warning:#c9aa37;--bi-danger:#fe8477;--bi-info:#66b2fd;--bi-ext-1:#777;--bi-on-ext-1:#fff}@media (prefers-color-scheme:dark){:root:not([data-theme=light]):not(:has(input[name=tema][value=light]:checked)){color-scheme:dark;--bi-background:#160d08;--bi-surface:#241912;--bi-surface-alt:#342922;--bi-border:#4b3e36;--bi-text:#f5f2f1;--bi-text-muted:#a89f9a;--bi-primary:#ef7c13;--bi-on-primary:#160d08;--bi-accent:#f9b217;--bi-on-accent:#160d08;--bi-link:#ef7c13;--bi-focus:#ef7c13;--bi-success:#3fc6a0;--bi-warning:#c9aa37;--bi-danger:#fe8477;--bi-info:#66b2fd;--bi-ext-1:#777;--bi-on-ext-1:#fff}}html:has(input[name=tema][value=dark]:checked){color-scheme:dark;--bi-background:#160d08;--bi-surface:#241912;--bi-surface-alt:#342922;--bi-border:#4b3e36;--bi-text:#f5f2f1;--bi-text-muted:#a89f9a;--bi-primary:#ef7c13;--bi-on-primary:#160d08;--bi-accent:#f9b217;--bi-on-accent:#160d08;--bi-link:#ef7c13;--bi-focus:#ef7c13;--bi-success:#3fc6a0;--bi-warning:#c9aa37;--bi-danger:#fe8477;--bi-info:#66b2fd;--bi-ext-1:#777;--bi-on-ext-1:#fff}:root{--wa-brand:#25d366;--wa-brand-hover:#1fc65c;--wa-brand-active:#18b554;--wa-on-brand:#160d08;--font-display:"Bricolage Grotesque Variable", sans-serif;--font-display-weight:600;--font-display-tracking:0em;--font-display-variation:"opsz" 48, "wdth" 100;--font-text:"Source Sans 3 Variable", sans-serif;--font-text-weight:400;--font-text-tracking:0em}body{background-color:var(--bi-background);color:var(--bi-text);font-family:var(--font-text);font-weight:var(--font-text-weight);letter-spacing:var(--font-text-tracking);margin:0}h1,h2,h3,h4,h5,h6{font-family:var(--font-display);font-weight:var(--font-display-weight);letter-spacing:var(--font-display-tracking);font-variation-settings:var(--font-display-variation)}a{color:var(--bi-link)}a:focus-visible{outline:var(--bi-focus)}.language-switcher ul{gap:var(--space-2);flex-wrap:wrap;margin:0;padding:0;list-style:none;display:flex}.language-switcher li{margin:0}.language-switcher li+li:before{content:"·";margin-inline-end:var(--space-2)}.language-switcher a[aria-current=page]{color:var(--bi-text);text-decoration:none}.theme-switch{align-items:center;gap:var(--space-3) var(--space-4);flex-wrap:wrap;display:flex}.theme-switch-label{font-size:var(--t-label);color:var(--bi-text-muted)}.theme-opts{gap:var(--space-2);flex-wrap:wrap;display:flex}.theme-opt{justify-content:center;align-items:center;gap:var(--space-2);min-width:44px;min-height:44px;padding-inline:var(--space-3);border:1px solid color-mix(in srgb, currentColor 30%, transparent);border-radius:var(--r-btn);font-size:var(--t-label);color:var(--bi-text);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);display:inline-flex;position:relative}.theme-opt:hover{border-color:currentColor}.theme-opt input{opacity:0;pointer-events:none;width:1px;height:1px;margin:0;position:absolute}.theme-opt .lucide-icon{flex:none}.theme-opt:has(input:checked){background-color:var(--bi-primary);border-color:var(--bi-primary);color:var(--bi-on-primary)}.theme-opt:has(input:focus-visible){outline:2px solid var(--bi-focus);outline-offset:2px}.theme-switch[data-variant=icons] .theme-opt-text,.theme-switch[data-variant=icons]>.theme-switch-label{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}.theme-switch[data-variant=icons] .theme-opts{gap:var(--space-1);flex-wrap:nowrap}.theme-switch[data-variant=icons] .theme-opt{width:44px;padding-inline:0}:root{--t-display:64px;--lh-display:1.05;--t-h2:40px;--lh-h2:1.1;--t-closing-cta:clamp(48px, 6.4vw, 92px);--lh-closing-cta:1.1;--cierre-tinta:var(--bi-neutral-950);--t-h3:28px;--lh-h3:1.2;--t-lead:20px;--lh-lead:1.5;--t-body:18px;--lh-body:1.5;--t-small:14px;--lh-small:1.45;--t-label:13px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--space-10:128px;--nav:72px;--padt:120px;--padb:72px;--gut:80px;--hgap:48px;--wrap-max:1280px;--r-sm:8px;--r-md:12px;--r-lg:20px;--r-btn:999px;--cierre-bubble-inset:-110vmax;--tick-nudge:1px;--tick-clear:36px;--tick-check-inset:5px;--step-line-x:7px;--step-line-start:26px;--step-dot-top:18px;--accent-ink:var(--bi-primary-700);--note-ink:var(--bi-neutral-700);--logo-light-ink:none;--logo-colour:block;--photo-btn-ink:var(--bi-on-primary);--services-inset:max(var(--gut), calc((100vw - var(--wrap-max)) / 2));--footer-bleed:calc(50% - 50vw);--footer-mark-gap:.14em;--link-draw:linear-gradient(currentColor, currentColor);--nav-veil:linear-gradient(180deg, color-mix(in srgb, var(--bi-neutral-950) 66%, transparent), color-mix(in srgb, var(--bi-neutral-950) 66%, transparent) 72px, color-mix(in srgb, var(--bi-neutral-950) 0%, transparent) 200px);--hero-veil:linear-gradient(180deg, color-mix(in srgb, var(--bi-neutral-950) 0%, transparent), color-mix(in srgb, var(--bi-neutral-950) 55%, transparent));--dur-fast:.15s;--dur:.25s;--dur-slow:.4s;--ease-out:cubic-bezier(.22, 1, .36, 1)}[data-theme=dark],html:has(input[name=tema][value=dark]:checked){--accent-ink:var(--bi-primary);--note-ink:var(--bi-text-muted);--photo-btn-ink:var(--bi-text);--cierre-tinta:var(--bi-text-muted);--logo-light-ink:block;--logo-colour:none}@media (prefers-color-scheme:dark){:root:not([data-theme=light]):not(:has(input[name=tema][value=light]:checked)){--accent-ink:var(--bi-primary);--note-ink:var(--bi-text-muted);--photo-btn-ink:var(--bi-text);--cierre-tinta:var(--bi-text-muted);--logo-light-ink:block;--logo-colour:none}}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + var(--space-2));font-size:var(--t-body)}body{font-size:var(--t-body);line-height:var(--lh-body)}img{max-width:100%;display:block}.wrap{width:min(100% - 2 * var(--gut), var(--wrap-max));margin-inline:auto}h1{font-size:var(--t-display);line-height:var(--lh-display)}h2{font-size:var(--t-h2);line-height:var(--lh-h2)}h3{font-size:var(--t-h3);line-height:var(--lh-h3)}.lead{font-size:var(--t-lead);line-height:var(--lh-lead);color:var(--bi-text-muted)}.alt .lead{color:var(--bi-text)}.small{font-size:var(--t-small);line-height:var(--lh-small)}a:focus-visible{outline:2px solid var(--bi-focus);outline-offset:2px;border-radius:2px}.skip{z-index:100;clip-path:inset(50%);white-space:nowrap;background-color:var(--bi-background);width:1px;height:1px;color:var(--bi-text);position:absolute;overflow:hidden}.skip:focus{clip-path:none;width:auto;height:auto;top:var(--space-4);left:var(--gut);padding:var(--space-3) var(--space-4);outline-offset:-2px}.btn{justify-content:center;align-items:center;gap:var(--space-2);height:48px;padding-inline:var(--space-5);border-radius:var(--r-btn);font-family:var(--font-text);font-size:var(--t-body);cursor:pointer;transition:transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);border:none;font-weight:600;text-decoration:none;display:inline-flex}.btn-primary{background-color:var(--bi-primary);color:var(--bi-on-primary)}.btn-primary:hover{background-color:var(--bi-primary-700);text-decoration:none;transform:translateY(-2px)}.btn-primary:active{transform:translateY(0)}main>section{min-height:900px;padding-top:var(--padt);padding-bottom:var(--padb)}main>section.alt{background-color:var(--bi-surface-alt)}.h-block{max-width:760px;margin-bottom:var(--space-7)}.split{gap:var(--space-5);grid-template-columns:repeat(12,1fr);align-items:start;display:grid}.split>.col-a{grid-column:1/7}.split>.col-b{grid-column:7/13}.split>.photo{aspect-ratio:3/4;height:auto}.photo{background-color:var(--bi-surface-alt);border-radius:var(--r-lg);position:relative;overflow:hidden}.photo img{object-fit:cover;width:100%;height:100%}.nav{height:var(--nav);z-index:50;background-color:var(--bi-background);border-bottom:1px solid var(--bi-border);transition:background var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out);align-items:center;display:flex;position:fixed;inset:0 0 auto}.nav:before{content:"";z-index:-1;pointer-events:none;opacity:0;height:200px;transition:opacity var(--dur) var(--ease-out);background:var(--nav-veil);position:absolute;top:0;left:0;right:0}.nav.nav--hero{background-color:#0000;border-bottom-color:#0000}.nav.nav--hero:before{opacity:1}.nav--hidden{opacity:0;transform:translateY(-100%)}.nav:focus-within{opacity:1;transform:none}.nav .wrap{align-items:center;gap:var(--space-6);grid-template-columns:1fr auto 1fr;display:grid}.site-logo{justify-self:center;align-items:center;min-height:44px;display:inline-flex}.site-logo img{width:auto;height:30px;display:block}.site-logo .logo-light{display:var(--logo-light-ink)}.site-logo .logo-colour{display:var(--logo-colour)}.nav--hero .site-logo .logo-light{display:block}.nav--hero .site-logo .logo-colour{display:none}.site-nav-group{gap:var(--space-5);white-space:nowrap;justify-self:start;align-items:center;list-style:none;display:flex}.site-nav-group.site-nav-group--end{justify-self:end}.site-nav-group a{color:var(--bi-text);background:var(--link-draw) left bottom / 0 1.5px no-repeat;transition:background-size var(--dur) var(--ease-out);font-size:15px;font-weight:500;text-decoration:none}.site-nav-group a:hover{background-size:100% 1.5px;text-decoration:none}.nav--hero .site-nav-group a{color:var(--bi-on-ext-1)}.nav--hero a:focus-visible{outline-color:var(--bi-on-ext-1)}.menu-btn{border:1px solid var(--bi-border);border-radius:var(--r-sm);width:44px;height:44px;color:var(--bi-text);cursor:pointer;transition:border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);background-color:#0000;flex:none;justify-content:center;align-items:center;display:none}.menu-btn:hover{border-color:var(--bi-text)}.menu-btn svg{display:block}.menu-btn .i-close{display:none}.nav.menu-open .menu-btn .i-close{display:block}.nav.menu-open .menu-btn .i-open{display:none}.nav--hero .menu-btn{color:var(--bi-on-ext-1);border-color:color-mix(in srgb, var(--bi-on-ext-1) 55%, transparent)}.nav.menu-open{background-color:var(--bi-background);border-bottom-color:var(--bi-border)}.nav.menu-open:before{opacity:0}.nav.menu-open .site-logo .logo-light{display:var(--logo-light-ink)}.nav.menu-open .site-logo .logo-colour{display:var(--logo-colour)}.nav.menu-open .menu-btn{color:var(--bi-text);border-color:var(--bi-border)}.nav.menu-open .menu-btn:focus-visible,.nav.menu-open a:focus-visible{outline-color:var(--bi-focus)}.mobile-menu{z-index:1;background-color:var(--bi-background);visibility:hidden;opacity:0;transition:opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), visibility 0s var(--dur);display:none;position:absolute;top:100%;left:0;right:0;transform:translateY(-8px)}.nav.menu-open .mobile-menu{visibility:visible;opacity:1;transition:opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);transform:none}html.menu-open-scroll{overflow:hidden}.hero{height:100vh;min-height:0;padding-top:var(--nav);flex-direction:column;padding-bottom:0;display:flex;position:relative;overflow:hidden}@supports (height:100svh){.hero{height:100svh}}.hero .wrap{z-index:2;flex-direction:column;flex:1;justify-content:center;align-items:center;display:flex;position:relative}.hero-bg{object-fit:cover;z-index:0;filter:brightness(.62);width:100%;height:100%;position:absolute;inset:0}.hero-text{text-align:center;justify-items:center;gap:var(--space-5);padding-block:var(--hgap);display:grid}.hero-text h1{color:var(--bi-on-ext-1);max-width:18ch}.hero-text .lead{color:var(--bi-on-ext-1);max-width:44ch}@keyframes enter{0%{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}.hero-text>*{animation:enter var(--dur-slow) var(--ease-out) backwards}.hero-text>:nth-child(2){animation-delay:80ms}.hero-address{left:0;bottom:var(--space-6);position:absolute}.hero-address a{color:var(--bi-on-ext-1);text-underline-offset:4px;transition:opacity var(--dur-fast) var(--ease-out);font-size:15px;font-weight:500;line-height:1.5;text-decoration:underline 1.5px;display:inline-block}.hero-address a:hover{opacity:.85}.footer{background:var(--bi-neutral-950);min-height:100vh;color:var(--bi-on-ext-1);padding-top:var(--padt);flex-direction:column;padding-bottom:0;display:flex;overflow-x:clip}@supports (min-height:100svh){.footer{min-height:100svh}}.footer>.wrap{flex-direction:column;flex:auto;display:flex}.footer-top{align-content:center;align-items:start;gap:var(--space-8);padding-bottom:var(--space-7);flex:auto;grid-template-columns:auto minmax(0,1fr);display:grid}.footer-contact{justify-items:start;gap:var(--space-2);font-style:normal;font-size:var(--t-small);display:grid}.footer-contact a{color:color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent)}.footer-contact a:hover{color:var(--bi-on-ext-1)}.footer-address-note{color:color-mix(in srgb, var(--bi-on-ext-1) 65%, transparent);margin:0}.footer-groups{align-items:start;gap:var(--space-5) var(--space-8);grid-template-columns:minmax(0,max-content) minmax(0,max-content);justify-content:flex-end;display:grid}.footer-group:first-child{grid-area:1/1/span 2}.footer-group:nth-child(2){grid-area:1/2}.footer-group:nth-child(3){grid-area:2/2}.footer-group{align-content:start;gap:var(--space-3);display:grid}.footer-group-title{font-size:var(--t-label);color:color-mix(in srgb, var(--bi-on-ext-1) 60%, transparent);margin:0;font-weight:600}.footer-group ul{gap:var(--space-2);align-content:start;margin:0;padding:0;font-size:15px;list-style:none;display:grid}.footer-groups a{color:color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent)}.footer-groups a:hover{color:var(--bi-on-ext-1)}.footer .footer-cta{min-height:52px;padding-inline:var(--space-5);border-radius:var(--r-btn);background-color:var(--bi-primary);color:var(--bi-on-primary);font-family:var(--font-text);font-size:var(--t-body);transition:transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);justify-content:center;align-items:center;font-weight:600;text-decoration:none;display:inline-flex}.footer .footer-cta:hover,.footer .footer-cta:focus-visible{background-color:var(--bi-primary-700);color:var(--bi-on-primary);text-decoration:none}.footer .footer-cta:hover{transform:translateY(-2px)}.footer .footer-socials{gap:var(--space-2);flex-wrap:wrap;display:flex}.footer .footer-social{justify-content:center;align-items:center;gap:var(--space-2);min-width:44px;min-height:44px;color:var(--bi-on-ext-1);opacity:.8;transition:transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);display:inline-flex}.footer .footer-social:hover,.footer .footer-social:focus-visible{opacity:1;text-decoration:none}.footer .footer-social:hover{transform:translateY(-2px)}.footer .footer-social-handle{font-size:var(--t-small);white-space:nowrap;line-height:1}.footer .footer-social-label{font-size:var(--t-small);white-space:nowrap;line-height:1;display:none}.footer-bottom{align-items:center;gap:var(--space-4) var(--space-6);padding-block:var(--space-5);border-top:1px solid color-mix(in srgb, var(--bi-on-ext-1) 20%, transparent);grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);margin-top:auto;display:grid}.footer-credit{justify-self:start}.footer-centre{justify-self:center;justify-items:center;gap:var(--space-1);text-align:center;display:grid}.footer-credit,.footer-legal,.footer-legal-links{font-size:var(--t-small);color:color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);margin:0}.footer-credit a{color:var(--bi-on-ext-1)}.footer-switches{justify-self:end;align-items:flex-end;gap:var(--space-2);flex-direction:column;display:flex}.footer .theme-switch-label{color:color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent)}.footer .theme-opt{color:var(--bi-on-ext-1)}.footer-address{color:color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent)}.footer-address:hover{color:var(--bi-on-ext-1)}.footer .language-switcher{font-size:var(--t-small)}.footer .language-switcher a{color:color-mix(in srgb, var(--bi-on-ext-1) 80%, transparent)}.footer-contact a,.footer-groups a,.footer .language-switcher a{text-decoration:none}.footer-contact a:hover,.footer-contact a:focus-visible,.footer-groups a:hover,.footer-groups a:focus-visible,.footer .language-switcher a:hover,.footer .language-switcher a:focus-visible{text-decoration:underline}.footer .language-switcher a[aria-current=page]{color:var(--bi-on-ext-1)}.footer-name-row{margin-top:var(--space-8);width:100vw;margin-inline:var(--footer-bleed);justify-items:center;height:calc(clamp(120px,14.2vw,204px)/1.28205);display:grid;overflow:hidden}.footer-mark-w{vertical-align:-.148em;height:1.02em;margin-right:var(--footer-mark-gap);display:inline-block}.footer-mark{filter:brightness(0)invert()url(#tinta-opaca);width:auto;height:100%;display:block}.footer-name{font-family:var(--font-display);font-variation-settings:"opsz" 48, "wdth" 100;white-space:nowrap;color:var(--bi-on-ext-1);letter-spacing:-.01em;user-select:none;font-size:clamp(120px,14.2vw,204px);font-weight:600;line-height:1;position:relative}.footer-name span{opacity:1;display:inline-block}.footer-name--armed>span,.footer-name--armed>.footer-mark-w{opacity:0;transform:translateY(14px)}.footer-name--armed>span{filter:blur(6px)}.footer-name--armed>.footer-mark-w{filter:brightness(0)invert()url(#tinta-opaca)blur(6px)}.footer-name--armed.is-in>span,.footer-name--armed.is-in>.footer-mark-w{opacity:1;transition:opacity 1.2s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1),filter 1.2s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--d,0) * .35s);transform:translateY(0)}.footer-name--armed.is-in>span{filter:blur()}.footer-name--armed.is-in>.footer-mark-w{filter:brightness(0)invert()url(#tinta-opaca)blur()}.split>.photo img{object-position:50% 35%}.statement{font-size:var(--t-lead);line-height:var(--lh-lead);margin-bottom:var(--space-4)}.fits-kicker{font-size:var(--t-label);color:var(--accent-ink);margin-top:var(--space-5);margin-bottom:var(--space-3);font-weight:600}.fits{gap:var(--space-4);grid-template-columns:1fr 1fr;list-style:none;display:grid}.fits li{border-top:1px solid var(--bi-border);padding-top:var(--space-3);padding-left:var(--tick-clear);font-size:var(--t-body);position:relative}.fits .tick{top:var(--space-3);background-color:var(--bi-primary);width:24px;height:24px;margin-top:var(--tick-nudge);border-radius:50%;position:absolute;left:0}.fits .tick:after{content:"";inset:var(--tick-check-inset);background-color:var(--bi-on-primary);position:absolute;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.5 5.5 10.5 11.5 3.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/contain no-repeat}.not-for{margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--bi-border);gap:var(--space-3);display:grid}.not-for p{color:var(--note-ink)}.approach-path{gap:var(--space-5);grid-template-columns:repeat(12,1fr);align-items:start;display:grid}.approach-path .approach-aside{grid-column:1/8;align-self:stretch}.approach-path .approach-steps{margin-top:calc(var(--space-4) * -1);grid-column:8/13}.approach-left{top:calc(var(--nav) + var(--space-5));position:sticky}.approach-lead{margin-top:var(--space-3)}.approach-copy{margin-top:var(--space-4);gap:var(--space-4);display:grid}.approach-photo{margin-top:var(--space-6);aspect-ratio:4/3}.approach-photo img{object-position:50% 65%}.steps{list-style:none}.step{padding:var(--space-4) 0 var(--space-6) var(--space-8);position:relative}.step:before{content:"";left:var(--step-line-x);background-color:var(--bi-border);width:2px;position:absolute;top:0;bottom:0}.step:first-child:before{top:var(--step-line-start)}.step:last-of-type:before{height:var(--step-line-start);bottom:auto}.step:after{content:"";left:0;top:var(--step-dot-top);background-color:var(--bi-border);width:16px;height:16px;box-shadow:0 0 0 4px var(--bi-background);transition:background var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);border-radius:50%;position:absolute}.step.active:after{background-color:var(--accent-ink);box-shadow:inset 0 0 0 3px var(--bi-background), 0 0 0 4px var(--bi-background), 0 0 0 6px color-mix(in srgb, var(--bi-primary) 22%, transparent)}.step .idx{font-size:var(--t-label);color:var(--accent-ink);font-variant-numeric:tabular-nums lining-nums;letter-spacing:.04em;margin-bottom:var(--space-2);font-weight:500;display:block}.step h3{margin-bottom:var(--space-2)}.step p{color:var(--bi-text-muted);max-width:48ch}.steps-cta{margin-top:var(--space-4);padding-left:var(--space-8)}.services-head .lead{margin-top:var(--space-4)}.services-track{gap:var(--space-5);grid-template-columns:repeat(3,1fr);display:grid}.svc-card{aspect-ratio:3/4;border-radius:var(--r-lg);background-color:var(--bi-surface-alt);color:var(--bi-on-ext-1);transition:transform var(--dur-fast) var(--ease-out);text-decoration:none;display:block;position:relative;overflow:hidden}.svc-card:hover{transform:translateY(-2px)}.svc-card img{object-fit:cover;width:100%;height:100%;transition:filter var(--dur-slow) var(--ease-out);position:absolute;inset:0}.svc-veil{background:linear-gradient(180deg, color-mix(in srgb, var(--bi-neutral-950) 0%, transparent) 45%, color-mix(in srgb, var(--bi-neutral-950) 55%, transparent));position:absolute;inset:0}.svc-card:focus-visible .svc-veil{background:color-mix(in srgb, var(--bi-neutral-950) 72%, transparent)}@media (hover:hover){.svc-card:hover .svc-veil{background:color-mix(in srgb, var(--bi-neutral-950) 72%, transparent)}.svc-card:hover .svc-btn{background:var(--bi-background);color:var(--photo-btn-ink)}.svc-card:hover img{filter:blur(5px)brightness(.6)}.svc-card:hover .svc-panel{opacity:1;transform:none}}.svc-name{left:var(--space-5);bottom:var(--space-5);z-index:2;color:var(--bi-on-ext-1);font-size:var(--t-h3);position:absolute}.svc-panel{z-index:2;padding:var(--space-6);align-items:flex-start;gap:var(--space-4);opacity:0;transition:opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);flex-direction:column;display:flex;position:absolute;inset:0;transform:translateY(8px)}.svc-blurb{max-width:34ch;text-shadow:0 1px 8px color-mix(in srgb, var(--bi-neutral-950) 60%, transparent)}.svc-btn{max-width:100%;min-height:48px;padding-block:var(--space-2);padding-inline:var(--space-5);border-radius:var(--r-md);border:1px solid color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);color:var(--bi-on-ext-1);font-family:var(--font-text);text-align:center;transition:background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);justify-content:center;align-items:center;font-size:16px;font-weight:600;line-height:1.3;display:inline-flex}.svc-card:focus-visible .svc-btn{background:var(--bi-background);color:var(--photo-btn-ink)}.svc-card:focus-visible img{filter:blur(5px)brightness(.6)}.svc-card:focus-visible .svc-panel{opacity:1;transform:none}html.fx [data-services]{min-height:0;padding:var(--padt) 0 0;position:relative}html.fx .services-pin{--services-stick:calc(var(--nav) + var(--space-5));top:var(--services-stick);height:calc(100vh - var(--services-stick));padding-bottom:var(--space-5);flex-direction:column;justify-content:flex-start;display:flex;position:sticky;overflow:hidden}html.fx .services-pin>.wrap{flex:none}html.fx .services-head{margin-bottom:var(--space-5)}html.fx .services-track{align-items:center;gap:var(--space-5);min-height:0;padding-left:var(--services-inset);will-change:transform;flex:auto;grid-template-columns:none;display:flex}html.fx .svc-card{height:clamp(480px, min(calc((100svh - var(--services-stick)) * .66), calc(100svh - var(--services-stick) - 200px)), 600px);aspect-ratio:10/13;flex:none;width:auto;max-height:100%}[data-testimonials] .split>.col-a{grid-column:1/8}[data-testimonials] .split>.col-b{grid-column:8/13}.testi-head .lead{margin-top:var(--space-4)}.testi-left .h-block{margin-bottom:var(--space-6)}.mosaic{columns:2;column-gap:var(--space-5)}.quote{background-color:var(--bi-surface);border:1px solid var(--bi-border);border-radius:var(--r-lg);padding:var(--space-5);margin-bottom:var(--space-5);break-inside:avoid}.quote blockquote{font-size:16px;font-style:italic}.stars{gap:var(--space-1);margin-bottom:var(--space-3);color:var(--bi-accent);display:flex}.star-icon{flex:none;width:16px;height:16px}.star-icon.empty{color:var(--bi-neutral-400)}.quote cite{margin-top:var(--space-4);font-style:normal;font-size:var(--t-small);color:var(--bi-text-muted);display:block}.reviews-link{margin-top:var(--space-4);flex:none}.reviews-summary{font-size:var(--t-small);color:var(--bi-text-muted)}.reviews-cta{margin-top:var(--space-2)}.reviews-cta a{align-items:center;gap:var(--space-2);font-weight:600;display:inline-flex}.google-g{flex:none;width:18px;height:18px}.videos-rail{gap:var(--space-5);padding-bottom:var(--space-3);display:flex;overflow-x:auto}.video-slot{aspect-ratio:9/16;border-radius:var(--r-md);background-color:var(--bi-surface-alt);flex:none;width:220px;position:relative;overflow:hidden}.video-slot img{object-fit:cover;object-position:center;opacity:.8;width:100%;height:100%}.video-facade{width:100%;height:100%;color:var(--bi-on-ext-1);cursor:pointer;background-color:#0000;border:0;padding:0;display:block;position:relative}.video-facade:focus-visible{outline:2px solid var(--bi-focus);outline-offset:-2px}.video-facade:hover img{opacity:1}.video-play{background-color:var(--bi-primary);width:52px;height:52px;color:var(--bi-on-primary);border-radius:50%;place-items:center;display:grid;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}.video-frame{border:0;width:100%;height:100%;display:block}.channel-cta{margin-top:var(--space-3)}@media (width<=1024px){html.fx .channel-cta{padding-inline:var(--gut)}[data-testimonials] .wrap.split{flex-direction:column;display:flex}[data-testimonials] .testi-left,[data-testimonials] .testi-right{display:contents}[data-testimonials] .testi-head{margin-bottom:var(--space-4);order:0}[data-testimonials] .videos-rail{width:auto;margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);gap:var(--space-4);order:1}[data-testimonials] .channel-cta{order:2;margin-top:0}[data-testimonials] .testi-reel{order:3}[data-testimonials] .reviews-link{order:4}[data-testimonials] .video-slot{width:auto;height:min(calc(75vw * 16 / 9), max(180px, calc(100svh - var(--testi-fit,260px))))}[data-testimonials] .quote{width:min(78vw,340px,100%);padding:var(--space-4)}[data-testimonials] .quote cite{margin-top:var(--space-3)}}html.fx [data-testimonials]{height:calc(100vh + 900px);min-height:0;padding:0}html.fx .testi-pin{height:100vh;padding-top:var(--nav);flex-direction:column;justify-content:center;display:flex;position:sticky;top:0;overflow:hidden}html.fx .testi-right{overflow:hidden}html.fx .videos-rail{will-change:transform;padding-bottom:0;overflow:visible}html.fx .testi-left{height:calc(100vh - var(--nav) - var(--space-8));flex-direction:column;display:flex;overflow:hidden}html.fx .testi-reel{flex:1;min-height:0;overflow:hidden}html.fx .mosaic{will-change:transform}html.fx .m-rev{transform:translateY(12px)}html.fx .m-rev.in{transition:transform var(--dur-slow) var(--ease-out);transform:none}@media (width>=1025px){html.fx .testi-reel{-webkit-mask-image:linear-gradient(#0000 0,#000 28px calc(100% - 28px),#0000 100%);mask-image:linear-gradient(#0000 0,#000 28px calc(100% - 28px),#0000 100%)}html.fx .mosaic{padding-block:var(--space-6)}}#cierre{background:var(--bi-primary);color:var(--bi-on-primary);--t-closing-cta:clamp(32px, 7vw, 72px);position:relative}.cierre-inner{z-index:2;text-align:center;width:min(100% - 2 * var(--gut), var(--wrap-max));padding-block:var(--padt);grid-template-rows:1fr auto 1fr;justify-items:center;margin-inline:auto;display:grid;position:relative}.cierre-inner h2{color:var(--bi-primary-900);grid-area:2/1}.cierre-cta{max-width:100%;margin-top:var(--space-7);font-family:var(--font-display);font-weight:600;font-size:var(--t-closing-cta);line-height:var(--lh-closing-cta);white-space:normal;text-wrap:balance;color:var(--bi-on-primary);text-align:center;text-underline-offset:10px;transition:opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);grid-area:3/1;text-decoration:underline 4px}.cierre-cta:hover{text-decoration-thickness:6px}.cierre-bubble,.cierre-night{display:none}html.fx .cierre-bubble{width:220vmax;height:220vmax;margin:var(--cierre-bubble-inset) 0 0 var(--cierre-bubble-inset);background:radial-gradient(circle closest-side, var(--bi-primary) 0 62%, color-mix(in srgb, var(--bi-primary) 0%, transparent) 100%);will-change:transform;pointer-events:none;border-radius:50%;display:block;position:absolute;top:0;left:50%;transform:translateY(calc(100vh + 110vmax))}html.fx .cierre-night{background:var(--bi-neutral-950);opacity:0;pointer-events:none;display:block;position:absolute;inset:0}html.fx #cierre{background:var(--bi-surface-alt);height:calc(100vh + 900px);min-height:0;padding:0}html.fx .cierre-pin{place-items:center;height:100vh;display:grid;position:sticky;top:0;overflow:hidden}html.fx .cierre-inner{height:100vh;padding-block:0}.contacto{padding-top:var(--padt);padding-bottom:var(--padb)}.contacto-head{gap:var(--space-4);max-width:820px;margin-bottom:var(--space-8);display:grid}.contacto-grid{gap:var(--space-8) var(--space-5);grid-template-columns:repeat(12,1fr);align-items:start;display:grid}.contacto-col{gap:var(--space-5);align-content:start;display:grid}.contacto-col--main{grid-column:1/7}.contacto-col--visit{grid-column:7/13}.contacto-card{gap:var(--space-4);padding:var(--space-6);background-color:var(--bi-surface);border:1px solid var(--bi-border);border-radius:var(--r-lg);align-content:start;display:grid}.contacto-section-title{font-family:var(--font-display);font-size:var(--t-h2);line-height:var(--lh-h2);font-weight:var(--font-display-weight)}.contacto-card-title{font-family:var(--font-text);font-size:var(--t-lead);font-weight:600;line-height:1.3}.channels{list-style:none;display:grid}.channel{gap:var(--space-4);padding-block:var(--space-5);border-bottom:1px solid var(--bi-border);grid-template-columns:44px 1fr;display:grid}.channel-body{gap:var(--space-2);justify-items:start;display:grid}.channel-icon{border:1px solid var(--bi-border);width:44px;height:44px;color:var(--bi-text);background-color:#0000;border-radius:50%;flex:none;place-items:center;display:grid}.channel-icon svg{width:20px;height:20px;display:block}.channel-title{font-family:var(--font-text);font-size:var(--t-lead);font-weight:600;line-height:1.3}.channel-detail{max-width:46ch;color:var(--bi-text-muted);font-size:16px;line-height:1.5}.wa-form{gap:var(--space-2);justify-items:start;width:100%;max-width:46ch;display:grid}.wa-label{color:var(--bi-text);font-size:15px;font-weight:600;line-height:1.4}.wa-message{width:100%;min-height:96px;padding:var(--space-3) var(--space-4);border:1px solid var(--bi-border);border-radius:var(--r-md);background-color:var(--bi-surface-alt);color:var(--bi-text);font:inherit;resize:vertical;font-size:15px;line-height:1.5}.wa-message:focus-visible{outline:2px solid var(--bi-focus);outline-offset:2px}.wa-form .channel-action{border-color:var(--wa-brand);background-color:var(--wa-brand);min-height:44px;color:var(--wa-on-brand)}.wa-form .channel-action:hover{border-color:var(--wa-brand-hover);background-color:var(--wa-brand-hover);color:var(--wa-on-brand);text-decoration:none;transform:translateY(-2px)}.wa-form .channel-action:active{border-color:var(--wa-brand-active);background-color:var(--wa-brand-active);color:var(--wa-on-brand);transform:translateY(0)}.wa-form .channel-action svg{flex:none;width:20px;height:20px;display:block}.wa-form .channel-action:focus-visible{outline:2px solid var(--bi-focus);outline-offset:2px}.channel-link{min-height:44px;font-size:var(--t-lead);overflow-wrap:anywhere;align-items:center;font-weight:600;display:inline-flex}.channel-link:hover{color:var(--bi-link)}.channel-action{margin-top:var(--space-2)}.btn-secondary{border:1px solid var(--bi-border);background-color:var(--bi-background);color:var(--bi-text)}.btn-secondary:hover{border-color:var(--bi-text);text-decoration:none;transform:translateY(-2px)}.btn-secondary:active{transform:translateY(0)}.contactos-socials-title{margin-top:var(--space-2)}.social-inline{gap:var(--space-2) var(--space-5);flex-wrap:wrap;font-size:16px;list-style:none;display:flex}.social-inline a{align-items:center;gap:var(--space-2);min-height:44px;color:var(--bi-text);font-weight:500;text-decoration:none;display:inline-flex}.social-inline a:hover{color:var(--bi-link)}.booking-card{gap:var(--space-3);padding:var(--space-6);background-color:var(--bi-surface);border:1px solid var(--bi-border);border-radius:var(--r-lg);justify-items:start;display:grid}.booking-card p{max-width:52ch;color:var(--bi-text-muted)}.booking-card .booking-lead{color:var(--bi-text);font-size:var(--t-lead);line-height:1.4}.visit-address{gap:var(--space-2);font-style:normal;display:grid}.visit-street{font-family:var(--font-display);font-size:var(--t-h3);font-weight:var(--font-display-weight);line-height:var(--lh-h3)}.visit-note{color:var(--bi-text-muted)}.map{gap:var(--space-3);margin:0;display:grid;position:relative}.map-frame{aspect-ratio:720/440;border:1px solid var(--bi-border);border-radius:var(--r-lg);background-color:var(--bi-surface-alt);position:relative;overflow:hidden}.map-actions{top:var(--space-3);right:var(--space-3);z-index:1;gap:var(--space-3);flex-wrap:wrap;display:flex;position:absolute}.map-open{background-color:var(--bi-background)}.map-open:focus-visible{outline:2px solid var(--bi-focus);outline-offset:2px}.map-iframe{border:0;width:100%;height:100%;position:absolute;inset:0}html:has(.contacto):has(:focus-visible){scroll-behavior:auto}.hours{max-width:440px;font-size:16px;line-height:1.5;display:grid}.hours-row{gap:var(--space-4);padding-block:var(--space-3);border-bottom:1px solid var(--bi-border);grid-template-columns:1fr auto;display:grid}.hours-row dt{color:var(--bi-text-muted)}.hours-row dd{text-align:right;font-variant-numeric:tabular-nums lining-nums;margin:0}.contacto-faq{padding-top:var(--padt);padding-bottom:var(--padb)}.faq-layout{gap:var(--space-6) var(--space-5);grid-template-columns:repeat(12,1fr);align-items:start;display:grid}.faq-head{gap:var(--space-4);grid-column:1/5;display:grid}.faq-layout .faq{grid-column:5/13}.faq{display:grid}.faq details{border-top:1px solid var(--bi-border)}.faq details:last-child{border-bottom:1px solid var(--bi-border)}.faq summary{justify-content:space-between;align-items:center;gap:var(--space-4);min-height:56px;padding:var(--space-4) 0;color:var(--bi-text);cursor:pointer;font-size:var(--t-body);font-weight:600;line-height:1.35;list-style:none;display:flex}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"";width:11px;height:11px;margin-right:var(--space-1);border-right:2px solid var(--bi-text-muted);border-bottom:2px solid var(--bi-text-muted);transition:transform var(--dur-fast) var(--ease-out);flex:none;transform:rotate(45deg)}.faq details[open] summary:after{transform:rotate(-135deg)}.faq summary:hover{color:var(--bi-link)}.faq summary:focus-visible{outline:2px solid var(--bi-focus);outline-offset:-2px;border-radius:2px}.contacto-faq h2{font-size:var(--t-h2);line-height:var(--lh-h2)}.faq .answer{max-width:62ch;padding:0 var(--space-8) var(--space-5) 0;color:var(--bi-text);font-size:16px;line-height:1.55}@media (width<=1024px){.contacto-grid{gap:var(--space-8);grid-template-columns:1fr}.contacto-col--main,.contacto-col--visit{grid-column:auto}.faq-layout{gap:var(--space-6);grid-template-columns:1fr}.faq-head,.faq-layout .faq{grid-column:auto}}@media (width<=640px){.contacto-head{margin-bottom:var(--space-7)}.contacto-grid{gap:var(--space-7)}.contacto-card,.booking-card{padding:var(--space-5)}.channel{gap:var(--space-3);grid-template-columns:40px 1fr}.channel-icon{width:40px;height:40px}.btn{width:100%}.map-actions{gap:var(--space-3);grid-template-columns:1fr;display:grid;position:static}.faq .answer{padding-right:0}}@media (width<=1024px){html.fx .services-pin{height:calc(100svh - var(--services-stick))}html.fx .services-track{padding-left:var(--gut)}html.fx .svc-card{width:min(78vw,400px);height:clamp(400px, min(64svh, calc(100svh - var(--services-stick) - 250px)), 520px);aspect-ratio:auto;background-color:var(--bi-surface-alt);border:0;flex:none;position:relative}html.fx .svc-card img{aspect-ratio:auto;width:100%;height:100%;position:absolute;inset:0}html.fx .svc-veil{display:block}html.fx .svc-name{left:var(--space-5);bottom:var(--space-5);color:var(--bi-on-ext-1);padding:0;position:absolute}html.fx .svc-panel{padding:var(--space-6);gap:var(--space-4);opacity:0;position:absolute;inset:0;transform:translateY(8px)}html.fx .svc-blurb{max-width:34ch;color:inherit;text-shadow:0 1px 8px color-mix(in srgb, var(--bi-neutral-950) 60%, transparent)}html.fx .svc-btn{height:48px;padding-inline:var(--space-5);color:var(--bi-on-ext-1);border-color:color-mix(in srgb, var(--bi-on-ext-1) 75%, transparent);font-size:16px}html.fx .svc-card.svc-open .svc-veil{background:color-mix(in srgb, var(--bi-neutral-950) 72%, transparent)}html.fx .svc-card.svc-open img{filter:blur(5px)brightness(.6)}html.fx .svc-card.svc-open .svc-panel{opacity:1;transform:none}html.fx .svc-card.svc-open .svc-btn{background:var(--bi-background);color:var(--photo-btn-ink)}html.fx [data-testimonials]{height:auto;padding-top:var(--padt);padding-bottom:var(--padb);position:relative}html.fx .testi-run{height:calc(100svh + var(--testi-travel,900px));position:relative}html.fx .testi-stage{gap:var(--space-4);height:100svh;padding-top:calc(var(--nav) + var(--space-4));padding-bottom:var(--space-4);flex-direction:column;display:flex;position:sticky;top:0;overflow:hidden}html.fx .testi-stage>.wrap{flex:none}html.fx .testi-head{margin-bottom:0}html.fx .videos-rail{padding-inline:var(--gut);gap:var(--space-4);will-change:transform;flex:none;margin-inline:0;padding-bottom:0;overflow:visible}html.fx .video-slot{width:auto;height:min(calc(75vw * 16 / 9), max(180px, calc(100svh - var(--testi-fit,260px))))}html.fx .channel-cta{flex:none;margin-top:0}html.fx .testi-reviews .testi-reel{padding-inline:var(--gut);padding-block:var(--space-4);flex:none;margin-inline:0;overflow-x:auto}html.fx .testi-reviews .mosaic{align-items:flex-start;gap:var(--space-4);width:max-content;display:flex}html.fx .testi-reviews .quote{flex:none;width:min(78vw,340px);margin-bottom:0}html.fx .testi-reviews .quote+.quote{margin-top:0}html.fx .testi-reviews .quote blockquote{font-size:14px}html.fx .testi-reviews .quote cite{margin-top:var(--space-3)}html.fx .testi-reviews .reviews-link{padding-inline:var(--gut);padding-bottom:var(--space-8)}html.fx #cierre{height:calc(100svh + 900px)}html.fx .cierre-pin{height:100svh;position:sticky;top:0}html.fx .cierre-inner{height:100svh}}@media (width<=1240px){.nav .wrap{gap:var(--space-4)}.site-logo img{height:26px}.site-nav-group{gap:var(--space-3)}.site-nav-group a,.nav .language-switcher{font-size:13px}.footer-top{gap:var(--space-6)}.footer-groups{gap:var(--space-5) var(--space-6)}.footer-bottom{justify-items:center;gap:var(--space-4);text-align:center;grid-template-columns:minmax(0,1fr)}.footer-centre{order:1}.footer-switches{order:2;justify-self:center;align-items:center}.footer-credit{order:3;justify-self:center}.footer .language-switcher a{align-items:center;min-height:44px;display:inline-flex}}@media (width<=1024px){:root{--gut:24px}.nav .wrap{justify-content:space-between;align-items:center;gap:var(--space-4);z-index:2;display:flex;position:relative}.site-nav-group{display:none}.menu-btn{display:inline-flex}.mobile-menu{height:calc(100vh - var(--nav));padding:var(--space-4) var(--gut) var(--space-9);display:block;overflow:auto}.menu-list{list-style:none}.menu-list a{min-height:56px;color:var(--bi-text);border-bottom:1px solid var(--bi-border);align-items:center;font-size:17px;font-weight:600;text-decoration:none;display:flex}.menu-list a:hover{color:var(--bi-link);text-decoration:none}.menu-list a:focus-visible{outline-offset:-2px}.mobile-menu .menu-theme{margin-top:var(--space-6)}.mobile-menu .language-switcher{margin-top:var(--space-6);font-size:15px;font-weight:500}.mobile-menu .language-switcher ul{gap:var(--space-2)}.mobile-menu .language-switcher a[aria-current=page]{font-weight:600}main>section{min-height:0}.hero{min-height:100vh;padding-top:calc(var(--nav) + var(--space-5))}.split,.fits{display:block}.split>.col-a,.split>.col-b{height:auto}.split>.photo{margin-top:var(--space-5)}.approach-path{display:block}.approach-path .approach-steps{margin-top:var(--space-7)}.approach-left{position:static}.approach-photo{max-width:480px}.services-track{grid-template-columns:1fr}.svc-card{aspect-ratio:4/3}html.fx .svc-btn{height:auto;min-height:48px}.quote+.quote{margin-top:var(--space-4)}.fits li{padding-block:var(--space-4);padding-left:calc(var(--tick-clear) + var(--space-2))}.fits .tick{top:var(--space-4)}}@media (width>=641px) and (width<=1024px){.split>.photo{aspect-ratio:16/10;width:100%;max-height:420px}.split>.photo img{object-position:50% 25%}.approach-photo{aspect-ratio:16/10;width:100%;max-width:none;max-height:420px}.approach-photo img{object-position:50% 65%}}@media (width<=640px){:root{--nav:56px;--padt:96px;--padb:48px;--hgap:24px;--t-display:38px;--t-h2:30px;--t-h3:22px;--t-lead:18px;--t-body:16px}.hero{height:100svh;min-height:0}.hero .btn{width:100%}.hero:after{content:"";z-index:1;pointer-events:none;background:var(--hero-veil);height:38%;position:absolute;bottom:0;left:0;right:0}.hero-address{bottom:var(--space-5)}.services-track{width:min(100% - 2 * var(--gut), var(--wrap-max));gap:var(--space-4);grid-template-columns:1fr;margin-inline:auto}html.fx .services-track{width:auto;margin-inline:0}.svc-card{aspect-ratio:auto;background-color:var(--bi-surface);border:1px solid var(--bi-border)}.svc-card img{aspect-ratio:4/3;filter:none;height:auto;position:static}.svc-veil{display:none}.svc-name{padding:var(--space-4) var(--space-4) 0;color:var(--bi-text);font-size:var(--t-h3);position:static}.svc-panel{opacity:1;padding:0 var(--space-4) var(--space-5);gap:var(--space-3);position:static;transform:none}.svc-blurb{max-width:none;font-size:var(--t-body);color:var(--bi-text-muted);text-shadow:none}.svc-btn{min-height:44px;padding-inline:var(--space-4);color:var(--bi-text);border-color:color-mix(in srgb, var(--bi-text) 75%, transparent);font-size:15px}.videos-rail{gap:var(--space-4)}.mosaic{columns:1}.fits li{padding-block:var(--space-3)}.fits .tick{top:var(--space-3)}.channel-cta a,.hero-address a{padding:var(--space-3) 0;display:inline-block}#cierre{min-height:0;padding:0}.cierre-inner{min-height:100svh;padding-block:var(--padt)}.cierre-cta{text-underline-offset:8px;text-decoration-thickness:3px}.footer-top{gap:var(--space-7);grid-template-columns:minmax(0,1fr)}.footer-groups{gap:var(--space-6);grid-template-columns:minmax(0,1fr);justify-content:stretch}.footer-group:first-child,.footer-group:nth-child(2),.footer-group:nth-child(3){grid-area:auto/1}.footer-contact a,.footer-groups a,.footer-credit a,.footer .language-switcher a{align-items:center;min-height:44px;display:inline-flex}.footer .footer-socials{align-items:stretch;gap:var(--space-2) var(--space-3);grid-template-columns:repeat(2,minmax(0,1fr));width:100%;display:grid}.footer .footer-social{justify-content:flex-start;width:100%;min-width:0}.footer .footer-social-handle{font-size:13px}.footer .footer-social-label{font-size:var(--t-small);display:inline}.footer-name{font-size:clamp(40px,13.4vw,120px)}.footer-name-row{height:calc(clamp(40px,13.4vw,120px)/1.28205);margin-top:var(--space-7)}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:before,:after{transition:none!important;animation:none!important}}
+
+.map-art{position:absolute;inset:0;width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
-<!-- Artboard de dirección 01 · Dos columnas (issue #56, página Contacto).
-     Datos de contacto de ejemplo (mock): teléfono 600 00 00 00, WhatsApp al mismo
-     número con el mensaje personal ya escrito, correo jesus@corporevivo.com y
-     enlace de reserva TidyCal. Dirección sin número de portal ni código postal.
-     Horario y respuestas de ejemplo. El mapa es un plano dibujado en SVG y no
-     carga nada de Google hasta que la persona pulsa «Cargar mapa». -->
-<header class="nav">
-  <a class="skip" href="#contenido">Saltar al contenido</a>
-  <div class="wrap">
-    <ul class="nav-group nav-left">
-      <li><a href="#pendiente-metodo" title="Página «Método» pendiente de diseño">Método</a></li>
-      <li><a href="#pendiente-servicios" title="Página «Servicios» pendiente de diseño">Servicios</a></li>
-    </ul>
-    <a class="nav-logo" href="#contenido" aria-label="CorporeVivo, inicio">
-      <img class="nav-logo-light" src="./assets/one-color-light.svg" alt="">
-      <img class="nav-logo-dark" src="./assets/master-lockup-horizontal.svg" alt="">
-    </a>
-    <ul class="nav-group nav-right">
-      <li><a href="#pendiente-sobre-mi" title="Página «Sobre mí» pendiente de diseño">Sobre mí</a></li>
-      <li><a href="#contenido" aria-current="page">Contacto</a></li>
-    </ul>
-    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Menú">
-      <svg class="i-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-  <nav id="menu-movil" class="menu-movil" aria-label="Menú de navegación">
-    <ul class="menu-list">
-      <li><a href="#pendiente-metodo" title="Página «Método» pendiente de diseño">Método</a></li>
-      <li><a href="#pendiente-servicios" title="Página «Servicios» pendiente de diseño">Servicios</a></li>
-      <li><a href="#pendiente-sobre-mi" title="Página «Sobre mí» pendiente de diseño">Sobre mí</a></li>
-      <li><a href="#contenido" aria-current="page">Contacto</a></li>
-    </ul>
-    <div class="theme-switch menu-theme">
-      <span class="theme-switch-label" id="tema-label-menu">Tema</span>
-      <div class="theme-opts" role="radiogroup" aria-labelledby="tema-label-menu">
-        <label><input type="radio" name="tema-menu" value="device" checked><span>Automático</span></label>
-        <label><input type="radio" name="tema-menu" value="light"><span>Claro</span></label>
-        <label><input type="radio" name="tema-menu" value="dark"><span>Oscuro</span></label>
-      </div>
-    </div>
-  </nav>
-</header>
-<main id="contenido">
-  <section class="section" id="contacto" aria-labelledby="contacto-titulo">
-    <div class="wrap">
-      <div class="page-head">
-        <h1 id="contacto-titulo">Contacto</h1>
-        <p class="lead">Escríbeme por WhatsApp, correo o teléfono, o pásate por el estudio. Estamos en Donostia, frente al polideportivo de Benta Berri.</p>
-      </div>
-      <div class="intro-grid">
-        <div class="col-contact">
-          <div class="contact-card">
-          <h2 class="section-h" id="formas-titulo">Formas de contacto</h2>
-          <ul class="channels" aria-labelledby="formas-titulo">
-            <li class="channel">
-              <span class="channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
-              <div class="channel-body">
-                <h3 class="card-title">WhatsApp</h3>
-                <p class="channel-detail">Abre WhatsApp con un mensaje ya escrito; puedes cambiarlo antes de enviarlo.</p>
-                <blockquote class="wa-preview"><p>«Hola Jesús, te escribo desde la web de CorporeVivo. Llevo tiempo sin sentirme a gusto en mi cuerpo y nunca he encajado en un gimnasio. ¿Te parece si hablamos de la valoración inicial gratuita?»</p></blockquote>
-                <a class="btn btn-secondary channel-action" href="https://wa.me/34600000000?text=Hola%20Jes%C3%BAs%2C%20te%20escribo%20desde%20la%20web%20de%20CorporeVivo.%20Llevo%20tiempo%20sin%20sentirme%20a%20gusto%20en%20mi%20cuerpo%20y%20nunca%20he%20encajado%20en%20un%20gimnasio.%20%C2%BFTe%20parece%20si%20hablamos%20de%20la%20valoraci%C3%B3n%20inicial%20gratuita%3F" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-              </div>
-            </li>
-            <li class="channel">
-              <span class="channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-              <div class="channel-body">
-                <h3 class="card-title">Correo electrónico</h3>
-                <p class="channel-detail">Para dudas más largas o si prefieres escribir con calma.</p>
-                <a class="channel-link" href="mailto:jesus@corporevivo.com">jesus@corporevivo.com</a>
-              </div>
-            </li>
-            <li class="channel">
-              <span class="channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></span>
-              <div class="channel-body">
-                <h3 class="card-title">Teléfono</h3>
-                <p class="channel-detail">Si prefieres hablar por teléfono.</p>
-                <a class="channel-link num" href="tel:+34600000000">600 00 00 00</a>
-              </div>
-            </li>
-          </ul>
-          <h3 class="card-title side-title">Redes</h3>
-          <ul class="social-inline">
-            <li><a href="https://www.instagram.com/corporevivo/" target="_blank" rel="noopener" aria-label="Instagram @corporevivo"><span class="channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span>@corporevivo</span></a></li>
-            <li><a href="https://www.instagram.com/jesus_integral/" target="_blank" rel="noopener" aria-label="Instagram @jesus_integral"><span class="channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span>@jesus_integral</span></a></li>
-          </ul>
-          </div>
-          <div class="booking-card">
-            <h3 class="card-title">Valoración inicial gratuita</h3>
-            <p class="booking-lead">El primer paso no es hacer más. Es empezar a escucharte.</p>
-            <p>Si quieres cuidar tu cuerpo, mejorar tu movilidad o recuperar confianza en el movimiento, podemos empezar por conocerte.</p>
-            <p class="booking-note small">La valoración inicial es gratuita y sin compromiso.</p>
-            <a class="btn btn-primary" href="https://tidycal.com/corporevivo/valoracion-inicial" target="_blank" rel="noopener">Reserva tu valoración inicial gratis</a>
-          </div>
-        </div>
-        <div class="col-visit">
-          <h2 class="section-h" id="visita-titulo">Dónde estamos</h2>
-          <address class="visit-address">
-            <p class="visit-street">Zarautz Kalea</p>
-            <p>Antiguo–Benta Berri, Donostia / San Sebastián</p>
-            <p class="visit-note">Frente al polideportivo de Benta Berri</p>
-          </address>
-          <figure class="map">
-            <div class="map-frame">
-              <div class="map-facade">
-                <svg class="map-art" viewBox="0 0 720 440" role="img" aria-label="Plano esquemático: el estudio CorporeVivo está en Zarautz Kalea, junto al polideportivo de Benta Berri" preserveAspectRatio="xMidYMid slice">
-                  <rect width="720" height="440" fill="#eef0ea"/>
-                  <g fill="#f8f6f3" stroke="#d8d3d0" stroke-width="1.5">
-                    <rect x="24" y="24" width="296" height="186" rx="6"/>
-                    <rect x="370" y="24" width="160" height="186" rx="6"/>
-                    <rect x="24" y="263" width="296" height="87" rx="6"/>
-                    <rect x="370" y="263" width="160" height="87" rx="6"/>
-                    <rect x="580" y="263" width="116" height="87" rx="6"/>
-                    <rect x="24" y="378" width="296" height="38" rx="6"/>
-                    <rect x="370" y="378" width="160" height="38" rx="6"/>
-                    <rect x="580" y="378" width="116" height="38" rx="6"/>
-                  </g>
-                  <rect x="580" y="24" width="116" height="186" rx="6" fill="#dcebd8" stroke="#b9d3b3" stroke-width="1.5"/>
-                  <text x="638" y="108" text-anchor="middle" font-family="'Source Sans 3 Variable',sans-serif" font-size="12" font-weight="600" fill="#4c6b46">Polideportivo</text>
-                  <text x="638" y="126" text-anchor="middle" font-family="'Source Sans 3 Variable',sans-serif" font-size="11" fill="#5e7a58">Benta Berri</text>
-                  <g stroke-linecap="round" fill="none">
-                    <path d="M0 250h720" stroke="#d8d3d0" stroke-width="34"/>
-                    <path d="M0 250h720" stroke="#ffffff" stroke-width="28"/>
-                    <path d="M350 0v440" stroke="#d8d3d0" stroke-width="26"/>
-                    <path d="M350 0v440" stroke="#ffffff" stroke-width="20"/>
-                    <path d="M0 370h720" stroke="#d8d3d0" stroke-width="18"/>
-                    <path d="M0 370h720" stroke="#ffffff" stroke-width="13"/>
-                  </g>
-                  <text x="24" y="230" font-family="'Source Sans 3 Variable',sans-serif" font-size="13" font-weight="600" fill="#5e534b">Zarautz Kalea</text>
-                  <rect x="110" y="266" width="160" height="84" rx="6" fill="#fdf1e5" stroke="#ef7c13" stroke-width="2"/>
-                  <g transform="translate(-60 46)">
-                    <circle cx="250" cy="250" r="19" fill="#ef7c13" opacity=".22"/>
-                    <path d="M250 234c-9.4 0-17 7.6-17 17 0 12.2 17 27 17 27s17-14.8 17-27c0-9.4-7.6-17-17-17z" fill="#ef7c13" stroke="#160d08" stroke-width="2"/>
-                    <circle cx="250" cy="251" r="5.5" fill="#160d08"/>
-                  </g>
-                  <g>
-                    <rect x="136" y="234" width="108" height="30" rx="15" fill="#160d08"/>
-                    <text x="190" y="254" text-anchor="middle" font-family="'Source Sans 3 Variable',sans-serif" font-size="14" font-weight="600" fill="#ffffff">CorporeVivo</text>
-                  </g>
-                </svg>
-                <div class="map-actions">
-                  <button class="btn btn-secondary map-load" type="button" data-map-src="https://www.google.com/maps?q=Zarautz%20Kalea%2C%20Antiguo-Benta%20Berri%2C%20Donostia&output=embed" data-map-title="Mapa del estudio en Zarautz Kalea, Antiguo–Benta Berri, Donostia">Cargar mapa</button>
-                </div>
-              </div>
-            </div>
-            <p class="map-note small">El mapa no carga nada de Google hasta que pulsas «Cargar mapa». <a href="https://www.google.com/maps/search/?api=1&query=Zarautz+Kalea+Antiguo+Benta+Berri+Donostia" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
-          </figure>
-          <div class="contact-card">
-          <h2 class="section-h" id="horario-titulo">Horario de atención</h2>
-          <dl class="hours" data-tz="Europe/Madrid" data-assumed>
-          <dt>Lunes a viernes</dt><dd>07:30–11:00 y 17:00–20:30</dd>
-          <dt>Sábado</dt><dd>10:00–13:00</dd>
-          <dt>Domingo</dt><dd>Cerrado</dd>
-        </dl>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- Mirrors the built /es/contacto/ page at commit time (branch feat/56-contacto-page, base 2ab617f). The studio map is drawn as an inline SVG so the artboard makes no external requests. -->
+<header class="nav"><a class="skip" href="#contenido">Saltar al contenido</a><div class="wrap"><ul class="site-nav-group site-nav-group--start"><li><a href="/es/">Inicio</a></li><li><a href="/es/">Método</a></li><li><a href="/es/">Servicios</a></li></ul><a class="site-logo" href="/es/" aria-label="CorporeVivo, inicio"><img class="logo-light" src="./assets/one-color-light.svg" alt="" width="1005" height="136"><img class="logo-colour" src="./assets/master-lockup-horizontal.svg" alt="" aria-hidden="true" width="1005" height="136"></a><ul class="site-nav-group site-nav-group--end"><li><a href="/es/">Sobre mí</a></li><li><a href="/es/contacto/">Contacto</a></li></ul><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menú"><svg class="i-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><svg class="i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><nav id="mobile-menu" class="mobile-menu" aria-label="Menú"><ul class="menu-list"><li><a href="/es/">Inicio</a></li><li><a href="/es/">Método</a></li><li><a href="/es/">Servicios</a></li><li><a href="/es/">Sobre mí</a></li><li><a href="/es/contacto/">Contacto</a></li></ul><div class="menu-theme"><div class="theme-switch" data-variant="text"><span class="theme-switch-label" id="tema-menu-label">Tema</span><div class="theme-opts" role="radiogroup" aria-labelledby="tema-menu-label"><label class="theme-opt"><input type="radio" name="tema-menu" value="device" data-theme-choice="device" checked><svg class="lucide-icon" data-icon="monitor" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2" /><path d="M8 21h8m-4-4v4" /></svg><span class="theme-opt-text">Automático</span></label><label class="theme-opt"><input type="radio" name="tema-menu" value="light" data-theme-choice="light"><svg class="lucide-icon" data-icon="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg><span class="theme-opt-text">Claro</span></label><label class="theme-opt"><input type="radio" name="tema-menu" value="dark" data-theme-choice="dark"><svg class="lucide-icon" data-icon="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><span class="theme-opt-text">Oscuro</span></label></div></div></div><nav class="language-switcher" aria-label="Idioma"><ul><li><a href="/es/contacto/" lang="es" hreflang="es" aria-current="page" data-switch-language="es">Español</a></li><li><a href="/eu/contacto/" lang="eu" hreflang="eu" data-switch-language="eu">Euskara</a></li><li><a href="/en/contacto/" lang="en" hreflang="en" data-switch-language="en">English</a></li></ul></nav></nav></header><script>// Site header script, inlined by SiteHeader.astro. Only function declarations at the top
+// level: every inline script on a page shares one global scope.
 
-  <section class="section alt" id="preguntas" aria-labelledby="faq-titulo">
-    <div class="wrap faq-layout">
-      <div class="faq-head">
-        <h2 id="faq-titulo">Preguntas frecuentes</h2>
-        <p class="lead">Si no encuentras tu duda, <a href="https://wa.me/34600000000?text=Hola%20Jes%C3%BAs%2C%20%C2%BFme%20puedes%20resolver%20una%20duda%20sobre%20CorporeVivo%3F" target="_blank" rel="noopener">escríbeme por WhatsApp</a> y la miramos.</p>
-      </div>
-      <div class="faq">
-        <details open>
-          <summary>¿Qué es la valoración inicial gratuita?</summary>
-          <div class="answer"><p>Es una primera sesión gratuita de unos 45 minutos para conocernos. Me cuentas cómo te mueves y qué te gustaría cambiar, y te propongo un camino claro para empezar.</p></div>
-        </details>
-        <details>
-          <summary>¿Tengo que estar en forma o haber entrenado antes?</summary>
-          <div class="answer"><p>No. Cada proceso parte de tu punto de partida. Si llevas tiempo sin moverte o nunca te has sentido a gusto en un gimnasio, aquí encuentras otro ritmo de trabajo.</p></div>
-        </details>
-        <details>
-          <summary>¿Cómo son las sesiones?</summary>
-          <div class="answer"><p>Hay sesiones individuales y en grupo reducido, con un máximo de 6 personas por grupo. Trabajamos movilidad, fuerza, coordinación y control, adaptado a cada persona.</p></div>
-        </details>
-        <details>
-          <summary>¿En qué idiomas das las sesiones?</summary>
-          <div class="answer"><p>En castellano y en euskera; el inglés, bajo petición.</p></div>
-        </details>
-        <details>
-          <summary>¿Dónde está el estudio y cómo llego?</summary>
-          <div class="answer"><p>Estamos en Zarautz Kalea, en el barrio de Antiguo–Benta Berri, en Donostia / San Sebastián, frente al polideportivo de Benta Berri. El mapa de esta página puedes abrirlo cuando quieras.</p></div>
-        </details>
-        <details>
-          <summary>¿Y si tengo molestias o una lesión?</summary>
-          <div class="answer"><p>Cuéntamelo en la valoración inicial. Adaptamos el trabajo a lo que tu cuerpo puede hacer hoy y, si hace falta, te pido que consultes antes con un profesional sanitario.</p></div>
-        </details>
-      </div>
-    </div>
-  </section>
-</main>
-<footer class="footer closing" id="pie">
-  <div class="wrap">
-    <div class="footer-call">
-      <address class="footer-contact">
-        <a class="footer-address" href="https://www.google.com/maps/search/?api=1&query=Zarautz+Kalea+Antiguo+Benta+Berri+Donostia" target="_blank" rel="noopener">Zarautz Kalea,<br>Antiguo–Benta Berri, Donostia / San Sebastián</a>
-        <p class="footer-address-note">Frente al polideportivo de Benta Berri</p>
-        <a class="num" href="tel:+34600000000">600 00 00 00</a>
-        <a href="https://wa.me/34600000000?text=Hola%20Jes%C3%BAs%2C%20te%20escribo%20desde%20la%20web%20de%20CorporeVivo.%20Llevo%20tiempo%20sin%20sentirme%20a%20gusto%20en%20mi%20cuerpo%20y%20nunca%20he%20encajado%20en%20un%20gimnasio.%20%C2%BFTe%20parece%20si%20hablamos%20de%20la%20valoraci%C3%B3n%20inicial%20gratuita%3F" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="mailto:jesus@corporevivo.com">jesus@corporevivo.com</a>
-      </address>
-      <nav aria-label="Navegación del pie">
-        <div class="footer-cols">
-          <ul>
-            <li><a href="#pendiente-metodo" title="Página «Método» pendiente de diseño">Método</a></li>
-            <li><a href="#pendiente-servicios" title="Página «Servicios» pendiente de diseño">Servicios</a></li>
-          </ul>
-          <ul>
-            <li><a href="#pendiente-sobre-mi" title="Página «Sobre mí» pendiente de diseño">Sobre mí</a></li>
-            <li><a href="#contenido" aria-current="page">Contacto</a></li>
-            <li><a href="https://tidycal.com/corporevivo/valoracion-inicial" target="_blank" rel="noopener">Reserva tu valoración inicial gratis</a></li>
-          </ul>
-          <ul class="footer-socials">
-            <li><a href="https://www.instagram.com/corporevivo/" target="_blank" rel="noopener" aria-label="Instagram @corporevivo"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>@corporevivo</a></li>
-            <li><a href="https://www.instagram.com/jesus_integral/" target="_blank" rel="noopener" aria-label="Instagram @jesus_integral"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>@jesus_integral</a></li>
-            <li><a href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.376.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.376-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a></li>
-            <li><a href="https://wa.me/34600000000?text=Hola%20Jes%C3%BAs%2C%20te%20escribo%20desde%20la%20web%20de%20CorporeVivo.%20Llevo%20tiempo%20sin%20sentirme%20a%20gusto%20en%20mi%20cuerpo%20y%20nunca%20he%20encajado%20en%20un%20gimnasio.%20%C2%BFTe%20parece%20si%20hablamos%20de%20la%20valoraci%C3%B3n%20inicial%20gratuita%3F" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a></li>
-          </ul>
-        </div>
-      </nav>
-    </div>
-    <div class="footer-legal-row">
-      <div class="footer-legal-line">
-        <p class="footer-legal">© CorporeVivo · Estudio de movimiento en Donostia.</p>
-        <div class="theme-switch">
-          <span class="theme-switch-label" id="tema-label">Tema</span>
-          <div class="theme-opts" role="radiogroup" aria-labelledby="tema-label">
-            <label><input type="radio" name="tema" value="device" checked><span>Automático</span></label>
-            <label><input type="radio" name="tema" value="light"><span>Claro</span></label>
-            <label><input type="radio" name="tema" value="dark"><span>Oscuro</span></label>
-          </div>
-        </div>
-      </div>
-      <div class="footer-name-row">
-        <p class="footer-name" id="footer-name" aria-hidden="true"><span class="footer-mark-w"><img class="footer-mark" src="./assets/symbol-only.svg" alt=""></span>CorporeVivo</p>
-      </div>
-    </div>
-  </div>
-</footer>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <filter id="tinta-opaca" color-interpolation-filters="sRGB">
-      <feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>
-    </filter>
-  </defs>
-</svg>
-<script>
-(function () {
-    var KEY = 'cv-theme';
-    var radios = document.querySelectorAll('input[name="tema"], input[name="tema-menu"]');
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (!radios.length) return;
-    var aplicarMeta = function () {
-      if (!meta) return;
-      var oscuro = document.documentElement.getAttribute('data-theme') === 'dark' ||
-        (!document.documentElement.hasAttribute('data-theme') &&
-          window.matchMedia('(prefers-color-scheme: dark)').matches);
-      meta.setAttribute('content', oscuro ? '#160d08' : '#ef7c13');
-    };
-    radios.forEach(function (r) {
-      r.checked = r.value === (document.documentElement.getAttribute('data-theme') || 'device');
-      r.addEventListener('change', function () {
-        if (!r.checked) return;
-        radios.forEach(function (o) { if (o !== r) o.checked = o.value === r.value; });
-        if (r.value === 'device') {
-          document.documentElement.removeAttribute('data-theme');
-          try { localStorage.removeItem(KEY); } catch (e) {}
-        } else {
-          document.documentElement.setAttribute('data-theme', r.value);
-          try { localStorage.setItem(KEY, r.value); } catch (e) {}
-        }
-        aplicarMeta();
-      });
-    });
-    aplicarMeta();
-  })();
+// The bar is transparent while the hero's bottom edge is below the bar's bottom edge.
+function heroCoversBar({ heroBottom, barHeight }) {
+  return heroBottom > barHeight;
+}
 
-(function () {
-    var nav = document.querySelector('.nav');
-    var btn = document.getElementById('menu-btn');
-    var panel = document.getElementById('menu-movil');
-    if (!nav || !btn || !panel) return;
-    var abierto = false;
-    var focoPrevio = null;
-    var focusables = function () {
-      return Array.prototype.slice.call(panel.querySelectorAll('a, input'));
-    };
-    var set = function (abrir, teclado) {
-      if (abrir === abierto) return;
-      abierto = abrir;
-      btn.setAttribute('aria-expanded', String(abrir));
-      nav.classList.toggle('menu-open', abrir);
-      document.documentElement.classList.toggle('menu-abierto', abrir);
-      panel.classList.remove('menu-foco-pointer');
-      if (abrir) {
-        focoPrevio = document.activeElement;
-        var primero = panel.querySelector('a, input');
-        if (primero) {
-          if (!teclado) {
-            panel.classList.add('menu-foco-pointer');
-            var quitarAnillo = function () {
-              panel.classList.remove('menu-foco-pointer');
-              panel.removeEventListener('keydown', quitarAnillo);
-            };
-            panel.addEventListener('keydown', quitarAnillo);
-          }
-          primero.focus();
-        }
-      } else {
-        if (focoPrevio && focoPrevio.isConnected) focoPrevio.focus({ preventScroll: true });
-        focoPrevio = null;
+// Scroll direction: a larger offset is scrolling down. An unchanged offset keeps the
+// previous direction.
+function nextGoingDown({ y, lastY, goingDown }) {
+  if (y > lastY) return true;
+  if (y < lastY) return false;
+  return goingDown;
+}
+
+// The bar hides once the threshold element's top has reached the threshold line
+// (the home's closing section uses the viewport top, 0 px) while scrolling down.
+// A focused header link or an open mobile menu keeps it visible.
+function barHidden({ closingTop, threshold = 0, goingDown, focused, menuOpen }) {
+  return closingTop <= threshold && goingDown && !focused && !menuOpen;
+}
+
+// Contacto has no closing section (#cierre): its threshold is the shared footer
+// (#pie), which is at least one viewport tall (footer.css min-height: 100vh). At
+// maximum scroll its top reaches only ~+0.2 px, so the 0 px home rule never hid
+// the bar on common desktop viewports (800, 900, 1080 px tall). The footer rule
+// hides once the footer has risen into the top half of the viewport, which every
+// viewport height reaches while the footer fills the screen.
+function footerBarHidden({ footerTop, viewportHeight, goingDown, focused, menuOpen }) {
+  return barHidden({
+    closingTop: footerTop,
+    threshold: viewportHeight / 2,
+    goingDown,
+    focused,
+    menuOpen,
+  });
+}
+
+// Focus group of the mobile menu: the button, then the panel's links and inputs.
+// Returns the index to focus when Tab or Shift+Tab leaves the group at either end, or
+// null when the browser moves focus itself. An index of -1 (focus outside the group)
+// is pulled in at the matching end.
+function menuTabTarget({ length, index, shiftKey }) {
+  if (shiftKey && index <= 0) return length - 1;
+  if (!shiftKey && (index === length - 1 || index === -1)) return 0;
+  return null;
+}
+
+function enhanceSiteHeader() {
+  const header = document.querySelector('.nav');
+  const hero = document.getElementById('top');
+
+  // Opaque by default. The initial state is set once, synchronously, so nothing flashes on load.
+  if (header && hero && 'IntersectionObserver' in window) {
+    const heroIo = new IntersectionObserver(
+      (entries) => {
+        header.classList.toggle('nav--hero', entries[0].isIntersecting);
+      },
+      { rootMargin: -header.offsetHeight + 'px 0px 0px 0px', threshold: 0 },
+    );
+    header.classList.toggle(
+      'nav--hero',
+      heroCoversBar({ heroBottom: hero.getBoundingClientRect().bottom, barHeight: header.offsetHeight }),
+    );
+    heroIo.observe(hero);
+  }
+
+  // Desktop only (≥ 1025 px): below it the bar never hides. The class is re-checked on
+  // every scroll frame, because an intersection observer misses the exact crossing.
+  // The threshold is the home's closing section (#cierre); a page without one
+  // (Contacto) uses the shared footer (#pie) with the reachable footer rule.
+  const closing = document.getElementById('cierre') || document.getElementById('pie');
+  if (header && closing && 'requestAnimationFrame' in window) {
+    const usesFooter = closing.id !== 'cierre';
+    const desktop = window.matchMedia('(min-width: 1025px)');
+    let hideTicking = false;
+    let lastY = window.pageYOffset;
+    let goingDown = false;
+    const apply = () => {
+      hideTicking = false;
+      if (!desktop.matches) {
+        header.classList.remove('nav--hidden');
+        return;
       }
+      const closingTop = closing.getBoundingClientRect().top;
+      const focused = header.contains(document.activeElement);
+      const menuOpen = header.classList.contains('menu-open');
+      const hidden = usesFooter
+        ? footerBarHidden({
+            footerTop: closingTop,
+            viewportHeight: window.innerHeight,
+            goingDown,
+            focused,
+            menuOpen,
+          })
+        : barHidden({ closingTop, goingDown, focused, menuOpen });
+      header.classList.toggle('nav--hidden', hidden);
     };
-    btn.addEventListener('click', function (e) { set(!abierto, e.detail === 0); });
-    panel.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('a') : null;
-      if (a) { focoPrevio = btn; set(false); }
-    });
-    document.addEventListener('keydown', function (e) {
-      if (!abierto) return;
-      if (e.key === 'Escape') { e.preventDefault(); set(false); return; }
-      if (e.key !== 'Tab') return;
-      var grupo = [btn].concat(focusables());
-      var i = grupo.indexOf(document.activeElement);
-      if (e.shiftKey && i <= 0) { grupo[grupo.length - 1].focus(); e.preventDefault(); }
-      else if (!e.shiftKey && (i === grupo.length - 1 || i === -1)) { grupo[0].focus(); e.preventDefault(); }
-    });
-    var mq = window.matchMedia('(min-width: 1025px)');
-    var alCambiar = function () {
-      if (mq.matches && abierto) { focoPrevio = null; set(false); }
+    const onHideScroll = () => {
+      const y = window.pageYOffset;
+      goingDown = nextGoingDown({ y, lastY, goingDown });
+      lastY = y;
+      if (hideTicking) return;
+      hideTicking = true;
+      requestAnimationFrame(apply);
     };
-    if (mq.addEventListener) mq.addEventListener('change', alCambiar);
-    else if (mq.addListener) mq.addListener(alCambiar);
-  })();
+    window.addEventListener('scroll', onHideScroll, { passive: true });
+    window.addEventListener('resize', onHideScroll);
+    apply();
+  }
 
-(function () {
-    var btn = document.querySelector('.map-load');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      var frame = btn.closest('.map-frame');
-      if (!frame) return;
-      var src = btn.getAttribute('data-map-src');
-      var title = btn.getAttribute('data-map-title') || 'Mapa';
-      if (!src) return;
-      frame.innerHTML = '';
-      var iframe = document.createElement('iframe');
-      iframe.className = 'map-iframe';
-      iframe.src = src;
-      iframe.title = title;
-      iframe.loading = 'lazy';
-      iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      iframe.setAttribute('allowfullscreen', '');
-      frame.appendChild(iframe);
-      iframe.focus();
-    });
-  })();
-</script>
+  // Mobile menu: reveals with aria-expanded; a link click, Escape or a desktop viewport
+  // closes it; Tab stays between the button and the panel; the page does not scroll behind it.
+  const btn = document.getElementById('menu-btn');
+  const panel = document.getElementById('mobile-menu');
+  if (!header || !btn || !panel) return;
+  let open = false;
+  const set = (next) => {
+    if (next === open) return;
+    open = next;
+    btn.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('menu-open', open);
+    document.documentElement.classList.toggle('menu-open-scroll', open);
+  };
+  btn.addEventListener('click', () => {
+    set(!open);
+  });
+  panel.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (a) set(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!open) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      set(false);
+      btn.focus();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    const group = [btn, ...panel.querySelectorAll('a, input')];
+    const target = menuTabTarget({ length: group.length, index: group.indexOf(document.activeElement), shiftKey: e.shiftKey });
+    if (target !== null) {
+      group[target].focus();
+      e.preventDefault();
+    }
+  });
+  const mq = window.matchMedia('(min-width: 1025px)');
+  const onViewportChange = () => {
+    if (mq.matches && open) set(false);
+  };
+  if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhanceSiteHeader);
+else enhanceSiteHeader();</script><main id="contenido"><section class="contacto" id="contacto" aria-labelledby="contacto-title"><div class="wrap"><div class="contacto-head"><h1 id="contacto-title">Contacto</h1><p class="lead">Escríbeme por WhatsApp, correo o teléfono, o pásate por el estudio. Estamos en Donostia, frente al polideportivo de Benta Berri.</p></div><div class="contacto-grid"><div class="contacto-col contacto-col--main"><div class="contacto-card contacto-card--channels"><h2 class="contacto-section-title" id="channels-title">Formas de contacto</h2><ul class="channels" aria-labelledby="channels-title"><li class="channel"><span class="channel-icon" aria-hidden="true"><svg class="social-mark" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></span><div class="channel-body"><h3 class="channel-title">WhatsApp</h3><p class="channel-detail">Abre WhatsApp con este mensaje ya escrito; puedes cambiarlo antes de enviarlo.</p><form class="wa-form" action="https://wa.me/34611130657" method="get" target="_blank"><label class="wa-label" for="wa-message-es">Tu mensaje</label><textarea class="wa-message" id="wa-message-es" name="text" rows="4">Hola Jesús, te escribo desde la web de CorporeVivo. Llevo tiempo sin sentirme a gusto en mi cuerpo y nunca he encajado en un gimnasio. ¿Te parece si hablamos de la valoración inicial gratuita?</textarea><button class="btn btn-secondary channel-action" type="submit"><svg class="social-mark" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>Escribir por WhatsApp</button></form></div></li><li class="channel"><span class="channel-icon" aria-hidden="true"><svg class="lucide-icon" data-icon="mail" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg></span><div class="channel-body"><h3 class="channel-title">Correo electrónico</h3><p class="channel-detail">Para dudas más largas o si prefieres escribir con calma.</p><a class="channel-link" href="mailto:jesus@corporevivo.com">jesus@corporevivo.com</a></div></li><li class="channel"><span class="channel-icon" aria-hidden="true"><svg class="lucide-icon" data-icon="phone" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z" /></svg></span><div class="channel-body"><h3 class="channel-title">Teléfono</h3><p class="channel-detail">Si prefieres hablar por teléfono.</p><a class="channel-link num" href="tel:+34611130657">611 13 06 57</a></div></li></ul><h3 class="channel-title contactos-socials-title">Redes</h3><ul class="social-inline"><li><a href="https://www.instagram.com/corporevivo/" target="_blank" rel="noopener" aria-label="Instagram @corporevivo"><span class="channel-icon" aria-hidden="true"><svg class="social-mark" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></svg></span><span>@corporevivo</span></a></li><li><a href="https://www.instagram.com/jesus_integral/" target="_blank" rel="noopener" aria-label="Instagram @jesus_integral"><span class="channel-icon" aria-hidden="true"><svg class="social-mark" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></svg></span><span>@jesus_integral</span></a></li></ul></div><div class="booking-card"><h3 class="contacto-card-title">Valoración inicial gratuita y sin compromiso</h3><p class="booking-lead">El primer paso no es hacer más. Es empezar a escucharte.</p><p>Si quieres cuidar tu cuerpo, mejorar tu movilidad o recuperar confianza en el movimiento, podemos empezar por conocerte.</p><a class="btn btn-primary" href="/es/" target="_blank" rel="noopener">Reserva tu valoración inicial gratis</a></div></div><div class="contacto-col contacto-col--visit"><h2 class="contacto-section-title" id="visit-title">Dónde estamos</h2><address class="visit-address"><p class="visit-street">Zarautz Kalea</p><p>Antiguo–Benta Berri, Donostia / San Sebastián</p><p class="visit-note">Frente al polideportivo de Benta Berri</p></address><figure class="map"><div class="map-frame"><svg class="map-art" viewBox="0 0 720 440" role="img" aria-label="Plano esquemático: el estudio CorporeVivo está en Zarautz Kalea, junto al polideportivo de Benta Berri" preserveAspectRatio="xMidYMid slice">
+                <rect width="720" height="440" fill="#eef0ea"/>
+                <g fill="#f8f6f3" stroke="#d8d3d0" stroke-width="1.5">
+                  <rect x="24" y="24" width="296" height="186" rx="6"/>
+                  <rect x="370" y="24" width="160" height="186" rx="6"/>
+                  <rect x="24" y="263" width="296" height="87" rx="6"/>
+                  <rect x="370" y="263" width="160" height="87" rx="6"/>
+                  <rect x="580" y="263" width="116" height="87" rx="6"/>
+                  <rect x="24" y="378" width="296" height="38" rx="6"/>
+                  <rect x="370" y="378" width="160" height="38" rx="6"/>
+                  <rect x="580" y="378" width="116" height="38" rx="6"/>
+                </g>
+                <rect x="580" y="24" width="116" height="186" rx="6" fill="#dcebd8" stroke="#b9d3b3" stroke-width="1.5"/>
+                <text x="638" y="108" text-anchor="middle" font-family="'Source Sans 3 Variable',sans-serif" font-size="12" font-weight="600" fill="#4c6b46">Polideportivo</text>
+                <text x="638" y="126" text-anchor="middle" font-family="'Source Sans 3 Variable',sans-serif" font-size="11" fill="#5e7a58">Benta Berri</text>
+                <g stroke-linecap="round" fill="none">
+                  <path d="M0 250h720" stroke="#d8d3d0" stroke-width="34"/>
+                  <path d="M0 250h720" stroke="#ffffff" stroke-width="28"/>
+                  <path d="M350 0v440" stroke="#d8d3d0" stroke-width="26"/>
+                  <path d="M350 0v440" stroke="#ffffff" stroke-width="20"/>
+                  <path d="M0 370h720" stroke="#d8d3d0" stroke-width="18"/>
+                  <path d="M0 370h720" stroke="#ffffff" stroke-width="13"/>
+                </g>
+                <text x="24" y="230" font-family="'Source Sans 3 Variable',sans-serif" font-size="13" font-weight="600" fill="#5e534b">Zarautz Kalea</text>
+                <rect x="110" y="266" width="160" height="84" rx="6" fill="#fdf1e5" stroke="#ef7c13" stroke-width="2"/>
+                <g transform="translate(-60 46)">
+                  <circle cx="250" cy="250" r="19" fill="#ef7c13" opacity=".22"/>
+                  <path d="M250 234c-9.4 0-17 7.6-17 17 0 12.2 17 27 17 27s17-14.8 17-27c0-9.4-7.6-17-17-17z" fill="#ef7c13" stroke="#160d08" stroke-width="2"/>
+                  <circle cx="250" cy="251" r="5.5" fill="#160d08"/>
+                </g>
+                <g>
+                  <rect x="136" y="234" width="108" height="30" rx="15" fill="#160d08"/>
+                  <text x="190" y="254" text-anchor="middle" font-family="'Source Sans 3 Variable',sans-serif" font-size="14" font-weight="600" fill="#ffffff">CorporeVivo</text>
+                </g>
+              </svg></div><div class="map-actions"><a class="btn btn-secondary map-open" href="https://maps.app.goo.gl/7YbRJiiqREWFkVAf8" target="_blank" rel="noopener">Abrir en Google Maps</a></div></figure><div class="contacto-card contacto-card--hours"><h2 class="contacto-section-title" id="hours-title">Horario de atención</h2><dl class="hours" aria-labelledby="hours-title"><div class="hours-row"><dt>Lunes a viernes</dt><dd>10:00–20:00</dd></div><div class="hours-row"><dt>Sábado</dt><dd>Cerrado</dd></div><div class="hours-row"><dt>Domingo</dt><dd>Cerrado</dd></div></dl></div></div></div></div></section><section class="contacto-faq alt" id="preguntas" aria-labelledby="faq-title"><div class="wrap faq-layout"><div class="faq-head"><h2 id="faq-title">Preguntas frecuentes</h2><p class="lead faq-lead">Si no encuentras tu duda, <a href="https://wa.me/34611130657?text=Hola%20Jes%C3%BAs%2C%20%C2%BFme%20puedes%20resolver%20una%20duda%20sobre%20CorporeVivo%3F" target="_blank" rel="noopener">escríbeme por WhatsApp</a> y la miramos.</p></div><div class="faq"><details open><summary>¿Necesito estar en buena forma para empezar?</summary><div class="answer"><p>No. En CorporeVivo cada proceso se adapta al punto de partida de cada persona. No importa tu edad, experiencia o condición física actual. Lo importante es tener la disposición de empezar y comprometerte con tu proceso.</p></div></details><details><summary>¿Qué diferencia a CorporeVivo de un gimnasio tradicional?</summary><div class="answer"><p>Aquí no vienes únicamente a entrenar. Te acompaño a recuperar una mejor relación con tu cuerpo a través del movimiento consciente, combinando fuerza, movilidad, respiración y educación corporal para mejorar tu bienestar y tu calidad de vida.</p></div></details><details><summary>¿Cómo sé cuál es el acompañamiento más adecuado para mí?</summary><div class="answer"><p>Todo comienza con una primera valoración. En esa sesión analizaremos tus necesidades, objetivos y punto de partida para recomendarte el nivel de acompañamiento que mejor se adapte a ti, respetando siempre tu ritmo y tus circunstancias.</p></div></details></div></div></section></main><script>// Language resolver and switcher logic for CorporeVivo — issue #8, ADR 0002
+// fallback table.
+//
+// Pure ESM module: no Node or import-time side effects. The unit tests import
+// it directly; at build time the same source is inlined verbatim (by stripping
+// its single trailing export statement) into the root page and, for the T2
+// switcher, into every language page — each with a different entry call
+// (`detectRedirect()` / `enhanceSwitcher()`) appended after the body. The
+// browser therefore runs byte-for-byte the logic the tests cover, with no
+// duplicate copy of the table or of the switcher mapping.
+//
+// The `detect*` / `enhance*` / `remember*` entry points touch `window` and
+// `document` but are never called at import time; the pure functions they wrap
+// are what the tests cover.
+
+// Rule for an ordered list of device language tags (navigator.languages /
+// Accept-Language order, most preferred first): walk the list and decide on
+// the first tag that maps to a supported rule — eu* → eu, es* or one of
+// Spain's other local languages → es. Tags that map to neither are skipped,
+// because a later preference can still name a supported language; if no tag
+// does:
+//   - empty or missing list → es (spec S4: the device told us nothing, and
+//     Spanish is the default language);
+//   - list with only unsupported tags → en ("everything else").
+
+// Spain's local languages other than Basque, keyed by primary subtag (the
+// part before the first "-" of a tag like "ca-ES"): Catalan (ca), Galician
+// (gl), Galician-Asturian (glc), Asturian (ast), Occitan/Aranese (oc),
+// Aragonese (an), Extremaduran (ext). The set stays open — the ADR writes
+// "…" — but anything unknown resolves to en, never to es.
+const SPAIN_LOCAL = new Set(['ca', 'gl', 'glc', 'ast', 'oc', 'an', 'ext']);
+
+const LANGUAGE_PATHS = { es: '/es/', eu: '/eu/', en: '/en/' };
+
+// localStorage key for the language switcher's remembered manual choice (T2).
+// A remembered choice always wins over device detection.
+const MANUAL_CHOICE_KEY = 'corporevivo:language';
+
+function primarySubtag(tag) {
+  return String(tag).trim().toLowerCase().split('-')[0];
+}
+
+function resolveLanguage(tags) {
+  let sawTag = false;
+  for (const tag of Array.isArray(tags) ? tags : []) {
+    const primary = primarySubtag(tag);
+    if (!primary) continue;
+    sawTag = true;
+    if (primary === 'eu') return 'eu';
+    if (primary === 'es' || SPAIN_LOCAL.has(primary)) return 'es';
+  }
+  return sawTag ? 'en' : 'es';
+}
+
+// The root `/` redirect decision (spec S3): a remembered manual choice wins
+// over detection; an invalid remembered value falls back to detection.
+function pickRedirectPath({ manualChoice = null, languages = [] } = {}) {
+  if (manualChoice && LANGUAGE_PATHS[manualChoice]) {
+    return LANGUAGE_PATHS[manualChoice];
+  }
+  return LANGUAGE_PATHS[resolveLanguage(languages)];
+}
+
+// The switcher's path mapping (spec S5): the equivalent page of `path` in
+// `targetLang`. The language is the first path segment (`/es/…`), and inner
+// pages keep the same slug in every language, so only that segment changes —
+// future inner pages keep working without changes here. Returns null for a
+// path outside the language routes or an unsupported target language.
+function switchPath({ path, targetLang }) {
+  if (!LANGUAGE_PATHS[targetLang]) return null;
+  const segments = String(path).split('/');
+  if (!LANGUAGE_PATHS[segments[1]]) return null;
+  segments[1] = targetLang;
+  return segments.join('/');
+}
+
+// The switcher link for a target language: the equivalent path plus the
+// current section anchor, so switching keeps the same section (spec S5).
+// `hash` is the anchor name without the leading '#'; without one the plain
+// equivalent link is returned — the no-JS behaviour.
+function switchHref({ path, targetLang, hash = '' }) {
+  const target = switchPath({ path, targetLang });
+  if (!target) return null;
+  return hash ? `${target}#${hash}` : target;
+}
+
+// The storage entry the switcher writes when the visitor picks a language
+// (spec S5): the shared MANUAL_CHOICE_KEY and the chosen language code, the
+// same shape the root redirect reads. The pure shape is what the tests cover.
+function choiceEntry(lang) {
+  if (!LANGUAGE_PATHS[lang]) return null;
+  return { key: MANUAL_CHOICE_KEY, value: lang };
+}
+
+// Runs only in the browser, from the inline script on the language pages.
+function rememberChoice(lang) {
+  const entry = choiceEntry(lang);
+  if (!entry) return;
+  try {
+    window.localStorage.setItem(entry.key, entry.value);
+  } catch {
+    // Storage can be unavailable (private mode, blocked); the link still
+    // navigates and detection simply keeps deciding next time.
+  }
+}
+
+// Runs only in the browser, from the inline script on the language pages:
+// rewrites each switcher link to carry the current section anchor (when
+// present) and stores the manual choice on click, so it wins over detection
+// on the next root visit (spec S5).
+function enhanceSwitcher() {
+  const hash = window.location.hash.slice(1);
+  for (const link of document.querySelectorAll('[data-switch-language]')) {
+    const targetLang = link.getAttribute('data-switch-language');
+    if (hash) {
+      const withHash = switchHref({
+        path: link.getAttribute('href'),
+        targetLang,
+        hash,
+      });
+      if (withHash) link.setAttribute('href', withHash);
+    }
+    link.addEventListener('click', () => rememberChoice(targetLang));
+  }
+}
+
+// Runs only in the browser, from the inlined script on the root page.
+function detectRedirect() {
+  let manualChoice = null;
+  try {
+    manualChoice = window.localStorage.getItem(MANUAL_CHOICE_KEY);
+  } catch {
+    // Storage can be unavailable (private mode, blocked); detection proceeds.
+  }
+  const languages = navigator.languages?.length
+    ? [...navigator.languages]
+    : navigator.language
+      ? [navigator.language]
+      : [];
+  window.location.replace(pickRedirectPath({ manualChoice, languages }));
+}
+enhanceSwitcher();</script><footer class="footer" id="pie"><div class="wrap"><div class="footer-top"><address class="footer-contact"><a class="footer-address" href="https://maps.app.goo.gl/bv62j5JbMxi23bSL8" target="_blank" rel="noopener">Zarautz Kalea, 33<br>20018 Donostia / San Sebastián</a><p class="footer-address-note">Frente al polideportivo de Benta Berri</p><a href="https://wa.me/34611130657?text=Hola%20Jes%C3%BAs%2C%20te%20escribo%20desde%20la%20web%20de%20CorporeVivo.%20Llevo%20tiempo%20sin%20sentirme%20a%20gusto%20en%20mi%20cuerpo%20y%20nunca%20he%20encajado%20en%20un%20gimnasio.%20%C2%BFTe%20parece%20si%20hablamos%20de%20la%20valoraci%C3%B3n%20inicial%20gratuita%3F" target="_blank" rel="noopener" aria-label="WhatsApp: 611 13 06 57">611 13 06 57</a><a href="mailto:jesus@corporevivo.com">jesus@corporevivo.com</a></address><nav class="footer-groups" aria-label="Navegación del pie"><section class="footer-group"><h2 class="footer-group-title">Explora</h2><ul><li><a href="/es/">Inicio</a></li><li><a href="/es/">Método</a></li><li><a href="/es/">Servicios</a></li><li><a href="/es/">Sobre mí</a></li><li><a href="/es/contacto/#preguntas">FAQ</a></li><li><a href="/es/contacto/">Contacto</a></li></ul></section><section class="footer-group"><h2 class="footer-group-title">Actúa</h2><ul><li><a class="footer-cta" href="/es/" target="_blank" rel="noopener">Reserva tu valoración inicial gratis</a></li></ul></section><section class="footer-group"><h2 class="footer-group-title">Síguenos</h2><ul class="footer-socials"><li><a class="footer-social" href="https://www.instagram.com/corporevivo/" target="_blank" rel="noopener" aria-label="Instagram @corporevivo"><svg class="social-mark" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></svg><span class="footer-social-handle">@corporevivo</span></a></li><li><a class="footer-social" href="https://www.instagram.com/jesus_integral/" target="_blank" rel="noopener" aria-label="Instagram @jesus_integral"><svg class="social-mark" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></svg><span class="footer-social-handle">@jesus_integral</span></a></li><li><a class="footer-social" href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts" target="_blank" rel="noopener" aria-label="YouTube"><svg class="social-mark" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg><span class="footer-social-label">YouTube</span></a></li><li><a class="footer-social" href="https://wa.me/34611130657?text=Hola%20Jes%C3%BAs%2C%20te%20escribo%20desde%20la%20web%20de%20CorporeVivo.%20Llevo%20tiempo%20sin%20sentirme%20a%20gusto%20en%20mi%20cuerpo%20y%20nunca%20he%20encajado%20en%20un%20gimnasio.%20%C2%BFTe%20parece%20si%20hablamos%20de%20la%20valoraci%C3%B3n%20inicial%20gratuita%3F" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="social-mark" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg><span class="footer-social-label">WhatsApp</span></a></li></ul></section></nav></div><div class="footer-bottom"><p class="footer-credit">Con mucho ❤️, de <a href="https://github.com/rubensedev" target="_blank" rel="noopener">@rubensedev</a></p><div class="footer-centre"><p class="footer-legal">© CorporeVivo · Estudio de movimiento en Donostia.</p><p class="footer-legal-links">Aviso legal · Privacidad</p></div><div class="footer-switches"><nav class="language-switcher" aria-label="Idioma"><ul><li><a href="/es/contacto/" lang="es" hreflang="es" aria-current="page" data-switch-language="es">Español</a></li><li><a href="/eu/contacto/" lang="eu" hreflang="eu" data-switch-language="eu">Euskara</a></li><li><a href="/en/contacto/" lang="en" hreflang="en" data-switch-language="en">English</a></li></ul></nav><div class="theme-switch" data-variant="icons"><span class="theme-switch-label" id="tema-label">Tema</span><div class="theme-opts" role="radiogroup" aria-labelledby="tema-label"><label class="theme-opt"><input type="radio" name="tema" value="device" data-theme-choice="device" checked><svg class="lucide-icon" data-icon="monitor" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2" /><path d="M8 21h8m-4-4v4" /></svg><span class="theme-opt-text">Automático</span></label><label class="theme-opt"><input type="radio" name="tema" value="light" data-theme-choice="light"><svg class="lucide-icon" data-icon="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg><span class="theme-opt-text">Claro</span></label><label class="theme-opt"><input type="radio" name="tema" value="dark" data-theme-choice="dark"><svg class="lucide-icon" data-icon="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><span class="theme-opt-text">Oscuro</span></label></div></div></div></div><div class="footer-name-row"><p class="footer-name" id="footer-name" aria-hidden="true"><span class="footer-mark-w"><img class="footer-mark" src="./assets/symbol-only.svg" alt=""></span>CorporeVivo</p></div></div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="tinta-opaca" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"></feFuncA></feComponentTransfer></filter></defs></svg></footer><script>// Footer logo reveal, inlined by SiteFooter.astro. Only function declarations at the top
+// level: every inline script on a page shares one global scope.
+//
+// The row sits in normal flow at the very end of the page, and the reveal runs on a
+// clock, not on a scroll runway. When the row arrives, three phases play:
+//   1 the pictogram and the centre letters rise from below in a fade and a blur;
+//   2 the other letters follow outward from the centre (the delay grows with the
+//     distance to the centre, through the CSS variable --d);
+//   3 the blur clears and the name settles.
+// Without script or under reduced motion the markup keeps the static resting state.
+
+// The reveal decision from the visible ratio of the logo row: 'in' at least half visible,
+// 'out' below 15 % visible, null in between (the state holds). The gap keeps a small scroll
+// up at the page end from snapping the visible logo back to hidden.
+function revealPhase(ratio) {
+  if (ratio >= 0.5) return 'in';
+  if (ratio < 0.15) return 'out';
+  return null;
+}
+
+// Distance of a letter from the centre letter, as the CSS value of --d: 0 at the centre
+// and 1 at the outermost letter.
+function letterDistance({ index, count }) {
+  const centre = (count - 1) / 2;
+  return centre ? (Math.abs(index - centre) / centre).toFixed(3) : '0';
+}
+
+// The name's characters, one per UTF-16 code unit, without surrounding whitespace.
+function nameLetters(text) {
+  return text.trim().split('');
+}
+
+function enhanceFooterName() {
+  const row = document.querySelector('.footer-name-row');
+  const name = document.getElementById('footer-name');
+  if (!row || !name) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  const mark = name.querySelector('.footer-mark-w');
+  const chars = nameLetters(name.textContent || '');
+  name.textContent = '';
+  if (mark) name.appendChild(mark);
+  const letters = chars.map((char) => {
+    const span = document.createElement('span');
+    span.textContent = char;
+    name.appendChild(span);
+    return span;
+  });
+  letters.forEach((span, i) => {
+    span.style.setProperty('--d', letterDistance({ index: i, count: letters.length }));
+  });
+  if (mark) mark.style.setProperty('--d', '1');
+  name.classList.add('footer-name--armed');
+  // The row is the element that reaches the viewport: the name is taller than the cut.
+  const io = new IntersectionObserver(
+    (entries) => {
+      const phase = revealPhase(entries[0].intersectionRatio);
+      if (phase === 'in') name.classList.add('is-in');
+      else if (phase === 'out') name.classList.remove('is-in');
+    },
+    { threshold: [0, 0.15, 0.5, 1] },
+  );
+  io.observe(row);
+}
+enhanceFooterName();</script>
 </body>
 </html>
