@@ -6,13 +6,13 @@ import testimonialsTrackSource from '../src/scripts/testimonials-track.mjs?raw';
 // The testimonials scroll's pure parts, run the way the page runs them: the shared
 // helper first, then the module, composed by inlineScript, so clamp01 resolves as
 // it does in the browser.
-const { quoteRevealed, testimonialProgress } = new Function(
+const { quoteRevealed, testimonialProgress, videoEmbedUrl } = new Function(
   inlineScript(
     [
       { name: 'scroll-progress.mjs', source: scrollProgressSource },
       { name: 'testimonials-track.mjs', source: testimonialsTrackSource },
     ],
-    ['return { quoteRevealed, testimonialProgress };'],
+    ['return { quoteRevealed, testimonialProgress, videoEmbedUrl };'],
   ),
 )();
 
@@ -63,5 +63,19 @@ describe('quoteRevealed', () => {
 
   it('a settled run shows every quote, whatever the progress', () => {
     expect([0, 1, 2, 3].map((i) => reveal(i, 0, true))).toEqual([true, true, true, true]);
+  });
+});
+
+describe('videoEmbedUrl', () => {
+  it('builds the very-own youtube-nocookie embed with autoplay, rel=0 and playsinline', () => {
+    expect(videoEmbedUrl('fGnZ_eA4T8o')).toBe(
+      'https://www.youtube-nocookie.com/embed/fGnZ_eA4T8o?autoplay=1&rel=0&playsinline=1',
+    );
+  });
+
+  it('encodes the id so an id cannot break the embed URL', () => {
+    expect(videoEmbedUrl('a&b?c')).toBe(
+      'https://www.youtube-nocookie.com/embed/a%26b%3Fc?autoplay=1&rel=0&playsinline=1',
+    );
   });
 });

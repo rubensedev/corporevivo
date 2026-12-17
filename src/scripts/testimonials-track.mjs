@@ -1,6 +1,17 @@
 // Testimonials scroll, inlined after scroll-progress.mjs. The section pins; the
 // scroll sweeps the video rail horizontally and moves the quote mosaic (vertically
-// on desktop, horizontally below 1025 px).
+// on desktop, horizontally below 1025 px). The video facades are click-to-load:
+// nothing loads from YouTube until the visitor plays one.
+
+// The no-cookie embed URL of one video testimonial: autoplay on the visitor's
+// click, related videos limited to the channel, and inline playback on phones.
+function videoEmbedUrl(id) {
+  return (
+    'https://www.youtube-nocookie.com/embed/' +
+    encodeURIComponent(id) +
+    '?autoplay=1&rel=0&playsinline=1'
+  );
+}
 
 // Progress 0 to 1 of the pinned run. Desktop runs from the section top; mobile runs
 // from the pin's flow position (pinTop), because the heading block sits in flow above
@@ -19,18 +30,39 @@ function quoteRevealed({ index, count, progress, settled }) {
 function enhanceTestimonials() {
   const section = document.querySelector('[data-testimonials]');
   if (!section) return;
+
+  // Click-to-load privacy facade: a native button, so click, tap and Enter/Space
+  // all fire this handler. The facade is replaced by a lazy 9:16
+  // youtube-nocookie iframe; no third party loads before it.
+  section.querySelectorAll('[data-video-facade]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const id = button.getAttribute('data-video-id');
+      if (!id) return;
+      const frame = document.createElement('iframe');
+      frame.className = 'video-frame';
+      frame.src = videoEmbedUrl(id);
+      frame.title = button.getAttribute('data-video-title') || '';
+      frame.loading = 'lazy';
+      frame.allow = 'autoplay; encrypted-media';
+      frame.setAttribute('allowfullscreen', '');
+      frame.setAttribute('frameborder', '0');
+      button.replaceWith(frame);
+    });
+  });
+
   const rail = section.querySelector('[data-testimonials-rail]');
   const mosaic = section.querySelector('[data-testimonials-mosaic]');
   const reel = section.querySelector('.testi-reel');
   const pin = section.querySelector('.testi-pin');
   const cta = section.querySelector('.channel-cta');
+  const reviews = section.querySelector('.reviews-link');
   if (!rail || !mosaic || !reel || !pin || !cta) return;
   const desktop = window.matchMedia('(min-width: 1025px)').matches;
   if (!motionAllowed({ reducedMotion: prefersReducedMotion(), hasRaf: 'requestAnimationFrame' in window })) return;
   document.documentElement.classList.add('fx');
-  // Below the desktop breakpoint the pinned screen holds the shorts, the quote strip and
-  // the channel link. The heading and intro move into the flow before the pin, inside
-  // their own wrap, so they scroll away first.
+  // Below the desktop breakpoint the pinned screen holds the shorts, the quote strip, the
+  // reviews link and the channel link. The heading and intro move into the flow before
+  // the pin, inside their own wrap, so they scroll away first.
   const mobile = !desktop;
   let head = null;
   if (mobile) {
@@ -66,14 +98,20 @@ function enhanceTestimonials() {
       pinTop = head
         ? head.offsetTop + head.offsetHeight + Math.max(headMb, pinMt)
         : 0;
-      // The still height leaves room for the strip and the link: the strip's tallest card,
-      // the pin's gaps and the link. These are box sizes the slot height cannot change, so
-      // setting the variable never feeds back into the measure.
-      const gaps = (parseFloat(getComputedStyle(pin).rowGap) || 0) * 2;
-      // The link's own top margin counts too: without it the link overflows the pin by
-      // exactly that margin.
+      // The still height leaves room for the strip, the reviews link and the channel
+      // link: the strip's tallest card, the pin's gaps and the boxes below. These are
+      // box sizes the slot height cannot change, so setting the variable never feeds
+      // back into the measure.
+      const gap = parseFloat(getComputedStyle(pin).rowGap) || 0;
+      const gaps = gap * (2 + (reviews ? 1 : 0));
+      // The links' own top margins count too: without them the links overflow the pin
+      // by exactly that margin.
       const ctaMt = parseFloat(getComputedStyle(cta).marginTop) || 0;
-      const fit = Math.round(mosaic.offsetHeight + cta.offsetHeight + ctaMt + gaps);
+      const reviewsMt = reviews ? parseFloat(getComputedStyle(reviews).marginTop) || 0 : 0;
+      const reviewsH = reviews ? reviews.offsetHeight : 0;
+      const fit = Math.round(
+        mosaic.offsetHeight + reviewsH + reviewsMt + cta.offsetHeight + ctaMt + gaps,
+      );
       if (Math.abs((parseFloat(section.style.getPropertyValue('--testi-fit')) || 0) - fit) > 1) {
         section.style.setProperty('--testi-fit', fit + 'px');
       }
@@ -101,4 +139,4 @@ function enhanceTestimonials() {
   followScroll(update);
 }
 
-export { enhanceTestimonials, quoteRevealed, testimonialProgress };
+export { enhanceTestimonials, quoteRevealed, testimonialProgress, videoEmbedUrl };

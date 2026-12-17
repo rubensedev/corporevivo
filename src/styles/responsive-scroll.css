@@ -119,8 +119,12 @@
     margin-inline: var(--gut);
   }
 
-  html.fx .channel-cta {
+  html.fx .reviews-link {
     order: 3;
+  }
+
+  html.fx .channel-cta {
+    order: 4;
   }
 
   /* 9:16 stills of about 260×460px, capped by the small viewport height and --testi-fit. */
@@ -145,10 +149,6 @@
 
   html.fx .quote blockquote {
     font-size: 14px;
-  }
-
-  html.fx .quote.wide blockquote {
-    font-size: 15px;
   }
 
   html.fx .quote cite {

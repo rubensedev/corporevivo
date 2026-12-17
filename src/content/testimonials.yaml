@@ -1,142 +1,145 @@
-# Testimonials of the home section «Casos de éxito» (#14, spec S3 of
-# odd/tasks/home-sections.md): one item per testimonial, its text fields
-# holding es, eu and en side by side (owner decision on the many small
-# content files, L6 of odd/tasks/home-sections.md; the rule is recorded in
-# docs/knowledge/site-copy.md). es is the source: when copy changes, change
-# Spanish first, then port to eu and en. `order` is the mosaic order of the
-# section; `wide: true` marks the artboard's two larger feature quotes.
-# Every quote and author of the artboard mosaic is a mock value, declared
-# in the item's `mocks:` key per docs/knowledge/site-copy.md. `review`
-# keeps the eu pending-native marker of the unreviewed Basque drafts.
-- id: miren-g
+# Written testimonials of the home section «Casos de éxito» (issue #49,
+# spec S8 of odd/tasks/home-real-content.md): the nine real Google reviews
+# recorded in Log L3 of that task, shown with their real Google ratings
+# (Log L6: Luis Gorospe 4 stars, the rest 5; never rounded up). es is the
+# source and stays verbatim except for obvious spacing/punctuation fixes
+# (Andone's doubled comma); eu and en are faithful drafts, with the eu
+# pending-native marker kept in `review`. `original: es` marks that the
+# original review is Spanish. `order` is the display order; `age` is the
+# relative age shown by Google in each language. The Google reviews link and
+# aggregate copy live in the 08-testimonials copy drafts (docs/knowledge/site-copy.md).
+- id: gabriel-malcorra
   order: 1
-  mocks: [quote, author]
+  rating: 5
+  original: es
   review:
     eu: pending-native
   quote:
-    es: "Después de muchos años sin hacer nada pensaba que ya era tarde para empezar. En la valoración me sentí escuchada y sin ningún juicio."
-    eu: "Urte askotan ezer egin gabe ibili ondoren, beranduegia zela uste nuen hasitzako. Ebaluazioan entzuna sentitu nuen, epairik gabe."
-    en: "After many years without exercising, I thought it was too late to start. At the assessment I felt listened to, with no judgement at all."
-  author:
-    es: "Miren G., 52 años, vuelve al ejercicio después de años"
-    eu: "Miren G., 52 urte, urte askoren ondoren ariketara itzulia"
-    en: "Miren G., 52, back to exercise after years"
-- id: jon-a
+    es: "Hace dos meses que comencé en Corporevivo y la experiencia está siendo muy reveladora. Poco a poco, voy tomando mayor conciencia de mi cuerpo, de cómo me muevo y de la importancia de fortalecerlo de manera global. Esto también se está reflejando en la práctica de otros deportes: soy más consciente de mis movimientos y de cómo ejecuto cada gesto, lo que me ayuda a prevenir posibles lesiones. Pero, sobre todo, estoy disfrutando más de cada actividad y sintiéndome cada vez más seguro y confiado en mis capacidades."
+    eu: "Duela bi hilabete Corporevivon hasi nintzen eta esperientzia oso argigarria izaten ari da. Pixkanaka, nire gorputzaren kontzientzia handiagoa hartzen ari naiz, nola mugitzen naizen eta hura modu globalean indartzearen garrantziaz. Hau beste kiroletan ere islatzen ari da: nire mugimenduez eta keinu bakoitza nola egikaritzen dudan kontzienteago naiz, eta horrek balizko lesioak saihesten laguntzen dit. Baina, batez ere, jarduera bakoitza gehiago disfrutatzen ari naiz eta gero eta seguruago eta konfiantzazkoago sentitzen naiz nire gaitasunetan."
+    en: "Two months ago I started at Corporevivo and the experience is proving very revealing. Little by little, I am becoming more aware of my body, of how I move and of the importance of strengthening it as a whole. This is also showing in the practice of other sports: I am more aware of my movements and of how I execute each gesture, which helps me prevent possible injuries. But, above all, I am enjoying each activity more and feeling increasingly sure and confident in my abilities."
+  author: "Gabriel Malcorra"
+  age:
+    es: "hace un mes"
+    eu: "duela hilabete bat"
+    en: "a month ago"
+- id: luis-gorospe
   order: 2
-  mocks: [quote, author]
+  rating: 4
+  original: es
   review:
     eu: pending-native
   quote:
-    es: "Llegué con miedo a la rodilla y a estropear algo. Aquí cada ejercicio tiene su explicación y se adapta a cómo estoy cada día."
-    eu: "Belaunaren beldurrez eta zerbait apurtzearen beldurrez heldu nintzen. Hemen ariketa bakoitzak bere azalpena du eta egunero nola nagoenaren arabera egokitzen da."
-    en: "I came afraid for my knee and afraid of breaking something. Here every exercise has its explanation and is adapted to how I am each day."
-  author:
-    es: "Jon A., 46 años, molestias de rodilla"
-    eu: "Jon A., 46 urte, belauneko deserosotasunak"
-    en: "Jon A., 46, knee discomfort"
-- id: ainhoa-l
+    es: "Entrenamiento de movimiento corporal que dá un estímulo diferente a esas partes del cuerpo que de por sí los deportistas ya entrenamos pero de forma más mecánica. Se pone mucho foco al apoyo de pies (descalzos) y manos, y buena alineación de rodillas, cadera y columna. En resumen, consciencia corporal."
+    eu: "Mugimendu korporaleko entrenamendua, kirolariek jada entrenatzen ditugun gorputz-atal horiei estimulu desberdina ematen diena, baina modu mekanikoagoan. Oso foku handia jartzen zaie oinen (oinezkoak) eta eskuen euskarriari, eta belaun, aldaka eta bizkarrezurraren lerrokatze onari. Laburbilduz, kontzientzia korporala."
+    en: "Body movement training that gives a different stimulus to those parts of the body that we athletes already train, but in a more mechanical way. Much focus is placed on the support of the feet (barefoot) and hands, and on good alignment of the knees, hips and spine. In short, body awareness."
+  author: "Luis Gorospe"
+  age:
+    es: "hace 2 meses"
+    eu: "duela 2 hilabete"
+    en: "2 months ago"
+- id: maria-jose-martin
   order: 3
-  wide: true
-  mocks: [quote, author]
+  rating: 5
+  original: es
   review:
     eu: pending-native
   quote:
-    es: "Jubilada, con ganas de cuidarme y de seguir activa. Me encanta el grupo pequeño y la calma con la que se trabaja. Sigo subiendo escaleras sin pensar y bailando en las bodas, pero mejor acompañada."
-    eu: "Pensionatua, neure burua zaintzea eta aktibo jarraitzea gustoko ditut. Talde txikia eta lan egiteko lasaitasuna maite ditut. Eskailerak pentsatu gabe igotzen jarraitzen dut eta ezteietan dantzatzen, baina hobeki lagundurik."
-    en: "Retired, keen to take care of myself and stay active. I love the small group and the calm pace of the work. I still climb the stairs without thinking and dance at weddings — but better accompanied now."
-  author:
-    es: "Ainhoa L., 68 años, jubilada activa"
-    eu: "Ainhoa L., 68 urte, pensionatu aktiboa"
-    en: "Ainhoa L., 68, active retiree"
-- id: iker-b
+    es: "Cuando se comprende e integra el ejercicio físico no como deporte sino como salud integral. Un paso más elevado con gratitud hacia Jesús y todo su amor y dedicación al proceso"
+    eu: "Ariketa fisikoa kiroi gisa baino osasun integral gisa ulertzen eta integratzen denean. Urrats altuago bat, Jesús-i eta prozesuarekiko duen maitasun eta dedikazio guztiari esker onak emanez"
+    en: "When physical exercise is understood and integrated not as sport but as integral health. A higher step with gratitude towards Jesús and all his love and dedication to the process"
+  author: "maria jose martin"
+  age:
+    es: "hace un mes"
+    eu: "duela hilabete bat"
+    en: "a month ago"
+- id: carlos-vazquez-sierra
   order: 4
-  mocks: [quote, author]
+  rating: 5
+  original: es
   review:
     eu: pending-native
   quote:
-    es: "Ya no me levanto rígido cada mañana."
-    eu: "Ez dut goeroetan zurrun jaikitzen."
-    en: "I no longer wake up stiff every morning."
-  author:
-    es: "Iker B., 39 años, rigidez matinal"
-    eu: "Iker B., 39 urte, goizeko zurruntasuna"
-    en: "Iker B., 39, morning stiffness"
-- id: maialen-f
+    es: "Jesús es un referente nacional en el arte del movimiento humano y en la periodización del entrenamiento con diferentes herramientas. No solo se centra en la mejora de capacidades físicas sino que tiene un control total sobre la persona: su mentalidad, sus circunstancias y su contexto general. La gente que viva cerca de Corporevivo tiene suerte de contar con un centro de esta calidad."
+    eu: "Jesús erreferente nazionala da giza mugimenduaren artean eta entrenamenduaren periodizazioan tresna desberdinekin. Ez da bakarrik gaitasun fisikoen hobekuntzan zentratzen, pertsonaren kontrol osoa ere badu: haren mentalitatea, zirkunstantziak eta testuinguru orokorra. Corporevivo ondoan bizi diren pertsonek zorte handia dute kalitate horretako zentro bat izateagatik."
+    en: "Jesús is a national reference in the art of human movement and in the periodisation of training with different tools. He focuses not only on improving physical capacities but also has total control over the person: their mentality, their circumstances and their general context. The people who live near Corporevivo are lucky to have a centre of this quality."
+  author: "Carlos Vázquez Sierra"
+  age:
+    es: "hace 3 meses"
+    eu: "duela 3 hilabete"
+    en: "3 months ago"
+- id: ainara-roman
   order: 5
-  mocks: [quote, author]
+  rating: 5
+  original: es
   review:
     eu: pending-native
   quote:
-    es: "En el gimnasio me sentía un número. Aquí voy a mi ritmo y noto los avances semana a semana."
-    eu: "Gimnasian zenbaki bat sentitzen nintzen. Hemen nire erritmoan noa eta aurrerapena nabaritzen dut astero."
-    en: "At the gym I felt like a number. Here I go at my own pace and notice the progress week by week."
-  author:
-    es: "Maialen F., 44 años, dejaba el gimnasio cada mes"
-    eu: "Maialen F., 44 urte, gimnasioa uzten zuen hilero"
-    en: "Maialen F., 44, left the gym every month"
-- id: pello-a
+    es: "Es un espacio seguro de atención y cuidado. Jesus acompaña tu viaje con amor. Eskerrik asko!"
+    eu: "Zaintza eta arretarako espazio segurua da. Jesus zure bidaiarekin maitasunez joaten da. Eskerrik asko!"
+    en: "It is a safe space of care and attention. Jesus accompanies your journey with love. Eskerrik asko!"
+  author: "Ainara Roman"
+  age:
+    es: "hace un mes"
+    eu: "duela hilabete bat"
+    en: "a month ago"
+- id: andone-nm
   order: 6
-  mocks: [quote, author]
+  rating: 5
+  original: es
   review:
     eu: pending-native
   quote:
-    es: "Entiendo por fin por qué me dolía la espalda: trabajo sentado y nunca había aprendido a moverme."
-    eu: "Azkenik ulertzen dut zergatik min egiten zidan bizkarrak: eserita lan egiten dut eta inoiz ez nuen mugitzen ikasi."
-    en: "I finally understand why my back hurt: I work sitting down and had never learned to move."
-  author:
-    es: "Pello A., 58 años, trabajo de oficina"
-    eu: "Pello A., 58 urte, bulegoko lana"
-    en: "Pello A., 58, office work"
-- id: nerea-t
+    es: "Todo un descubrimiento. Otro modo de mantenerte en forma. El cambio me nace de dentro para fuera, es curioso. Un modo diferente para ganar en respiracion, equilibrio, estabilidad, renueva mi energia y me da firmeza. Gracias por este tesoro"
+    eu: "Aurkikuntza oso bat. Sasoian mantentzeko beste modu bat. Aldaketa barrutik kanpora jaiotzen zait, bitxia da. Modu desberdin bat arnasketa, oreka, egonkortasuna irabazteko, nire energia berritzen du eta sendotasuna ematen dit. Eskerrik asko altxor honengatik"
+    en: "A whole discovery. Another way to keep fit. The change comes from inside out, it's curious. A different way to gain in breathing, balance, stability, it renews my energy and gives me firmness. Thank you for this treasure"
+  author: "Andone Nm"
+  age:
+    es: "hace 11 meses"
+    eu: "duela 11 hilabete"
+    en: "11 months ago"
+- id: marta
   order: 7
-  mocks: [quote, author]
+  rating: 5
+  original: es
   review:
     eu: pending-native
   quote:
-    es: "Entreno fuerza desde hace años, pero aquí entendí mi cadera y mi respiración; mis sesiones han mejorado."
-    eu: "Indarra urteetan entrenatu dut, baina hemen nire aldaka eta arnasketa ulertu ditut; nire saioak hobetu egin dira."
-    en: "I had trained strength for years, but here I understood my hip and my breathing; my sessions have improved."
-  author:
-    es: "Nerea T., 31 años, ya entrenaba en el gimnasio"
-    eu: "Nerea T., 31 urte, gimnasioan entrenatzen zen dagoeneko"
-    en: "Nerea T., 31, already trained at the gym"
-- id: unai-s
+    es: "Centro deportivo con sesiones individuales o en grupos reducidos de distintas modalidades de actividades. Son ejercicios sin cargas o con muy poquito peso, ideales para el fortalecimiento, ganar agilidad, equilibrio y prevención de lesiones. Estoy encantada con el centro y sus entrenadores!!"
+    eu: "Zentro kirolaria, saio indibidualekin edo talde txikietan, jarduera mota desberdinekin. Kargarik gabeko edo oso pisu gutxiko ariketak dira, indartzeko, bizkortasuna, oreka eta lesioen prebentzioa lortzeko egokiak. Oso pozik nago zentroarekin eta haren entrenatzaileekin!!"
+    en: "Sports centre with individual sessions or small groups of different kinds of activities. They are exercises without loads or with very little weight, ideal for strengthening, gaining agility, balance and injury prevention. I am delighted with the centre and its trainers!!"
+  author: "Marta"
+  age:
+    es: "hace un año"
+    eu: "duela urte bat"
+    en: "a year ago"
+- id: carlo-bindoni
   order: 8
-  mocks: [quote, author]
+  rating: 5
+  original: es
   review:
     eu: pending-native
   quote:
-    es: "Con miedo a lesionarme llevaba dos años sin hacer apenas ejercicio. La valoración inicial me dio un punto de partida realista y, por primera vez, un plan que puedo sostener."
-    eu: "Lesioaren beldurrez, ia ezer egin gabe ibili nintzen bi urtez. Hasierako ebaluazioak abiapuntu errealista eman dit eta, lehenengo aldiz, mantendu ditudan plan bat."
-    en: "Afraid of getting injured, I had barely exercised for two years. The initial assessment gave me a realistic starting point and, for the first time, a plan I can sustain."
-  author:
-    es: "Unai S., 35 años, vuelta tras una lesión"
-    eu: "Unai S., 35 urte, lesio baten ondoren itzulia"
-    en: "Unai S., 35, back after an injury"
-- id: jose-mari-r
+    es: "Hay sitios en los que sudas y te lesionas. De esos google maps está lleno. Luego está Corpore Vivo. Uno de esos pocos sitios en los que sudas y te hacen sentir mejor que nunca. Que sacan tu mejor versión y te hacen tocar con mano la palabra BIENESTAR. ¡Gracias!"
+    eu: "Leku batzuk daude izerditzen duzun eta lesionatzen zaren. Google Maps horrelakoz beteta dago. Gero Corpore Vivo dago. Izerditzen duzun eta inoiz baino hobeto sentiarazten zaituzten leku gutxi horietako bat. Zure bertsiorik onena ateratzen dute eta ONGIZATEA hitza eskuz ukitzen laguntzen dizute. Eskerrik asko!"
+    en: "There are places where you sweat and get injured. Google Maps is full of those. Then there is Corpore Vivo. One of those few places where you sweat and they make you feel better than ever. They bring out your best version and help you touch with your hand the word WELLBEING. Thank you!"
+  author: "Carlo Bindoni"
+  age:
+    es: "hace un año"
+    eu: "duela urte bat"
+    en: "a year ago"
+- id: jesus
   order: 9
-  mocks: [quote, author]
+  rating: 5
+  original: es
   review:
     eu: pending-native
   quote:
-    es: "Con 71 años he recuperado el movimiento del hombro y la confianza para volver a nadar. Nadie me apura y cada sesión se adapta a cómo amanezco."
-    eu: "71 urterekin sorbaldaren mugimendua berreskuratu dut eta igeri egiteko konfiantza. Inork ez dit azkartzen eta saio bakoitza nola esnatzen nuenean egokitzen da."
-    en: "At 71 I have recovered the movement of my shoulder and the confidence to swim again. Nobody rushes me and each session adapts to how I wake up."
-  author:
-    es: "José Mari R., 71 años, jubilado"
-    eu: "José Mari R., 71 urte, pensionatua"
-    en: "José Mari R., 71, retired"
-- id: carmen-m
-  order: 10
-  wide: true
-  mocks: [quote, author]
-  review:
-    eu: pending-native
-  quote:
-    es: "Me costaba bajar al suelo y levantarme, y había dejado de intentarlo. Ahora trabajo en el suelo cada semana, con calma y sin prisa, y he vuelto a jugar con mi nieta en el parque sin miedo a quedarme atrapada en el suelo. Nunca me he sentido un caso raro ni un número: cada ejercicio se explica, se entiende para qué sirve y se adapta a cómo amanezco ese día."
-    eu: "Lurrera jaistea eta igotzea kostatzen zitzaidan, eta saiatzeari utzi nion. Orain astero lurrean lantzen dut, lasai eta presarik gabe, eta berriro jolasten dut nire bilobarekin parkean, lurrean harrapatuta geratzeko beldurrik gabe. Inoiz ez dut kasu bitxi edo zenbaki bat sentitu: ariketa bakoitza azaltzen da, zergatik den ulertzen da eta egunero nola esnatzen nuenean egokitzen da."
-    en: "Getting down to the floor and back up was hard, and I had stopped trying. Now I work on the floor every week, calmly and without hurry, and I play with my granddaughter in the park again without fear of getting stuck on the floor. I have never felt like a strange case or a number: every exercise is explained, you understand what it is for and it adapts to how I wake up that day."
-  author:
-    es: "Carmen M., 66 años, rigidez generalizada"
-    eu: "Carmen M., 66 urte, zurruntasun orokorra"
-    en: "Carmen M., 66, generalised stiffness"
+    es: "Vengo de una lesión desde hace años tratada por médicos y fisios sin poder hacer nada desde que estoy aquí ya no me da guerra. Muy recomendable."
+    eu: "Aspalditik medikuek eta fisioterapeutek tratatutako lesio batetik nator, ezer egin gabe; hemen egon naizenetik ez dit gehiago buruko minik ematen. Oso gomendagarria."
+    en: "I come from an injury that has been treated by doctors and physios for years, unable to do anything; since I've been here it no longer gives me trouble. Highly recommended."
+  author: "Jesús"
+  age:
+    es: "hace un año"
+    eu: "duela urte bat"
+    en: "a year ago"

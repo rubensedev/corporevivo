@@ -33,7 +33,7 @@ Owner decision (2026-12-15, L6 of [odd/tasks/home-sections.md](../../odd/tasks/h
 - **Prose sections stay one Markdown file per section per language** (`src/content/copy/<lang>/<NN-section>.md`, the drafts above).
 - **Short structured list collections are one data file per collection**, read with Astro's `file()` loader, with the languages side by side: each item holds its non-text fields once (`id`, `order`, and the item's own fields such as `photo`, `wide`, `mocks`) and every text field as an object with `es`, `eu` and `en`. es is the source; the eu strings keep the pending-native marker per item as `review: { eu: pending-native }`.
 
-The structured collections built so far follow it: the services cards in `src/content/sessions.yaml` (#13) and the testimonial quotes in `src/content/testimonials.yaml` (#14). `order` is the item's position (the old per-language file numbers `01-`, `02-`, …).
+The structured collections built so far follow it: the services cards in `src/content/sessions.yaml` (#13), the written Google reviews in `src/content/testimonials.yaml` (#49) and the video testimonials in `src/content/videos.yaml` (#49). `order` is the item's position (the old per-language file numbers `01-`, `02-`, …).
 
 ## Frontmatter contract
 
@@ -56,7 +56,7 @@ Section-specific structured fields, which the section issues will render as list
 | 05-prices | `intro`, `prices` (list of `name`, `price`, `unit`, `note`) |
 | 06-schedule | `intro`, `schedule` (list of `day`, `hours`) |
 | 07-about | `person` (`name`, `role`, `photo_caption`), `credentials` (list) |
-| 08-testimonials | `intro`, `video_cta`, `video_url` (the quotes live in the `testimonials` collection, see below) |
+| 08-testimonials | `intro`, `video_cta`, `video_url`, `reviews_label`, `reviews_cta`, `reviews_url`, `rating_summary` (the reviews live in the `testimonials` collection and the videos in the `videos` collection, see below) |
 | 09-faq | `intro`, `faq` (list of `q`, `a`) |
 | 10-location | `address`, `neighborhood`, `maps_url`, `instagram`, `youtube`, `map_embed` |
 | 11-contact | `cta` (`label`, `href`), `phone`, `phone_href`, `email`, `instagram`, `address`, `footer` (`groups`, `nav`, `reservar`, `instagram`, `youtube`, `address`, `city`, `copyright`, `legal`, `credit`; the footer of every page, see below) |
@@ -77,19 +77,15 @@ The card links are placeholders per S5 (carried over from #12): all six service 
 
 Owner request, verbatim (2026-12-14): "Improve this copy and give me a shorter version of it to use as a 'subtitle': Un espacio donde el movimiento, la fuerza y la conciencia se integran para ayudarte a moverte mejor, reducir limitaciones y desarrollar un cuerpo fuerte, adaptable y funcional." and "It should talk about the space something like: Un espacio donde el movimiento, la fuerza y la conciencia se integran...but I do not like to repeat cuerpo".
 
-### Testimonials section from the artboard (spec S3 of odd/tasks/home-sections.md)
+### Testimonials section: real Google reviews and YouTube videos (#49, specs S7 and S8 of odd/tasks/home-real-content.md)
 
-Owner request (2026-12-15), verbatim: "Approve 13 to 15, ask me if you need anything and start implementing. Remember to do it like artboard says, copys, design, etc".
+The home testimonials section «Casos de éxito» keeps the heading, the intro («Historias reales, con el permiso de quien las cuenta.») and the channel link «Ver más testimonios en el canal →» of the artboard section. The intro is now true: the section shows the owner's real written and video testimonials.
 
-The home testimonials section «Casos de éxito» adopts the `#testimonios` section of `design/landing/02-bloques-limpios.html`: heading, intro («Historias reales, con el permiso de quien las cuenta.»), the mosaic of written testimonials and the link «Ver más testimonios en el canal →», Spanish verbatim from the artboard. eu and en are drafts; the eu strings keep the pending-native marker (`review: { eu: pending-native }` in each item). The old drafts' video sentence («Próximamente también en vídeo…») and their body prose are retired: the artboard shows no such line, and no video embed ships.
+**Written reviews (spec S8, Log L3 + L6 of [home-real-content](../../odd/tasks/home-real-content.md)).** The nine real Google reviews recorded in Log L3 replace the ten artboard mock quotes. They live in the `testimonials` collection data file `src/content/testimonials.yaml`, one item per review, with es/eu/en side by side (the rule of [Prose per language, lists in one data file](#prose-per-language-lists-in-one-data-file)). Each item carries `id`, `order`, `rating` (the real Google rating: Luis Gorospe 4 stars, the rest 5, never rounded up), `original: es` (the original review is Spanish), `quote`, `author`, `age` (Google's relative age), and the eu pending-native marker in `review`. Spanish is verbatim from Log L3, with only the obvious doubled comma of Andone's review fixed; «Jesus» and «Eskerrik asko!» stay as written. eu and en are faithful drafts. No review is a mock: the items carry no `mocks:` key.
 
-The quotes live in the `testimonials` collection data file `src/content/testimonials.yaml`, one item per testimonial (es is the source; `order` is the mosaic order, the rule of [Prose per language, lists in one data file](#prose-per-language-lists-in-one-data-file)). Each item carries `id`, `order`, `quote` (without guillemets: the component wraps it in «…») and `author` (first name, age and context in one string, as the artboard's `cite`) as `es`/`eu`/`en` objects, and `wide: true` on the artboard's two larger feature quotes. Adding a testimonial is a content-only change.
+Each review card shows five star icons filled per the real rating with accessible text «5 de 5 estrellas» (or «4 de 5 estrellas»), the italic quote in guillemets, the author name, Google's relative age and the small uppercase label «Reseña de Google» (`reviews_label` in the 08-testimonials drafts). The cards size to their text. Below the cards, the aggregate «4,9 · 21 valoraciones en Google» (`rating_summary`) sits near the link «Ver todas las reseñas en Google» (`reviews_cta`, `reviews_url`) with the inline Google «G» mark (`aria-hidden`), opening the Google Maps listing in a new tab with `rel="noopener"`. eu and en translate the label, link and aggregate as drafts. Nothing loads from Google until the visitor follows the link; no third-party resource ships on the page.
 
-Every quote is a mock value: the owner has collected none yet. Each item declares `mocks: [quote, author]`, and the table under [Mock data](#mock-data) lists them.
-
-The video part of the artboard section ships without the embeds: per spec S3 this issue builds the written testimonials and the channel link, and the video embeds are tracked in #33. The right column keeps the artboard's three 9:16 slots as provisional stills ([photography.md](photography.md)) with no play control — a control with nothing to play would be a fake control — and the artboard's «Vídeo provisional» chips are dropped as design annotations. Whether the stills should link to the channel until #33 lands is an owner decision.
-
-The channel link opens in a new tab with `rel="noopener"`, following the site's external-link convention (the hero address link); the artboard's own link is same-tab. The label (`video_cta`) and href (`video_url`) live in the 08-testimonials draft; the channel URL is a confirmed fact, so no file lists it under `mocks:`.
+**Video testimonials (spec S7, Log L4).** The eight real YouTube Shorts of Log L4 — Thalita, Ainari, Yosune, Luis, Gabri, Maite, Oihana and the compilation «Testimonios», in that order — replace the three provisional stills. They live in the `videos` collection data file `src/content/videos.yaml`, one item per video with `id`, `order`, `title` (es/eu/en) and `play_label` (es/eu/en, e.g. «Reproducir testimonio de Thalita»); the eu drafts keep the pending-native marker in `review`. Each video's thumbnail is the owner's own video still, downloaded once from YouTube and served locally from `src/assets/photos/testimonials/<id>.jpg` ([photography.md](photography.md)). The rail is a click-to-load privacy facade: a native button with the accessible name from `play_label`, a visible play affordance and a focus ring; nothing loads from YouTube or Google on page load. On click, tap or Enter/Space the script replaces the facade with a lazy 9:16 iframe `https://www.youtube-nocookie.com/embed/<id>?autoplay=1&rel=0&playsinline=1` (allow `autoplay; encrypted-media`, title from `title`). The channel link `video_cta`/`video_url` opens the YouTube shorts channel in a new tab with `rel="noopener"`. The desktop pinned horizontal rail and the mobile shorts-first pinned screen (S9/S10 of [home-sections](../../odd/tasks/home-sections.md)) keep working with the eight videos; the behaviour is owned by [landing-behaviour.md](landing-behaviour.md).
 
 ### Closing section from the artboard (spec S4 of odd/tasks/home-sections.md)
 
@@ -150,7 +146,7 @@ Owner decision, verbatim (2026-12-14, superseding "Keep the licensed stock photo
 
 ## Mock data
 
-Every invented value — prices, schedule hours, testimonials, owner's name, photo captions, TidyCal URL, group sizes, spoken languages — ships as a realistic mock value so the copy reads as a real site (decision of 2026-12-13, task T5 of [landing-content](../../odd/tasks/landing-content.md), spec S3). Mock values are never presented as confirmed facts: the table below is the record of what the owner must confirm or replace. Files containing any mock value list the affected field paths in a `mocks:` key — frontmatter in the copy drafts, an item key in the data files (body text, when applicable, is listed as `body`); files with no mock carry no `mocks:` key. The data files carry the key the same way (the testimonials of #14 live in `src/content/testimonials.yaml`, not in the copy drafts).
+Every invented value — prices, schedule hours, owner's name, photo captions, TidyCal URL, group sizes, spoken languages — ships as a realistic mock value so the copy reads as a real site (decision of 2026-12-13, task T5 of [landing-content](../../odd/tasks/landing-content.md), spec S3). Mock values are never presented as confirmed facts: the table below is the record of what the owner must confirm or replace. Files containing any mock value list the affected field paths in a `mocks:` key — frontmatter in the copy drafts, an item key in the data files (body text, when applicable, is listed as `body`); files with no mock carry no `mocks:` key. The data files carry the key the same way. The testimonials are no longer mock values: the written reviews are the real Google reviews of spec S8 and the videos are the owner's own YouTube Shorts of spec S7, so neither data file carries `mocks:`.
 
 The mock values are identical across `es`, `en` and `eu` — same prices, hours, names and URLs; only the wording is translated.
 
@@ -169,7 +165,6 @@ The booking CTAs built so far (the hero of #12; `01-hero.md` `cta.href`; the clo
 | Owner name (07-about `person`) | Iker Etxeberria (an invented mock name) | the owner's real name |
 | Photo caption (07-about `person.photo_caption`) | "Iker Etxeberria, en el estudio de CorporeVivo (foto provisional)" | the caption after the real photo shoot |
 | Map (10-location `map_embed`) | the Google Maps link https://maps.app.goo.gl/bv62j5JbMxi23bSL8 as a stand-in | the cookieless interactive embed, delivered with #15 |
-| Testimonials (`src/content/testimonials.yaml` `quote`, `author`) | 10 written mock testimonials from the artboard mosaic: Miren G., 52; Jon A., 46; Ainhoa L., 68; Iker B., 39; Maialen F., 44; Pello A., 58; Nerea T., 31; Unai S., 35; José Mari R., 71; Carmen M., 66 | real testimonials, collected with consent |
 
 **No mock value remains at launch.** Before launch the owner confirms or replaces every value in the table above; a file stops being mocked only when its `mocks:` key is updated or removed with it. Find the files that still declare mocks:
 
@@ -185,6 +180,8 @@ These are confirmed, not placeholders:
 - Instagram: https://www.instagram.com/corporevivo/
 - Google Maps: https://maps.app.goo.gl/bv62j5JbMxi23bSL8
 - YouTube: https://www.youtube.com/@CORPOREVIVO-j6d/shorts
+The eight real video testimonials (Log L4 of [home-real-content](../../odd/tasks/home-real-content.md)): TESTIMONIO THALITA `fGnZ_eA4T8o`, AINARI `Gqn4ntUOhZw`, YOSUNE `d1LXK2brxUI`, LUIS `-cSAZy5_gCQ`, GABRI `Vl9OPD_VDew`, MAITE `08s6NphtGtY`, OIHANA `u6e6K438mqk`, TESTIMONIOS `Ja-Uuv9tadM`.
+- Google reviews: [CORPOREVIVO on Google Maps](https://www.google.com/maps/place/CORPOREVIVO/@43.3100782,-2.0046153,17z/data=!4m6!3m5!1s0xd51b1a50378a14d:0x5630ab77bad6d6a!8m2!3d43.3100782!4d-2.0046153!16s%2Fg%2F11wx8rm2kc), 4.9 average and 21 ratings (owner-supplied screenshots, Log L3 of [home-real-content](../../odd/tasks/home-real-content.md)); the nine published reviews are reproduced verbatim in Spanish.
 - Phone: 611 13 06 57 (confirmed by the owner, 2026-12-13; dialable form `tel:+34611130657` in `11-contact`).
 
 ## Source of facts

@@ -68,25 +68,42 @@ const faq = defineCollection({
   }),
 });
 
-// Testimonials of the home section «Casos de éxito» (#14, spec S3 of
-// odd/tasks/home-sections.md): one item per testimonial in the single data
-// file src/content/testimonials.yaml, read with Astro's `file()` loader.
-// es is the source (docs/knowledge/site-copy.md). `order` is the mosaic
-// order of the section (the old file numbers 01-, 02-, …); `wide: true`
-// marks the artboard's two larger feature quotes; every quote and author
-// of the artboard mosaic is a mock value declared in the item's `mocks:`
-// key (stripped here: the schema keeps the keys the built pages use);
-// `review` keeps the eu pending-native marker; the scaffold placeholder of
-// #6 is retired with the per-item files.
+// Written testimonials of the home section «Casos de éxito» (#49, spec S8 of
+// odd/tasks/home-real-content.md): the nine real Google reviews of Log L3 in
+// the single data file src/content/testimonials.yaml, read with Astro's
+// `file()` loader. es is the source (docs/knowledge/site-copy.md) and the
+// original of every review (`original: es`); eu and en are drafts, with the
+// eu pending-native marker kept in `review`. `rating` is the real Google
+// rating (never rounded up), `age` the relative age Google shows, and
+// `order` the display order. No item is a mock: the Google reviews are real.
 const testimonials = defineCollection({
   loader: file('src/content/testimonials.yaml'),
   schema: z.object({
     id: z.string(),
     order: z.number(),
-    wide: z.boolean().optional(),
+    rating: z.number().int().min(1).max(5),
+    original: z.literal('es'),
     review: euPendingNative,
     quote: languageText,
-    author: languageText,
+    author: z.string(),
+    age: languageText,
+  }),
+});
+
+// Video testimonials of the home section «Casos de éxito» (#49, spec S7 of
+// odd/tasks/home-real-content.md): the eight real YouTube Shorts of Log L4
+// in the single data file src/content/videos.yaml. `id` is the YouTube video
+// id and names its local thumbnail in src/assets/photos/testimonials/;
+// `title` and `play_label` hold es, eu and en side by side, with the eu
+// pending-native marker kept in `review`.
+const videos = defineCollection({
+  loader: file('src/content/videos.yaml'),
+  schema: z.object({
+    id: z.string(),
+    order: z.number(),
+    review: euPendingNative,
+    title: languageText,
+    play_label: languageText,
   }),
 });
 
@@ -112,6 +129,13 @@ const copy = defineCollection({
     // of the «Ver más testimonios en el canal →» link.
     video_cta: z.string().optional(),
     video_url: z.string().optional(),
+    // 08-testimonials Google reviews copy (#49, spec S8): the small card
+    // label, the link to the Google reviews, its URL and the aggregate
+    // rating shown as plain text near the link.
+    reviews_label: z.string().optional(),
+    reviews_cta: z.string().optional(),
+    reviews_url: z.string().optional(),
+    rating_summary: z.string().optional(),
     // In-page anchor id of the section on the home page (the navigation
     // links to the language home per owner decision S3, 2026-12-14; the
     // anchor ids remain the sections' own ids and the scroll targets).
@@ -156,5 +180,6 @@ export const collections = {
   schedule,
   faq,
   testimonials,
+  videos,
   copy,
 };

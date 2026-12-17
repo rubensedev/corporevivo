@@ -19,18 +19,31 @@ Retrieved on 2026-12-13, each at ~1600 px wide JPEG (the `provisional-who-its-fo
 | File | Section | Photographer | Source | Licence |
 | --- | --- | --- | --- | --- |
 | `provisional-session-ground-movement.jpg` | Sessions: floor / ground movement | Marta Wave | [pexels.com/photo/…6454024](https://www.pexels.com/photo/active-woman-practicing-utthita-supta-hasta-padangusthasana-posture-6454024/) | [Pexels License](https://www.pexels.com/license/) |
-| `provisional-session-small-group.jpg` | Sessions: small group; testimonials video rail slot 2 (#14) | Pavel Danilyuk | [pexels.com/photo/…6339459](https://www.pexels.com/photo/a-group-of-people-sitting-on-floor-stretching-6339459/) | [Pexels License](https://www.pexels.com/license/) |
-| `provisional-about-studio-placeholder.jpg` | Testimonials video rail slot 3 (#14) (former About / team placeholder) | Zulema Laborde | [pexels.com/photo/…38470685](https://www.pexels.com/photo/peaceful-yoga-studio-interior-in-argentina-38470685/) | [Pexels License](https://www.pexels.com/license/) |
-| `provisional-testimonials-background.jpg` | Testimonials video rail slot 1 (#14) | Pavel Danilyuk | [pexels.com/photo/…6339344](https://www.pexels.com/photo/group-of-people-stretching-in-yoga-studio-6339344/) | [Pexels License](https://www.pexels.com/license/) |
+| `provisional-session-small-group.jpg` | Unused (former testimonials video rail slot 2, #14) | Pavel Danilyuk | [pexels.com/photo/…6339459](https://www.pexels.com/photo/a-group-of-people-sitting-on-floor-stretching-6339459/) | [Pexels License](https://www.pexels.com/license/) |
+| `provisional-about-studio-placeholder.jpg` | Unused (former testimonials video rail slot 3 and About / team placeholder, #14) | Zulema Laborde | [pexels.com/photo/…38470685](https://www.pexels.com/photo/peaceful-yoga-studio-interior-in-argentina-38470685/) | [Pexels License](https://www.pexels.com/license/) |
+| `provisional-testimonials-background.jpg` | Unused (former testimonials video rail slot 1, #14) | Pavel Danilyuk | [pexels.com/photo/…6339344](https://www.pexels.com/photo/group-of-people-stretching-in-yoga-studio-6339344/) | [Pexels License](https://www.pexels.com/license/) |
 | `provisional-location-la-concha.jpg` | Location | luis Peralta | [pexels.com/photo/…29283772](https://www.pexels.com/photo/beautiful-coastal-view-of-la-concha-beach-29283772/) | [Pexels License](https://www.pexels.com/license/) |
 
 ## Services section (#13, T2 of #49)
 
 The services cards use the owner's six real photos (`ground.webp`, `bodyweight.webp`, `functional+.webp`, `clubbells.webp`, `yoga.webp`, `kstretch.webp`), all in `src/assets/photos/provisional/` (spec S6 of #49); the provisional stock photos and the generated clubbells placeholder they replace are no longer used by the section. The cards' alt text is the owner-photos table below, in each language's `sessions` collection file (`src/content/sessions.yaml`). The `+` of `functional+.webp` builds and resolves: Vite emits it as `/_astro/functional_.<hash>.webp`, and the URL in the page resolves to that built file.
 
-## Testimonials video rail (#14)
+## Testimonials video thumbnails (T3, spec S7 of #49)
 
-The testimonials section «Casos de éxito» (#14) keeps the artboard's right column: three 9:16 slots previewing the channel's video testimonials, using the provisional stills above (`provisional-testimonials-background.jpg`, `provisional-session-small-group.jpg`, `provisional-about-studio-placeholder.jpg`) — all three were already in `src/assets/photos/provisional/`, so nothing was copied from `design/landing/assets/`. No video embed ships (spec S3 of odd/tasks/home-sections.md; #33 tracks the embeds), so the slots carry no play control, and their alt text is the draft table above, in each language; for the third slot the artboard's alt («Sala del estudio de madera con colchonetas preparadas y luz natural») differs from the table's draft, and the table wins. When the owner's shoot or the videos land, the stills give way to the real imagery (#33).
+The testimonials section «Casos de éxito» now uses the owner's own video testimonials instead of provisional stock stills: the eight real YouTube Shorts of Log L4 of [odd/tasks/home-real-content.md](../../odd/tasks/home-real-content.md) (Thalita, Ainari, Yosune, Luis, Gabri, Maite, Oihana and the compilation «Testimonios»). Their thumbnails are the owner's own video stills, fetched once from YouTube (the `maxresdefault.jpg` of each video) and stored in `src/assets/photos/testimonials/`, one file per video id:
+
+| File | Video id | Video |
+| --- | --- | --- |
+| `fGnZ_eA4T8o.jpg` | `fGnZ_eA4T8o` | TESTIMONIO THALITA |
+| `Gqn4ntUOhZw.jpg` | `Gqn4ntUOhZw` | TESTIMONIO AINARI |
+| `d1LXK2brxUI.jpg` | `d1LXK2brxUI` | TESTIMONIO YOSUNE |
+| `-cSAZy5_gCQ.jpg` | `-cSAZy5_gCQ` | TESTIMONIO LUIS |
+| `Vl9OPD_VDew.jpg` | `Vl9OPD_VDew` | TESTIMONIO GABRI |
+| `08s6NphtGtY.jpg` | `08s6NphtGtY` | TESTIMONIO MAITE |
+| `u6e6K438mqk.jpg` | `u6e6K438mqk` | TESTIMONIO OIHANA |
+| `Ja-Uuv9tadM.jpg` | `Ja-Uuv9tadM` | TESTIMONIOS (compilation) |
+
+The section serves them locally through the Astro asset pipeline (never from `i.ytimg.com` at runtime); each sits in a 9:16 slot and the vertical video is cropped with `object-fit: cover`, centred. The thumbnails are decorative inside the play button (the button carries the accessible name «Reproducir testimonio de …»), and the videos load from `youtube-nocookie.com` only after the visitor clicks. The three former provisional stills (`provisional-testimonials-background.jpg`, `provisional-session-small-group.jpg`, `provisional-about-studio-placeholder.jpg`) are no longer referenced by the section; they stay in `src/assets/photos/provisional/` as unused provisional files and follow the same launch deletion rule.
 
 ## Owner photos
 
@@ -58,9 +71,9 @@ Spanish is the source; English is an agent draft; Basque is an unreviewed agent 
 | File | es (source) | en (draft) | eu (draft, pending review) |
 | --- | --- | --- | --- |
 | `provisional-session-ground-movement.jpg` | Mujer adulta practicando movilidad en el suelo junto a una ventana | An adult woman practising mobility on the floor by a window | Emakume heldu bat mugikortasuna lantzen lurrean, leiho baten ondoan *(pending review)* |
-| `provisional-session-small-group.jpg` | Grupo pequeño estirando en el suelo en un estudio de madera con luz natural | A small group stretching on the floor in a wood-panelled, natural-light studio | Pertsona gutxiko talde bat lurrean luzatzen, egurrezko estudio batean *(pending review)* |
-| `provisional-about-studio-placeholder.jpg` | Estudio tranquilo con colchonetas y una manta doblada a la luz de una ventana | A quiet studio with mats and a folded blanket in window light | Estudio lasai bat, mat eta manta tolestuekin leihoaren argian *(pending review)* |
-| `provisional-testimonials-background.jpg` | Personas de distintas edades estirando juntas en un estudio | People of different ages stretching together in a studio | Adin desberdineko pertsonak elkarrekin luzatzen estudio batean *(pending review)* |
+| `provisional-session-small-group.jpg` (unused) | Grupo pequeño estirando en el suelo en un estudio de madera con luz natural | A small group stretching on the floor in a wood-panelled, natural-light studio | Pertsona gutxiko talde bat lurrean luzatzen, egurrezko estudio batean *(pending review)* |
+| `provisional-about-studio-placeholder.jpg` (unused) | Estudio tranquilo con colchonetas y una manta doblada a la luz de una ventana | A quiet studio with mats and a folded blanket in window light | Estudio lasai bat, mat eta manta tolestuekin leihoaren argian *(pending review)* |
+| `provisional-testimonials-background.jpg` (unused) | Personas de distintas edades estirando juntas en un estudio | People of different ages stretching together in a studio | Adin desberdineko pertsonak elkarrekin luzatzen estudio batean *(pending review)* |
 | `provisional-location-la-concha.jpg` | Vista de la playa de La Concha, en Donostia / San Sebastián | A view of La Concha beach in Donostia / San Sebastián | La Concha hondartzaren ikuspegia, Donostian *(pending review)* |
 
 ## Replacement plan (owner's shoot)

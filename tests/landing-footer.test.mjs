@@ -166,7 +166,9 @@ describe('footer on every page', () => {
     });
 
     it(`/${lang}/: nothing loads from Google Maps on the page`, () => {
-      expect(pages[lang]).not.toMatch(/<iframe|maps\.googleapis\.com|google\.com\/maps/);
+      // The address and the Google reviews link are anchors: no Maps resource loads.
+      expect(pages[lang]).not.toMatch(/<iframe|maps\.googleapis\.com/);
+      expect(pages[lang]).not.toMatch(/<script[^>]+src="[^"]*google|<img[^>]+src="[^"]*google/);
     });
 
     it(`/${lang}/: one footer, and no TidyCal URL ships`, () => {
