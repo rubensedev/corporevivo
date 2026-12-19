@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="es" data-type="service" data-theme="light">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
-<!-- Plan (tasteskill 2.5.1), artboard 02 «Credenciales primero» — ver el comentario largo al abrir <body>. -->
+<!-- Artboard 02 «Credenciales primero» (Sobre mí). Estructura: cabecera partida (texto y retrato), después
+     las ocho credenciales como muro de fichas de altura igual, capítulos como tarjetas con el copy ENCIMA
+     de la foto, historia y filosofía en dos columnas, tres vídeos verticales y el cierre. Sin altura fija,
+     sin capas sobre las fotos, sin movimiento salvo transiciones de foco y de hover. -->
 <title>Sobre mí — CorporeVivo</title>
-<!-- MOCK: title y meta description (copy no entregado por el propietario). -->
+<!-- MOCK: título y meta description (copy no entregado por el propietario). -->
 <meta name="description" content="La formación, la experiencia y el acompañamiento de Jesús en CorporeVivo, estudio de movimiento en Donostia.">
 <meta property="og:title" content="Sobre mí — CorporeVivo">
 <meta property="og:description" content="La formación, la experiencia y el acompañamiento de Jesús en CorporeVivo, estudio de movimiento en Donostia.">
@@ -15,292 +18,210 @@
 <meta name="theme-color" content="#ef7c13">
 <link rel="icon" href="./assets/master-symbol.svg" type="image/svg+xml">
 <style>
-  /* Fuentes locales (copiadas de design/contacto/fonts; las del sitio: src/styles/base.css). */
-  @font-face{
-    font-family:"Bricolage Grotesque Variable";
-    src:url("./fonts/bricolage-grotesque-latin-standard-normal.woff2") format("woff2-variations");
-    font-weight:200 800;font-stretch:75% 125%;font-display:swap;
-  }
-  @font-face{
-    font-family:"Source Sans 3 Variable";
-    src:url("./fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
-    font-weight:200 900;font-display:swap;
-  }
+  @font-face{font-family:"Bricolage Grotesque Variable";src:url("./fonts/bricolage-grotesque-latin-standard-normal.woff2") format("woff2-variations");font-weight:200 800;font-stretch:75% 125%;font-display:swap}
+  @font-face{font-family:"Source Sans 3 Variable";src:url("./fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");font-weight:200 900;font-display:swap}
 
-  /* Tokens de marca: copiados de src/styles/tokens.css (la verdad del repo). */
-  :root{color-scheme:light;--bi-brand-1:#ef7c13;--bi-brand-2:#f9b217;--bi-brand-3:#1e1e1e;--bi-primary-50:#fff5f0;--bi-primary-100:#ffebdf;--bi-primary-200:#fed7bf;--bi-primary-300:#feba8e;--bi-primary-400:#fc9345;--bi-primary-500:#ef7c13;--bi-primary-600:#c4640a;--bi-primary-700:#a25107;--bi-primary-800:#854204;--bi-primary-900:#703603;--bi-primary-950:#421d01;--bi-neutral-50:#fcfaf8;--bi-neutral-100:#f5f2f1;--bi-neutral-200:#e9e5e3;--bi-neutral-300:#d8d3d0;--bi-neutral-400:#a89f9a;--bi-neutral-500:#7c706a;--bi-neutral-600:#5e534b;--bi-neutral-700:#4b3e36;--bi-neutral-800:#342922;--bi-neutral-900:#241912;--bi-neutral-950:#160d08;--bi-accent-50:#fff7e7;--bi-accent-100:#ffebc7;--bi-accent-200:#fed488;--bi-accent-300:#f9b217;--bi-accent-400:#dc9711;--bi-accent-500:#c8850d;--bi-accent-600:#a86a09;--bi-accent-700:#8e5506;--bi-accent-800:#784504;--bi-accent-900:#673803;--bi-accent-950:#401e02;--bi-background:#fff;--bi-surface:#fcfaf8;--bi-surface-alt:#f5f2f1;--bi-border:#e9e5e3;--bi-text:#241912;--bi-text-muted:#5e534b;--bi-primary:#ef7c13;--bi-on-primary:#160d08;--bi-accent:#f9b217;--bi-on-accent:#160d08;--bi-link:#a25107;--bi-focus:#c4640a;--bi-success:#08795e;--bi-warning:#895d06;--bi-danger:#b4312b;--bi-info:#196aaf;--bi-ext-1:#1e1e1e;--bi-on-ext-1:#fff}
-  [data-theme=dark]{color-scheme:dark;--bi-background:#160d08;--bi-surface:#241912;--bi-surface-alt:#342922;--bi-border:#4b3e36;--bi-text:#f5f2f1;--bi-text-muted:#a89f9a;--bi-primary:#ef7c13;--bi-on-primary:#160d08;--bi-accent:#f9b217;--bi-on-accent:#160d08;--bi-link:#ef7c13;--bi-focus:#ef7c13;--bi-ext-1:#777;--bi-on-ext-1:#fff}
-  @media (prefers-color-scheme:dark){:root:not([data-theme=light]):not(:has(input[name=tema][value=light]:checked)){color-scheme:dark;--bi-background:#160d08;--bi-surface:#241912;--bi-surface-alt:#342922;--bi-border:#4b3e36;--bi-text:#f5f2f1;--bi-text-muted:#a89f9a;--bi-primary:#ef7c13;--bi-on-primary:#160d08;--bi-accent:#f9b217;--bi-on-accent:#160d08;--bi-link:#ef7c13;--bi-focus:#ef7c13;--bi-ext-1:#777;--bi-on-ext-1:#fff}}
-  html:has(input[name=tema][value=dark]:checked){color-scheme:dark;--bi-background:#160d08;--bi-surface:#241912;--bi-surface-alt:#342922;--bi-border:#4b3e36;--bi-text:#f5f2f1;--bi-text-muted:#a89f9a;--bi-primary:#ef7c13;--bi-on-primary:#160d08;--bi-accent:#f9b217;--bi-on-accent:#160d08;--bi-link:#ef7c13;--bi-focus:#ef7c13;--bi-ext-1:#777;--bi-on-ext-1:#fff}
-
-  /* Ritmo, tipografía y radios (design/system.md + src/styles/base.css). */
+  /* Tokens de marca: src/styles/tokens.css (subconjunto usado). */
   :root{
-    --font-display:"Bricolage Grotesque Variable",sans-serif;--font-display-weight:600;--font-display-tracking:0em;--font-display-variation:"opsz" 48, "wdth" 100;
+    color-scheme:light;
+    --bi-background:#ffffff;--bi-surface:#fcfaf8;--bi-surface-alt:#f5f2f1;--bi-border:#e9e5e3;
+    --bi-text:#241912;--bi-text-muted:#5e534b;
+    --bi-primary:#ef7c13;--bi-primary-700:#a25107;--bi-primary-300:#feba8e;
+    --bi-on-primary:#160d08;--bi-link:#a25107;--bi-focus:#c4640a;
+    --bi-neutral-800:#342922;--bi-neutral-950:#160d08;--bi-on-ext-1:#ffffff;
+    --font-display:"Bricolage Grotesque Variable",sans-serif;
     --font-text:"Source Sans 3 Variable",sans-serif;
-    --t-display:64px;--lh-display:1.05;--t-h2:40px;--lh-h2:1.1;--t-h3:28px;--lh-h3:1.2;--t-lead:20px;--lh-lead:1.5;--t-body:18px;--lh-body:1.5;--t-small:14px;--lh-small:1.45;--t-label:13px;--t-stat:40px;
-    --t-closing-cta:clamp(48px, 6.4vw, 92px);--lh-closing-cta:1.1;
-    --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--space-10:128px;
-    --nav:72px;--padt:120px;--padb:72px;--gut:80px;--hgap:48px;--wrap-max:1280px;
-    --r-sm:8px;--r-md:12px;--r-lg:20px;--r-btn:999px;
-    --dur-fast:.15s;--dur:.25s;--dur-slow:.4s;--ease-out:cubic-bezier(.22,1,.36,1);
-    --accent-ink:var(--bi-primary-700);--note-ink:var(--bi-neutral-700);
-    --link-draw:linear-gradient(currentColor,currentColor);--footer-bleed:calc(50% - 50vw);--footer-mark-gap:.14em;
-    /* Alias que leen los momentos del kit (assets/moments/*). */
-    --bg:var(--bi-background);--ink:var(--bi-text);--muted:var(--bi-text-muted);--surface:var(--bi-surface-alt);--accent:var(--bi-primary);--line:var(--bi-border);
-    --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;
-    --display-weight:var(--font-display-weight);--display-tracking:var(--font-display-tracking);
+    --accent-ink:var(--bi-primary-700);
+    /* Ritmo: body 18px, h1 máx. 64px, statement máx. 48px, medida máx. 68ch. */
+    --gut:80px;--nav:72px;--wrap-max:1280px;
+    --sec-y:clamp(72px,9vw,128px);--gap:clamp(24px,3vw,40px);
+    --space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;
+    --t-body:18px;--t-lead:20px;--t-label:13px;
+    --r-md:12px;--r-lg:20px;--r-btn:999px;
   }
-  [data-theme=dark],html:has(input[name=tema][value=dark]:checked){--accent-ink:var(--bi-primary);--note-ink:var(--bi-text-muted)}
-  @media (prefers-color-scheme:dark){:root:not([data-theme=light]):not(:has(input[name=tema][value=light]:checked)){--accent-ink:var(--bi-primary);--note-ink:var(--bi-text-muted)}}
+  [data-theme=dark],html:has(input[name=tema][value=dark]:checked){
+    color-scheme:dark;
+    --bi-background:#160d08;--bi-surface:#241912;--bi-surface-alt:#342922;--bi-border:#4b3e36;
+    --bi-text:#f5f2f1;--bi-text-muted:#a89f9a;--bi-link:#ef7c13;--bi-focus:#ef7c13;--accent-ink:var(--bi-primary);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme=light]):not(:has(input[name=tema][value=light]:checked)){
+      color-scheme:dark;
+      --bi-background:#160d08;--bi-surface:#241912;--bi-surface-alt:#342922;--bi-border:#4b3e36;
+      --bi-text:#f5f2f1;--bi-text-muted:#a89f9a;--bi-link:#ef7c13;--bi-focus:#ef7c13;--accent-ink:var(--bi-primary);
+    }
+  }
 
   /* Base. */
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:auto}
-  body{background-color:var(--bi-background);color:var(--bi-text);font-family:var(--font-text);font-weight:400;font-size:var(--t-body);line-height:var(--lh-body)}
-  h1,h2,h3,h4,h5,h6{font-family:var(--font-display);font-weight:var(--font-display-weight);letter-spacing:var(--font-display-tracking);font-variation-settings:"opsz" 48, "wdth" 100}
-  h1{font-size:var(--t-display);line-height:var(--lh-display)}
-  h2{font-size:var(--t-h2);line-height:var(--lh-h2)}
-  h3{font-size:var(--t-h3);line-height:var(--lh-h3)}
-  img{max-width:100%;display:block}
+  body{background:var(--bi-background);color:var(--bi-text);font-family:var(--font-text);font-size:var(--t-body);line-height:1.5}
+  main{padding-top:var(--nav)}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;font-variation-settings:"opsz" 48,"wdth" 100;letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
+  h1{font-size:clamp(40px,5vw,64px);line-height:1.04;letter-spacing:-.03em}
+  h2{font-size:clamp(30px,3.4vw,40px)}
+  h3{font-size:clamp(20px,1.8vw,24px);line-height:1.25}
+  p{max-width:68ch}
+  img{display:block;max-width:100%;height:auto}
   a{color:var(--bi-link)}
-  a:focus-visible{outline:2px solid var(--bi-focus);outline-offset:2px;border-radius:2px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--bi-focus);outline-offset:3px}
+  .skip{position:absolute;left:-9999px;top:0;padding:var(--space-3) var(--space-4);background:var(--bi-background);color:var(--bi-text)}
+  .skip:focus{left:var(--space-4);top:var(--space-4);z-index:100}
   .wrap{width:min(100% - 2 * var(--gut),var(--wrap-max));margin-inline:auto}
+  .section{padding-block:var(--sec-y)}
   .num{font-variant-numeric:tabular-nums lining-nums}
-  .skip{z-index:100;clip-path:inset(50%);white-space:nowrap;overflow:hidden;position:absolute;width:1px;height:1px;background-color:var(--bi-background);color:var(--bi-text)}
-  .skip:focus{clip-path:none;width:auto;height:auto;top:var(--space-4);left:var(--gut);padding:var(--space-3) var(--space-4);outline-offset:-2px}
+  .lead{font-size:var(--t-lead);line-height:1.5;color:var(--bi-text-muted);max-width:44ch}
+  .label{font-size:var(--t-label);font-weight:600;letter-spacing:.04em;color:var(--accent-ink)}
+  .photo{margin:0;border-radius:var(--r-md);overflow:hidden;background:var(--bi-surface-alt)}
+  .photo img{width:100%;height:auto;object-fit:cover}
+  .section-head{display:grid;gap:var(--space-3);margin-bottom:var(--space-7)}
+  .section-head .note{color:var(--bi-text-muted);font-size:var(--t-lead);max-width:44ch}
+  .btn-dark{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding-inline:var(--space-6);border-radius:var(--r-btn);background:var(--bi-neutral-950);color:var(--bi-on-ext-1);font-weight:600;font-size:var(--t-body);text-decoration:none;transition:background-color .15s ease}
+  .btn-dark:hover{background:var(--bi-neutral-800)}
 
-  /* Botones (pareja del sitio). */
-  .btn{display:inline-flex;justify-content:center;align-items:center;gap:var(--space-2);height:48px;padding-inline:var(--space-5);border-radius:var(--r-btn);border:none;font-family:var(--font-text);font-size:var(--t-body);font-weight:600;text-decoration:none;cursor:pointer;transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
-  .btn-primary{background-color:var(--bi-primary);color:var(--bi-on-primary)}
-  .btn-primary:hover{background-color:var(--bi-primary-700);transform:translateY(-2px)}
-  .btn-primary:active{transform:translateY(0)}
-  .link{font-weight:600;text-decoration:underline;text-underline-offset:4px}
-
-  /* Cabecera real del sitio. */
-  .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;height:var(--nav);background-color:var(--bi-background);border-bottom:1px solid var(--bi-border)}
-  .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--space-6)}
-  .site-nav-group{display:flex;align-items:center;gap:var(--space-5);list-style:none;white-space:nowrap;justify-self:start}
+  /* Cabecera del sitio (SiteHeader.astro): barra fija de 72 px; menú móvil por debajo de 1024 px. */
+  .nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav);background:var(--bi-background);border-bottom:1px solid var(--bi-border)}
+  .nav .wrap{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--space-6)}
+  .site-nav-group{display:flex;align-items:center;gap:var(--space-5);list-style:none;white-space:nowrap}
+  .site-nav-group--start{justify-self:start}
   .site-nav-group--end{justify-self:end}
-  .site-nav-group a{color:var(--bi-text);font-size:15px;font-weight:500;text-decoration:none;background:var(--link-draw) left bottom / 0 1.5px no-repeat;transition:background-size var(--dur) var(--ease-out)}
-  .site-nav-group a:hover,.site-nav-group a:focus-visible{background-size:100% 1.5px}
-  .site-nav-group a[aria-current=page]{background-size:100% 2px;font-weight:600}
+  .site-nav-group a{color:var(--bi-text);font-size:15px;font-weight:500;text-decoration:none;padding-block:4px;border-bottom:2px solid transparent;transition:border-color .15s ease}
+  .site-nav-group a:hover,.site-nav-group a:focus-visible{border-bottom-color:currentColor}
+  .site-nav-group a[aria-current=page]{font-weight:600;border-bottom-color:currentColor}
   .site-logo{justify-self:center;display:inline-flex;align-items:center;min-height:44px}
   .site-logo img{height:30px;width:auto}
-  .menu-btn{display:none;flex:none;justify-content:center;align-items:center;width:44px;height:44px;border:1px solid var(--bi-border);border-radius:var(--r-sm);background-color:transparent;color:var(--bi-text);cursor:pointer}
+  .menu-btn{display:none;flex:none;justify-content:center;align-items:center;width:44px;height:44px;border:1px solid var(--bi-border);border-radius:8px;background:transparent;color:var(--bi-text);cursor:pointer}
   .menu-btn:hover{border-color:var(--bi-text)}
   .menu-btn svg{display:block}
   .menu-btn .i-close{display:none}
   .nav.menu-open .menu-btn .i-close{display:block}
   .nav.menu-open .menu-btn .i-open{display:none}
-  .mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background-color:var(--bi-background);border-bottom:1px solid var(--bi-border)}
+  .mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bi-background);border-bottom:1px solid var(--bi-border)}
   .nav.menu-open .mobile-menu{display:block}
   .menu-list{list-style:none;padding:var(--space-4) var(--gut) var(--space-6)}
   .menu-list a{display:flex;align-items:center;min-height:56px;color:var(--bi-text);border-bottom:1px solid var(--bi-border);font-size:17px;font-weight:600;text-decoration:none}
   .menu-list a[aria-current=page]{color:var(--bi-link)}
 
-  /* Secciones. */
-  main>section{position:relative;padding-top:var(--padt);padding-bottom:var(--padb);height:calc(var(--h,1) * 100svh)}
-  main>section>.wrap{position:relative;z-index:1}
-  .head-row{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin-bottom:var(--space-7)}
-  .head-row h2{grid-column:1/7}
-  .head-row .head-note{grid-column:7/13;color:var(--bi-text-muted);font-size:var(--t-lead);line-height:var(--lh-lead);max-width:44ch}
+  /* 1 · Cabecera partida: texto a la izquierda, retrato 4:5 a la derecha (nunca texto sobre la foto). */
+  .hero{padding-top:clamp(40px,6vw,88px)}
+  .hero-split{display:grid;gap:var(--space-7)}
+  .hero-text{display:grid;gap:var(--space-5);justify-items:start;align-content:center}
+  .hero-text h1{max-width:16ch}
+  .hero-split .photo img{aspect-ratio:4/5;object-position:50% 30%}
 
-  /* 1 · Héroe (deal: split). Texto a la izquierda (span-5); el retrato a la derecha (span-6 desde la columna 7),
-        628×716, y en él el momento picture-develops (el revelado de una foto, look film). */
-  .hero-split{height:100svh;padding-top:calc(var(--nav) + 48px);padding-bottom:var(--space-8)}
-  .hero-split>.wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
-  .hero-split__text{grid-column:1/6;display:grid;gap:var(--space-5);justify-items:start}
-  .hero-split__text h1{font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.03em}
-  .hero-split__lead{font-size:var(--t-lead);line-height:var(--lh-lead);color:var(--bi-text-muted);max-width:42ch}
-  .hero-split__pic{grid-column:7/13;margin:0;height:calc(100svh - var(--nav) - 48px - var(--space-8));max-height:716px;border-radius:var(--r-lg);background-color:var(--bi-surface-alt)}
-  .hero-split__pic img{object-position:50% 20%}
-  @keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-  .hero-split__text>*{animation:enter var(--dur-slow) var(--ease-out) backwards}
-  .hero-split__text>:nth-child(2){animation-delay:80ms}
-  .hero-split__text>:nth-child(3){animation-delay:160ms}
+  /* 2 · Credenciales primero: ocho fichas de altura igual (4 × 2 en escritorio). */
+  .cards{list-style:none;display:grid;gap:var(--space-5)}
+  .cred{display:grid;gap:var(--space-3);align-content:start;padding:var(--space-5);background:var(--bi-surface);border:1px solid var(--bi-border);border-radius:var(--r-lg)}
+  .cred p{font-family:var(--font-display);font-weight:600;font-size:22px;line-height:1.26;letter-spacing:-.01em;max-width:none}
+  .cred .label{font-variant-numeric:tabular-nums}
 
-  /* 2 · Credenciales primero: muro de ocho fichas (2 columnas × 4 filas, altura de fila igual). */
-  .wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none}
-  .cred{display:grid;gap:var(--space-3);align-content:start;padding:var(--space-5);background-color:var(--bi-surface);border:1px solid var(--bi-border);border-radius:var(--r-lg)}
-  .cred__head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}
-  .cred__n{font-size:var(--t-label);font-weight:600;letter-spacing:.04em;color:var(--accent-ink)}
-  .cred__group{font-size:var(--t-label);font-weight:500;letter-spacing:.04em;color:var(--bi-text-muted)}
-  .cred__t{font-family:var(--font-display);font-weight:600;font-size:22px;line-height:1.26;letter-spacing:-.01em}
-
-  /* 3 · Historia: texto real a la izquierda y un capítulo emparejado a la derecha. */
-  .story{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
-  .story__text{grid-column:1/7}
-  .story__text h2{margin-bottom:var(--space-5)}
-  .story__text p{font-size:18px;line-height:1.56}
-  .story__text p+p{margin-top:var(--space-3)}
-  .story__aside{grid-column:7/13;display:grid;gap:var(--space-4)}
-  .chapter__text{display:grid;gap:var(--space-3);align-content:start}
-  .chapter__n{font-size:var(--t-label);font-weight:600;letter-spacing:.04em;color:var(--accent-ink)}
-  .chapter__text h3{font-family:var(--font-display);font-weight:600;font-size:22px;line-height:1.25;letter-spacing:-.01em}
-  .chapter__text p{color:var(--bi-text-muted);font-size:16px;line-height:1.5}
-  .chapter__pic{margin:0;border-radius:var(--r-md);overflow:hidden;background-color:var(--bi-surface-alt)}
-  .chapter__pic img{width:100%;height:100%;object-fit:cover;transition:transform var(--dur-slow) var(--ease-out)}
-  .chapter:hover .chapter__pic img{transform:scale(1.03)}
-  .story__aside .chapter__pic img{aspect-ratio:4/3}
-
-  /* 4 · Capítulos: seis fichas en tres columnas; el bloque de texto va ENCIMA de su foto (estilo capítulo). */
-  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;list-style:none}
+  /* 3 · Capítulos: tarjeta con el copy ENCIMA de la foto 4:5. Copy y fotos MOCK. */
+  .tiles{list-style:none;display:grid;gap:var(--space-8) var(--space-5)}
   .tile{display:grid;gap:var(--space-4);align-content:start}
-  .tile .chapter__pic img{aspect-ratio:4/5}
+  .tile-text{display:grid;gap:var(--space-2)}
+  .tile-text p{color:var(--bi-text-muted);font-size:16px}
+  .tile .photo img{aspect-ratio:4/5;object-position:50% 35%}
 
+  /* 4 · Historia y filosofía: encabezado a la izquierda, texto a la derecha. */
+  .split{display:grid;gap:var(--space-6)}
+  .split>h2{align-self:start}
+  .split-body{display:grid;gap:var(--space-5)}
+  .story-body p{font-size:var(--t-body);line-height:1.6}
+  .essay p:not(.statement){font-size:24px;line-height:1.42}
+  .statement{margin-top:var(--space-4);font-family:var(--font-display);font-weight:600;font-size:clamp(32px,3.6vw,48px);line-height:1.12;letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
 
-  /* 4b · Filosofía (S4, verbatim, con sus cortes de párrafo): h2 a la izquierda, los párrafos a 24/34 a la derecha. */
-  .filosofia{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
-  .filosofia h2{grid-column:1/5}
-  .filosofia__body{grid-column:6/13;display:grid;gap:var(--space-4)}
-  .filosofia__body p{font-size:24px;line-height:1.42;max-width:60ch}
+  /* 5 · Vídeos: tres marcos 9:16 (máx. 320 px) en una fila, encabezado encima. */
+  .shorts-head{display:grid;gap:var(--space-4);justify-items:start;margin-bottom:var(--space-7)}
+  .shorts{list-style:none;display:grid;gap:var(--space-6)}
+  .short{display:grid;gap:var(--space-3);align-content:start;max-width:320px}
+  .short p{color:var(--bi-text-muted);font-size:16px}
+  .short-frame{position:relative;display:block;border-radius:var(--r-md);overflow:hidden;background:var(--bi-surface-alt)}
+  .short-frame img{width:100%;aspect-ratio:9/16;object-fit:cover;transition:opacity .15s ease}
+  .short-frame:hover img{opacity:.92}
+  .short-frame .play{position:absolute;right:var(--space-4);bottom:var(--space-4);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bi-primary);color:var(--bi-on-primary)}
 
-  /* 5 · Vídeos: cabecera y canal en la primera columna; tres marcos 9:16 en las tres siguientes. */
-  .shorts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}
-  .shorts__head{display:grid;gap:var(--space-4);align-content:start;justify-items:start}
-  .shorts__head p{font-size:16px;line-height:1.5;color:var(--bi-text-muted)}
-  .short{display:grid;gap:var(--space-3);align-content:start}
-  .short h3{font-family:var(--font-display);font-weight:600;font-size:22px;line-height:1.25}
-  .short__line{font-size:16px;line-height:1.5;color:var(--bi-text-muted);min-height:48px}
-  .short__frame{position:relative;display:block;aspect-ratio:9/16;border-radius:var(--r-md);overflow:hidden;background-color:var(--bi-surface-alt)}
-  .short__frame img{width:100%;height:100%;object-fit:cover;transition:transform var(--dur-slow) var(--ease-out)}
-  .short__frame:hover img{transform:scale(1.03)}
-  .short__play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background-color:var(--bi-primary);color:var(--bi-on-primary)}
-  .short__play svg{display:block}
+  /* 6 · Cierre: banda naranja, una sola acción de reserva (placeholder #16). */
+  .closing{background:var(--bi-primary);color:var(--bi-on-primary);padding-block:var(--sec-y)}
+  .closing .wrap{display:grid;justify-items:start;gap:var(--space-6)}
+  .closing h2{color:var(--bi-on-primary);font-size:clamp(32px,4vw,48px)}
 
-  /* 6 · Cierre (banda naranja del Inicio). */
-  main>section.cierre{background-color:var(--bi-primary);color:var(--bi-on-primary);padding:0;display:grid;place-items:center}
-  .cierre__inner{width:min(100% - 2 * var(--gut),var(--wrap-max));margin-inline:auto;display:grid;justify-items:center;text-align:center;gap:var(--space-7)}
-  .cierre__inner h2{font-size:var(--t-h2);color:var(--bi-primary-900)}
-  .cierre__cta{font-family:var(--font-display);font-weight:600;font-size:var(--t-closing-cta);line-height:var(--lh-closing-cta);color:var(--bi-on-primary);text-align:center;text-decoration:underline 4px;text-underline-offset:10px;text-wrap:balance}
-  .cierre__cta:hover{text-decoration-thickness:6px}
-
-  /* Pie real del sitio. */
-  .footer{background:var(--bi-neutral-950);min-height:100svh;color:var(--bi-on-ext-1);padding-top:var(--padt);display:flex;flex-direction:column;overflow-x:clip}
-  .footer>.wrap{display:flex;flex-direction:column;flex:auto}
-  .footer-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-8);align-items:start;align-content:center;padding-bottom:var(--space-7);flex:auto}
-  .footer-contact{display:grid;gap:var(--space-2);justify-items:start;font-style:normal;font-size:var(--t-small)}
-  .footer-contact a,.footer-groups a,.footer .language-switcher a{text-decoration:none;color:color-mix(in srgb,var(--bi-on-ext-1) 80%,transparent)}
-  .footer-contact a:hover,.footer-contact a:focus-visible,.footer-groups a:hover,.footer-groups a:focus-visible,.footer .language-switcher a:hover,.footer .language-switcher a:focus-visible{color:var(--bi-on-ext-1);text-decoration:underline}
+  /* Pie del sitio (SiteFooter.astro): mismo orden de grupos y de barra inferior; letrero sin animación. */
+  .footer{background:var(--bi-neutral-950);color:var(--bi-on-ext-1);padding-top:var(--sec-y)}
+  .footer-top{display:grid;gap:var(--space-7);align-items:start}
+  .footer-contact{display:grid;gap:var(--space-2);justify-items:start;font-style:normal;font-size:14px}
+  .footer-contact a,.footer-groups a{text-decoration:none;color:color-mix(in srgb,var(--bi-on-ext-1) 80%,transparent)}
+  .footer-contact a:hover,.footer-groups a:hover,.footer-contact a:focus-visible,.footer-groups a:focus-visible{color:var(--bi-on-ext-1);text-decoration:underline}
   .footer-address-note{color:color-mix(in srgb,var(--bi-on-ext-1) 65%,transparent)}
-  .footer-groups{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,max-content);gap:var(--space-5) var(--space-8);justify-content:flex-end;align-items:start}
+  .footer-groups{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:var(--space-5) var(--space-8);justify-content:start}
   .footer-group{display:grid;gap:var(--space-3);align-content:start}
-  .footer-group:first-child{grid-area:1/1/span 2}
-  .footer-group:nth-child(2){grid-area:1/2}
-  .footer-group:nth-child(3){grid-area:2/2}
   .footer-group-title{font-size:var(--t-label);font-weight:600;color:color-mix(in srgb,var(--bi-on-ext-1) 60%,transparent)}
-  .footer-group ul{display:grid;gap:var(--space-2);list-style:none;font-size:15px;align-content:start}
-  .footer-cta{display:inline-flex;justify-content:center;align-items:center;min-height:52px;padding-inline:var(--space-5);border-radius:var(--r-btn);background-color:var(--bi-primary);color:var(--bi-on-primary);font-family:var(--font-text);font-size:var(--t-body);font-weight:600;text-decoration:none;transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
-  .footer .footer-cta{color:var(--bi-on-primary)}
-  .footer .footer-cta:hover,.footer .footer-cta:focus-visible{background-color:var(--bi-primary-700);color:var(--bi-on-primary);text-decoration:none;transform:translateY(-2px)}
+  .footer-group ul{display:grid;gap:var(--space-2);list-style:none;font-size:15px}
+  .footer-cta{display:inline-flex;align-items:center;min-height:52px;padding-inline:var(--space-5);border-radius:var(--r-btn);background:var(--bi-primary);color:var(--bi-on-primary);font-weight:600;font-size:var(--t-body);text-decoration:none;transition:background-color .15s ease}
+  .footer .footer-cta:hover,.footer .footer-cta:focus-visible{background:var(--bi-primary-700);color:var(--bi-on-ext-1);text-decoration:none}
   .footer-socials{display:flex;flex-wrap:wrap;gap:var(--space-2)}
-  .footer-social{display:inline-flex;align-items:center;min-width:44px;min-height:44px;font-size:var(--t-small)}
-  .footer-social-handle{white-space:nowrap;line-height:1}
-  .footer-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--space-4) var(--space-6);padding-block:var(--space-5);border-top:1px solid color-mix(in srgb,var(--bi-on-ext-1) 20%,transparent);margin-top:auto}
-  .footer-credit,.footer-legal,.footer-legal-links{font-size:var(--t-small);color:color-mix(in srgb,var(--bi-on-ext-1) 75%,transparent)}
-  .footer-credit{justify-self:start}
+  .footer-social{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+  .footer-bottom{display:grid;gap:var(--space-4);padding-block:var(--space-5);margin-top:var(--space-7);border-top:1px solid color-mix(in srgb,var(--bi-on-ext-1) 20%,transparent);font-size:14px;color:color-mix(in srgb,var(--bi-on-ext-1) 75%,transparent)}
   .footer-credit a{color:var(--bi-on-ext-1)}
-  .footer-centre{justify-self:center;justify-items:center;gap:var(--space-1);text-align:center;display:grid}
-  .footer-switches{justify-self:end;align-items:flex-end;gap:var(--space-2);flex-direction:column;display:flex}
+  .footer-switches{display:grid;gap:var(--space-3);justify-items:start}
   .language-switcher ul{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none}
   .language-switcher li+li:before{content:"·";margin-inline-end:var(--space-2)}
-  .language-switcher a[aria-current=page]{color:var(--bi-on-ext-1);text-decoration:none}
-  .theme-switch{display:flex;align-items:center;gap:var(--space-3) var(--space-4);flex-wrap:wrap}
-  .theme-switch-label{font-size:var(--t-label);color:color-mix(in srgb,var(--bi-on-ext-1) 75%,transparent)}
+  .language-switcher a{color:color-mix(in srgb,var(--bi-on-ext-1) 80%,transparent);text-decoration:none}
+  .language-switcher a[aria-current=page]{color:var(--bi-on-ext-1)}
+  .theme-switch{border:0;padding:0;margin:0;min-inline-size:0}
   .theme-opts{display:flex;gap:var(--space-2);flex-wrap:wrap}
-  .theme-opt{display:inline-flex;position:relative;justify-content:center;align-items:center;gap:var(--space-2);min-width:44px;min-height:44px;padding-inline:var(--space-3);border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:var(--r-btn);font-size:var(--t-label);color:var(--bi-on-ext-1);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
-  .theme-opt:hover{border-color:currentColor}
-  .theme-opt input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
-  .theme-opt:has(input:checked){background-color:var(--bi-primary);border-color:var(--bi-primary);color:var(--bi-on-primary)}
+  .theme-opt{position:relative;display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--space-3);border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:var(--r-btn);font-size:var(--t-label);color:var(--bi-on-ext-1);cursor:pointer}
+  .theme-opt:has(input:checked){background:var(--bi-primary);border-color:var(--bi-primary);color:var(--bi-on-primary)}
+  .theme-opt input{position:absolute;opacity:0;width:1px;height:1px}
   .theme-opt:has(input:focus-visible){outline:2px solid var(--bi-focus);outline-offset:2px}
-  .footer-name-row{margin-top:var(--space-8);width:100vw;margin-inline:var(--footer-bleed);display:grid;justify-items:center;height:calc(clamp(120px,14.2vw,204px)/1.28205);overflow:hidden}
-  .footer-mark-w{display:inline-block;vertical-align:-.148em;height:1.02em;margin-right:var(--footer-mark-gap)}
-  .footer-mark{width:auto;height:100%;filter:brightness(0) invert() url(#tinta-opaca)}
-  .footer-name{position:relative;font-family:var(--font-display);font-variation-settings:"opsz" 48, "wdth" 100;font-weight:600;font-size:clamp(120px,14.2vw,204px);line-height:1;letter-spacing:-.01em;white-space:nowrap;color:var(--bi-on-ext-1);user-select:none}
+  .footer-name-row{padding-top:var(--space-7);overflow:hidden}
+  .footer-name{display:flex;align-items:flex-end;justify-content:center;gap:.14em;font-family:var(--font-display);font-variation-settings:"opsz" 48,"wdth" 100;font-weight:600;font-size:clamp(40px,10.5vw,160px);line-height:.9;letter-spacing:-.01em;white-space:nowrap;color:var(--bi-on-ext-1);user-select:none}
+  .footer-mark{height:1em;width:auto;filter:brightness(0) invert()}
 
+  /* ---------- Responsive ---------- */
+  @media (min-width:821px){
+    .section-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:var(--gap)}
+    .hero-split{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:var(--gap)}
+    .split{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--gap)}
+    .shorts{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .footer-top{grid-template-columns:auto minmax(0,1fr);gap:var(--space-8)}
+    .footer-bottom{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+    .footer-switches{justify-items:end}
+  }
+  @media (min-width:1025px){
+    .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (min-width:821px) and (max-width:1024px){
+    :root{--gut:40px}
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
   @media (max-width:1024px){
     :root{--gut:24px;--nav:64px}
     .nav .wrap{display:flex;justify-content:space-between;gap:var(--space-4)}
     .site-nav-group{display:none}
     .menu-btn{display:inline-flex}
-    main>section{height:auto;min-height:0;padding-top:var(--space-9);padding-bottom:var(--space-7)}
-    .hero-split{height:auto;padding-top:calc(var(--nav) + var(--space-8));padding-bottom:var(--space-7)}
-    .hero-split>.wrap{grid-template-columns:1fr}
-    .hero-split__text,.hero-split__pic{grid-column:auto}
-    .hero-split__pic{margin-top:var(--space-6);height:min(70svh,420px)}
-    .head-row{grid-template-columns:1fr;align-items:start}
-    .head-row h2,.head-row .head-note{grid-column:auto}
-    .wall{grid-template-columns:1fr;grid-auto-rows:auto}
-    .cred__t{font-size:22px}
-    .story{grid-template-columns:1fr}
-    .story__text,.story__aside{grid-column:auto}
-    .filosofia{grid-template-columns:1fr}
-    .filosofia h2,.filosofia__body{grid-column:auto}
-    .filosofia__body p{font-size:20px}
-    .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .shorts{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .shorts__head{grid-column:1/-1}
-    .footer-top{grid-template-columns:1fr}
-    .footer-groups{grid-template-columns:1fr;justify-content:start}
-    .footer-group:first-child,.footer-group:nth-child(2),.footer-group:nth-child(3){grid-area:auto}
-    .footer-bottom{grid-template-columns:1fr;justify-items:center;text-align:center}
-    .footer-switches{align-items:center;justify-self:center}
-    .footer-name{font-size:clamp(40px,13.4vw,120px)}
-    .footer-name-row{height:calc(clamp(40px,13.4vw,120px)/1.28205)}
+    .site-logo{justify-self:auto}
+  }
+  @media (max-width:820px){
+    :root{--t-lead:18px;--t-body:17px}
+    .cards,.tiles,.shorts{grid-template-columns:minmax(0,1fr)}
+    .short{width:min(100%,320px);max-width:none}
+    .split{grid-template-columns:minmax(0,1fr)}
+    .footer-groups{grid-template-columns:minmax(0,1fr)}
+    .footer-bottom{justify-items:start}
   }
   @media (max-width:640px){
-    :root{--t-h2:30px;--t-h3:22px;--t-lead:18px;--t-body:16px;--padt:96px;--padb:48px}
-    .tiles,.shorts{grid-template-columns:1fr}
-    .short__line{min-height:0}
-    .btn{width:100%}
+    h1{font-size:40px}
+    .cred p{font-size:20px}
+    .essay p:not(.statement){font-size:20px}
+    .statement{font-size:32px}
   }
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
+    *,*::before,*::after{transition:none!important}
   }
 </style>
 </head>
-<body>
-<!-- ============================================================================
-     PLAN — artboard 02 «Credenciales primero» (Sobre mí · CorporeVivo), escritorio, luz.
-     Kind: service (site-kind other, page-type service): la página presenta a la persona
-     a la que se contrata; la puerta del estudio es la del Inicio. Mismos tokens, fuentes,
-     cabecera, pie y CTA que el Inicio y Contacto.
-     Deal: hero = split (deal.mjs --type service --has photo,film; 2.º); palette = la de
-     la marca, fija (src/styles/tokens.css); type = la pareja del sitio (Bricolage 600 +
-     Source Sans 3, src/styles/base.css); moment = picture-develops, look film, sobre el
-     retrato del héroe (moments.mjs pick --page place|service --fits section,statement
-     --photo → picture-develops). Un solo momento: la página tiene menos de ocho secciones.
-     Sin efectos, sin shaders, sin violeta.
-     La idea: las ocho credenciales son el primer muro que ve quien entra (después del
-     héroe), y el resto —historia, capítulos, filosofía, vídeos— las respalda.
-     Copy (capa copy-voice.md; lo del propietario verbatim; lo demás con comentario MOCK):
-       Voice: facts only (copy-registers.md 1)
-       Pairs: exacto, no frío; seguro, no alto; el «tú» del propietario al dirigirse a quien lee
-       Person: primera persona para Jesús; «tú» en el compromiso
-       Sentences: 8 a 16 palabras en el copy nuevo; la historia y la filosofía conservan su texto
-       Humour: ninguno
-       House words: yoga Iyengar, Ground, Clubbells, acompañamiento, movimiento
-       Never: virtudes sobre Jesús, cifras inventadas, centros certificadores, clientes, reseñas
-     Secciones:
-       1 #inicio      héroe split: texto a la izquierda (h1 del propietario, línea de apoyo,
-                      «Reserva ahora») y retrato a la derecha 628×716; ahí entra el momento
-                      picture-develops (el retrato se revela como una copia en el baño, 1,6 s;
-                      por qué conmueve: la página abre con la persona) → 1 pantalla.
-       2 #credenciales las ocho credenciales como muro de fichas 4×2, agrupadas por rótulo
-                      (Formación / Práctica / Acompañamiento), número 01–08, texto grande →
-                      1 pantalla. Sin foto: es una tabla de pruebas.
-       3 #historia    «Detrás de CorporeVivo» (07-about.md, verbatim) a la izquierda + un
-                      capítulo emparejado a la derecha → 1 pantalla.
-       4 #capitulos   seis capítulos en tres columnas: texto (h3 + dos líneas) ENCIMA de su
-                      foto 4:5, estilo capítulo, nunca leyenda debajo → 2 pantallas.
-       5 #filosofia   la filosofía de S4 (verbatim) con su h2 a la izquierda y los párrafos a
-                      24/34 a la derecha → 1 pantalla.
-       6 #videos      cabecera y enlace al canal en la primera columna, tres marcos 9:16 en
-                      las tres restantes → 1 pantalla.
-       7 #cierre      banda naranja con «Reserva ahora» → 1 pantalla. 8 pie real → 1.
-     Fotos (stand-in provisionales, marcadas MOCK): héroe section1; historia yoga; capítulos
-     ground, clubbells, functional+, bodyweight, kstretch, section2; miniaturas en assets/thumbs/.
-     ============================================================================ -->
+<body id="top">
 
 <header class="nav">
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -310,14 +231,14 @@
       <li><a href="/es/">Método</a></li>
       <li><a href="/es/">Servicios</a></li>
     </ul>
-    <a class="site-logo" href="/es/" aria-label="CorporeVivo, inicio"><img src="./assets/master-lockup-horizontal.svg" alt="" width="1005" height="136"></a>
+    <a class="site-logo" href="#top" aria-label="CorporeVivo, inicio"><img src="./assets/master-lockup-horizontal.svg" alt="" width="1005" height="136"></a>
     <ul class="site-nav-group site-nav-group--end">
       <li><a href="/es/sobre-mi/" aria-current="page">Sobre mí</a></li>
       <li><a href="/es/contacto/">Contacto</a></li>
     </ul>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menú">
-      <svg class="i-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menú">
+      <svg class="i-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+      <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
     </button>
   </div>
   <nav id="mobile-menu" class="mobile-menu" aria-label="Menú">
@@ -333,230 +254,194 @@
 
 <main id="contenido">
 
-  <!-- 1 · Héroe (deal: split). El retrato se revela con el momento picture-develops (look film). -->
-  <section class="hero-split" id="inicio" aria-labelledby="titulo">
-    <div class="wrap">
-      <div class="hero-split__text">
+  <!-- 1 · Cabecera partida: S3 (h1 verbatim) a la izquierda y el retrato a la derecha. -->
+  <section class="section hero" id="inicio" aria-labelledby="titulo">
+    <div class="wrap hero-split">
+      <div class="hero-text">
         <h1 id="titulo">Experiencia, formación y acompañamiento.</h1>
-        <!-- MOCK: línea de apoyo (copy no entregado); solo hechos del texto del propietario. -->
-        <p class="hero-split__lead">Técnico Superior en Actividades Físicas y Deportivas, instructor oficial de Ground y Clubbells y practicante de yoga Iyengar desde hace ocho años.</p>
-        <!-- CTA como en el Inicio: marcador a la portada del idioma hasta que exista el enlace de reserva (#16). -->
-        <a class="btn btn-primary" href="/es/" target="_blank" rel="noopener">Reserva ahora</a>
+        <!-- MOCK: línea de apoyo (copy no entregado por el propietario). -->
+        <p class="lead">Jesús, al frente de CorporeVivo, estudio de movimiento en Donostia.</p>
       </div>
-      <!-- MOCK: foto provisional; el retrato real de Jesús sustituye a section1.webp. Momento picture-develops (assets/moments/picture-develops). -->
-      <figure class="hero-split__pic" data-moment="picture-develops" data-moment-opts='{"look":"film"}'>
-        <img src="./assets/section1.webp" alt="Hombre de pie sobre una colchoneta, con una kettlebell levantada por encima de la cabeza, en un estudio de movimiento" width="1664" height="2386" data-source="stand-in" data-subject="person">
+      <!-- MOCK: retrato provisional de Jesús (section1.webp) hasta la foto real del propietario. -->
+      <figure class="photo">
+        <img src="./assets/section1.webp" alt="Hombre de pie sobre una colchoneta con una kettlebell levantada por encima de la cabeza, en un estudio de movimiento" width="1664" height="2386" loading="eager" data-source="stand-in" data-subject="person">
       </figure>
     </div>
   </section>
 
-  <!-- 2 · Credenciales primero: muro de las ocho credenciales (S3, verbatim), agrupadas. -->
-  <section id="credenciales" aria-labelledby="credenciales-titulo">
+  <!-- 2 · Credenciales primero: las ocho líneas del propietario (S3), verbatim, en fichas de altura igual. -->
+  <section class="section" id="credenciales" aria-labelledby="credenciales-titulo">
     <div class="wrap">
-      <div class="head-row">
+      <div class="section-head">
+        <!-- MOCK: título de sección (copy no entregado). -->
         <h2 id="credenciales-titulo">Formación y experiencia</h2>
-        <!-- MOCK: entradilla de sección. -->
-        <p class="head-note">La base de todo lo que ocurre después en la sala.</p>
+        <!-- MOCK: entradilla de sección (copy no entregado). -->
+        <p class="note">Ocho líneas que resumen mi formación y mi práctica.</p>
       </div>
-      <ol class="wall">
-        <li class="cred">
-          <div class="cred__head"><span class="cred__n num" aria-hidden="true">01</span><!-- MOCK: rótulo de grupo. --><span class="cred__group">Formación</span></div>
-          <p class="cred__t">Técnico Superior en Actividades Físicas y Deportivas</p>
-        </li>
-        <li class="cred">
-          <div class="cred__head"><span class="cred__n num" aria-hidden="true">02</span><!-- MOCK: rótulo de grupo. --><span class="cred__group">Formación</span></div>
-          <p class="cred__t">Especialización en preparación física y nutrición deportiva.</p>
-        </li>
-        <li class="cred">
-          <div class="cred__head"><span class="cred__n num" aria-hidden="true">03</span><!-- MOCK: rótulo de grupo. --><span class="cred__group">Práctica</span></div>
-          <p class="cred__t">Practicante experimentado de Yoga Iyengar (8 años).</p>
-        </li>
-        <li class="cred">
-          <div class="cred__head"><span class="cred__n num" aria-hidden="true">04</span><!-- MOCK: rótulo de grupo. --><span class="cred__group">Práctica</span></div>
-          <p class="cred__t">Instructor oficial de Ground y Clubbells.</p>
-        </li>
-        <li class="cred">
-          <div class="cred__head"><span class="cred__n num" aria-hidden="true">05</span><!-- MOCK: rótulo de grupo. --><span class="cred__group">Práctica</span></div>
-          <p class="cred__t">Experto en reeducación postural.</p>
-        </li>
-        <li class="cred">
-          <div class="cred__head"><span class="cred__n num" aria-hidden="true">06</span><!-- MOCK: rótulo de grupo. --><span class="cred__group">Formación</span></div>
-          <p class="cred__t">Máster en Programación Neuromotriz (PNM).</p>
-        </li>
-        <li class="cred">
-          <div class="cred__head"><span class="cred__n num" aria-hidden="true">07</span><!-- MOCK: rótulo de grupo. --><span class="cred__group">Formación</span></div>
-          <p class="cred__t">Formación en coaching holístico y naturopatía.</p>
-        </li>
-        <li class="cred">
-          <div class="cred__head"><span class="cred__n num" aria-hidden="true">08</span><!-- MOCK: rótulo de grupo. --><span class="cred__group">Acompañamiento</span></div>
-          <p class="cred__t">Más de 3 años de experiencia acompañando a personas. Mi compromiso: ofrecerte un acompañamiento cercano, profesional y adaptado a tu punto de partida.</p>
-        </li>
-      </ol>
+      <ul class="cards">
+        <li class="cred"><span class="label num" aria-hidden="true">01</span><p>Técnico Superior en Actividades Físicas y Deportivas</p></li>
+        <li class="cred"><span class="label num" aria-hidden="true">02</span><p>Especialización en preparación física y nutrición deportiva.</p></li>
+        <li class="cred"><span class="label num" aria-hidden="true">03</span><p>Practicante experimentado de Yoga Iyengar (8 años).</p></li>
+        <li class="cred"><span class="label num" aria-hidden="true">04</span><p>Instructor oficial de Ground y Clubbells.</p></li>
+        <li class="cred"><span class="label num" aria-hidden="true">05</span><p>Experto en reeducación postural.</p></li>
+        <li class="cred"><span class="label num" aria-hidden="true">06</span><p>Máster en Programación Neuromotriz (PNM).</p></li>
+        <li class="cred"><span class="label num" aria-hidden="true">07</span><p>Formación en coaching holístico y naturopatía.</p></li>
+        <li class="cred"><span class="label num" aria-hidden="true">08</span><p>Más de 3 años de experiencia acompañando a personas. Mi compromiso: ofrecerte un acompañamiento cercano, profesional y adaptado a tu punto de partida.</p></li>
+      </ul>
     </div>
   </section>
 
-  <!-- 3 · Historia (07-about.md, verbatim) + un capítulo emparejado a la derecha. -->
-  <section id="historia" aria-labelledby="historia-titulo">
+  <!-- 3 · Capítulos: seis tarjetas, cada una con su copy ENCIMA de la foto 4:5. Copy y fotos MOCK. -->
+  <section class="section" id="capitulos" aria-labelledby="capitulos-titulo">
     <div class="wrap">
-      <div class="story">
-        <div class="story__text">
-          <h2 id="historia-titulo">Detrás de CorporeVivo</h2>
-          <p>El estudio está en el barrio del Antiguo–Benta Berri, en Donostia. Detrás del proyecto hay un recorrido personal que, con el tiempo, se convirtió en un propósito profesional.</p>
-          <p>El deporte llegó primero, con el fútbol: varios años jugando en las filas del Real Unión, hasta que las lesiones de rodilla fueron apartando de las carreras lo que había sido parte de la identidad. Después llegó el bodyboard, que permitió viajar, explorar y mantener una relación muy especial con el mar durante años.</p>
-          <p>Y en 2019, mientras se preparaba para formarse como guía de montaña, otra lesión. Las pruebas médicas mostraron un desgaste avanzado del cartílago de una rodilla y deterioro importante en la otra. Fue el punto de inflexión: la pregunta dejó de ser «¿cuándo vuelvo a entrenar?» y pasó a ser «¿cómo quiero vivir y relacionarme con mi cuerpo?».</p>
-          <p>Esa búsqueda cambió la manera de entender el movimiento. El yoga en el enfoque de Iyengar se convirtió en un pilar para la atención y la inteligencia corporal, y la formación profesional —desde la base del Título de Técnico Superior en Actividades Físico-Deportivas— se fue ampliando hacia la preparación física, la nutrición deportiva, la naturopatía, el coaching holístico, la Programación Neuromotriz, Ground y Clubbells.</p>
-          <p>Todo eso se integra hoy en CorporeVivo en una manera propia de acompañar: una perspectiva global que contempla lo físico, lo mental y lo emocional, y que nació de una necesidad personal antes que de un modelo de negocio.</p>
-        </div>
-        <div class="story__aside">
-          <div class="chapter__text">
-            <span class="chapter__n num" aria-hidden="true">01</span>
-            <!-- MOCK: título y dos líneas de capítulo. -->
-            <h3>Yoga Iyengar</h3>
-            <p>Ocho años de práctica en el enfoque de Iyengar: alineación, atención y trabajo con soportes.</p>
-          </div>
-          <!-- MOCK: foto provisional. -->
-          <figure class="chapter__pic"><img src="./assets/yoga.webp" alt="Tres personas en postura de triángulo sobre esterillas de yoga con bloques, en un estudio luminoso" width="1946" height="2048" loading="lazy" data-source="stand-in" data-subject="person"></figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 · Capítulos: seis fichas en tres columnas; texto encima de su foto. -->
-  <section id="capitulos" style="--h:2" aria-labelledby="capitulos-titulo">
-    <div class="wrap">
-      <div class="head-row">
+      <div class="section-head">
+        <!-- MOCK: título de sección. -->
         <h2 id="capitulos-titulo">En el estudio</h2>
         <!-- MOCK: entradilla de sección. -->
-        <p class="head-note">Seis maneras de trabajar que se complementan.</p>
+        <p class="note">Seis maneras de trabajar, cada una con su foto.</p>
       </div>
-      <ol class="tiles">
-        <li class="tile chapter">
-          <div class="chapter__text">
-            <span class="chapter__n num" aria-hidden="true">02</span>
-            <!-- MOCK: título y dos líneas de capítulo. -->
+      <ul class="tiles">
+        <li class="tile">
+          <!-- MOCK: título y línea del capítulo. -->
+          <div class="tile-text">
             <h3>Ground</h3>
-            <p>Organización neuromotriz: movimientos que enseñan al cuerpo a organizarse mejor.</p>
+            <p>Instructor oficial de Ground: movimiento en el suelo, paso a paso.</p>
           </div>
-          <!-- MOCK: foto provisional. -->
-          <figure class="chapter__pic"><img src="./assets/ground.webp" alt="Tres personas en un estudio de movimiento: un hombre en cuclillas sobre una colchoneta con los brazos extendidos y dos mujeres de pie con los brazos abiertos" width="1512" height="2688" loading="lazy" data-source="stand-in" data-subject="person"></figure>
+          <!-- MOCK: foto provisional (ground.webp). -->
+          <figure class="photo"><img src="./assets/ground.webp" alt="Tres personas en un estudio de movimiento: un hombre en cuclillas sobre una colchoneta con los brazos extendidos y dos mujeres de pie" width="1512" height="2688" loading="lazy" data-source="stand-in" data-subject="person"></figure>
         </li>
-        <li class="tile chapter">
-          <div class="chapter__text">
-            <span class="chapter__n num" aria-hidden="true">03</span>
-            <h3>Clubbells</h3>
-            <p>Fuerza y movilidad con el clubbell, con control en todo el recorrido.</p>
-          </div>
-          <figure class="chapter__pic"><img src="./assets/clubbells.webp" alt="Hombre de pie sobre una colchoneta sosteniendo un clubbell con ambas manos en un estudio de movimiento" width="1600" height="2456" loading="lazy" data-source="stand-in" data-subject="person"></figure>
-        </li>
-        <li class="tile chapter">
-          <div class="chapter__text">
-            <span class="chapter__n num" aria-hidden="true">04</span>
+        <li class="tile">
+          <div class="tile-text">
             <h3>Functional+</h3>
-            <p>Fuerza, estabilidad y transferencia a la vida cotidiana, en grupos reducidos.</p>
+            <p>Fuerza y estabilidad para la vida diaria.</p>
           </div>
-          <figure class="chapter__pic"><img src="./assets/functional+.webp" alt="Dos mujeres entrenando con kettlebells en un estudio de movimiento" width="1706" height="2368" loading="lazy" data-source="stand-in" data-subject="person"></figure>
+          <!-- MOCK: foto provisional (functional+.webp). -->
+          <figure class="photo"><img src="./assets/functional+.webp" alt="Dos mujeres entrenando con kettlebells en un estudio de movimiento" width="1706" height="2368" loading="lazy" data-source="stand-in" data-subject="person"></figure>
         </li>
-        <li class="tile chapter">
-          <div class="chapter__text">
-            <span class="chapter__n num" aria-hidden="true">05</span>
-            <h3>Entrenamiento bodyweight</h3>
-            <p>Fuerza, equilibrio y coordinación con el propio peso corporal.</p>
+        <li class="tile">
+          <div class="tile-text">
+            <h3>Entrenamiento con peso corporal</h3>
+            <p>Fuerza, equilibrio y coordinación con el propio peso.</p>
           </div>
-          <figure class="chapter__pic"><img src="./assets/bodyweight.webp" alt="Hombre en equilibrio sobre las manos en postura de cuervo sobre una colchoneta, en un estudio con pared de piedra y kettlebells" width="1664" height="2378" loading="lazy" data-source="stand-in" data-subject="person"></figure>
+          <!-- MOCK: foto provisional (bodyweight.webp). -->
+          <figure class="photo"><img src="./assets/bodyweight.webp" alt="Hombre en equilibrio sobre las manos sobre una colchoneta, en un estudio con pared de piedra" width="1664" height="2378" loading="lazy" data-source="stand-in" data-subject="person"></figure>
         </li>
-        <li class="tile chapter">
-          <div class="chapter__text">
-            <span class="chapter__n num" aria-hidden="true">06</span>
+        <li class="tile">
+          <div class="tile-text">
             <h3>K-Stretch</h3>
-            <p>Trabajo individual en la camilla para ganar movilidad y recuperar confianza en el cuerpo.</p>
+            <p>Trabajo de movilidad en camilla, de forma individual.</p>
           </div>
-          <figure class="chapter__pic"><img src="./assets/kstretch.webp" alt="Mujer tumbada en una tabla inclinada de madera con los brazos extendidos, acompañada por un entrenador en un estudio de movimiento" width="1940" height="2048" loading="lazy" data-source="stand-in" data-subject="person"></figure>
+          <!-- MOCK: foto provisional (kstretch.webp). -->
+          <figure class="photo"><img src="./assets/kstretch.webp" alt="Mujer tumbada en una tabla inclinada de madera con los brazos extendidos" width="1940" height="2048" loading="lazy" data-source="stand-in" data-subject="person"></figure>
         </li>
-        <li class="tile chapter">
-          <div class="chapter__text">
-            <span class="chapter__n num" aria-hidden="true">07</span>
+        <li class="tile">
+          <div class="tile-text">
+            <h3>Clubbells</h3>
+            <p>Fuerza y movimiento con clubbells, con la formación oficial.</p>
+          </div>
+          <!-- MOCK: foto provisional (clubbells.webp). -->
+          <figure class="photo"><img src="./assets/clubbells.webp" alt="Hombre de pie sobre una colchoneta sosteniendo un clubbell con ambas manos" width="1600" height="2456" loading="lazy" data-source="stand-in" data-subject="person"></figure>
+        </li>
+        <li class="tile">
+          <div class="tile-text">
             <h3>Acompañamiento</h3>
-            <p>Más de tres años acompañando personas, cada una desde su punto de partida.</p>
+            <p>Más de tres años acompañando personas desde su punto de partida.</p>
           </div>
-          <figure class="chapter__pic"><img src="./assets/section2.webp" alt="Grupo de personas sentadas y arrodilladas sobre colchonetas en un estudio de movimiento" width="1512" height="2688" loading="lazy" data-source="stand-in" data-subject="person"></figure>
+          <!-- MOCK: foto provisional (section2.webp). -->
+          <figure class="photo"><img src="./assets/section2.webp" alt="Grupo de personas sentadas y arrodilladas sobre colchonetas en un estudio de movimiento" width="1512" height="2688" loading="lazy" data-source="stand-in" data-subject="person"></figure>
         </li>
-      </ol>
+      </ul>
     </div>
   </section>
 
-
-  <!-- 4b · Filosofía (S4, verbatim, con sus cortes de párrafo). -->
-  <section id="filosofia" aria-labelledby="filosofia-titulo">
-    <div class="wrap">
-      <div class="filosofia">
-        <h2 id="filosofia-titulo">Filosofía</h2>
-        <div class="filosofia__body">
-          <p>Mi relación con el movimiento va mucho más allá del entrenamiento.</p>
-          <p>A lo largo de mi recorrido he explorado diferentes disciplinas, metodologías y herramientas para comprender mejor el cuerpo y sus posibilidades.</p>
-          <p>Mi formación y experiencia en preparación física, programación neuromotriz, Ground, Clubbells y trabajo corporal me han permitido construir una forma propia de acompañar a las personas.</p>
-          <p>Pero, sobre todo, sigo aprendiendo desde la práctica, la experimentación y la curiosidad.</p>
-          <p>Porque para mí, desarrollar el poder no consiste únicamente en ganar fuerza. Consiste en ampliar nuestras posibilidades, recuperar confianza y vivir con mayor libertad. Los cambios se construyen con continuidad.</p>
-        </div>
+  <!-- 4 · Historia (S9): texto completo de src/content/copy/es/07-about.md, verbatim, a la derecha del título. -->
+  <section class="section" id="historia" aria-labelledby="historia-titulo">
+    <div class="wrap split">
+      <h2 id="historia-titulo">Detrás de CorporeVivo</h2>
+      <div class="split-body story-body">
+        <p>El estudio está en el barrio del Antiguo–Benta Berri, en Donostia. Detrás del proyecto hay un recorrido personal que, con el tiempo, se convirtió en un propósito profesional.</p>
+        <p>El deporte llegó primero, con el fútbol: varios años jugando en las filas del Real Unión, hasta que las lesiones de rodilla fueron apartando de las carreras lo que había sido parte de la identidad. Después llegó el bodyboard, que permitió viajar, explorar y mantener una relación muy especial con el mar durante años.</p>
+        <p>Y en 2019, mientras se preparaba para formarse como guía de montaña, otra lesión. Las pruebas médicas mostraron un desgaste avanzado del cartílago de una rodilla y deterioro importante en la otra. Fue el punto de inflexión: la pregunta dejó de ser «¿cuándo vuelvo a entrenar?» y pasó a ser «¿cómo quiero vivir y relacionarme con mi cuerpo?».</p>
+        <p>Esa búsqueda cambió la manera de entender el movimiento. El yoga en el enfoque de Iyengar se convirtió en un pilar para la atención y la inteligencia corporal, y la formación profesional —desde la base del Título de Técnico Superior en Actividades Físico-Deportivas— se fue ampliando hacia la preparación física, la nutrición deportiva, la naturopatía, el coaching holístico, la Programación Neuromotriz, Ground y Clubbells.</p>
+        <p>Todo eso se integra hoy en CorporeVivo en una manera propia de acompañar: una perspectiva global que contempla lo físico, lo mental y lo emocional, y que nació de una necesidad personal antes que de un modelo de negocio.</p>
       </div>
     </div>
   </section>
 
-  <!-- 5 · Vídeos: cabecera en la primera columna y tres marcos 9:16 (S6). Miniaturas e ids son MOCK. -->
-  <section id="videos" aria-labelledby="videos-titulo">
+  <!-- 5 · Filosofía (S4): verbatim, a la derecha del título. P5 como statement. -->
+  <section class="section" id="filosofia" aria-labelledby="filosofia-titulo">
+    <div class="wrap split">
+      <!-- MOCK: título de sección. -->
+      <h2 id="filosofia-titulo">Filosofía</h2>
+      <div class="split-body essay">
+        <p>Mi relación con el movimiento va mucho más allá del entrenamiento.</p>
+        <p>A lo largo de mi recorrido he explorado diferentes disciplinas, metodologías y herramientas para comprender mejor el cuerpo y sus posibilidades.</p>
+        <p>Mi formación y experiencia en preparación física, programación neuromotriz, Ground, Clubbells y trabajo corporal me han permitido construir una forma propia de acompañar a las personas.</p>
+        <p>Pero, sobre todo, sigo aprendiendo desde la práctica, la experimentación y la curiosidad.</p>
+        <p class="statement">Porque para mí, desarrollar el poder no consiste únicamente en ganar fuerza. Consiste en ampliar nuestras posibilidades, recuperar confianza y vivir con mayor libertad. Los cambios se construyen con continuidad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Vídeos (S6): tres Shorts verticales. Títulos del propietario; miniaturas y líneas MOCK. -->
+  <section class="section" id="videos" aria-labelledby="videos-titulo">
     <div class="wrap">
-      <div class="shorts">
-        <div class="shorts__head">
-          <h2 id="videos-titulo">Vídeos</h2>
-          <!-- MOCK: entradilla de sección. -->
-          <p>Tres vídeos cortos del canal de CorporeVivo en YouTube.</p>
-          <p><a class="link" href="https://www.youtube.com/@CORPOREVIVO-j6d" target="_blank" rel="noopener">Ver el canal en YouTube →</a></p>
-        </div>
-        <article class="short">
-          <!-- MOCK: miniatura provisional (assets/thumbs/) hasta que el propietario dé el id del vídeo. -->
+      <div class="shorts-head">
+        <!-- MOCK: título y entradilla de sección. -->
+        <h2 id="videos-titulo">Vídeos</h2>
+        <p class="lead">Tres vídeos cortos del canal de CorporeVivo en YouTube.</p>
+      </div>
+      <ul class="shorts">
+        <li class="short">
           <h3>Presentación CV</h3>
-          <p class="short__line">Un repaso breve a mi recorrido y a mi formación.</p>
-          <a class="short__frame" href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts" target="_blank" rel="noopener" aria-label="Ver «Presentación CV» en el canal de YouTube (vídeo provisional)">
-            <img src="./assets/thumbs/fGnZ_eA4T8o.jpg" alt="Miniatura provisional del vídeo vertical «Presentación CV»" loading="lazy" data-source="stand-in" data-subject="video">
-            <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+          <!-- MOCK: línea de apoyo del vídeo. -->
+          <p>Mi recorrido y mi formación, en breve.</p>
+          <!-- MOCK: miniatura provisional (yoga.webp) hasta el id del vídeo del propietario. -->
+          <a class="short-frame" href="https://www.youtube.com/@CORPOREVIVO-j6d" target="_blank" rel="noopener" aria-label="Ver «Presentación CV» en el canal de YouTube">
+            <img src="./assets/yoga.webp" alt="" width="1946" height="2048" loading="lazy" data-source="stand-in" data-subject="video">
+            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"></path></svg></span>
           </a>
-        </article>
-        <article class="short">
+        </li>
+        <li class="short">
           <h3>Espacio</h3>
-          <p class="short__line">El estudio de Donostia, por dentro.</p>
-          <a class="short__frame" href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts" target="_blank" rel="noopener" aria-label="Ver «Espacio» en el canal de YouTube (vídeo provisional)">
-            <img src="./assets/thumbs/Gqn4ntUOhZw.jpg" alt="Miniatura provisional del vídeo vertical «Espacio»" loading="lazy" data-source="stand-in" data-subject="video">
-            <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+          <!-- MOCK: línea de apoyo del vídeo. -->
+          <p>El estudio, por dentro.</p>
+          <!-- MOCK: miniatura provisional (bodyweight.webp). -->
+          <a class="short-frame" href="https://www.youtube.com/@CORPOREVIVO-j6d" target="_blank" rel="noopener" aria-label="Ver «Espacio» en el canal de YouTube">
+            <img src="./assets/bodyweight.webp" alt="" width="1664" height="2378" loading="lazy" data-source="stand-in" data-subject="video">
+            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"></path></svg></span>
           </a>
-        </article>
-        <article class="short">
+        </li>
+        <li class="short">
           <h3>Testimonios</h3>
-          <p class="short__line">Una recopilación de personas que han pasado por el estudio.</p>
-          <a class="short__frame" href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts" target="_blank" rel="noopener" aria-label="Ver «Testimonios» en el canal de YouTube (vídeo provisional)">
-            <img src="./assets/thumbs/Ja-Uuv9tadM.jpg" alt="Miniatura provisional del vídeo vertical «Testimonios»" loading="lazy" data-source="stand-in" data-subject="video">
-            <span class="short__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+          <!-- MOCK: línea de apoyo del vídeo recopilatorio. -->
+          <p>Una recopilación de testimonios.</p>
+          <!-- MOCK: miniatura provisional (section2.webp). -->
+          <a class="short-frame" href="https://www.youtube.com/@CORPOREVIVO-j6d" target="_blank" rel="noopener" aria-label="Ver «Testimonios» en el canal de YouTube">
+            <img src="./assets/section2.webp" alt="" width="1512" height="2688" loading="lazy" data-source="stand-in" data-subject="video">
+            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"></path></svg></span>
           </a>
-        </article>
-      </div>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- 6 · Cierre. -->
-  <section class="cierre" id="cierre" aria-labelledby="cierre-titulo">
-    <div class="cierre__inner">
-      <!-- MOCK: titular de cierre (el del Inicio). -->
+  <!-- 7 · Cierre: una acción de reserva. Placeholder hasta el enlace de TidyCal (#16): como el Inicio, a la portada del idioma. -->
+  <section class="closing" id="cierre" aria-labelledby="cierre-titulo">
+    <div class="wrap">
+      <!-- MOCK: titular de cierre (el del Inicio, copy no entregado para esta página). -->
       <h2 id="cierre-titulo">Da el primer paso</h2>
-      <a class="cierre__cta" href="/es/" target="_blank" rel="noopener">Reserva ahora</a>
+      <a class="btn-dark" href="/es/" target="_blank" rel="noopener">Reserva ahora</a>
     </div>
   </section>
 
 </main>
 
-<!-- Pie real del sitio. -->
-<footer class="footer closing" id="pie">
+<footer class="footer" id="pie">
   <div class="wrap">
     <div class="footer-top">
       <address class="footer-contact">
-        <a class="footer-address" href="https://maps.app.goo.gl/bv62j5JbMxi23bSL8" target="_blank" rel="noopener">Zarautz Kalea, 33<br>20018 Donostia / San Sebastián</a>
+        <a href="https://maps.app.goo.gl/bv62j5JbMxi23bSL8" target="_blank" rel="noopener">Zarautz Kalea, 33<br>20018 Donostia / San Sebastián</a>
         <p class="footer-address-note">Frente al polideportivo de Benta Berri</p>
         <a href="https://wa.me/34611130657?text=Hola%20Jes%C3%BAs%2C%20te%20escribo%20desde%20la%20web%20de%20CorporeVivo.%20Llevo%20tiempo%20sin%20sentirme%20a%20gusto%20en%20mi%20cuerpo%20y%20nunca%20he%20encajado%20en%20un%20gimnasio.%20%C2%BFTe%20parece%20si%20hablamos%20de%20la%20valoraci%C3%B3n%20inicial%20gratuita%3F" target="_blank" rel="noopener" aria-label="WhatsApp: 611 13 06 57">611 13 06 57</a>
         <a href="mailto:jesus@corporevivo.com">jesus@corporevivo.com</a>
@@ -576,23 +461,20 @@
         <section class="footer-group">
           <h2 class="footer-group-title">Actúa</h2>
           <ul><li><a class="footer-cta" href="/es/" target="_blank" rel="noopener">Reserva ahora</a></li></ul>
-        </section>
-        <section class="footer-group">
           <h2 class="footer-group-title">Síguenos</h2>
           <ul class="footer-socials">
-            <li><a class="footer-social" href="https://www.instagram.com/corporevivo/" target="_blank" rel="noopener" aria-label="Instagram @corporevivo"><span class="footer-social-handle">@corporevivo</span></a></li>
-            <li><a class="footer-social" href="https://www.instagram.com/jesus_integral/" target="_blank" rel="noopener" aria-label="Instagram @jesus_integral"><span class="footer-social-handle">@jesus_integral</span></a></li>
-            <li><a class="footer-social" href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts" target="_blank" rel="noopener" aria-label="YouTube"><span class="footer-social-handle">YouTube</span></a></li>
-            <li><a class="footer-social" href="https://wa.me/34611130657?text=Hola%20Jes%C3%BAs%2C%20te%20escribo%20desde%20la%20web%20de%20CorporeVivo.%20Llevo%20tiempo%20sin%20sentirme%20a%20gusto%20en%20mi%20cuerpo%20y%20nunca%20he%20encajado%20en%20un%20gimnasio.%20%C2%BFTe%20parece%20si%20hablamos%20de%20la%20valoraci%C3%B3n%20inicial%20gratuita%3F" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="footer-social-handle">WhatsApp</span></a></li>
+            <li><a class="footer-social" href="https://www.instagram.com/corporevivo/" target="_blank" rel="noopener" aria-label="Instagram @corporevivo">@corporevivo</a></li>
+            <li><a class="footer-social" href="https://www.instagram.com/jesus_integral/" target="_blank" rel="noopener" aria-label="Instagram @jesus_integral">@jesus_integral</a></li>
+            <li><a class="footer-social" href="https://www.youtube.com/@CORPOREVIVO-j6d/shorts" target="_blank" rel="noopener">YouTube</a></li>
           </ul>
         </section>
       </nav>
     </div>
     <div class="footer-bottom">
       <p class="footer-credit">Con mucho ❤️, de <a href="https://github.com/rubensedev" target="_blank" rel="noopener">@rubensedev</a></p>
-      <div class="footer-centre">
-        <p class="footer-legal">© CorporeVivo · Estudio de movimiento en Donostia.</p>
-        <p class="footer-legal-links">Aviso legal · Privacidad</p>
+      <div>
+        <p>© CorporeVivo · Estudio de movimiento en Donostia.</p>
+        <p>Aviso legal · Privacidad</p>
       </div>
       <div class="footer-switches">
         <nav class="language-switcher" aria-label="Idioma">
@@ -602,55 +484,39 @@
             <li><a href="/en/about/" lang="en" hreflang="en">English</a></li>
           </ul>
         </nav>
-        <div class="theme-switch" data-variant="text">
-          <span class="theme-switch-label" id="tema-label">Tema</span>
-          <div class="theme-opts" role="radiogroup" aria-labelledby="tema-label">
-            <label class="theme-opt"><input type="radio" name="tema" value="device" checked><span class="theme-opt-text">Automático</span></label>
-            <label class="theme-opt"><input type="radio" name="tema" value="light"><span class="theme-opt-text">Claro</span></label>
-            <label class="theme-opt"><input type="radio" name="tema" value="dark"><span class="theme-opt-text">Oscuro</span></label>
+        <fieldset class="theme-switch">
+          <legend class="footer-group-title">Tema</legend>
+          <div class="theme-opts">
+            <label class="theme-opt"><input type="radio" name="tema" value="device" checked>Automático</label>
+            <label class="theme-opt"><input type="radio" name="tema" value="light">Claro</label>
+            <label class="theme-opt"><input type="radio" name="tema" value="dark">Oscuro</label>
           </div>
-        </div>
+        </fieldset>
       </div>
     </div>
     <div class="footer-name-row">
-      <p class="footer-name" aria-hidden="true"><span class="footer-mark-w"><img class="footer-mark" src="./assets/symbol-only.svg" alt=""></span>CorporeVivo</p>
+      <p class="footer-name" aria-hidden="true"><img class="footer-mark" src="./assets/symbol-only.svg" alt="">CorporeVivo</p>
     </div>
   </div>
 </footer>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <filter id="tinta-opaca" color-interpolation-filters="sRGB">
-      <feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>
-    </filter>
-  </defs>
-</svg>
-
-<!-- Conmutador de tema del pie (artboard en luz por defecto: data-theme="light" en <html>). -->
 <script>
   (function () {
     var root = document.documentElement;
     var meta = document.querySelector('meta[name="theme-color"]');
-    var radios = document.querySelectorAll('input[name="tema"]');
-    function paint() {
-      if (!meta) return;
-      var dark = root.getAttribute('data-theme') === 'dark';
-      meta.setAttribute('content', dark ? '#160d08' : '#ef7c13');
-    }
-    radios.forEach(function (r) {
+    document.querySelectorAll('input[name="tema"]').forEach(function (r) {
       r.addEventListener('change', function () {
         if (!r.checked) return;
         if (r.value === 'device') root.removeAttribute('data-theme');
         else root.setAttribute('data-theme', r.value);
-        paint();
+        if (meta) meta.setAttribute('content', root.getAttribute('data-theme') === 'dark' ? '#160d08' : '#ef7c13');
       });
     });
   })();
 </script>
-<!-- Menú móvil del sitio. -->
 <script>
   (function () {
-    var btn = document.querySelector('.menu-btn');
+    var btn = document.getElementById('menu-btn');
     var nav = document.querySelector('.nav');
     if (!btn || !nav) return;
     btn.addEventListener('click', function () {
@@ -659,10 +525,5 @@
     });
   })();
 </script>
-<!-- Momentos del kit (taste-skill): cargador y el momento de esta página (picture-develops). -->
-<script>document.documentElement.classList.add('mo-js');setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500)</script>
-<link rel="modulepreload" href="./assets/moments/moments.js">
-<link rel="modulepreload" href="./assets/moments/picture-develops/moment.js">
-<script type="module" src="./assets/moments/moments.js"></script>
 </body>
 </html>
