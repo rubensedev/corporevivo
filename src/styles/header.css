@@ -113,6 +113,11 @@
   text-decoration: none;
 }
 
+.site-nav-group a[aria-current="page"] {
+  background-size: 100% 1.5px;
+  font-weight: 600;
+}
+
 .nav--hero .site-nav-group a {
   color: var(--bi-on-ext-1);
 }

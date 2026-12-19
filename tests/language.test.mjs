@@ -121,6 +121,16 @@ describe('switcher path mapping', () => {
     expect(switchPath({ path: '/about/', targetLang: 'eu' })).toBeNull();
   });
 
+  // #55 (spec S2): Sobre mí translates its slug like Contacto.
+  it('maps the translated Sobre mí page to its slug in the target language', () => {
+    expect(switchPath({ path: '/es/sobre-mi/', targetLang: 'eu' })).toBe('/eu/niri-buruz/');
+    expect(switchPath({ path: '/es/sobre-mi/', targetLang: 'en' })).toBe('/en/about/');
+    expect(switchPath({ path: '/eu/niri-buruz/', targetLang: 'es' })).toBe('/es/sobre-mi/');
+    expect(switchPath({ path: '/eu/niri-buruz/', targetLang: 'en' })).toBe('/en/about/');
+    expect(switchPath({ path: '/en/about/', targetLang: 'es' })).toBe('/es/sobre-mi/');
+    expect(switchPath({ path: '/en/about/', targetLang: 'eu' })).toBe('/eu/niri-buruz/');
+  });
+
   it('rejects an unsupported target language', () => {
     expect(switchPath({ path: '/es/', targetLang: 'fr' })).toBeNull();
   });

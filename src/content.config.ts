@@ -178,6 +178,53 @@ const copy = defineCollection({
     fits: z.array(z.string()).optional(),
     not_for: z.array(z.string()).optional(),
     steps: z.array(z.object({ title: z.string(), description: z.string() })).optional(),
+    // Sobre mí page (#55, specs S2-S10): hero, three real YouTube Shorts,
+    // six photo tiles, philosophy, story title in `title` and the eight
+    // credentials. Prose lives in the body (first-person story); every
+    // other text lives in these per-language copy fields. The mock values
+    // (hero mock sentences and stand-in photos) stay listed in `mocks:`.
+    hero: z
+      .object({
+        title: z.string(),
+        lead: z.string(),
+        lead_mock: z.string(),
+        photo: z.string(),
+        photo_alt: z.string(),
+      })
+      .optional(),
+    shorts: z
+      .array(
+        z.object({
+          id: z.string(),
+          title: z.string(),
+          copy: z.string(),
+          play_label: z.string(),
+        }),
+      )
+      .optional(),
+    tiles: z
+      .array(
+        z.object({
+          photo: z.string(),
+          alt: z.string(),
+          copy: z.string(),
+        }),
+      )
+      .optional(),
+    philosophy: z
+      .object({
+        title: z.string(),
+        paragraphs: z.array(z.string()),
+        statement: z.string(),
+      })
+      .optional(),
+    credentials: z
+      .object({
+        title: z.string(),
+        commitment: z.string(),
+        items: z.array(z.string()),
+      })
+      .optional(),
     // Contacto page (#56, T1, specs S5-S8): page head, channels, booking card,
     // location map/hours and FAQ copy of the 11-contact, 10-location and
     // 09-faq drafts. es is the source; eu and en are drafts (the eu files keep

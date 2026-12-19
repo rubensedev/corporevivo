@@ -26,7 +26,7 @@ The navigation was reworked on 2026-12-14. Owner, verbatim:
 
 So the navigation carries four items — Método, Servicios, Sobre mí, Contacto — and Inicio is reached through the logo; the navigation carries no CTA item.
 
-**Interim navigation — home links until the pages exist** (owner decision on #12, 2026-12-14, odd/tasks/landing-header-hero.md S3, replacing the earlier anchor decision: "Show all links, but they should redirect to the home page, not an internal link"): the header shows the artboard's four links now, in the artboard groups — Método, Servicios left; Sobre mí, Contacto right — and every one links to the current language's home (`/es/`, `/eu/`, `/en/`) as a placeholder until the dedicated pages exist (#13–#15). The mobile menu carries the same four links. Section anchor ids live in the copy drafts (`anchor` frontmatter key, per language: es `#enfoque`, eu `#ikuspuntua`, en `#approach` for Método) as the sections' own ids on the home page.
+**Interim navigation — home links until the pages exist** (owner decision on #12, 2026-12-14, odd/tasks/landing-header-hero.md S3, replacing the earlier anchor decision: "Show all links, but they should redirect to the home page, not an internal link"): the header shows the artboard's four links now, in the artboard groups — Método, Servicios left; Sobre mí, Contacto right — and every one links to the current language's home (`/es/`, `/eu/`, `/en/`) as a placeholder until the dedicated pages exist (#13–#15). Contacto and Sobre mí now go to their real built pages (see the route table below); Método and Servicios keep the placeholder. The mobile menu carries the same four links. Section anchor ids live in the copy drafts (`anchor` frontmatter key, per language: es `#enfoque`, eu `#ikuspuntua`, en `#approach` for Método) as the sections' own ids on the home page.
 
 **Language switcher placement** (owner decision on #12, 2026-12-14, odd/tasks/landing-header-hero.md S6: "Inside the mobile menu and the footer"): the switcher is not in the desktop header bar; it lives in the mobile menu panel and, until the full footer arrives with #15, in a minimal footer that holds only the switcher.
 
@@ -48,14 +48,14 @@ Prices and schedule live in Servicios. Owner, verbatim (2026-12-14):
 
 **Primary CTA and the navigation:** the navigation carries no CTA ("El cta no irá aquí"). «Reserva tu valoración inicial gratis» stays reachable from every page: it lives in the hero of Inicio and in the closing/reserve section of every other page. The exact placement per page is pending the design.
 
-Routes per language, following [ADR 0002](../adr/0002-landing-architecture.md)'s `/es/`, `/eu/`, `/en/` prefix and the translated slugs of [ADR 0005](../adr/0005-translated-slugs.md). The Contacto slugs are decided by #56/#58 and built; the other inner pages are **proposed, pending owner approval** and are added as one row of the central slug table each (`src/i18n/slugs.mjs`, [landing-behaviour.md](landing-behaviour.md#routes-and-translated-slugs)):
+Routes per language, following [ADR 0002](../adr/0002-landing-architecture.md)'s `/es/`, `/eu/`, `/en/` prefix and the translated slugs of [ADR 0005](../adr/0005-translated-slugs.md). The Contacto and Sobre mí slugs are decided and built (#56/#58, #55); the other inner pages are **proposed, pending owner approval** and are added as one row of the central slug table each (`src/i18n/slugs.mjs`, [landing-behaviour.md](landing-behaviour.md#routes-and-translated-slugs)):
 
 | Page | es | eu | en |
 | --- | --- | --- | --- |
 | Inicio | `/es/` | `/eu/` | `/en/` |
 | Método | `/es/metodo/` | `/eu/metodoa/` | `/en/method/` |
 | Servicios | `/es/servicios/` | `/eu/zerbitzuak/` | `/en/services/` |
-| Sobre mí | `/es/sobre-mi/` | `/eu/niri-buruz/` | `/en/about/` |
+| Sobre mí (built: `/es/sobre-mi/`, `/eu/niri-buruz/`, `/en/about/`, #55) | `/es/sobre-mi/` | `/eu/niri-buruz/` | `/en/about/` |
 | Contacto (built: `/es/contacto/`, `/eu/harremana/`, `/en/contact/`) | `/es/contacto/` | `/eu/harremana/` | `/en/contact/` |
 
 ## Primary CTA

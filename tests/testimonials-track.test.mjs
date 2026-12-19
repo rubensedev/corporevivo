@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { inlineScript } from '../src/scripts/inline-module.ts';
 import scrollProgressSource from '../src/scripts/scroll-progress.mjs?raw';
+import videoFacadeSource from '../src/scripts/video-facade.mjs?raw';
 import testimonialsTrackSource from '../src/scripts/testimonials-track.mjs?raw';
 
 // The testimonials scroll's pure parts, run the way the page runs them: the shared
@@ -10,6 +11,7 @@ const { quoteRevealed, testimonialProgress, videoEmbedUrl } = new Function(
   inlineScript(
     [
       { name: 'scroll-progress.mjs', source: scrollProgressSource },
+      { name: 'video-facade.mjs', source: videoFacadeSource },
       { name: 'testimonials-track.mjs', source: testimonialsTrackSource },
     ],
     ['return { quoteRevealed, testimonialProgress, videoEmbedUrl };'],

@@ -1,0 +1,288 @@
+/* Sobre mí page (#55, specs S1-S10), from design/sobre-mi/03-relato-continuo.html.
+   Normal flow only: no fixed heights, no sticky, no text over images. Tokens
+   come from tokens.css and layout.css; spacing uses the shared scale. The
+   photo grid is 3 columns on desktop, 2 on tablet and 1 at <=820px; the three
+   9:16 Shorts sit in one row above 820px and stack in one column below it. */
+
+.about-hero,
+.about-story,
+.about-philosophy,
+.about-proof {
+  /* The shared main > section rhythm sets min-height: 900px; the Sobre mí
+     sections size to their content instead (normal flow, no fixed heights). */
+  min-height: 0;
+  padding-top: var(--padt);
+  padding-bottom: var(--padb);
+}
+
+.about-hero .wrap {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.about-film {
+  aspect-ratio: 16 / 9;
+  margin: 0;
+}
+
+.about-film img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+.about-hero-text {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+  margin-top: var(--space-7);
+}
+
+.about-hero-text h1 {
+  max-width: 20ch;
+}
+
+.about-hero-text .lead {
+  max-width: 50ch;
+}
+
+/* Three vertical 9:16 Shorts: 1 column by default (<=820px), 3 in a row on
+   wider screens; each slot reuses .video-slot / .video-facade / .video-play
+   from testimonials.css so the click-to-load swap fills the slot. */
+.about-shorts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-7);
+  list-style: none;
+}
+
+.about-short {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  justify-items: start;
+  width: 100%;
+}
+
+.about-short h2 {
+  font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1.25;
+}
+
+.about-short p {
+  color: var(--bi-text-muted);
+  font-size: 16px;
+  max-width: none;
+}
+
+.about-short-slot {
+  width: 100%;
+  max-width: 360px;
+}
+
+/* Story chapter: a large reading column, then the six photo tiles with the
+   owner's copy centred below each square photo. */
+.about-story h2 {
+  margin-bottom: var(--space-6);
+}
+
+.about-narrative {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.about-narrative p {
+  font-size: clamp(22px, 2vw, 26px);
+  line-height: 1.5;
+  max-width: 60ch;
+}
+
+.about-tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8) var(--space-5);
+  margin-top: var(--space-7);
+  list-style: none;
+}
+
+.about-tile {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.about-tile .photo {
+  aspect-ratio: 1 / 1;
+  margin: 0;
+}
+
+.about-tile .photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.about-tile-copy {
+  max-width: none;
+  text-align: center;
+  font-size: var(--t-body);
+  line-height: 1.5;
+  color: var(--bi-text);
+  text-wrap: balance;
+}
+
+/* Philosophy (S4): continuous prose, the closing paragraph as the statement. */
+.about-philosophy-body {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.about-philosophy-body p {
+  font-size: 24px;
+  line-height: 1.5;
+  max-width: 60ch;
+}
+
+.about-philosophy .statement {
+  margin-top: var(--space-6);
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Credentials (S3): dark proof band with the eight lines in two columns on
+   wide screens and the shared Contacto booking card at the end. */
+.about-proof {
+  background-color: var(--bi-neutral-950);
+  color: var(--bi-on-ext-1);
+}
+
+.about-proof-head {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  margin-bottom: var(--space-7);
+}
+
+.about-proof h2 {
+  color: var(--bi-on-ext-1);
+}
+
+.about-proof-note {
+  max-width: 50ch;
+  color: color-mix(in srgb, var(--bi-on-ext-1) 78%, transparent);
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
+}
+
+.about-proof-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-5);
+  border-top: 1px solid color-mix(in srgb, var(--bi-on-ext-1) 20%, transparent);
+  list-style: none;
+}
+
+.about-proof-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: baseline;
+  padding-block: var(--space-5);
+  border-bottom: 1px solid color-mix(in srgb, var(--bi-on-ext-1) 20%, transparent);
+}
+
+.about-proof-num {
+  min-width: 2.5ch;
+  color: var(--bi-primary-300);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.about-proof-list p {
+  max-width: none;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 22px;
+  line-height: 1.26;
+  letter-spacing: -0.01em;
+}
+
+.about-proof-cta {
+  margin-top: var(--space-7);
+}
+
+/* The band is dark in both themes, so the booking card keeps the light
+   neutral surface and ink (the same neutral values as the artboard). */
+.about-proof .booking-card {
+  max-width: 760px;
+  background-color: var(--bi-neutral-50);
+  border-color: var(--bi-neutral-200);
+}
+
+.about-proof .booking-card h3 {
+  color: var(--bi-neutral-900);
+}
+
+.about-proof .booking-card p {
+  color: var(--bi-neutral-600);
+}
+
+.about-proof .booking-card .booking-lead {
+  color: var(--bi-neutral-900);
+}
+
+@media (min-width: 821px) {
+  .about-shorts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-proof-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1025px) {
+  .about-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .about-short-slot {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-narrative p,
+  .about-philosophy-body p {
+    font-size: 20px;
+  }
+
+  .about-philosophy .statement {
+    font-size: 32px;
+  }
+
+  .about-proof-list p {
+    font-size: 20px;
+  }
+
+  .about-proof .booking-card {
+    padding: var(--space-5);
+  }
+}

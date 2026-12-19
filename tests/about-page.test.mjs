@@ -1,0 +1,415 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { beforeAll, describe, expect, it } from 'vitest';
+import {
+  ABOUT_SLUGS,
+  DIST,
+  LANGS,
+  TIDYCAL,
+  aboutFile,
+  aboutPath,
+  contactFile,
+  declValue,
+  footerLinks,
+  footerOf,
+  mediaCss,
+} from './helpers/landing.mjs';
+
+// Sobre mí page (#55, specs S1-S10): translated route (/es/sobre-mi/,
+// /eu/niri-buruz/, /en/about/), hero with the owner's h1 and lead, the three
+// real YouTube Shorts of the channel as click-to-load facades, the whole
+// first-person story, six photo tiles with their six copies, the philosophy,
+// the eight credentials with «Mi compromiso…» and the Contacto booking card.
+const HERO_TITLES = {
+  es: 'Experiencia, formación y acompañamiento.',
+  eu: 'Esperientzia, formakuntza eta laguntza.',
+  en: 'Experience, training and guidance.',
+};
+const STORY_TITLES = {
+  es: 'Detrás de CorporeVivo',
+  eu: 'CorporeVivoren atzean',
+  en: 'Behind CorporeVivo',
+};
+const SHORT_IDS = [
+  ['P259vXfi5Q4', 'Presentación CV'],
+  ['nLhark3mQ-c', 'Espacio'],
+  ['Ja-Uuv9tadM', 'Testimonios'],
+];
+const SHORT_TITLES = {
+  es: ['Presentación CV', 'Espacio', 'Testimonios'],
+  eu: ['CV aurkezpena', 'Espazioa', 'Testigantzak'],
+  en: ['CV presentation', 'Space', 'Testimonials'],
+};
+const PLAY_LABELS = {
+  es: ['Reproducir «Presentación CV»', 'Reproducir «Espacio»', 'Reproducir «Testimonios»'],
+  eu: ['«CV aurkezpena» erreproduzitu', '«Espazioa» erreproduzitu', '«Testigantzak» erreproduzitu'],
+  en: ['Play “CV presentation”', 'Play “Space”', 'Play “Testimonials”'],
+};
+const TILE_COPIES = {
+  es: [
+    'Habitar el cuerpo, cultivar la presencia y encontrar equilibrio.',
+    'Explorar nuevos límites para descubrir nuevas capacidades.',
+    'Movimiento, coordinación y control; aprender a dominar el cuerpo.',
+    'Desarrollar fuerza es ampliar nuestras posibilidades de acción.',
+    'El movimiento también es libertad, naturaleza y disfrute.',
+    'Acompañar a personas a conectar con su potencial, libertad y autonomía.',
+  ],
+  eu: [
+    'Gorputzea bizitzen ikasi, presentzia landu eta oreka aurkitu.',
+    'Muga berriak esploratu gaitasun berriak aurkitzeko.',
+    'Mugimendua, koordinazioa eta kontrola; gorputza menderatzen ikastea.',
+    'Indarra garatzea gure ekintza-aukerak zabaltzea da.',
+    'Mugimendua askatasuna, natura eta gozamena ere bada.',
+    'Pertsonak beren potentzialarekin, askatasunarekin eta autonomiarekin konektatzen laguntzea.',
+  ],
+  en: [
+    'Inhabit the body, cultivate presence and find balance.',
+    'Explore new limits to discover new capacities.',
+    'Movement, coordination and control; learning to master the body.',
+    'Building strength is widening our possibilities for action.',
+    'Movement is also freedom, nature and enjoyment.',
+    'Accompanying people as they connect with their potential, freedom and autonomy.',
+  ],
+};
+const ES_CREDENTIALS = [
+  'Técnico Superior en Actividades Físicas y Deportivas',
+  'Especialización en preparación física y nutrición deportiva.',
+  'Practicante experimentado de Yoga Iyengar (8 años).',
+  'Instructor oficial de Ground y Clubbells.',
+  'Experto en reeducación postural.',
+  'Máster en Programación Neuromotriz (PNM).',
+  'Formación en coaching holístico y naturopatía.',
+  'Más de 3 años de experiencia acompañando a personas.',
+];
+const CREDENTIAL_COMMITMENT = {
+  es: 'Mi compromiso: ofrecerte un acompañamiento cercano, profesional y adaptado a tu punto de partida.',
+  eu: 'Nire konpromisoa: zure abiapuntuari egokitutako laguntza gertukoa, profesionala eta pertsonalizatua eskaintzea.',
+  en: 'My commitment: to offer you close, professional guidance adapted to your starting point.',
+};
+const PHILOSOPHY_STATEMENT = {
+  es: 'Porque para mí, desarrollar el poder no consiste únicamente en ganar fuerza. Consiste en ampliar nuestras posibilidades, recuperar confianza y vivir con mayor libertad. Los cambios se construyen con continuidad.',
+  eu: 'Niretzat, boterea garatzea ez da indarra irabaztea bakarrik. Gure aukerak zabaltzea, konfiantza berreskuratzea eta askatasun handiagoz bizitzea da. Aldaketak jarraitutasunez eraikitzen dira.',
+  en: 'Because for me, developing power is not only about gaining strength. It is about widening our possibilities, regaining confidence and living with greater freedom. Changes are built with continuity.',
+};
+const BOOKING = {
+  es: {
+    title: 'Valoración inicial gratuita y sin compromiso',
+    lead: 'El primer paso no es hacer más. Es empezar a escucharte.',
+    body: 'Si quieres cuidar tu cuerpo, mejorar tu movilidad o recuperar confianza en el movimiento, podemos empezar por conocerte.',
+    cta: 'Reserva tu valoración inicial gratis',
+  },
+  eu: {
+    title: 'Hasierako balorazioa doakoa eta konpromisorik gabekoa',
+    lead: 'Lehen urratsa ez da gehiago egitea. Zeure buruari entzuten hastea da.',
+    body: 'Zure gorputza zaintzea, mugikortasuna hobetzea edo mugimenduan konfiantza berreskuratzea nahi baduzu, ezagutzen has gaitezke.',
+    cta: 'Erreserbatu zure hasierako ebaluazioa doan',
+  },
+  en: {
+    title: 'Free initial assessment, with no obligation',
+    lead: 'The first step is not to do more. It is to start listening to yourself.',
+    body: 'If you want to look after your body, improve your mobility or regain confidence in movement, we can start by getting to know each other.',
+    cta: 'Book your free initial assessment',
+  },
+};
+const ABOUT_LABELS = { es: 'Sobre mí', eu: 'Niri buruz', en: 'About me' };
+const CONTACT_LABELS = { es: 'Contacto', eu: 'Kontaktua', en: 'Contact' };
+
+const mainOf = (html) => html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
+const headerOf = (html) => html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
+const desktopBar = (html) => headerOf(html).replace(/<nav id="mobile-menu"[\s\S]*?<\/nav>/, '');
+const menuOf = (html) => html.match(/<nav id="mobile-menu"[\s\S]*?<\/nav>/)?.[0] ?? '';
+const attrOf = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+
+function walk(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    return entry.isDirectory() ? walk(path) : [path];
+  });
+}
+
+let pages;
+let contactPages;
+
+beforeAll(() => {
+  pages = Object.fromEntries(
+    LANGS.map((lang) => [lang, readFileSync(aboutFile(lang), 'utf8')]),
+  );
+  contactPages = Object.fromEntries(
+    LANGS.map((lang) => [lang, readFileSync(contactFile(lang), 'utf8')]),
+  );
+});
+
+describe('Sobre mí routes and head (#55, spec S2)', () => {
+  for (const lang of LANGS) {
+    it(`/${lang}/${ABOUT_SLUGS[lang]}/ is built in ${lang} with one h1 and its hreflang alternates`, () => {
+      expect(existsSync(aboutFile(lang)), `dist/${lang}/${ABOUT_SLUGS[lang]}/index.html exists`).toBe(true);
+      const html = pages[lang];
+      expect(html).toContain(`<html lang="${lang}"`);
+      expect(html).toContain(`<h1 id="about-title">${HERO_TITLES[lang]}</h1>`);
+      expect(html.match(/<h1\b/g) ?? [], `/${lang}: one h1`).toHaveLength(1);
+      expect(html).toContain('<header class="nav">');
+      expect(html).toContain('<footer class="footer" id="pie">');
+      for (const alt of LANGS) {
+        expect(html).toContain(
+          `hreflang="${alt}" href="https://corporevivo.com/${alt}/${ABOUT_SLUGS[alt]}/"`,
+        );
+      }
+      expect(html, `/${lang}: x-default is the es Sobre mí page`).toContain(
+        'hreflang="x-default" href="https://corporevivo.com/es/sobre-mi/"',
+      );
+      // The page carries the same theme/header/footer/switcher script set as
+      // Contacto, and no client-side map or external resource at load.
+      expect(html).not.toMatch(/<img\b[^>]*\bsrc="https?:\/\//i);
+      expect(html).not.toMatch(/<iframe\b/i);
+    });
+  }
+
+  it('the slugs are the translated table row, es source and eu/en drafts', () => {
+    expect(ABOUT_SLUGS).toEqual({ es: 'sobre-mi', eu: 'niri-buruz', en: 'about' });
+    for (const lang of LANGS) {
+      const raw = readFileSync(join('src', 'content', 'copy', lang, '07-about.md'), 'utf8');
+      if (lang === 'eu') expect(raw).toMatch(/^review: pending-native$/m);
+      else expect(raw).not.toMatch(/^review: pending-native$/m);
+    }
+  });
+});
+
+describe('Sobre mí hero, story, tiles, philosophy and credentials (#55, S3-S10)', () => {
+  for (const lang of LANGS) {
+    it(`/${lang}: hero h1 and approved first sentence, with the mock presentation next`, () => {
+      const html = pages[lang];
+      expect(html).toContain(`<h1 id="about-title">${HERO_TITLES[lang]}</h1>`);
+      expect(html).toContain('class="about-hero-text"');
+      const lead = html.match(/<p class="lead">([\s\S]*?)<\/p>/)?.[1] ?? '';
+      expect(lead, `/${lang}: lead present`).not.toBe('');
+      expect(lead, `/${lang}: lead names Jesús and CorporeVivo`).toContain('Jesús');
+    });
+
+    it(`/${lang}: the whole story chapter renders, in first person`, () => {
+      const html = pages[lang];
+      expect(html).toContain(`<h2 id="historia-title">${STORY_TITLES[lang]}</h2>`);
+      const raw = readFileSync(join('src', 'content', 'copy', lang, '07-about.md'), 'utf8');
+      const body = raw.replace(/^---[\s\S]*?\n---\n/, '').trim();
+      const paragraphs = body.split(/\n\s*\n/).map((p) => p.trim());
+      expect(paragraphs.length, `/${lang}: five story paragraphs`).toBe(5);
+      for (const paragraph of paragraphs) {
+        expect(html, `/${lang}: story paragraph`).toContain(paragraph);
+      }
+    });
+
+    it(`/${lang}: the six tile copies render under their six local photos with alt text`, () => {
+      const html = pages[lang];
+      const grid = html.match(/<ul class="about-tiles">[\s\S]*?<\/ul>/)?.[0] ?? '';
+      expect(grid, `/${lang}: tiles grid`).not.toBe('');
+      expect(grid.match(/<li class="about-tile">/g) ?? [], `/${lang}: six tiles`).toHaveLength(6);
+      const copies = [...grid.matchAll(/<p class="about-tile-copy">([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+      expect(copies, `/${lang}: six copies in order`).toEqual(TILE_COPIES[lang]);
+      for (const copy of TILE_COPIES[lang]) expect(grid).toContain(copy);
+      const images = [...grid.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+      expect(images, `/${lang}: six tile photos`).toHaveLength(6);
+      for (const image of images) {
+        expect(attrOf(image, 'alt'), `/${lang}: tile photo alt`).toBeTruthy();
+        const src = attrOf(image, 'src') ?? '';
+        expect(src, `/${lang}: tile photo is served locally`).toMatch(/^\/_astro\//);
+      }
+    });
+
+    it(`/${lang}: philosophy keeps S4 verbatim with the statement last`, () => {
+      const html = pages[lang];
+      expect(html).toContain(PHILOSOPHY_STATEMENT[lang]);
+      expect(html.match(/<p class="statement">/g) ?? [], `/${lang}: one statement`).toHaveLength(1);
+    });
+
+    it(`/${lang}: the eight credentials and the commitment lead render in the dark proof band`, () => {
+      const html = pages[lang];
+      const proof = html.match(/<section\b[^>]*class="about-proof"[\s\S]*?<\/section>/)?.[0] ?? '';
+      expect(proof, `/${lang}: proof band`).not.toBe('');
+      const items = proof.match(/<li>[\s\S]*?<\/li>/g) ?? [];
+      expect(items, `/${lang}: eight credentials`).toHaveLength(8);
+      expect(proof).toContain(`<p class="about-proof-note">${CREDENTIAL_COMMITMENT[lang]}</p>`);
+      if (lang === 'es') {
+        ES_CREDENTIALS.forEach((item, index) => {
+          expect(proof, `es: credential ${index + 1}`).toContain(`<p>${item}</p>`);
+        });
+      }
+    });
+
+    it(`/${lang}: the Contacto booking card renders with its copy and home-placeholder CTA`, () => {
+      const html = pages[lang];
+      const b = BOOKING[lang];
+      expect(html).toContain('<div class="booking-card">');
+      expect(html).toContain(`<h3 class="contacto-card-title">${b.title}</h3>`);
+      expect(html).toContain(`<p class="booking-lead">${b.lead}</p>`);
+      expect(html).toContain(`<p>${b.body}</p>`);
+      expect(html).toContain(
+        `<a class="btn btn-primary" href="/${lang}/" target="_blank" rel="noopener">${b.cta}</a>`,
+      );
+      expect(html, `/${lang}: no TidyCal URL ships`).not.toContain(TIDYCAL);
+    });
+  }
+
+  it('the es story and tiles are the artboard texts verbatim', () => {
+    const html = pages.es;
+    expect(html).toContain(
+      'Soy Jesús y estoy al frente de CorporeVivo, mi estudio de movimiento en Donostia.',
+    );
+    expect(html).toContain('Técnico Superior en Actividades Físicas y Deportivas');
+    expect(html).toContain('Más de 3 años de experiencia acompañando a personas.');
+  });
+});
+
+describe('Sobre mí Shorts are the three real channel videos as click-to-load facades (#55, spec S6)', () => {
+  for (const lang of LANGS) {
+    it(`/${lang}: three vertical facades carry the real YouTube ids, titles, play labels and local thumbnails`, () => {
+      const html = pages[lang];
+      const list = html.match(/<ul class="about-shorts"[\s\S]*?<\/ul>/)?.[0] ?? '';
+      expect(list, `/${lang}: shorts list`).not.toBe('');
+      const items = list.match(/<li class="about-short">/g) ?? [];
+      expect(items, `/${lang}: three shorts`).toHaveLength(3);
+      const buttons = [...list.matchAll(/<button\b[^>]*>/g)].map((m) => m[0]);
+      expect(buttons, `/${lang}: three video facade buttons`).toHaveLength(3);
+      buttons.forEach((button, i) => {
+        const [id, esTitle] = SHORT_IDS[i];
+        expect(attrOf(button, 'type'), `/${lang} short ${i + 1}: native button`).toBe('button');
+        expect(attrOf(button, 'class'), `/${lang} short ${i + 1}: facade class`).toBe('video-facade');
+        expect(button, `/${lang} short ${i + 1}: facade flag`).toContain('data-video-facade');
+        expect(attrOf(button, 'data-video-id'), `/${lang} short ${i + 1}: video id`).toBe(id);
+        expect(attrOf(button, 'data-video-title'), `/${lang} short ${i + 1}: video title`).toBe(
+          SHORT_TITLES[lang][i],
+        );
+        expect(attrOf(button, 'aria-label'), `/${lang} short ${i + 1}: play label`).toBe(
+          PLAY_LABELS[lang][i],
+        );
+        expect(list, `/${lang} short ${i + 1}: title`).toContain(
+          `<h2>${SHORT_TITLES[lang][i]}</h2>`,
+        );
+        expect(list, `/${lang} short ${i + 1}: es id present`).toContain(id);
+        expect(esTitle, `short ${i + 1}: es title pinned`).toBeTruthy();
+      });
+      const thumbs = [...list.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+      expect(thumbs, `/${lang}: three thumbnails`).toHaveLength(3);
+      thumbs.forEach((img, i) => {
+        const src = attrOf(img, 'src') ?? '';
+        expect(src, `/${lang} short ${i + 1}: local thumbnail`).toMatch(/^\/_astro\//);
+        expect(src, `/${lang} short ${i + 1}: thumbnail names its id`).toContain(SHORT_IDS[i][0]);
+        expect(img, `/${lang} short ${i + 1}: decorative alt`).toContain('alt=""');
+      });
+      expect(html, `/${lang}: no external thumbnail`).not.toContain('i.ytimg.com');
+      expect(html, `/${lang}: no iframe until click`).not.toMatch(/<iframe\b/i);
+    });
+
+    it(`/${lang}: the inline script swaps a facade for a lazy youtube-nocookie iframe on click`, () => {
+      const html = pages[lang];
+      const script = html.match(/<script\b[^>]*>([\s\S]*?)<\/script>/g)?.find((s) => s.includes('enhanceVideoFacades')) ?? '';
+      expect(script, `/${lang}: video facade script`).not.toBe('');
+      expect(script).toContain('youtube-nocookie.com/embed/');
+      expect(script).toContain('data-video-facade');
+      expect(script).toMatch(/addEventListener\(['"]click['"]/);
+      expect(script).toContain('replaceWith');
+      expect(script).toContain("frame.loading = 'lazy'");
+    });
+  }
+
+  it('the three local thumbnails ship in the source, including the two new channel ones', () => {
+    for (const [id] of SHORT_IDS) {
+      const file = join('src', 'assets', 'photos', 'testimonials', `${id}.jpg`);
+      expect(existsSync(file), `${file} exists`).toBe(true);
+      expect(readFileSync(file).length, `${file} non-empty`).toBeGreaterThan(1000);
+    }
+  });
+});
+
+describe('Sobre mí mock markers and first-name rule (#55, specs S3, S5, S10)', () => {
+  it('marks only the hero mock sentences and stand-in photos as mock, not the real Shorts', () => {
+    for (const lang of LANGS) {
+      const raw = readFileSync(join('src', 'content', 'copy', lang, '07-about.md'), 'utf8');
+      const mocks = raw.match(/^mocks:\s*(.*)$/m)?.[1] ?? '';
+      expect(mocks, `/${lang}: hero mock sentences marked`).toContain('hero.lead_mock');
+      expect(mocks, `/${lang}: hero photo marked`).toMatch(/photo/);
+      expect(mocks, `/${lang}: tile photos marked`).toMatch(/tiles\./);
+      expect(mocks, `/${lang}: the real Shorts are not mocked`).not.toContain('shorts');
+      expect(raw, `/${lang}: hero lead_mock field`).toMatch(/^\s*lead_mock:/m);
+    }
+  });
+
+  it('never shows the old mocked surname Iker Etxeberria', () => {
+    for (const file of walk(DIST).filter((f) => f.endsWith('.html'))) {
+      expect(readFileSync(file, 'utf8'), `${file}: no Iker`).not.toContain('Iker');
+    }
+    for (const lang of LANGS) {
+      const raw = readFileSync(join('src', 'content', 'copy', lang, '07-about.md'), 'utf8');
+      expect(raw, `${lang}: no Iker in the content`).not.toContain('Iker');
+      expect(raw, `${lang}: no Etxeberria in the content`).not.toContain('Etxeberria');
+    }
+  });
+});
+
+describe('Sobre mí navigation and current-page state (#55, spec S1)', () => {
+  for (const lang of LANGS) {
+    it(`/${lang}: the header, mobile menu and footer Sobre mí links point to ${aboutPath(lang)}`, () => {
+      const label = ABOUT_LABELS[lang];
+      const pagesToCheck = {
+        home: readFileSync(join(DIST, lang, 'index.html'), 'utf8'),
+        contact: contactPages[lang],
+        about: pages[lang],
+      };
+      for (const [name, html] of Object.entries(pagesToCheck)) {
+        const desktop = desktopBar(html).match(new RegExp(`<a\\b([^>]*)>${label}<`))?.[1] ?? '';
+        expect(desktop, `/${name} ${lang}: desktop header Sobre mí link`).toContain(
+          `href="${aboutPath(lang)}"`,
+        );
+        const menu = menuOf(html).match(new RegExp(`<a\\b([^>]*)>${label}<`))?.[1] ?? '';
+        expect(menu, `/${name} ${lang}: mobile menu Sobre mí link`).toContain(
+          `href="${aboutPath(lang)}"`,
+        );
+        const footer = footerLinks(footerOf(html)).find((link) => link.text === label);
+        expect(footer?.href, `/${name} ${lang}: footer Sobre mí link`).toBe(aboutPath(lang));
+      }
+    });
+
+    it(`/${lang}: the header marks the current page like Contacto, on Sobre mí and Contacto`, () => {
+      const about = desktopBar(pages[lang]).match(new RegExp(`<a\\b([^>]*)>${ABOUT_LABELS[lang]}<`))?.[1] ?? '';
+      expect(about, `/${lang}: Sobre mí is current on its page`).toContain('aria-current="page"');
+      const contact = desktopBar(pages[lang]).match(new RegExp(`<a\\b([^>]*)>${CONTACT_LABELS[lang]}<`))?.[1] ?? '';
+      expect(contact, `/${lang}: Contacto is not current on Sobre mí`).not.toContain('aria-current');
+
+      const contactOnContact = desktopBar(contactPages[lang]).match(new RegExp(`<a\\b([^>]*)>${CONTACT_LABELS[lang]}<`))?.[1] ?? '';
+      expect(contactOnContact, `/${lang}: Contacto is current on its page`).toContain('aria-current="page"');
+      const aboutOnContact = desktopBar(contactPages[lang]).match(new RegExp(`<a\\b([^>]*)>${ABOUT_LABELS[lang]}<`))?.[1] ?? '';
+      expect(aboutOnContact, `/${lang}: Sobre mí is not current on Contacto`).not.toContain('aria-current');
+    });
+
+    it(`/${lang}: the switcher on the Sobre mí page lands on the translated about slug`, () => {
+      const switcher = pages[lang].match(/<nav[^>]*class="[^"]*language-switcher[^"]*"[\s\S]*?<\/nav>/)?.[0] ?? '';
+      const hrefs = [...switcher.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>/g)].map((m) => m[1]);
+      expect(hrefs, `/${lang}: switcher hrefs`).toEqual(LANGS.map((l) => aboutPath(l)));
+    });
+  }
+});
+
+describe('Sobre mí stylesheet keeps normal flow and the 3/2/1 layout (#55, spec S8)', () => {
+  const css = readFileSync(join('src', 'styles', 'sobre-mi.css'), 'utf8');
+
+  it('uses normal flow with no fixed or absolute positioning and no fixed heights', () => {
+    expect(css).not.toMatch(/position:\s*(?:fixed|absolute|sticky)/);
+    expect(css).not.toMatch(/(?:^|[;{])\s*height:\s*\d+px/);
+    expect(css).toMatch(/aspect-ratio:\s*1\s*\/\s*1/);
+  });
+
+  it('is one column at <=820px, tiles 2 columns on tablet and 3 on desktop, Shorts 3 in a row then 1 column', () => {
+    expect(declValue(css, '.about-tiles', 'grid-template-columns'), 'base: one column').toMatch(/1fr/);
+    expect(declValue(css, '.about-shorts', 'grid-template-columns'), 'base: one column').toMatch(/1fr/);
+    const tablet = mediaCss(css, (header) => /min-width:\s*821px/.test(header));
+    expect(declValue(tablet, '.about-tiles', 'grid-template-columns'), 'tablet: tiles 2 columns').toMatch(
+      /repeat\(2/,
+    );
+    expect(declValue(tablet, '.about-shorts', 'grid-template-columns'), 'tablet: shorts 3 in a row').toMatch(
+      /repeat\(3/,
+    );
+    const desktop = mediaCss(css, (header) => /min-width:\s*1025px/.test(header));
+    expect(declValue(desktop, '.about-tiles', 'grid-template-columns'), 'desktop: tiles 3 columns').toMatch(
+      /repeat\(3/,
+    );
+  });
+});

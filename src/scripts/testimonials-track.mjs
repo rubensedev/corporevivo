@@ -1,18 +1,10 @@
-// Testimonials scroll, inlined after scroll-progress.mjs. The section pins; the
-// scroll sweeps the video rail horizontally and moves the quote mosaic vertically
-// on desktop. Below 1025 px the pinned stage holds the heading, the shorts rail
-// and the channel link, and the written reviews follow below the run. The video
-// facades are click-to-load: nothing loads from YouTube until the visitor plays one.
-
-// The no-cookie embed URL of one video testimonial: autoplay on the visitor's
-// click, related videos limited to the channel, and inline playback on phones.
-function videoEmbedUrl(id) {
-  return (
-    'https://www.youtube-nocookie.com/embed/' +
-    encodeURIComponent(id) +
-    '?autoplay=1&rel=0&playsinline=1'
-  );
-}
+// Testimonials scroll, inlined after scroll-progress.mjs and video-facade.mjs.
+// The section pins; the scroll sweeps the video rail horizontally and moves
+// the quote mosaic vertically on desktop. Below 1025 px the pinned stage holds
+// the heading, the shorts rail and the channel link, and the written reviews
+// follow below the run. The video facades are click-to-load: nothing loads
+// from YouTube until the visitor plays one.
+import { enhanceVideoFacades, videoEmbedUrl } from './video-facade.mjs';
 
 // Progress 0 to 1 of the pinned run: from the run's top reaching the viewport top
 // over its total travel. A settled run has nothing to travel and stays at 0.
@@ -31,24 +23,11 @@ function enhanceTestimonials() {
   const section = document.querySelector('[data-testimonials]');
   if (!section) return;
 
-  // Click-to-load privacy facade: a native button, so click, tap and Enter/Space
-  // all fire this handler. The facade is replaced by a lazy 9:16
-  // youtube-nocookie iframe; no third party loads before it.
-  section.querySelectorAll('[data-video-facade]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const id = button.getAttribute('data-video-id');
-      if (!id) return;
-      const frame = document.createElement('iframe');
-      frame.className = 'video-frame';
-      frame.src = videoEmbedUrl(id);
-      frame.title = button.getAttribute('data-video-title') || '';
-      frame.loading = 'lazy';
-      frame.allow = 'autoplay; encrypted-media';
-      frame.setAttribute('allowfullscreen', '');
-      frame.setAttribute('frameborder', '0');
-      button.replaceWith(frame);
-    });
-  });
+  // Click-to-load privacy facades: native buttons, so click, tap and
+  // Enter/Space all fire the shared video-facade handler. The facade is
+  // replaced by a lazy 9:16 youtube-nocookie iframe; no third party loads
+  // before the visitor plays a video.
+  enhanceVideoFacades(section);
 
   const rail = section.querySelector('[data-testimonials-rail]');
   const mosaic = section.querySelector('[data-testimonials-mosaic]');

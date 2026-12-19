@@ -31,6 +31,20 @@ The testimonials section «Casos de éxito» now uses the owner's own video test
 
 The section serves them locally through the Astro asset pipeline (never from `i.ytimg.com` at runtime); each sits in a 9:16 slot and the vertical video is cropped with `object-fit: cover`, centred. The thumbnails are decorative inside the play button (the button carries the accessible name «Reproducir testimonio de …»), and the videos load from `youtube-nocookie.com` only after the visitor clicks. The three former provisional stills were deleted in T6 of #49.
 
+### Sobre mí Shorts (#55, spec S6)
+
+The owner supplied the Sobre mí Shorts on 2026-12-19; they are real, not mock, and use the same click-to-load facade as the testimonial videos. The two new thumbnails were fetched once from `https://i.ytimg.com/vi/<id>/hq720.jpg` (1280×720, fallback `hqdefault.jpg`) and stored locally beside the eight above; `Ja-Uuv9tadM.jpg` is the same compilation thumbnail already used by the home testimonials.
+
+| File | Video id | Video |
+| --- | --- | --- |
+| `P259vXfi5Q4.jpg` | `P259vXfi5Q4` | PRESENTACIÓN CV (Sobre mí Short 1) |
+| `nLhark3mQ-c.jpg` | `nLhark3mQ-c` | ESPACIO (Sobre mí Short 2) |
+| `Ja-Uuv9tadM.jpg` | `Ja-Uuv9tadM` | TESTIMONIOS (Sobre mí Short 3; shared with the compilation) |
+
+### Sobre mí page photos (#55, specs S3, S5)
+
+The Sobre mí page's hero band (`yoga.webp`) and six tile photos (`functional+.webp`, `ground.webp`, `bodyweight.webp`, `clubbells.webp`, `section1.webp`, `section2.webp`) are stand-in photos from `src/assets/photos/provisional/` with per-language alt text in `src/content/copy/<lang>/07-about.md`, listed in that draft's `mocks:` key until the owner supplies the about-page photos; the tile copies are the owner's real copy, not photo captions.
+
 ## Owner photos
 
 Real photos from the owner's shoot (issue #49). They are not provisional stock and stay in the site. The six service photos (`ground`, `bodyweight`, `functional+`, `clubbells`, `yoga`, `kstretch`) are integrated in T2 and the two section photos (`section1.webp`, `section2.webp`) in T1. All live in `src/assets/photos/provisional/`.

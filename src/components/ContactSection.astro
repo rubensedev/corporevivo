@@ -18,6 +18,7 @@ import LucideIcon from './icons/LucideIcon.astro';
 import InstagramMark from './icons/InstagramMark.astro';
 import WhatsAppMark from './icons/WhatsAppMark.astro';
 import YouTubeMark from './icons/YouTubeMark.astro';
+import BookingCard from './BookingCard.astro';
 import { mapEmbedUrl } from '../scripts/contacto-map.mjs';
 import type { CollectionEntry } from 'astro:content';
 import type { Language } from '../i18n/language.ts';
@@ -41,12 +42,10 @@ const {
   phone_title: phoneTitle,
   phone_detail: phoneDetail,
   socials_title: socialsTitle,
-  booking,
   phone,
   phone_href: phoneHref,
   email,
   whatsapp_message: whatsappMessage,
-  cta,
   footer,
 } = contact.data;
 const {
@@ -75,12 +74,10 @@ if (
   !phoneTitle ||
   !phoneDetail ||
   !socialsTitle ||
-  !booking ||
   !phone ||
   !phoneHref ||
   !email ||
   !whatsappMessage ||
-  !cta ||
   !footer ||
   !visitTitle ||
   !street ||
@@ -137,8 +134,7 @@ if (youtubeUrl !== YOUTUBE_CHANNEL_URL) {
 
 // Booking CTA placeholder, as on the home: the final TidyCal URL (#16) and
 // conversion landing (#50) do not exist yet, so the CTA opens the current
-// language's home in a new tab.
-const homePath = `/${lang}/`;
+// language's home in a new tab (the shared BookingCard renders it).
 ---
 
 <section class="contacto" id="contacto" aria-labelledby="contacto-title">
@@ -211,12 +207,7 @@ const homePath = `/${lang}/`;
             </li>
           </ul>
         </div>
-        <div class="booking-card">
-          <h3 class="contacto-card-title">{booking.title}</h3>
-          <p class="booking-lead">{booking.lead}</p>
-          <p>{booking.body}</p>
-          <a class="btn btn-primary" href={homePath} target="_blank" rel="noopener">{cta.label}</a>
-        </div>
+        <BookingCard contact={contact} lang={lang} />
       </div>
       <div class="contacto-col contacto-col--visit">
         <h2 class="contacto-section-title" id="visit-title">{visitTitle}</h2>

@@ -55,7 +55,7 @@ Section-specific structured fields, which the section issues will render as list
 | 04-sessions | `intro` (the card data lives in the `sessions` collection, not in this file) |
 | 05-prices | `intro`, `prices` (list of `name`, `price`, `unit`, `note`) |
 | 06-schedule | `intro`, `schedule` (list of `day`, `hours`) |
-| 07-about | `person` (`name`, `role`, `photo_caption`), `credentials` (list) |
+| 07-about | `page_title`, `page_lead`, `hero` (`title`, `lead`, `lead_mock`, `photo`, `photo_alt`), `shorts` (list of `id`, `title`, `copy`, `play_label`), `tiles` (list of `photo`, `alt`, `copy`), `philosophy` (`title`, `paragraphs`, `statement`), `credentials` (`title`, `commitment`, `items`); body is the first-person story |
 | 08-testimonials | `intro`, `video_cta`, `video_url`, `reviews_cta`, `reviews_url`, `rating_summary` (the reviews live in the `testimonials` collection and the videos in the `videos` collection, see below) |
 | 09-faq | `intro`, `faq` (list of `q`, `a`) |
 | 10-location | `address`, `neighborhood`, `street`, `district`, `maps_url`, `map_link`, `map_iframe_title`, `map_embed`, `instagram`, `youtube` |
@@ -155,9 +155,17 @@ The frontmatter shape changes with it: the old `principles` list (four standalon
 
 Owner decision, verbatim (2026-12-14, superseding "Keep the licensed stock photo"): "Do not forget to add the bg image from the artwork". The hero background is the artboard's own reference photo, `design/landing/assets/mock-hero-reference.jpg` — borrowed from onepersonaltraining.co.uk and **third-party, unlicensed**. It ships as `src/assets/photos/provisional/mock-hero-reference.jpg` for the **test build only** and must be replaced before any public launch; the licensed provisional stock photo `provisional-hero-adults-studio-stretch.jpg` stays in the same folder as the replacement (issue #11 owns the photo integration).
 
+### Sobre mí page (#55, specs S2-S10)
+
+The Sobre mí page at `/es/sobre-mi/`, `/eu/niri-buruz/` and `/en/about/` renders from `src/content/copy/<lang>/07-about.md` (es source; eu and en drafts, the eu draft keeping `review: pending-native`) plus the `11-contact` booking card. The copy is the owner-approved artboard text (`design/sobre-mi/03-relato-continuo.html`), in the first person everywhere. The body carries the whole story chapter in first person (football, knee injuries, bodyboard, 2019 turning point, Iyengar yoga, broadening training, integrated way of accompanying); the frontmatter holds `page_title`, `page_lead`, `title` (the story heading «Detrás de CorporeVivo»), `hero` (h1 `title`, the approved first `lead` sentence, `lead_mock`, stand-in `photo` and `photo_alt`), `shorts` (the three real channel Shorts), `tiles` (six stand-in photos with `alt` and the owner's six tile copies), `philosophy` (`title`, four `paragraphs` + the closing `statement`, S4 verbatim), and `credentials` (`title`, the `commitment` lead under the heading, and the eight owner `credentials`, S3 verbatim). The owner is «Jesús» only: the old invented surname and its caption are removed from every draft and never ship.
+
+The three Shorts are real, not mock: Presentación CV (`P259vXfi5Q4`), Espacio (`nLhark3mQ-c`) and Testimonios (`Ja-Uuv9tadM`), from the owner's YouTube channel, with `title`, support `copy` and accessible `play_label` in each language. They render through the home's click-to-load facade (`video-facade.mjs`): local thumbnail in `src/assets/photos/testimonials/<id>.jpg`, native button with a play affordance and focus ring, then a lazy `youtube-nocookie.com` iframe on click. Nothing loads from YouTube until the visitor plays a video.
+
+The mock values of this page are listed in each draft's `mocks:` key: the hero's second and third sentences (`hero.lead_mock`; the first sentence and the h1 are real), the hero and tile stand-in photos with their alt text (`hero.photo`, `hero.photo_alt`, `tiles[].photo`, `tiles[].alt`), and the page title/description (`page_title`, `page_lead`). The six tile copies, the story, the philosophy, the credentials and the three Shorts are real. The booking card is the same shared component and `11-contact` copy as Contacto (home-placeholder CTA until TidyCal #16); the header/footer «Sobre mí» links point at `pagePath(lang, 'about')`.
+
 ## Mock data
 
-Every invented value — prices, schedule hours, owner's name, photo captions, TidyCal URL, group sizes, spoken languages — ships as a realistic mock value so the copy reads as a real site (decision of 2026-12-13, task T5 of [landing-content](../../odd/tasks/landing-content.md), spec S3). Mock values are never presented as confirmed facts: the table below is the record of what the owner must confirm or replace. Files containing any mock value list the affected field paths in a `mocks:` key — frontmatter in the copy drafts, an item key in the data files (body text, when applicable, is listed as `body`); files with no mock carry no `mocks:` key. The data files carry the key the same way. The testimonials are no longer mock values: the written reviews are the real Google reviews of spec S8 and the videos are the owner's own YouTube Shorts of spec S7, so neither data file carries `mocks:`.
+Every invented value — prices, schedule hours, photo captions/stand-in photos, TidyCal URL, group sizes, spoken languages — ships as a realistic mock value so the copy reads as a real site (decision of 2026-12-13, task T5 of [landing-content](../../odd/tasks/landing-content.md), spec S3). Mock values are never presented as confirmed facts: the table below is the record of what the owner must confirm or replace. Files containing any mock value list the affected field paths in a `mocks:` key — frontmatter in the copy drafts, an item key in the data files (body text, when applicable, is listed as `body`); files with no mock carry no `mocks:` key. The data files carry the key the same way. The testimonials are no longer mock values: the written reviews are the real Google reviews of spec S8 and the videos are the owner's own YouTube Shorts of spec S7, so neither data file carries `mocks:`.
 
 The mock values are identical across `es`, `en` and `eu` — same prices, hours, names and URLs; only the wording is translated.
 
@@ -173,8 +181,9 @@ The booking CTAs built so far (the hero of #12; `01-hero.md` `cta.href`; the clo
 | Weekly schedule (06 `schedule`) | Mon–Fri mornings 7:30, 9:30, 11:00; Mon–Fri evenings 17:30, 19:00, 20:15; Saturday 10:00 | the real timetable |
 | Group size (09 `faq`) | maximum 6 people per group | the real maximum |
 | Languages (09 `faq`) | Spanish and Basque; English on request | the languages the sessions are taught in |
-| Owner name (07-about `person`) | Iker Etxeberria (an invented mock name) | the owner's real name |
-| Photo caption (07-about `person.photo_caption`) | "Iker Etxeberria, en el estudio de CorporeVivo (foto provisional)" | the caption after the real photo shoot |
+| About hero mock sentences (07-about `hero.lead_mock`) | the current second and third presentation sentences (the first sentence «Soy Jesús…» is real) | the owner's final about-page presentation |
+| About stand-in photos and alt text (07-about `hero.photo`, `hero.photo_alt`, `tiles[].photo`, `tiles[].alt`) | provisional owner-photo stand-ins from `src/assets/photos/provisional/` with their alt text | the real photos of the about page and their alt text |
+| About page title and description (07-about `page_title`, `page_lead`) | «Sobre mí — CorporeVivo» and the current description | the final page title and meta description |
 
 **No mock value remains at launch.** Before launch the owner confirms or replaces every value in the table above; a file stops being mocked only when its `mocks:` key is updated or removed with it. Find the files that still declare mocks:
 
@@ -191,6 +200,7 @@ These are confirmed, not placeholders:
 - Google Maps: https://maps.app.goo.gl/bv62j5JbMxi23bSL8 (footer, hero) and https://maps.app.goo.gl/7YbRJiiqREWFkVAf8 (Contacto page, owner L8 of [contacto-page](../../odd/tasks/contacto-page.md)); both resolve to the same CORPOREVIVO place in Donostia.
 - YouTube: https://www.youtube.com/@CORPOREVIVO-j6d/shorts
 The eight real video testimonials (Log L4 of [home-real-content](../../odd/tasks/home-real-content.md)): TESTIMONIO THALITA `fGnZ_eA4T8o`, AINARI `Gqn4ntUOhZw`, YOSUNE `d1LXK2brxUI`, LUIS `-cSAZy5_gCQ`, GABRI `Vl9OPD_VDew`, MAITE `08s6NphtGtY`, OIHANA `u6e6K438mqk`, TESTIMONIOS `Ja-Uuv9tadM`.
+The three real Sobre mí Shorts (owner update 2026-12-19, spec S6 of [sobre-mi-page](../../odd/tasks/sobre-mi-page.md)): Presentación CV `P259vXfi5Q4`, Espacio `nLhark3mQ-c` and Testimonios `Ja-Uuv9tadM` (shared with the compilation), each with its local thumbnail in `src/assets/photos/testimonials/<id>.jpg` ([photography.md](photography.md)).
 - Google reviews: [CORPOREVIVO on Google Maps](https://www.google.com/maps/place/CORPOREVIVO/@43.3100782,-2.0046153,17z/data=!4m6!3m5!1s0xd51b1a50378a14d:0x5630ab77bad6d6a!8m2!3d43.3100782!4d-2.0046153!16s%2Fg%2F11wx8rm2kc), 4.9 average and 21 ratings (owner-supplied screenshots, Log L3 of [home-real-content](../../odd/tasks/home-real-content.md)); the nine published reviews are reproduced verbatim in Spanish.
 - Phone: 611 13 06 57 (confirmed by the owner, 2026-12-13; `phone_href: "tel:+34611130657"` in `11-contact` keeps the dialable form as the source of the digits, without shipping a `tel:` link since owner Log L8; the same number in international form without the plus, `34611130657`, is the WhatsApp link's number).
 

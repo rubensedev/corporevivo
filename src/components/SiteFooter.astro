@@ -48,15 +48,18 @@ if (!phoneHref || !whatsappMessage) {
 }
 const homePath = `/${lang}/`;
 // Every section link keeps the language-home placeholder except Contacto,
-// which now goes to the real Contacto page (spec S10 of odd/tasks/contacto-page.md)
-// at the slug the central table translates for this language (spec S6 of #58),
-// and FAQ, which goes to the FAQ section of that page (spec S17). The section id
-// is the stable, language-independent #preguntas rendered by ContactFaq.astro.
+// Sobre mí and FAQ, which go to their real pages (spec S10 of
+// odd/tasks/contacto-page.md; #55 spec S2) at the slug the central table
+// translates for this language (spec S6 of #58). The FAQ section id is the
+// stable, language-independent #preguntas rendered by ContactFaq.astro.
+const aboutPath = pagePath(lang, 'about');
 const contactPath = pagePath(lang, 'contact');
 const faqPath = `${contactPath}#preguntas`;
+const ABOUT_LABEL = { es: 'Sobre mí', eu: 'Niri buruz', en: 'About me' };
 const CONTACT_LABEL = { es: 'Contacto', eu: 'Kontaktua', en: 'Contact' };
 const FAQ_LABEL = { es: 'FAQ', eu: 'FAQ', en: 'FAQ' };
 const navHref = (label: string) => {
+  if (label === ABOUT_LABEL[lang]) return aboutPath;
   if (label === CONTACT_LABEL[lang]) return contactPath;
   if (label === FAQ_LABEL[lang]) return faqPath;
   return homePath;
