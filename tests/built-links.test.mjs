@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { CONTACT_SLUGS, LANGS } from './helpers/landing.mjs';
+import { ABOUT_SLUGS, CONTACT_SLUGS, LANGS } from './helpers/landing.mjs';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 
@@ -101,6 +101,10 @@ describe('internal links of the built output', () => {
       expect(
         linked.has(`${lang}/${CONTACT_SLUGS[lang]}/index.html`),
         `${lang} Contact page is linked`,
+      ).toBe(true);
+      expect(
+        linked.has(`${lang}/${ABOUT_SLUGS[lang]}/index.html`),
+        `${lang} Sobre mí page is linked`,
       ).toBe(true);
     }
   });

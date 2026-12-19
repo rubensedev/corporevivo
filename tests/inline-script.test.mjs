@@ -4,6 +4,7 @@ import languageSource from '../src/i18n/language.mjs?raw';
 import slugsSource from '../src/i18n/slugs.mjs?raw';
 import approachStepsSource from '../src/scripts/approach-steps.mjs?raw';
 import scrollProgressSource from '../src/scripts/scroll-progress.mjs?raw';
+import videoFacadeSource from '../src/scripts/video-facade.mjs?raw';
 import servicesTrackSource from '../src/scripts/services-track.mjs?raw';
 import testimonialsTrackSource from '../src/scripts/testimonials-track.mjs?raw';
 import closingBubbleSource from '../src/scripts/closing-bubble.mjs?raw';
@@ -29,6 +30,7 @@ const servicesScript = inlineScript(
 const testimonialsScript = inlineScript(
   [
     { name: 'scroll-progress.mjs', source: scrollProgressSource },
+    { name: 'video-facade.mjs', source: videoFacadeSource },
     { name: 'testimonials-track.mjs', source: testimonialsTrackSource },
   ],
   ['enhanceTestimonials();'],

@@ -49,6 +49,8 @@ Durable facts live in owned documents under `docs/`, never in scattered comments
 
 Reusable procedures live in `skills/<name>/SKILL.md`. Read [skills/README.md](skills/README.md) before adding one, and load the skill that matches the work instead of improvising the procedure.
 
+Design work (screens, artboards, landing pages) uses the `gentle-design` skill and its tools only. The `design-taste-frontend` skill, its gate and its checkers are not loaded or run unless the owner explicitly asks for them in that conversation.
+
 ## Multi-session work
 
 This package does not ship a work-tracking convention. When Gentle AI is installed, Organic Driven Development (ODD) owns large multi-session implementation tracking. Do not invent a parallel tracker in this repository.

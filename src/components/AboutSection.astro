@@ -1,0 +1,244 @@
+---
+// Sobre mí page (#55, specs S1-S10), from the chosen artboard
+// design/sobre-mi/03-relato-continuo.html: hero photo band, h1 and lead
+// below it (never over the photo), the three vertical Shorts in their own
+// Vídeos section right after the hero, the full first-person story with six
+// photo tiles (3/2/1) inside it, the philosophy with its closing statement,
+// and the dark credentials band with the eight owner credentials and the
+// shared Contacto booking card.
+//
+// All copy comes from the per-language 07-about copy draft (src/content/copy/
+// <lang>/07-about.md): es is the source; eu and en are drafts, and the eu
+// draft keeps its pending-native marker. The hero mock sentences and the
+// stand-in photos are listed in the draft's `mocks:` key. The booking card
+// copy comes from the same 11-contact draft Contacto renders.
+//
+// Photos are Astro asset imports from src/assets/photos/studio/ served
+// through astro:assets as responsive webp srcsets (480/960/1600) with sizes
+// matching the wrap and tile grid. The three Shorts thumbnails are landscape
+// 1280x720 local files of the owner's real YouTube videos in
+// src/assets/photos/testimonials/<id>.jpg (docs/knowledge/photography.md),
+// rendered as a single 1280w webp with no srcset/sizes: object-fit cover crops
+// them by height into a tall 9:16 frame, so a width-based candidate would be
+// upscaled and look blurred.
+// The Shorts reuse the home's click-to-load video facade: a native button
+// that swaps for a lazy youtube-nocookie iframe on click, tap or Enter/Space;
+// nothing loads from YouTube until the visitor plays a video. No client-side
+// scroll effects run on this page.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BookingCard from './BookingCard.astro';
+import videoFacadeSource from '../scripts/video-facade.mjs?raw';
+import { inlineScript } from '../scripts/inline-module.ts';
+import type { CollectionEntry } from 'astro:content';
+import type { Language } from '../i18n/language.ts';
+
+interface Props {
+  about: CollectionEntry<'copy'>;
+  contact: CollectionEntry<'copy'>;
+  lang: Language;
+}
+
+const { about, contact, lang } = Astro.props;
+const {
+  title: storyTitle,
+  shorts_title: shortsTitle,
+  hero,
+  shorts,
+  tiles,
+  philosophy,
+  credentials,
+} = about.data;
+if (!storyTitle || !shortsTitle || !hero || !shorts || !tiles || !philosophy || !credentials) {
+  throw new Error(
+    `about page copy for ${lang} is incomplete: title, shorts_title, hero, shorts, tiles, philosophy, credentials`,
+  );
+}
+if (shorts.length === 0 || tiles.length === 0 || credentials.items.length === 0) {
+  throw new Error(`about page copy for ${lang} has an empty shorts, tiles or credentials list`);
+}
+const storyBody = about.body;
+if (!storyBody) {
+  throw new Error(`about page copy for ${lang} is missing its story body`);
+}
+const storyParagraphs = storyBody
+  .trim()
+  .split(/\n\s*\n/)
+  .map((paragraph: string) => paragraph.trim());
+
+// Photos of the owner's studio folder, imported through the Astro asset
+// pipeline so astro:assets can serve responsive webp srcsets: the content
+// names the file and a missing file fails the build instead of shipping a
+// broken image. Widths cover the three grid scales (480/960/1600) and sizes
+// describe the actual column: hero full wrap up to 1280px, tiles 3 columns
+// above 1024px, 2 columns at 821-1024px and 1 column at <=820px.
+const PHOTO_WIDTHS = [480, 960, 1600];
+const HERO_SIZES =
+  '(min-width: 1440px) 1280px, (min-width: 1025px) calc(100vw - 160px), calc(100vw - 48px)';
+const TILE_SIZES =
+  '(min-width: 1440px) 411px, (min-width: 1025px) calc((100vw - 208px) / 3), (min-width: 821px) calc((100vw - 72px) / 2), calc(100vw - 48px)';
+const studioPhotos = import.meta.glob<ImageMetadata>('../assets/photos/studio/*.{jpg,webp}', {
+  eager: true,
+  import: 'default',
+});
+function studioPhoto(file: string): ImageMetadata {
+  const image = studioPhotos[`../assets/photos/studio/${file}`];
+  if (!image) {
+    throw new Error(`missing about page photo: src/assets/photos/studio/${file}`);
+  }
+  return image;
+}
+
+// Local thumbnails of the three real YouTube Shorts (#55, spec S6), one file
+// per video id, resolved the same way as the testimonial videos.
+const videoThumbs = import.meta.glob<ImageMetadata>('../assets/photos/testimonials/*.jpg', {
+  eager: true,
+  import: 'default',
+});
+function shortThumb(id: string): ImageMetadata {
+  const image = videoThumbs[`../assets/photos/testimonials/${id}.jpg`];
+  if (!image) {
+    throw new Error(
+      `missing Shorts thumbnail for video ${id}: src/assets/photos/testimonials/${id}.jpg`,
+    );
+  }
+  return image;
+}
+
+// Accessible name of the Shorts list, in the page language; the eu draft
+// stays under the same pending-native review as the eu copy.
+const SHORTS_LABELS = {
+  es: 'Vídeos del canal de CorporeVivo en YouTube',
+  eu: 'CorporeVivo-ren YouTubeko kanaleko bideoak',
+  en: 'Videos from the CorporeVivo YouTube channel',
+};
+
+// Shared click-to-load video facade handler, the same one the home
+// testimonials rail ships.
+const shortsScript = inlineScript(
+  [{ name: 'video-facade.mjs', source: videoFacadeSource }],
+  ["enhanceVideoFacades(document.querySelector('.about-shorts'));"],
+);
+---
+
+<section class="about-hero" id="inicio" aria-labelledby="about-title">
+  <div class="wrap">
+    <figure class="photo about-film">
+      <Image
+        src={studioPhoto(hero.photo)}
+        alt={hero.photo_alt}
+        widths={PHOTO_WIDTHS}
+        sizes={HERO_SIZES}
+        format="webp"
+        loading="eager"
+      />
+    </figure>
+    <div class="about-hero-text">
+      <h1 id="about-title">{hero.title}</h1>
+      <p class="lead">{hero.lead} {hero.lead_mock}</p>
+    </div>
+  </div>
+</section>
+
+<section class="about-videos" id="videos" aria-labelledby="videos-title">
+  <div class="wrap">
+    <h2 id="videos-title">{shortsTitle}</h2>
+    <ul class="about-shorts" aria-label={SHORTS_LABELS[lang]}>
+      {
+        shorts.map((short: { id: string; title: string; copy: string; play_label: string }) => (
+          <li class="about-short">
+            <h3>{short.title}</h3>
+            <p>{short.copy}</p>
+            <div class="video-slot about-short-slot">
+              <button
+                type="button"
+                class="video-facade"
+                data-video-facade
+                data-video-id={short.id}
+                data-video-title={short.title}
+                aria-label={short.play_label}
+              >
+                <Image
+                  src={shortThumb(short.id)}
+                  alt=""
+                  width={1280}
+                  format="webp"
+                  loading="lazy"
+                />
+                <span class="video-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false">
+                    <path d="M8 5v14l11-7z"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="about-story" id="historia" aria-labelledby="historia-title">
+  <div class="wrap">
+    <h2 id="historia-title">{storyTitle}</h2>
+    <div class="about-narrative">
+      {storyParagraphs.map((paragraph: string) => <p>{paragraph}</p>)}
+    </div>
+    <ul class="about-tiles">
+      {
+        tiles.map((tile: { photo: string; alt: string; copy: string }) => (
+          <li class="about-tile">
+            <figure class="photo">
+              <Image
+                src={studioPhoto(tile.photo)}
+                alt={tile.alt}
+                widths={PHOTO_WIDTHS}
+                sizes={TILE_SIZES}
+                format="webp"
+                loading="lazy"
+              />
+            </figure>
+            <p class="about-tile-copy">{tile.copy}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="about-philosophy" id="filosofia" aria-labelledby="filosofia-title">
+  <div class="wrap">
+    <h2 id="filosofia-title">{philosophy.title}</h2>
+    <div class="about-philosophy-body">
+      {philosophy.paragraphs.map((paragraph: string) => <p>{paragraph}</p>)}
+    </div>
+    <p class="statement">{philosophy.statement}</p>
+  </div>
+</section>
+
+<section class="about-proof" id="credenciales" aria-labelledby="credenciales-title">
+  <div class="wrap">
+    <div class="about-proof-head">
+      <h2 id="credenciales-title">{credentials.title}</h2>
+      <p class="about-proof-note">{credentials.commitment}</p>
+    </div>
+    <ol class="about-proof-list">
+      {
+        credentials.items.map((item: string, index: number) => (
+          <li>
+            <span class="about-proof-num num" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <p>{item}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="about-proof-cta">
+      <BookingCard contact={contact} lang={lang} />
+    </div>
+  </div>
+</section>
+
+<script is:inline set:html={shortsScript}></script>

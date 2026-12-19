@@ -15,6 +15,7 @@ const ORDER = [
   'testimonials.css',
   'closing.css',
   'contacto.css',
+  'sobre-mi.css',
   'responsive-scroll.css',
   'responsive-layout.css',
   'responsive-phone.css',

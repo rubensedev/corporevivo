@@ -18,6 +18,7 @@
 // need no change.
 const PAGE_SLUGS = {
   contact: { es: 'contacto', eu: 'harremana', en: 'contact' },
+  about: { es: 'sobre-mi', eu: 'niri-buruz', en: 'about' },
 };
 
 // The path of a page in a language: /<lang>/<slug>/. An unknown page or

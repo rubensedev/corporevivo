@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "chosen": "03-relato-continuo.html",
+  "handoffs": {
+    "03-relato-continuo.html": {
+      "status": "in_progress",
+      "queued": false,
+      "sentAt": "2026-12-19T08:47:05.460Z",
+      "startedAt": "2026-12-19T08:47:11.959Z",
+      "implementedAt": null,
+      "feature": "odd/tasks/sobre-mi-page.md",
+      "note": "T2: Astro build started on feat/55-sobre-mi."
+    }
+  }
+}

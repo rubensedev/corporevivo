@@ -16,6 +16,13 @@ export const CONTACT_SLUGS = { es: 'contacto', eu: 'harremana', en: 'contact' };
 export const contactPath = (lang) => `/${lang}/${CONTACT_SLUGS[lang]}/`;
 export const contactFile = (lang) => join(DIST, lang, CONTACT_SLUGS[lang], 'index.html');
 
+// The translated Sobre mí slug of each language (#55, spec S2), pinned
+// literally here so a change to the central table breaks the tests that read
+// the built pages.
+export const ABOUT_SLUGS = { es: 'sobre-mi', eu: 'niri-buruz', en: 'about' };
+export const aboutPath = (lang) => `/${lang}/${ABOUT_SLUGS[lang]}/`;
+export const aboutFile = (lang) => join(DIST, lang, ABOUT_SLUGS[lang], 'index.html');
+
 // The booking CTA is a placeholder until the real TidyCal URL exists: every
 // built CTA links to the current language's home in a new tab. The TidyCal URL
 // must not ship before then (docs/knowledge/site-copy.md).

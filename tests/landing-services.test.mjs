@@ -32,7 +32,7 @@ beforeAll(() => {
 // each item holding es, eu and en side by side, so changing a service text is a
 // content-only change. eu and en are drafts (the eu strings carry the
 // pending-native marker in the data file). The photos are the owner's real
-// photos from src/assets/photos/provisional/ (spec S6).
+// photos from src/assets/photos/studio/ (spec S6).
 const SERVICES = {
   es: {
     heading: 'Un enfoque diferente del movimiento',
@@ -340,7 +340,7 @@ describe('services section «Un enfoque diferente del movimiento»', () => {
     expect(photos, 'six photo references').toHaveLength(6);
     for (const photo of photos) {
       expect(photo, 'the photo is a webp').toMatch(/\.webp$/);
-      expect(existsSync(join('src', 'assets', 'photos', 'provisional', photo)), photo).toBe(true);
+      expect(existsSync(join('src', 'assets', 'photos', 'studio', photo)), photo).toBe(true);
     }
   });
 });

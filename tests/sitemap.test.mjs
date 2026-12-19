@@ -13,6 +13,8 @@ const SITE = 'https://corporevivo.com';
 // The Contact page of each language at its translated slug (#58, spec S1),
 // pinned literally here so the sitemap cannot drift from the decided slugs.
 const CONTACT_PATHS = { es: '/es/contacto/', eu: '/eu/harremana/', en: '/en/contact/' };
+// The Sobre mí page of each language (#55, spec S2), pinned the same way.
+const ABOUT_PATHS = { es: '/es/sobre-mi/', eu: '/eu/niri-buruz/', en: '/en/about/' };
 
 let xml;
 let htmlFiles;
@@ -50,9 +52,11 @@ describe('built sitemap.xml', () => {
 
   it('lists every language URL exactly once, from the same language source as the pages', () => {
     const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-    const expected = [...Object.values(LANGUAGE_PATHS), ...Object.values(CONTACT_PATHS)].map(
-      (path) => new URL(path, SITE).href,
-    );
+    const expected = [
+      ...Object.values(LANGUAGE_PATHS),
+      ...Object.values(CONTACT_PATHS),
+      ...Object.values(ABOUT_PATHS),
+    ].map((path) => new URL(path, SITE).href);
     for (const url of expected) {
       expect(locs.filter((loc) => loc === url)).toHaveLength(1);
     }
@@ -96,6 +100,27 @@ describe('built sitemap.xml', () => {
       }
       expect(block).toContain(
         `<xhtml:link rel="alternate" hreflang="x-default" href="${new URL(CONTACT_PATHS.es, SITE).href}"/>`,
+      );
+    }
+  });
+
+  it('lists the Sobre mí page in each language with its translated alternates and x-default (#55)', () => {
+    const aboutBlocks = urlBlocks(xml).filter((block) =>
+      Object.values(ABOUT_PATHS).some((path) =>
+        block.includes(`<loc>${new URL(path, SITE).href}</loc>`),
+      ),
+    );
+    expect(aboutBlocks, 'one block per translated Sobre mí URL').toHaveLength(
+      Object.keys(ABOUT_PATHS).length,
+    );
+    for (const block of aboutBlocks) {
+      for (const [lang, path] of Object.entries(ABOUT_PATHS)) {
+        expect(block).toContain(
+          `<xhtml:link rel="alternate" hreflang="${lang}" href="${new URL(path, SITE).href}"/>`,
+        );
+      }
+      expect(block).toContain(
+        `<xhtml:link rel="alternate" hreflang="x-default" href="${new URL(ABOUT_PATHS.es, SITE).href}"/>`,
       );
     }
   });

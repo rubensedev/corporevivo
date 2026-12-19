@@ -37,7 +37,19 @@ booking:
 # Footer (#pie), common to every page (#38).
 footer:
   groups: ["Explore", "Get started", "Follow us"]
-  nav: ["Home", "Method", "Services", "About me", "FAQ", "Contact"]
+  nav:
+    - page: home
+      label: "Home"
+    - page: approach
+      label: "Method"
+    - page: services
+      label: "Services"
+    - page: about
+      label: "About me"
+    - page: faq
+      label: "FAQ"
+    - page: contact
+      label: "Contact"
   reservar: "Book your free initial assessment"
   instagram: "Instagram"
   youtube: "YouTube"

@@ -39,7 +39,19 @@ booking:
 # Footer (#pie), common to every page (#38): draft pending native review.
 footer:
   groups: ["Arakatu", "Hasi", "Jarraitu gaitzazu"]
-  nav: ["Hasiera", "Metodoa", "Zerbitzuak", "Niri buruz", "FAQ", "Kontaktua"]
+  nav:
+    - page: home
+      label: "Hasiera"
+    - page: approach
+      label: "Metodoa"
+    - page: services
+      label: "Zerbitzuak"
+    - page: about
+      label: "Niri buruz"
+    - page: faq
+      label: "FAQ"
+    - page: contact
+      label: "Kontaktua"
   reservar: "Erreserbatu zure hasierako ebaluazioa doan"
   instagram: "Instagram"
   youtube: "YouTube"

@@ -22,7 +22,7 @@ const euPendingNative = z.object({ eu: z.literal('pending-native') }).optional()
 // src/content/sessions.yaml, read with Astro's `file()` loader. es is the
 // source (docs/knowledge/site-copy.md). `order` is the card order of the
 // section (the old file numbers 01-, 02-, …); the photo names an owner photo
-// of src/assets/photos/provisional/ (docs/knowledge/photography.md) and alt
+// of src/assets/photos/studio/ (docs/knowledge/photography.md) and alt
 // carries its alt text in each language. `review` keeps the eu pending-native
 // marker; the scaffold placeholder of #6 is retired with the per-item files.
 const sessions = defineCollection({
@@ -158,7 +158,12 @@ const copy = defineCollection({
     footer: z
       .object({
         groups: z.array(z.string()),
-        nav: z.array(z.string()),
+        nav: z.array(
+          z.object({
+            page: z.enum(['home', 'approach', 'services', 'about', 'faq', 'contact']),
+            label: z.string(),
+          }),
+        ),
         reservar: z.string(),
         instagram: z.string(),
         youtube: z.string(),
@@ -178,6 +183,54 @@ const copy = defineCollection({
     fits: z.array(z.string()).optional(),
     not_for: z.array(z.string()).optional(),
     steps: z.array(z.object({ title: z.string(), description: z.string() })).optional(),
+    // Sobre mí page (#55, specs S2-S10): hero, three real YouTube Shorts,
+    // six photo tiles, philosophy, story title in `title` and the eight
+    // credentials. Prose lives in the body (first-person story); every
+    // other text lives in these per-language copy fields. The mock values
+    // (hero mock sentences and stand-in photos) stay listed in `mocks:`.
+    hero: z
+      .object({
+        title: z.string(),
+        lead: z.string(),
+        lead_mock: z.string(),
+        photo: z.string(),
+        photo_alt: z.string(),
+      })
+      .optional(),
+    shorts_title: z.string().optional(),
+    shorts: z
+      .array(
+        z.object({
+          id: z.string(),
+          title: z.string(),
+          copy: z.string(),
+          play_label: z.string(),
+        }),
+      )
+      .optional(),
+    tiles: z
+      .array(
+        z.object({
+          photo: z.string(),
+          alt: z.string(),
+          copy: z.string(),
+        }),
+      )
+      .optional(),
+    philosophy: z
+      .object({
+        title: z.string(),
+        paragraphs: z.array(z.string()),
+        statement: z.string(),
+      })
+      .optional(),
+    credentials: z
+      .object({
+        title: z.string(),
+        commitment: z.string(),
+        items: z.array(z.string()),
+      })
+      .optional(),
     // Contacto page (#56, T1, specs S5-S8): page head, channels, booking card,
     // location map/hours and FAQ copy of the 11-contact, 10-location and
     // 09-faq drafts. es is the source; eu and en are drafts (the eu files keep
