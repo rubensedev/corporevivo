@@ -56,6 +56,95 @@
       "sentAt": "2026-12-19T08:12:21.041Z",
       "resolvedAt": "2026-12-19T08:15:19.735Z",
       "screenshot": ".screenshots/7oge6g1h.png"
+    },
+    {
+      "id": "haiy9l8i",
+      "file": "03-relato-continuo.html",
+      "selector": "#credenciales > div > div:nth-of-type(1) > p",
+      "excerpt": "Ocho líneas que resumen mi formación y mi práctica.",
+      "comment": "Remove this",
+      "createdAt": "2026-12-19T08:27:47.535Z",
+      "status": "resolved",
+      "sentAt": "2026-12-19T08:35:16.572Z",
+      "resolvedAt": "2026-12-19T08:37:00.000Z"
+    },
+    {
+      "id": "hckg6xo7",
+      "file": "03-relato-continuo.html",
+      "selector": "#credenciales > div > ul > li:nth-of-type(8) > p",
+      "excerpt": "Más de 3 años de experiencia acompañando a personas. Mi compromiso: ofrecerte un acompañamiento cercano, profesional y adaptado a tu punto de partida.",
+      "comment": "Add mi compromiso... below title of this section",
+      "createdAt": "2026-12-19T08:28:17.443Z",
+      "status": "resolved",
+      "sentAt": "2026-12-19T08:35:16.572Z",
+      "resolvedAt": "2026-12-19T08:37:00.000Z"
+    },
+    {
+      "id": "l4f25q56",
+      "file": "03-relato-continuo.html",
+      "selector": "#inicio",
+      "excerpt": "Experiencia, formación y acompañamiento. Jesús, al frente de CorporeVivo, estudio de movimiento en Donostia. Presentación CV Mi recorrido y mi formación, en breve. Espacio El estudio, por dentro. Testimonios Una recopilación de testimonios.",
+      "comment": "For the copys use always the present, I'm speaking. Do not use third person",
+      "createdAt": "2026-12-19T08:29:06.461Z",
+      "status": "resolved",
+      "sentAt": "2026-12-19T08:35:16.572Z",
+      "resolvedAt": "2026-12-19T08:37:00.000Z"
+    },
+    {
+      "id": "23blus4q",
+      "file": "03-relato-continuo.html",
+      "selector": "#inicio > div > div > p",
+      "excerpt": "Jesús, al frente de CorporeVivo, estudio de movimiento en Donostia.",
+      "comment": "Add a better copy here, convert this into a presentation and what can you get for about me section.",
+      "createdAt": "2026-12-19T08:30:00.538Z",
+      "status": "resolved",
+      "sentAt": "2026-12-19T08:35:16.572Z",
+      "resolvedAt": "2026-12-19T08:37:00.000Z"
+    },
+    {
+      "id": "a2u5dwyd",
+      "file": "03-relato-continuo.html",
+      "selector": "#inicio > div > ul > li:nth-of-type(1) > p",
+      "excerpt": "Mi recorrido y mi formación, en breve.",
+      "comment": "Remove en breve",
+      "createdAt": "2026-12-19T08:30:16.277Z",
+      "status": "resolved",
+      "sentAt": "2026-12-19T08:35:16.572Z",
+      "resolvedAt": "2026-12-19T08:37:00.000Z"
+    },
+    {
+      "id": "ho2a6k0t",
+      "file": "03-relato-continuo.html",
+      "selector": "#inicio > div > ul > li:nth-of-type(2) > p",
+      "excerpt": "El estudio, por dentro.",
+      "comment": "remove comma",
+      "createdAt": "2026-12-19T08:30:24.886Z",
+      "status": "resolved",
+      "sentAt": "2026-12-19T08:35:16.572Z",
+      "resolvedAt": "2026-12-19T08:37:00.000Z"
+    },
+    {
+      "id": "cp2yvcsd",
+      "file": "03-relato-continuo.html",
+      "selector": "#credenciales > div > div:nth-of-type(2) > a",
+      "excerpt": "Reserva ahora",
+      "comment": "Add something like this",
+      "createdAt": "2026-12-19T08:33:37.345Z",
+      "status": "resolved",
+      "sentAt": "2026-12-19T08:35:16.572Z",
+      "resolvedAt": "2026-12-19T08:37:00.000Z",
+      "screenshot": ".screenshots/cp2yvcsd.png"
+    },
+    {
+      "id": "cladjbm3",
+      "file": "03-relato-continuo.html",
+      "selector": "#capitulos-titulo",
+      "excerpt": "En el estudio",
+      "comment": "Remove this title and add these picture as part of Detrás CorporeVivo section",
+      "createdAt": "2026-12-19T08:34:52.499Z",
+      "status": "resolved",
+      "sentAt": "2026-12-19T08:35:16.572Z",
+      "resolvedAt": "2026-12-19T08:37:00.000Z"
     }
   ]
 }

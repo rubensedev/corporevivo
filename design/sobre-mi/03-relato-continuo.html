@@ -7,14 +7,14 @@
 <meta name="page-type" content="service">
 <!-- Artboard 03 «Relato continuo» (Sobre mí). Estructura: una banda de foto, después el titular y la entradilla
      debajo (nunca texto sobre la foto); tres vídeos verticales en fila justo debajo; la historia como columna
-     de lectura; capítulos en cuadrícula 3 × 2 (2 y 1 columnas por debajo) con el copy debajo de cada foto;
-     la filosofía; las credenciales como banda oscura que termina con la acción de reserva. Sin altura fija,
-     sin sticky, sin movimiento salvo foco y hover. -->
+     de lectura y, a continuación, las seis fotos con su copy en cuadrícula 3 × 2 (2 y 1 columnas por debajo);
+     la filosofía; las credenciales como banda oscura que termina con la tarjeta de reserva. Sin altura fija,
+     sin sticky, sin movimiento salvo foco y hover. Todo el copy en primera persona, presente. -->
 <title>Sobre mí — CorporeVivo</title>
 <!-- MOCK: título y meta description (copy no entregado por el propietario). -->
-<meta name="description" content="La formación, la experiencia y el acompañamiento de Jesús en CorporeVivo, estudio de movimiento en Donostia.">
+<meta name="description" content="Mi formación, mi experiencia y mi manera de acompañar en CorporeVivo, estudio de movimiento en Donostia.">
 <meta property="og:title" content="Sobre mí — CorporeVivo">
-<meta property="og:description" content="La formación, la experiencia y el acompañamiento de Jesús en CorporeVivo, estudio de movimiento en Donostia.">
+<meta property="og:description" content="Mi formación, mi experiencia y mi manera de acompañar en CorporeVivo, estudio de movimiento en Donostia.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ef7c13">
 <link rel="icon" href="./assets/master-symbol.svg" type="image/svg+xml">
@@ -119,18 +119,18 @@
   .narrative h2{margin-bottom:0}
   .narrative p{font-size:clamp(22px,2vw,26px);line-height:1.5;max-width:60ch}
 
-  /* 3 · Capítulos: cuadrícula 3 × 2 de la composición de 02; foto cuadrada y el copy debajo, centrado. Fotos MOCK; copy real. */
+  /* 2 · Fotos de la historia: cuadrícula 3 × 2 (2 y 1 columnas por debajo); foto cuadrada y el copy debajo, centrado. Fotos MOCK; copy real. */
   .tiles{list-style:none;display:grid;gap:var(--space-8) var(--space-5);margin-top:var(--space-7)}
   .tile{display:grid;gap:var(--space-4);align-content:start}
   .tile .photo img{aspect-ratio:1/1;object-position:50% 35%}
   .tile-copy{max-width:none;text-align:center;font-size:var(--t-body);line-height:1.5;color:var(--bi-text);text-wrap:balance}
 
-  /* 4 · Filosofía (S4): verbatim como texto continuo; P5 como statement (máx. 48 px). */
+  /* 3 · Filosofía (S4): verbatim como texto continuo; P5 como statement (máx. 48 px). */
   .philosophy{display:grid;gap:var(--space-5);margin-top:var(--space-6)}
   .philosophy p{font-size:24px;line-height:1.5;max-width:60ch}
   .statement{margin-top:var(--space-6);font-family:var(--font-display);font-weight:600;font-size:clamp(32px,3.6vw,48px);line-height:1.12;letter-spacing:-.02em;max-width:24ch;text-wrap:balance}
 
-  /* 5 · Credenciales: banda oscura de prueba; ocho líneas en dos columnas (una en móvil); la reserva al final de la banda. */
+  /* 4 · Credenciales: banda oscura de prueba; ocho líneas en dos columnas (una en móvil); la reserva al final de la banda. */
   .proof{background:var(--bi-neutral-950);color:var(--bi-on-ext-1)}
   .proof h2{color:var(--bi-on-ext-1)}
   .proof .section-head{display:grid;gap:var(--space-3);margin-bottom:var(--space-7)}
@@ -140,6 +140,12 @@
   .proof-list .label{color:var(--bi-primary-300);min-width:2.5ch}
   .proof-list p{font-family:var(--font-display);font-weight:600;font-size:22px;line-height:1.26;letter-spacing:-.01em;max-width:none}
   .proof-cta{margin-top:var(--space-7)}
+  /* Tarjeta de reserva: mismo estilo que la de Contacto (superficie clara, borde redondeado, padding);
+     colores fijos porque la banda de credenciales es oscura en los dos temas. */
+  .booking-card{display:grid;gap:var(--space-3);justify-items:start;max-width:760px;padding:var(--space-6);background:#fcfaf8;border:1px solid #e9e5e3;border-radius:var(--r-lg)}
+  .booking-card h3{color:#241912}
+  .booking-card p{max-width:52ch;color:#5e534b}
+  .booking-card .booking-lead{color:#241912;font-size:var(--t-lead);line-height:1.4}
 
   /* Pie del sitio (SiteFooter.astro): mismo orden de grupos y de barra inferior; letrero sin animación. */
   .footer{background:var(--bi-neutral-950);color:var(--bi-on-ext-1);padding-top:var(--sec-y)}
@@ -212,6 +218,7 @@
     .philosophy p{font-size:20px}
     .statement{font-size:32px}
     .proof-list p{font-size:20px}
+    .booking-card{padding:var(--space-5)}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important}
@@ -260,15 +267,15 @@
       </figure>
       <div class="hero-text">
         <h1 id="titulo">Experiencia, formación y acompañamiento.</h1>
-        <!-- MOCK: línea de apoyo (copy no entregado por el propietario). -->
-        <p class="lead">Jesús, al frente de CorporeVivo, estudio de movimiento en Donostia.</p>
+        <!-- MOCK: presentación del propietario (propuesta, pendiente de aprobar). -->
+        <p class="lead">Soy Jesús y trabajo el movimiento en CorporeVivo, mi estudio en Donostia. Acompaño a cada persona desde su punto de partida, con una mirada que integra lo físico, lo mental y lo emocional. En esta página te cuento mi historia, mi formación, cómo trabajo y algunos vídeos para que me conozcas.</p>
       </div>
       <!-- S6: tres vídeos del canal, Shorts 9:16 en fila (una columna en móvil). Títulos del propietario; líneas y miniaturas MOCK. -->
       <ul class="shorts" aria-label="Vídeos del canal de CorporeVivo en YouTube">
         <li class="short">
           <h2>Presentación CV</h2>
           <!-- MOCK: línea de apoyo del vídeo. -->
-          <p>Mi recorrido y mi formación, en breve.</p>
+          <p>Mi recorrido y mi formación.</p>
           <!-- MOCK: miniatura provisional (section1.webp) hasta el id del vídeo del propietario. -->
           <a class="short-frame" href="https://www.youtube.com/@CORPOREVIVO-j6d" target="_blank" rel="noopener" aria-label="Ver «Presentación CV» en el canal de YouTube">
             <img src="./assets/section1.webp" alt="" width="1664" height="2386" loading="lazy" data-source="stand-in" data-subject="video">
@@ -278,7 +285,7 @@
         <li class="short">
           <h2>Espacio</h2>
           <!-- MOCK: línea de apoyo del vídeo. -->
-          <p>El estudio, por dentro.</p>
+          <p>El estudio por dentro.</p>
           <!-- MOCK: miniatura provisional (ground.webp). -->
           <a class="short-frame" href="https://www.youtube.com/@CORPOREVIVO-j6d" target="_blank" rel="noopener" aria-label="Ver «Espacio» en el canal de YouTube">
             <img src="./assets/ground.webp" alt="" width="1512" height="2688" loading="lazy" data-source="stand-in" data-subject="video">
@@ -299,25 +306,19 @@
     </div>
   </section>
 
-  <!-- 2 · Historia (S9): texto completo de src/content/copy/es/07-about.md, verbatim, como relato continuo. -->
+  <!-- 2 · Historia (S9): el relato completo de src/content/copy/es/07-about.md, en primera persona, como texto continuo;
+       debajo, las seis fotos (S5) con su copy. -->
   <section class="section" id="historia" aria-labelledby="historia-titulo">
     <div class="wrap">
       <h2 id="historia-titulo">Detrás de CorporeVivo</h2>
       <div class="narrative">
-        <p>El estudio está en el barrio del Antiguo–Benta Berri, en Donostia. Detrás del proyecto hay un recorrido personal que, con el tiempo, se convirtió en un propósito profesional.</p>
-        <p>El deporte llegó primero, con el fútbol: varios años jugando en las filas del Real Unión, hasta que las lesiones de rodilla fueron apartando de las carreras lo que había sido parte de la identidad. Después llegó el bodyboard, que permitió viajar, explorar y mantener una relación muy especial con el mar durante años.</p>
-        <p>Y en 2019, mientras se preparaba para formarse como guía de montaña, otra lesión. Las pruebas médicas mostraron un desgaste avanzado del cartílago de una rodilla y deterioro importante en la otra. Fue el punto de inflexión: la pregunta dejó de ser «¿cuándo vuelvo a entrenar?» y pasó a ser «¿cómo quiero vivir y relacionarme con mi cuerpo?».</p>
-        <p>Esa búsqueda cambió la manera de entender el movimiento. El yoga en el enfoque de Iyengar se convirtió en un pilar para la atención y la inteligencia corporal, y la formación profesional —desde la base del Título de Técnico Superior en Actividades Físico-Deportivas— se fue ampliando hacia la preparación física, la nutrición deportiva, la naturopatía, el coaching holístico, la Programación Neuromotriz, Ground y Clubbells.</p>
-        <p>Todo eso se integra hoy en CorporeVivo en una manera propia de acompañar: una perspectiva global que contempla lo físico, lo mental y lo emocional, y que nació de una necesidad personal antes que de un modelo de negocio.</p>
+        <p>Mi estudio está en el barrio del Antiguo–Benta Berri, en Donostia. Detrás de este proyecto hay un recorrido personal que, con el tiempo, se convirtió en mi propósito profesional.</p>
+        <p>El deporte llegó primero, con el fútbol: pasé varios años jugando en las filas del Real Unión, hasta que las lesiones de rodilla fueron apartando de las carreras lo que había sido parte de mi identidad. Después llegó el bodyboard, que me permitió viajar, explorar y mantener una relación muy especial con el mar durante años.</p>
+        <p>Y en 2019, mientras me preparaba para formarme como guía de montaña, otra lesión. Las pruebas médicas mostraron un desgaste avanzado del cartílago de una rodilla y deterioro importante en la otra. Fue el punto de inflexión: la pregunta dejó de ser «¿cuándo vuelvo a entrenar?» y pasó a ser «¿cómo quiero vivir y relacionarme con mi cuerpo?».</p>
+        <p>Esa búsqueda cambió mi manera de entender el movimiento. El yoga en el enfoque de Iyengar se convirtió en un pilar para mi atención y mi inteligencia corporal, y mi formación profesional —desde la base del Título de Técnico Superior en Actividades Físico-Deportivas— se fue ampliando hacia la preparación física, la nutrición deportiva, la naturopatía, el coaching holístico, la Programación Neuromotriz, Ground y Clubbells.</p>
+        <p>Todo eso lo integro hoy en CorporeVivo en mi manera propia de acompañar: una perspectiva global que contempla lo físico, lo mental y lo emocional, y que nació de una necesidad personal antes que de un modelo de negocio.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- 3 · Capítulos: seis fotos (MOCK) con el copy real del propietario DEBAJO de cada una; sin títulos ni números. -->
-  <section class="section" id="capitulos" aria-labelledby="capitulos-titulo">
-    <div class="wrap">
-      <!-- MOCK: título de sección (inventado, por confirmar). -->
-      <h2 id="capitulos-titulo">En el estudio</h2>
+      <!-- S5: seis fotos (MOCK) con el copy real del propietario DEBAJO de cada una, dentro de la historia; sin títulos ni números. -->
       <ul class="tiles">
         <li class="tile">
           <!-- MOCK: foto provisional (functional+.webp). -->
@@ -353,7 +354,7 @@
     </div>
   </section>
 
-  <!-- 4 · Filosofía (S4): verbatim. P1–P4 como texto continuo; P5 como statement. -->
+  <!-- 3 · Filosofía (S4): verbatim. P1–P4 como texto continuo; P5 como statement. -->
   <section class="section" id="filosofia" aria-labelledby="filosofia-titulo">
     <div class="wrap">
       <!-- MOCK: título de sección. -->
@@ -368,14 +369,14 @@
     </div>
   </section>
 
-  <!-- 5 · Credenciales: banda oscura con las ocho líneas del propietario (S3), verbatim, y la única acción de reserva de la página. -->
+  <!-- 4 · Credenciales: banda oscura con las ocho líneas del propietario (S3), verbatim, y la única acción de reserva de la página. -->
   <section class="section proof" id="credenciales" aria-labelledby="credenciales-titulo">
     <div class="wrap">
       <div class="section-head">
         <!-- MOCK: título de sección (copy no entregado). -->
         <h2 id="credenciales-titulo">Formación y experiencia</h2>
-        <!-- MOCK: entradilla de sección (copy no entregado). -->
-        <p class="note">Ocho líneas que resumen mi formación y mi práctica.</p>
+        <!-- Entradilla: el compromiso del propietario (S3, punto 8), bajo el título de la sección. -->
+        <p class="note">Mi compromiso: ofrecerte un acompañamiento cercano, profesional y adaptado a tu punto de partida.</p>
       </div>
       <ul class="proof-list">
         <li><span class="label num" aria-hidden="true">01</span><p>Técnico Superior en Actividades Físicas y Deportivas</p></li>
@@ -385,11 +386,17 @@
         <li><span class="label num" aria-hidden="true">05</span><p>Experto en reeducación postural.</p></li>
         <li><span class="label num" aria-hidden="true">06</span><p>Máster en Programación Neuromotriz (PNM).</p></li>
         <li><span class="label num" aria-hidden="true">07</span><p>Formación en coaching holístico y naturopatía.</p></li>
-        <li><span class="label num" aria-hidden="true">08</span><p>Más de 3 años de experiencia acompañando a personas. Mi compromiso: ofrecerte un acompañamiento cercano, profesional y adaptado a tu punto de partida.</p></li>
+        <li><span class="label num" aria-hidden="true">08</span><p>Más de 3 años de experiencia acompañando a personas.</p></li>
       </ul>
-      <!-- MOCK: enlace provisional a la portada del idioma hasta el enlace de TidyCal (#16), como el Inicio. -->
+      <!-- Tarjeta de reserva de Contacto: copy real de src/content/copy/es/11-contact.md, dentro de la banda oscura. -->
       <div class="proof-cta">
-        <a class="btn-cta" href="/es/" target="_blank" rel="noopener">Reserva ahora</a>
+        <div class="booking-card">
+          <h3>Valoración inicial gratuita y sin compromiso</h3>
+          <p class="booking-lead">El primer paso no es hacer más. Es empezar a escucharte.</p>
+          <p>Si quieres cuidar tu cuerpo, mejorar tu movilidad o recuperar confianza en el movimiento, podemos empezar por conocerte.</p>
+          <!-- MOCK: enlace provisional a la portada del idioma hasta el enlace de TidyCal (#16), como el Inicio. -->
+          <a class="btn-cta" href="/es/" target="_blank" rel="noopener">Reserva tu valoración inicial gratis</a>
+        </div>
       </div>
     </div>
   </section>
