@@ -145,7 +145,10 @@
   text-wrap: balance;
 }
 
-/* Philosophy (S4): continuous prose, the closing paragraph as the statement. */
+/* Philosophy (S4): continuous prose, the closing paragraph as the statement.
+   At <=1024px it is one column; at >=1025px the wrap becomes a two-column
+   grid (see the 1025px block below) with the h2 and the four paragraphs on
+   the left and the statement on the right. */
 .about-philosophy-body {
   display: grid;
   gap: var(--space-5);
@@ -234,18 +237,24 @@
 }
 
 /* The band is dark in both themes, so the booking card keeps the light
-   neutral surface and ink (the same neutral values as the artboard). */
+   neutral surface and ink (the same neutral values as the artboard). Inside
+   the proof band the card spans the full wrap width — the same left and right
+   edges as the credential list above (max-width: none) — while its inner text
+   keeps a readable measure (60ch). Every override here is scoped to
+   .about-proof so the shared card on Contacto is unchanged. */
 .about-proof .booking-card {
-  max-width: 760px;
+  max-width: none;
   background-color: var(--bi-neutral-50);
   border-color: var(--bi-neutral-200);
 }
 
 .about-proof .booking-card h3 {
+  max-width: 60ch;
   color: var(--bi-neutral-900);
 }
 
 .about-proof .booking-card p {
+  max-width: 60ch;
   color: var(--bi-neutral-600);
 }
 
@@ -270,6 +279,54 @@
 @media (min-width: 1025px) {
   .about-tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Philosophy on desktop: two equal columns inside the wrap. The h2 and the
+     four paragraphs take the left column, the statement the right one,
+     top-aligned with the first paragraph. The 64px column gap matches the
+     photo tile grid rhythm; the row gap replaces the paragraphs' top margin
+     so the statement starts on the same line as the first paragraph. */
+  .about-philosophy .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-8);
+    row-gap: var(--space-6);
+    align-items: start;
+  }
+
+  .about-philosophy h2 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .about-philosophy-body {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  .about-philosophy .statement {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  /* Proof band card on desktop: full-width banner with the copy (capped at
+     60ch) on the left and the CTA on the right, vertically centred. */
+  .about-proof .booking-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-6);
+  }
+
+  .about-proof .booking-card h3,
+  .about-proof .booking-card p {
+    grid-column: 1;
+  }
+
+  .about-proof .booking-card .btn {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
   }
 }
 

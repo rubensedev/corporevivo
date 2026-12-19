@@ -617,3 +617,106 @@ describe('Sobre mí stylesheet keeps normal flow and the 3/2/1 layout (#55, spec
     );
   });
 });
+
+describe('Sobre mí polish: philosophy two columns and the full-width proof card (owner polish, specs S1, S4, S7)', () => {
+  const css = readFileSync(join('src', 'styles', 'sobre-mi.css'), 'utf8');
+  const base = css.split('@media')[0];
+  const desktop = mediaCss(css, (header) => /min-width:\s*1025px/.test(header));
+  const narrow = mediaCss(css, (header) => /max-width:\s*\d+px/.test(header));
+
+  it('lays the philosophy out as a two-column grid inside the wrap at >=1025px', () => {
+    expect(declValue(desktop, '.about-philosophy .wrap', 'display'), 'desktop: the wrap is a grid').toBe('grid');
+    expect(
+      declValue(desktop, '.about-philosophy .wrap', 'grid-template-columns'),
+      'desktop: two equal columns',
+    ).toBe('minmax(0, 1fr) minmax(0, 1fr)');
+    expect(declValue(desktop, '.about-philosophy .wrap', 'column-gap'), 'desktop: column gap').toBe(
+      'var(--space-8)',
+    );
+    expect(declValue(desktop, '.about-philosophy h2', 'grid-column'), 'h2 in the left column').toBe('1');
+    expect(declValue(desktop, '.about-philosophy h2', 'grid-row'), 'h2 on the first row').toBe('1');
+    expect(declValue(desktop, '.about-philosophy-body', 'grid-column'), 'paragraphs in the left column').toBe('1');
+    expect(declValue(desktop, '.about-philosophy-body', 'grid-row'), 'paragraphs below the h2').toBe('2');
+    expect(declValue(desktop, '.about-philosophy-body', 'margin-top'), 'the row gap owns the space under the h2').toBe(
+      '0',
+    );
+    expect(declValue(desktop, '.about-philosophy .statement', 'grid-column'), 'statement in the right column').toBe(
+      '2',
+    );
+    expect(declValue(desktop, '.about-philosophy .statement', 'grid-row'), 'statement beside the paragraphs').toBe(
+      '2',
+    );
+    expect(
+      declValue(desktop, '.about-philosophy .statement', 'margin-top'),
+      'statement top-aligned with the first paragraph',
+    ).toBe('0');
+  });
+
+  it('caps each philosophy column at a readable measure and stays one column at <=1024px', () => {
+    const body = declValue(css, '.about-philosophy-body p', 'max-width') ?? '';
+    const statement = declValue(css, '.about-philosophy .statement', 'max-width') ?? '';
+    expect(body, 'paragraph measure kept').toBe('60ch');
+    expect(statement, 'statement measure kept').toBe('24ch');
+    expect(parseFloat(body), 'paragraphs within ~68ch per column').toBeLessThanOrEqual(68);
+    expect(parseFloat(statement), 'statement within ~68ch per column').toBeLessThanOrEqual(68);
+    expect(declRules(base, '.about-philosophy .wrap'), 'base (<=1024px) stays one column').toEqual([]);
+    expect(declRules(narrow, '.about-philosophy .wrap'), 'narrow media blocks add no grid').toEqual([]);
+  });
+
+  it('spans the proof-band booking card the full wrap width, with its inner text capped at 60ch', () => {
+    expect(declValue(css, '.about-proof .booking-card', 'max-width'), 'the 760px cap is gone').toBe('none');
+    expect(
+      declRules(css, '.about-proof-cta').some((d) => d.has('max-width')),
+      'the CTA wrapper adds no cap',
+    ).toBe(false);
+    expect(
+      declRules(css, '.about-proof-list').some((d) => d.has('max-width')),
+      'the credential list above has no cap either',
+    ).toBe(false);
+    const copy = declValue(css, '.about-proof .booking-card p', 'max-width') ?? '';
+    expect(copy, 'card copy readable measure').toBe('60ch');
+    expect(parseFloat(copy), 'card copy within ~60ch').toBeLessThanOrEqual(68);
+    expect(declValue(css, '.about-proof .booking-card', 'background-color'), 'light surface kept').toBe(
+      'var(--bi-neutral-50)',
+    );
+    expect(
+      declValue(desktop, '.about-proof .booking-card', 'grid-template-columns'),
+      'desktop: copy left, CTA right',
+    ).toBe('minmax(0, 1fr) auto');
+    expect(declValue(desktop, '.about-proof .booking-card h3', 'grid-column'), 'title in the copy column').toBe(
+      '1',
+    );
+    expect(declValue(desktop, '.about-proof .booking-card p', 'grid-column'), 'copy in the copy column').toBe('1');
+    expect(declValue(desktop, '.about-proof .booking-card .btn', 'grid-column'), 'CTA in the right column').toBe(
+      '2',
+    );
+    expect(declValue(desktop, '.about-proof .booking-card .btn', 'align-self'), 'CTA vertically centred').toBe(
+      'center',
+    );
+  });
+
+  it('leaves the Contacto booking card CSS untouched: every Sobre mí card override is scoped to .about-proof', () => {
+    const contacto = readFileSync(join('src', 'styles', 'contacto.css'), 'utf8');
+    expect(
+      declRules(contacto, '.booking-card').some((d) => d.has('max-width')),
+      'Contacto card keeps no width cap of its own',
+    ).toBe(false);
+    expect(declValue(contacto, '.booking-card', 'padding'), 'Contacto card padding').toBe('var(--space-6)');
+    expect(declValue(contacto, '.booking-card', 'background-color'), 'Contacto card surface').toBe(
+      'var(--bi-surface)',
+    );
+    expect(declValue(contacto, '.booking-card', 'border'), 'Contacto card border').toBe(
+      '1px solid var(--bi-border)',
+    );
+    expect(declValue(contacto, '.booking-card p', 'max-width'), 'Contacto card copy measure').toBe('52ch');
+    const bare = css.replace(/\/\*[\s\S]*?\*\//g, '');
+    const cardSelectors = [...bare.matchAll(/([^{}]+)\{[^{}]*\}/g)]
+      .flatMap(([, list]) => list.split(','))
+      .map((selector) => selector.trim())
+      .filter((selector) => selector.includes('booking-card'));
+    expect(cardSelectors.length, 'the Sobre mí sheet carries its card overrides').toBeGreaterThan(0);
+    for (const selector of cardSelectors) {
+      expect(selector, `${selector} is scoped to .about-proof`).toContain('.about-proof');
+    }
+  });
+});
