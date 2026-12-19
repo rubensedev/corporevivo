@@ -1,10 +1,13 @@
 /* Sobre mí page (#55, specs S1-S10), from design/sobre-mi/03-relato-continuo.html.
    Normal flow only: no fixed heights, no sticky, no text over images. Tokens
    come from tokens.css and layout.css; spacing uses the shared scale. The
-   photo grid is 3 columns on desktop, 2 on tablet and 1 at <=820px; the three
-   9:16 Shorts sit in one row above 820px and stack in one column below it. */
+   hero photo band spans the wrap and caps its own height so the h1 and lead
+   sit above the fold; the three 9:16 Shorts sit in one row above 820px and
+   stack full width below it; the photo grid is 3 columns on desktop, 2 on
+   tablet and 1 at <=820px. */
 
 .about-hero,
+.about-videos,
 .about-story,
 .about-philosophy,
 .about-proof {
@@ -17,17 +20,22 @@
 
 .about-hero .wrap {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
 }
 
+.about-hero .wrap > * {
+  min-width: 0;
+}
+
 .about-film {
-  aspect-ratio: 16 / 9;
+  width: 100%;
   margin: 0;
 }
 
 .about-film img {
   width: 100%;
-  height: 100%;
+  height: clamp(240px, 40svh, 380px);
   object-fit: cover;
   object-position: 50% 40%;
 }
@@ -41,6 +49,8 @@
 
 .about-hero-text h1 {
   max-width: 20ch;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .about-hero-text .lead {
@@ -66,9 +76,11 @@
   width: 100%;
 }
 
-.about-short h2 {
-  font-size: clamp(20px, 1.8vw, 24px);
-  line-height: 1.25;
+.about-short h3 {
+  font-family: var(--font-text);
+  font-size: var(--t-lead);
+  line-height: 1.3;
+  font-weight: 600;
 }
 
 .about-short p {
@@ -79,11 +91,10 @@
 
 .about-short-slot {
   width: 100%;
-  max-width: 360px;
 }
 
 /* Story chapter: a large reading column, then the six photo tiles with the
-   owner's copy centred below each square photo. */
+   owner's copy start-aligned below each square photo. */
 .about-story h2 {
   margin-bottom: var(--space-6);
 }
@@ -127,7 +138,7 @@
 
 .about-tile-copy {
   max-width: none;
-  text-align: center;
+  text-align: start;
   font-size: var(--t-body);
   line-height: 1.5;
   color: var(--bi-text);
@@ -161,6 +172,7 @@
 /* Credentials (S3): dark proof band with the eight lines in two columns on
    wide screens and the shared Contacto booking card at the end. */
 .about-proof {
+  padding-bottom: 0;
   background-color: var(--bi-neutral-950);
   color: var(--bi-on-ext-1);
 }
@@ -187,7 +199,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   column-gap: var(--space-5);
-  border-top: 1px solid color-mix(in srgb, var(--bi-on-ext-1) 20%, transparent);
   list-style: none;
 }
 
@@ -259,12 +270,6 @@
 @media (min-width: 1025px) {
   .about-tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 820px) {
-  .about-short-slot {
-    max-width: 320px;
   }
 }
 

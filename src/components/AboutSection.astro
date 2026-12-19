@@ -1,10 +1,11 @@
 ---
 // Sobre mí page (#55, specs S1-S10), from the chosen artboard
 // design/sobre-mi/03-relato-continuo.html: hero photo band, h1 and lead
-// below it (never over the photo), three vertical Shorts right under them,
-// the full first-person story with six photo tiles (3/2/1) inside it, the
-// philosophy with its closing statement, and the dark credentials band with
-// the eight owner credentials and the shared Contacto booking card.
+// below it (never over the photo), the three vertical Shorts in their own
+// Vídeos section right after the hero, the full first-person story with six
+// photo tiles (3/2/1) inside it, the philosophy with its closing statement,
+// and the dark credentials band with the eight owner credentials and the
+// shared Contacto booking card.
 //
 // All copy comes from the per-language 07-about copy draft (src/content/copy/
 // <lang>/07-about.md): es is the source; eu and en are drafts, and the eu
@@ -12,13 +13,17 @@
 // stand-in photos are listed in the draft's `mocks:` key. The booking card
 // copy comes from the same 11-contact draft Contacto renders.
 //
-// Photos are Astro asset imports from src/assets/photos/studio/; the
-// three Shorts thumbnails are local files of the owner's real YouTube videos
-// in src/assets/photos/testimonials/<id>.jpg (docs/knowledge/photography.md).
+// Photos are Astro asset imports from src/assets/photos/studio/ served
+// through astro:assets as responsive webp srcsets (480/960/1600) with sizes
+// matching the wrap, tile grid and Shorts columns; the three Shorts
+// thumbnails are local files of the owner's real YouTube videos in
+// src/assets/photos/testimonials/<id>.jpg (docs/knowledge/photography.md).
 // The Shorts reuse the home's click-to-load video facade: a native button
 // that swaps for a lazy youtube-nocookie iframe on click, tap or Enter/Space;
 // nothing loads from YouTube until the visitor plays a video. No client-side
 // scroll effects run on this page.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import BookingCard from './BookingCard.astro';
 import videoFacadeSource from '../scripts/video-facade.mjs?raw';
 import { inlineScript } from '../scripts/inline-module.ts';
@@ -32,10 +37,18 @@ interface Props {
 }
 
 const { about, contact, lang } = Astro.props;
-const { title: storyTitle, hero, shorts, tiles, philosophy, credentials } = about.data;
-if (!storyTitle || !hero || !shorts || !tiles || !philosophy || !credentials) {
+const {
+  title: storyTitle,
+  shorts_title: shortsTitle,
+  hero,
+  shorts,
+  tiles,
+  philosophy,
+  credentials,
+} = about.data;
+if (!storyTitle || !shortsTitle || !hero || !shorts || !tiles || !philosophy || !credentials) {
   throw new Error(
-    `about page copy for ${lang} is incomplete: title, hero, shorts, tiles, philosophy, credentials`,
+    `about page copy for ${lang} is incomplete: title, shorts_title, hero, shorts, tiles, philosophy, credentials`,
   );
 }
 if (shorts.length === 0 || tiles.length === 0 || credentials.items.length === 0) {
@@ -50,37 +63,46 @@ const storyParagraphs = storyBody
   .split(/\n\s*\n/)
   .map((paragraph: string) => paragraph.trim());
 
-// Photos of the owner's studio folder, resolved at build time through the
-// Astro asset pipeline: the content names the file and a missing file fails the
-// build instead of shipping a broken image.
-const photoFiles = import.meta.glob<string>('../assets/photos/studio/*.{jpg,webp}', {
-  query: '?url',
-  import: 'default',
+// Photos of the owner's studio folder, imported through the Astro asset
+// pipeline so astro:assets can serve responsive webp srcsets: the content
+// names the file and a missing file fails the build instead of shipping a
+// broken image. Widths cover the three grid scales (480/960/1600) and sizes
+// describe the actual column: hero full wrap up to 1280px, tiles 3 columns
+// above 1024px, 2 columns at 821-1024px and 1 column at <=820px, Shorts 3
+// across above 820px and 1 column at <=820px.
+const PHOTO_WIDTHS = [480, 960, 1600];
+const HERO_SIZES =
+  '(min-width: 1440px) 1280px, (min-width: 1025px) calc(100vw - 160px), calc(100vw - 48px)';
+const TILE_SIZES =
+  '(min-width: 1440px) 411px, (min-width: 1025px) calc((100vw - 208px) / 3), (min-width: 821px) calc((100vw - 72px) / 2), calc(100vw - 48px)';
+const SHORT_SIZES =
+  '(min-width: 1440px) 405px, (min-width: 1025px) calc((100vw - 224px) / 3), (min-width: 821px) calc((100vw - 112px) / 3), calc(100vw - 48px)';
+const studioPhotos = import.meta.glob<ImageMetadata>('../assets/photos/studio/*.{jpg,webp}', {
   eager: true,
+  import: 'default',
 });
-function photoUrl(file: string): string {
-  const url = photoFiles[`../assets/photos/studio/${file}`];
-  if (!url) {
+function studioPhoto(file: string): ImageMetadata {
+  const image = studioPhotos[`../assets/photos/studio/${file}`];
+  if (!image) {
     throw new Error(`missing about page photo: src/assets/photos/studio/${file}`);
   }
-  return url;
+  return image;
 }
 
 // Local thumbnails of the three real YouTube Shorts (#55, spec S6), one file
 // per video id, resolved the same way as the testimonial videos.
-const videoThumbs = import.meta.glob<string>('../assets/photos/testimonials/*.jpg', {
-  query: '?url',
-  import: 'default',
+const videoThumbs = import.meta.glob<ImageMetadata>('../assets/photos/testimonials/*.jpg', {
   eager: true,
+  import: 'default',
 });
-function shortThumbUrl(id: string): string {
-  const url = videoThumbs[`../assets/photos/testimonials/${id}.jpg`];
-  if (!url) {
+function shortThumb(id: string): ImageMetadata {
+  const image = videoThumbs[`../assets/photos/testimonials/${id}.jpg`];
+  if (!image) {
     throw new Error(
       `missing Shorts thumbnail for video ${id}: src/assets/photos/testimonials/${id}.jpg`,
     );
   }
-  return url;
+  return image;
 }
 
 // Accessible name of the Shorts list, in the page language; the eu draft
@@ -102,11 +124,12 @@ const shortsScript = inlineScript(
 <section class="about-hero" id="inicio" aria-labelledby="about-title">
   <div class="wrap">
     <figure class="photo about-film">
-      <img
-        src={photoUrl(hero.photo)}
+      <Image
+        src={studioPhoto(hero.photo)}
         alt={hero.photo_alt}
-        width="1946"
-        height="2048"
+        widths={PHOTO_WIDTHS}
+        sizes={HERO_SIZES}
+        format="webp"
         loading="eager"
       />
     </figure>
@@ -114,11 +137,17 @@ const shortsScript = inlineScript(
       <h1 id="about-title">{hero.title}</h1>
       <p class="lead">{hero.lead} {hero.lead_mock}</p>
     </div>
+  </div>
+</section>
+
+<section class="about-videos" id="videos" aria-labelledby="videos-title">
+  <div class="wrap">
+    <h2 id="videos-title">{shortsTitle}</h2>
     <ul class="about-shorts" aria-label={SHORTS_LABELS[lang]}>
       {
         shorts.map((short: { id: string; title: string; copy: string; play_label: string }) => (
           <li class="about-short">
-            <h2>{short.title}</h2>
+            <h3>{short.title}</h3>
             <p>{short.copy}</p>
             <div class="video-slot about-short-slot">
               <button
@@ -129,7 +158,14 @@ const shortsScript = inlineScript(
                 data-video-title={short.title}
                 aria-label={short.play_label}
               >
-                <img src={shortThumbUrl(short.id)} alt="" width="1280" height="720" loading="lazy" />
+                <Image
+                  src={shortThumb(short.id)}
+                  alt=""
+                  widths={PHOTO_WIDTHS}
+                  sizes={SHORT_SIZES}
+                  format="webp"
+                  loading="lazy"
+                />
                 <span class="video-play" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false">
                     <path d="M8 5v14l11-7z"></path>
@@ -155,7 +191,14 @@ const shortsScript = inlineScript(
         tiles.map((tile: { photo: string; alt: string; copy: string }) => (
           <li class="about-tile">
             <figure class="photo">
-              <img src={photoUrl(tile.photo)} alt={tile.alt} width="2048" height="2048" loading="lazy" />
+              <Image
+                src={studioPhoto(tile.photo)}
+                alt={tile.alt}
+                widths={PHOTO_WIDTHS}
+                sizes={TILE_SIZES}
+                format="webp"
+                loading="lazy"
+              />
             </figure>
             <p class="about-tile-copy">{tile.copy}</p>
           </li>

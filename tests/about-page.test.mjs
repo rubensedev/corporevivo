@@ -11,7 +11,9 @@ import {
   aboutPath,
   contactFile,
   declValue,
+  declRules,
   footerLinks,
+  hasDecl,
   footerOf,
   mediaCss,
 } from './helpers/landing.mjs';
@@ -41,6 +43,13 @@ const SHORT_TITLES = {
   eu: ['CV aurkezpena', 'Espazioa', 'Testigantzak'],
   en: ['CV presentation', 'Space', 'Testimonials'],
 };
+const VIDEOS_TITLE = { es: 'Vídeos', eu: 'Bideoak', en: 'Videos' };
+const HERO_SIZES =
+  '(min-width: 1440px) 1280px, (min-width: 1025px) calc(100vw - 160px), calc(100vw - 48px)';
+const TILE_SIZES =
+  '(min-width: 1440px) 411px, (min-width: 1025px) calc((100vw - 208px) / 3), (min-width: 821px) calc((100vw - 72px) / 2), calc(100vw - 48px)';
+const SHORT_SIZES =
+  '(min-width: 1440px) 405px, (min-width: 1025px) calc((100vw - 224px) / 3), (min-width: 821px) calc((100vw - 112px) / 3), calc(100vw - 48px)';
 const PLAY_LABELS = {
   es: ['Reproducir «Presentación CV»', 'Reproducir «Espacio»', 'Reproducir «Testimonios»'],
   eu: ['«CV aurkezpena» erreproduzitu', '«Espazioa» erreproduzitu', '«Testigantzak» erreproduzitu'],
@@ -217,6 +226,21 @@ describe('Sobre mí hero, story, tiles, philosophy and credentials (#55, S3-S10)
       const lead = html.match(/<p class="lead">([\s\S]*?)<\/p>/)?.[1] ?? '';
       expect(lead, `/${lang}: lead present`).not.toBe('');
       expect(lead, `/${lang}: lead names Jesús and CorporeVivo`).toContain('Jesús');
+      const film = html.match(/<figure\b[^>]*class="photo about-film"[\s\S]*?<\/figure>/)?.[0] ?? '';
+      const img = film.match(/<img\b[^>]*>/)?.[0] ?? '';
+      expect(img, `/${lang}: hero image`).not.toBe('');
+      expect(img, `/${lang}: hero alt kept`).toContain('alt="');
+      expect(attrOf(img, 'width'), `/${lang}: hero width kept`).toBe('1946');
+      expect(attrOf(img, 'height'), `/${lang}: hero height kept`).toBe('2048');
+      expect(attrOf(img, 'loading'), `/${lang}: hero eager`).toBe('eager');
+      expect(attrOf(img, 'sizes'), `/${lang}: hero sizes`).toBe(HERO_SIZES);
+      const srcset = attrOf(img, 'srcset') ?? '';
+      expect(srcset, `/${lang}: hero srcset`).toContain('480w');
+      expect(srcset, `/${lang}: hero srcset`).toContain('960w');
+      expect(srcset, `/${lang}: hero srcset`).toContain('1600w');
+      for (const candidate of srcset.split(',')) {
+        expect(candidate.trim().split(' ')[0], `/${lang}: hero webp candidate`).toMatch(/\.webp$/);
+      }
     });
 
     it(`/${lang}: the whole story chapter renders, in first person`, () => {
@@ -246,6 +270,20 @@ describe('Sobre mí hero, story, tiles, philosophy and credentials (#55, S3-S10)
         const src = attrOf(image, 'src') ?? '';
         expect(src, `/${lang}: tile photo is served locally`).toMatch(/^\/_astro\//);
         expect(src, `/${lang}: tile ${i + 1} is the owner's photo`).toContain(TILE_FILES[i].replace('.webp', ''));
+        expect(src, `/${lang}: tile ${i + 1} is webp`).toMatch(/\.webp$/);
+        expect(attrOf(image, 'width'), `/${lang}: tile ${i + 1} width kept`).toBe('2048');
+        expect(attrOf(image, 'height'), `/${lang}: tile ${i + 1} height kept`).toBe('2048');
+        expect(attrOf(image, 'loading'), `/${lang}: tile ${i + 1} lazy`).toBe('lazy');
+        expect(attrOf(image, 'sizes'), `/${lang}: tile ${i + 1} sizes`).toBe(TILE_SIZES);
+        const srcset = attrOf(image, 'srcset') ?? '';
+        expect(srcset, `/${lang}: tile ${i + 1} srcset`).toContain('480w');
+        expect(srcset, `/${lang}: tile ${i + 1} srcset`).toContain('960w');
+        expect(srcset, `/${lang}: tile ${i + 1} srcset`).toContain('1600w');
+        for (const candidate of srcset.split(',')) {
+          expect(candidate.trim().split(' ')[0], `/${lang}: tile ${i + 1} webp candidate`).toMatch(
+            /\.webp$/,
+          );
+        }
       });
     });
 
@@ -308,7 +346,20 @@ describe('Sobre mí Shorts are the three real channel videos as click-to-load fa
   for (const lang of LANGS) {
     it(`/${lang}: three vertical facades carry the real YouTube ids, titles, play labels and local thumbnails`, () => {
       const html = pages[lang];
-      const list = html.match(/<ul class="about-shorts"[\s\S]*?<\/ul>/)?.[0] ?? '';
+      const section = html.match(/<section\b[^>]*class="about-videos"[\s\S]*?<\/section>/)?.[0] ?? '';
+      expect(section, `/${lang}: the Shorts have their own section`).not.toBe('');
+      expect(section, `/${lang}: one Vídeos h2`).toContain(
+        `<h2 id="videos-title">${VIDEOS_TITLE[lang]}</h2>`,
+      );
+      expect(section.match(/<h2\b/g) ?? [], `/${lang}: one h2 in the videos section`).toHaveLength(1);
+      const hero = html.match(/<section\b[^>]*class="about-hero"[\s\S]*?<\/section>/)?.[0] ?? '';
+      expect(hero, `/${lang}: the hero no longer carries the Shorts`).not.toContain('about-shorts');
+      expect(
+        html.indexOf('class="about-videos"'),
+        `/${lang}: the videos section sits right after the hero`,
+      ).toBeGreaterThan(html.indexOf('class="about-hero"'));
+      expect(html.indexOf('class="about-videos"')).toBeLessThan(html.indexOf('class="about-story"'));
+      const list = section.match(/<ul class="about-shorts"[\s\S]*?<\/ul>/)?.[0] ?? '';
       expect(list, `/${lang}: shorts list`).not.toBe('');
       const items = list.match(/<li class="about-short">/g) ?? [];
       expect(items, `/${lang}: three shorts`).toHaveLength(3);
@@ -327,6 +378,9 @@ describe('Sobre mí Shorts are the three real channel videos as click-to-load fa
           PLAY_LABELS[lang][i],
         );
         expect(list, `/${lang} short ${i + 1}: title`).toContain(
+          `<h3>${SHORT_TITLES[lang][i]}</h3>`,
+        );
+        expect(list, `/${lang} short ${i + 1}: title is not an h2`).not.toContain(
           `<h2>${SHORT_TITLES[lang][i]}</h2>`,
         );
         expect(list, `/${lang} short ${i + 1}: es id present`).toContain(id);
@@ -338,7 +392,22 @@ describe('Sobre mí Shorts are the three real channel videos as click-to-load fa
         const src = attrOf(img, 'src') ?? '';
         expect(src, `/${lang} short ${i + 1}: local thumbnail`).toMatch(/^\/_astro\//);
         expect(src, `/${lang} short ${i + 1}: thumbnail names its id`).toContain(SHORT_IDS[i][0]);
-        expect(img, `/${lang} short ${i + 1}: decorative alt`).toContain('alt=""');
+        expect(src, `/${lang} short ${i + 1}: served as webp`).toMatch(/\.webp$/);
+        expect(img, `/${lang} short ${i + 1}: decorative empty alt`).toMatch(/<img\b[^>]*\salt(?:=""|(?=[\s>]))/);
+        expect(attrOf(img, 'width'), `/${lang} short ${i + 1}: width kept`).toBe('1280');
+        expect(attrOf(img, 'height'), `/${lang} short ${i + 1}: height kept`).toBe('720');
+        expect(attrOf(img, 'loading'), `/${lang} short ${i + 1}: lazy`).toBe('lazy');
+        expect(attrOf(img, 'sizes'), `/${lang} short ${i + 1}: sizes`).toBe(SHORT_SIZES);
+        const srcset = attrOf(img, 'srcset') ?? '';
+        expect(srcset, `/${lang} short ${i + 1}: responsive srcset`).not.toBe('');
+        expect(srcset, `/${lang} short ${i + 1}: srcset has 480w`).toContain('480w');
+        expect(srcset, `/${lang} short ${i + 1}: srcset has 960w`).toContain('960w');
+        expect(srcset, `/${lang} short ${i + 1}: srcset capped at source 1280w`).toContain('1280w');
+        for (const candidate of srcset.split(',')) {
+          expect(candidate.trim().split(' ')[0], `/${lang} short ${i + 1}: webp candidate`).toMatch(
+            /\.webp$/,
+          );
+        }
       });
       expect(html, `/${lang}: no external thumbnail`).not.toContain('i.ytimg.com');
       expect(html, `/${lang}: no iframe until click`).not.toMatch(/<iframe\b/i);
@@ -477,6 +546,81 @@ describe('Sobre mí stylesheet keeps normal flow and the 3/2/1 layout (#55, spec
     const desktop = mediaCss(css, (header) => /min-width:\s*1025px/.test(header));
     expect(declValue(desktop, '.about-tiles', 'grid-template-columns'), 'desktop: tiles 3 columns').toMatch(
       /repeat\(3/,
+    );
+  });
+
+  it('spans the hero photo band the full wrap width with a capped height', () => {
+    expect(declValue(css, '.about-film', 'width'), 'band fills the wrap width').toBe('100%');
+    expect(
+      declRules(css, '.about-film').some((d) => d.has('aspect-ratio')),
+      'no aspect-ratio shrinking the figure width',
+    ).toBe(false);
+    expect(
+      declRules(css, '.about-film').some((d) => d.has('max-height')),
+      'height cap lives on the image, not the figure',
+    ).toBe(false);
+    expect(
+      declValue(css, '.about-film img', 'width'),
+      'image spans the full band width',
+    ).toBe('100%');
+    expect(
+      declValue(css, '.about-film img', 'height'),
+      'image height capped at 240..380px and 40svh',
+    ).toBe('clamp(240px, 40svh, 380px)');
+    expect(declValue(css, '.about-film img', 'object-fit'), 'hero photo keeps object-fit cover').toBe(
+      'cover',
+    );
+  });
+
+  it('keeps narrow-phone hero text inside the wrap: minmax(0,1fr) column, min-width 0, wrapping h1', () => {
+    expect(
+      declValue(css, '.about-hero .wrap', 'grid-template-columns'),
+      'hero wrap column cannot grow past the viewport',
+    ).toMatch(/^minmax\(0,\s*1fr\)$/);
+    expect(
+      hasDecl(css, '.about-hero .wrap > *', 'min-width', /^0/),
+      'hero children can shrink',
+    ).toBe(true);
+    expect(
+      declValue(css, '.about-hero-text h1', 'overflow-wrap'),
+      'long h1 words wrap',
+    ).toBe('anywhere');
+    expect(declValue(css, '.about-hero-text h1', 'hyphens'), 'h1 hyphenates by lang').toBe('auto');
+  });
+
+  it('puts tile copy start-aligned and short titles at card-title size below the section h2', () => {
+    expect(declValue(css, '.about-tile-copy', 'text-align'), 'tile copy starts at the tile edge').toBe(
+      'start',
+    );
+    expect(declValue(css, '.about-short h3', 'font-size'), 'short h3 at card-title size').toBe(
+      'var(--t-lead)',
+    );
+    expect(declValue(css, '.about-short h3', 'font-weight'), 'short h3 card-title weight').toBe('600');
+    expect(declRules(css, '.about-short h2'), 'no h2 inside the shorts cards').toEqual([]);
+  });
+
+  it('lets the Shorts slots run edge to edge of the wrap with no max-width cap', () => {
+    expect(declValue(css, '.about-short-slot', 'width'), 'slot fills its grid cell').toBe('100%');
+    expect(declRules(css, '.about-short-slot').some((d) => d.has('max-width')), 'no max-width cap').toBe(
+      false,
+    );
+    expect(
+      declRules(mediaCss(css, (header) => /max-width:\s*820px/.test(header)), '.about-short-slot').some(
+        (d) => d.has('max-width'),
+      ),
+      'no max-width cap on narrow screens either',
+    ).toBe(false);
+  });
+
+  it('drops the credentials top rule, keeps row hairlines and tightens the footer gap', () => {
+    expect(declRules(css, '.about-proof-list').some((d) => d.has('border-top')), 'no rule above the list').toBe(
+      false,
+    );
+    expect(hasDecl(css, '.about-proof-list li', 'border-bottom', /1px solid/), 'row hairlines kept').toBe(
+      true,
+    );
+    expect(hasDecl(css, '.about-proof', 'padding-bottom', /^0$/), 'no extra bottom padding before the footer').toBe(
+      true,
     );
   });
 });

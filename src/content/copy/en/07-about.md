@@ -4,6 +4,7 @@ lang: en
 page_title: "About me — CorporeVivo"
 page_lead: "My training, my experience and the way I accompany people at CorporeVivo, a movement studio in Donostia."
 title: "Behind CorporeVivo"
+shorts_title: "Videos"
 hero:
   title: "Experience, training and guidance."
   lead: "I'm Jesús and I'm at the helm of CorporeVivo, my movement studio in Donostia."

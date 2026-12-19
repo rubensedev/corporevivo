@@ -4,6 +4,7 @@ lang: es
 page_title: "Sobre mí — CorporeVivo"
 page_lead: "Mi formación, mi experiencia y mi manera de acompañar en CorporeVivo, estudio de movimiento en Donostia."
 title: "Detrás de CorporeVivo"
+shorts_title: "Vídeos"
 hero:
   title: "Experiencia, formación y acompañamiento."
   lead: "Soy Jesús y estoy al frente de CorporeVivo, mi estudio de movimiento en Donostia."

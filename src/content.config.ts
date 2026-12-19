@@ -197,6 +197,7 @@ const copy = defineCollection({
         photo_alt: z.string(),
       })
       .optional(),
+    shorts_title: z.string().optional(),
     shorts: z
       .array(
         z.object({
