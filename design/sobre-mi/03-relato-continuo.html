@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
-<!-- Artboard 03 «Relato continuo» (Sobre mí). Estructura: una banda de foto, luego el titular debajo (nunca
-     texto sobre la foto); la historia como columna de lectura grande; capítulos en zigzag (texto y foto
-     alternos, sin pines ni paneles); la filosofía; las credenciales como banda oscura de prueba; tres
-     vídeos verticales y el cierre. Sin altura fija, sin sticky, sin movimiento salvo foco y hover. -->
+<!-- Artboard 03 «Relato continuo» (Sobre mí). Estructura: una banda de foto, después el titular y la entradilla
+     debajo (nunca texto sobre la foto); tres vídeos verticales en fila justo debajo; la historia como columna
+     de lectura; capítulos en cuadrícula 3 × 2 (2 y 1 columnas por debajo) con el copy debajo de cada foto;
+     la filosofía; las credenciales como banda oscura que termina con la acción de reserva. Sin altura fija,
+     sin sticky, sin movimiento salvo foco y hover. -->
 <title>Sobre mí — CorporeVivo</title>
 <!-- MOCK: título y meta description (copy no entregado por el propietario). -->
 <meta name="description" content="La formación, la experiencia y el acompañamiento de Jesús en CorporeVivo, estudio de movimiento en Donostia.">
@@ -73,8 +74,8 @@
   .label{font-size:var(--t-label);font-weight:600;letter-spacing:.04em;color:var(--accent-ink)}
   .photo{margin:0;border-radius:var(--r-md);overflow:hidden;background:var(--bi-surface-alt)}
   .photo img{width:100%;height:auto;object-fit:cover}
-  .btn-dark{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding-inline:var(--space-6);border-radius:var(--r-btn);background:var(--bi-neutral-950);color:var(--bi-on-ext-1);font-weight:600;font-size:var(--t-body);text-decoration:none;transition:background-color .15s ease}
-  .btn-dark:hover{background:var(--bi-neutral-800)}
+  .btn-cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding-inline:var(--space-6);border-radius:var(--r-btn);background:var(--bi-primary);color:var(--bi-on-primary);font-weight:600;font-size:var(--t-body);text-decoration:none;transition:background-color .15s ease}
+  .btn-cta:hover{background:var(--bi-primary-300)}
 
   /* Cabecera del sitio (SiteHeader.astro): barra fija de 72 px; menú móvil por debajo de 1024 px. */
   .nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav);background:var(--bi-background);border-bottom:1px solid var(--bi-border)}
@@ -99,30 +100,37 @@
   .menu-list a{display:flex;align-items:center;min-height:56px;color:var(--bi-text);border-bottom:1px solid var(--bi-border);font-size:17px;font-weight:600;text-decoration:none}
   .menu-list a[aria-current=page]{color:var(--bi-link)}
 
-  /* 1 · Inicio: la banda de foto primero (16:9, sin texto encima) y el titular debajo. */
+  /* 1 · Inicio: la banda de foto primero (16:9, sin texto encima); debajo, el titular y la entradilla, y después los tres vídeos. */
   .hero{padding-top:clamp(32px,5vw,64px)}
   .hero .film img{aspect-ratio:16/9;object-position:50% 40%}
   .hero-text{display:grid;gap:var(--space-5);justify-items:start;margin-top:var(--space-7)}
   .hero-text h1{max-width:20ch}
+  .shorts{list-style:none;display:grid;gap:var(--space-6);margin-top:var(--space-7)}
+  .short{display:grid;gap:var(--space-3);align-content:start;width:min(100%,360px);justify-self:center}
+  .short h2{font-size:clamp(20px,1.8vw,24px);line-height:1.25}
+  .short p{color:var(--bi-text-muted);font-size:16px;max-width:none}
+  .short-frame{position:relative;display:block;border-radius:var(--r-md);overflow:hidden;background:var(--bi-surface-alt)}
+  .short-frame img{width:100%;aspect-ratio:9/16;object-fit:cover;transition:opacity .15s ease}
+  .short-frame:hover img{opacity:.92}
+  .short-frame .play{position:absolute;right:var(--space-4);bottom:var(--space-4);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bi-primary);color:var(--bi-on-primary)}
 
   /* 2 · Historia (S9): columna de lectura grande, texto completo de 07-about.md. */
   .narrative{display:grid;gap:var(--space-6);margin-top:var(--space-6)}
   .narrative h2{margin-bottom:0}
   .narrative p{font-size:clamp(22px,2vw,26px);line-height:1.5;max-width:60ch}
 
-  /* 3 · Capítulos en zigzag: texto y foto 4:3 alternos, siempre con el copy al lado. Copy y fotos MOCK. */
-  .chapters{list-style:none;display:grid;gap:var(--space-8)}
-  .chapter{display:grid;gap:var(--space-5);align-items:center}
-  .chapter-text{display:grid;gap:var(--space-3);align-content:center}
-  .chapter-text p{color:var(--bi-text-muted)}
-  .chapter .photo img{aspect-ratio:4/3;object-position:50% 35%}
+  /* 3 · Capítulos: cuadrícula 3 × 2 de la composición de 02; foto cuadrada y el copy debajo, centrado. Fotos MOCK; copy real. */
+  .tiles{list-style:none;display:grid;gap:var(--space-8) var(--space-5);margin-top:var(--space-7)}
+  .tile{display:grid;gap:var(--space-4);align-content:start}
+  .tile .photo img{aspect-ratio:1/1;object-position:50% 35%}
+  .tile-copy{max-width:none;text-align:center;font-size:var(--t-body);line-height:1.5;color:var(--bi-text);text-wrap:balance}
 
   /* 4 · Filosofía (S4): verbatim como texto continuo; P5 como statement (máx. 48 px). */
   .philosophy{display:grid;gap:var(--space-5);margin-top:var(--space-6)}
   .philosophy p{font-size:24px;line-height:1.5;max-width:60ch}
   .statement{margin-top:var(--space-6);font-family:var(--font-display);font-weight:600;font-size:clamp(32px,3.6vw,48px);line-height:1.12;letter-spacing:-.02em;max-width:24ch;text-wrap:balance}
 
-  /* 5 · Credenciales: banda oscura de prueba; ocho líneas en dos columnas (una en móvil). */
+  /* 5 · Credenciales: banda oscura de prueba; ocho líneas en dos columnas (una en móvil); la reserva al final de la banda. */
   .proof{background:var(--bi-neutral-950);color:var(--bi-on-ext-1)}
   .proof h2{color:var(--bi-on-ext-1)}
   .proof .section-head{display:grid;gap:var(--space-3);margin-bottom:var(--space-7)}
@@ -131,21 +139,7 @@
   .proof-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-5);align-items:baseline;padding-block:var(--space-5);border-bottom:1px solid color-mix(in srgb,var(--bi-on-ext-1) 20%,transparent)}
   .proof-list .label{color:var(--bi-primary-300);min-width:2.5ch}
   .proof-list p{font-family:var(--font-display);font-weight:600;font-size:22px;line-height:1.26;letter-spacing:-.01em;max-width:none}
-
-  /* 6 · Vídeos: encabezado encima, tres marcos 9:16 (máx. 320 px) en una fila. */
-  .shorts-head{display:grid;gap:var(--space-4);justify-items:start;margin-bottom:var(--space-7)}
-  .shorts{list-style:none;display:grid;gap:var(--space-6)}
-  .short{display:grid;gap:var(--space-3);align-content:start;max-width:320px}
-  .short p{color:var(--bi-text-muted);font-size:16px}
-  .short-frame{position:relative;display:block;border-radius:var(--r-md);overflow:hidden;background:var(--bi-surface-alt)}
-  .short-frame img{width:100%;aspect-ratio:9/16;object-fit:cover;transition:opacity .15s ease}
-  .short-frame:hover img{opacity:.92}
-  .short-frame .play{position:absolute;right:var(--space-4);bottom:var(--space-4);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bi-primary);color:var(--bi-on-primary)}
-
-  /* 7 · Cierre: banda naranja, una sola acción de reserva (placeholder #16). */
-  .closing{background:var(--bi-primary);color:var(--bi-on-primary);padding-block:var(--sec-y)}
-  .closing .wrap{display:grid;justify-items:start;gap:var(--space-6)}
-  .closing h2{color:var(--bi-on-primary);font-size:clamp(32px,4vw,48px)}
+  .proof-cta{margin-top:var(--space-7)}
 
   /* Pie del sitio (SiteFooter.astro): mismo orden de grupos y de barra inferior; letrero sin animación. */
   .footer{background:var(--bi-neutral-950);color:var(--bi-on-ext-1);padding-top:var(--sec-y)}
@@ -182,15 +176,19 @@
   /* ---------- Responsive ---------- */
   @media (min-width:821px){
     .section-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:var(--gap)}
-    .chapter{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--gap)}
-    .chapter:nth-child(even) .chapter-text{grid-column:2;grid-row:1}
-    .chapter:nth-child(even) .photo{grid-column:1;grid-row:1}
+    .shorts{grid-template-columns:repeat(3,minmax(0,1fr))}
     .proof-list{grid-template-columns:repeat(2,minmax(0,1fr))}
     .philosophy{max-width:none}
-    .shorts{grid-template-columns:repeat(3,minmax(0,1fr))}
     .footer-top{grid-template-columns:auto minmax(0,1fr);gap:var(--space-8)}
     .footer-bottom{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
     .footer-switches{justify-items:end}
+  }
+  @media (min-width:1025px){
+    .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (min-width:821px) and (max-width:1024px){
+    :root{--gut:40px}
+    .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:1024px){
     :root{--gut:24px;--nav:64px}
@@ -201,11 +199,10 @@
   }
   @media (max-width:820px){
     :root{--t-lead:18px;--t-body:17px}
-    .chapter{grid-template-columns:minmax(0,1fr)}
-    .chapter .chapter-text,.chapter .photo{grid-column:auto;grid-row:auto}
-    .proof-list{grid-template-columns:minmax(0,1fr)}
     .shorts{grid-template-columns:minmax(0,1fr)}
-    .short{width:min(100%,320px);max-width:none}
+    .short{justify-self:start;width:min(100%,320px)}
+    .tiles{grid-template-columns:minmax(0,1fr)}
+    .proof-list{grid-template-columns:minmax(0,1fr)}
     .footer-groups{grid-template-columns:minmax(0,1fr)}
     .footer-bottom{justify-items:start}
   }
@@ -254,7 +251,7 @@
 
 <main id="contenido">
 
-  <!-- 1 · Inicio: la banda de foto (MOCK) y, debajo, el titular del propietario (S3), verbatim. -->
+  <!-- 1 · Inicio: la banda de foto (MOCK), el titular del propietario (S3) y, debajo, los tres vídeos verticales. -->
   <section class="section hero" id="inicio" aria-labelledby="titulo">
     <div class="wrap">
       <!-- MOCK: foto provisional (yoga.webp) hasta la foto real del propietario. -->
@@ -266,6 +263,39 @@
         <!-- MOCK: línea de apoyo (copy no entregado por el propietario). -->
         <p class="lead">Jesús, al frente de CorporeVivo, estudio de movimiento en Donostia.</p>
       </div>
+      <!-- S6: tres vídeos del canal, Shorts 9:16 en fila (una columna en móvil). Títulos del propietario; líneas y miniaturas MOCK. -->
+      <ul class="shorts" aria-label="Vídeos del canal de CorporeVivo en YouTube">
+        <li class="short">
+          <h2>Presentación CV</h2>
+          <!-- MOCK: línea de apoyo del vídeo. -->
+          <p>Mi recorrido y mi formación, en breve.</p>
+          <!-- MOCK: miniatura provisional (section1.webp) hasta el id del vídeo del propietario. -->
+          <a class="short-frame" href="https://www.youtube.com/@CORPOREVIVO-j6d" target="_blank" rel="noopener" aria-label="Ver «Presentación CV» en el canal de YouTube">
+            <img src="./assets/section1.webp" alt="" width="1664" height="2386" loading="lazy" data-source="stand-in" data-subject="video">
+            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"></path></svg></span>
+          </a>
+        </li>
+        <li class="short">
+          <h2>Espacio</h2>
+          <!-- MOCK: línea de apoyo del vídeo. -->
+          <p>El estudio, por dentro.</p>
+          <!-- MOCK: miniatura provisional (ground.webp). -->
+          <a class="short-frame" href="https://www.youtube.com/@CORPOREVIVO-j6d" target="_blank" rel="noopener" aria-label="Ver «Espacio» en el canal de YouTube">
+            <img src="./assets/ground.webp" alt="" width="1512" height="2688" loading="lazy" data-source="stand-in" data-subject="video">
+            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"></path></svg></span>
+          </a>
+        </li>
+        <li class="short">
+          <h2>Testimonios</h2>
+          <!-- MOCK: línea de apoyo del vídeo recopilatorio. -->
+          <p>Una recopilación de testimonios.</p>
+          <!-- MOCK: miniatura provisional (functional+.webp). -->
+          <a class="short-frame" href="https://www.youtube.com/@CORPOREVIVO-j6d" target="_blank" rel="noopener" aria-label="Ver «Testimonios» en el canal de YouTube">
+            <img src="./assets/functional+.webp" alt="" width="1706" height="2368" loading="lazy" data-source="stand-in" data-subject="video">
+            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"></path></svg></span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -283,72 +313,43 @@
     </div>
   </section>
 
-  <!-- 3 · Capítulos en zigzag: seis fotos, cada una con su copy al lado. Copy y fotos MOCK. -->
+  <!-- 3 · Capítulos: seis fotos (MOCK) con el copy real del propietario DEBAJO de cada una; sin títulos ni números. -->
   <section class="section" id="capitulos" aria-labelledby="capitulos-titulo">
     <div class="wrap">
-      <div class="section-head">
-        <!-- MOCK: título de sección. -->
-        <h2 id="capitulos-titulo">En el estudio</h2>
-        <!-- MOCK: entradilla de sección. -->
-        <p class="lead">Seis maneras de trabajar, una detrás de otra.</p>
-      </div>
-      <ol class="chapters">
-        <li class="chapter">
-          <!-- MOCK: título y línea del capítulo. -->
-          <div class="chapter-text">
-            <span class="label num" aria-hidden="true">01</span>
-            <h3>Functional+</h3>
-            <p>Fuerza y estabilidad para la vida diaria.</p>
-          </div>
+      <!-- MOCK: título de sección (inventado, por confirmar). -->
+      <h2 id="capitulos-titulo">En el estudio</h2>
+      <ul class="tiles">
+        <li class="tile">
           <!-- MOCK: foto provisional (functional+.webp). -->
           <figure class="photo"><img src="./assets/functional+.webp" alt="Dos mujeres entrenando con kettlebells en un estudio de movimiento" width="1706" height="2368" loading="lazy" data-source="stand-in" data-subject="person"></figure>
+          <p class="tile-copy">Habitar el cuerpo, cultivar la presencia y encontrar equilibrio.</p>
         </li>
-        <li class="chapter">
-          <div class="chapter-text">
-            <span class="label num" aria-hidden="true">02</span>
-            <h3>Ground</h3>
-            <p>Instructor oficial de Ground: movimiento en el suelo, paso a paso.</p>
-          </div>
+        <li class="tile">
           <!-- MOCK: foto provisional (ground.webp). -->
-          <figure class="photo"><img src="./assets/ground.webp" alt="Tres personas en un estudio de movimiento: un hombre en cuclillas sobre una colchoneta con los brazos extendidos" width="1512" height="2688" loading="lazy" data-source="stand-in" data-subject="person"></figure>
+          <figure class="photo"><img src="./assets/ground.webp" alt="Tres personas en un estudio de movimiento: un hombre en cuclillas sobre una colchoneta con los brazos extendidos y dos mujeres de pie" width="1512" height="2688" loading="lazy" data-source="stand-in" data-subject="person"></figure>
+          <p class="tile-copy">Explorar nuevos límites para descubrir nuevas capacidades.</p>
         </li>
-        <li class="chapter">
-          <div class="chapter-text">
-            <span class="label num" aria-hidden="true">03</span>
-            <h3>Entrenamiento con peso corporal</h3>
-            <p>Fuerza, equilibrio y coordinación con el propio peso.</p>
-          </div>
+        <li class="tile">
           <!-- MOCK: foto provisional (bodyweight.webp). -->
           <figure class="photo"><img src="./assets/bodyweight.webp" alt="Hombre en equilibrio sobre las manos sobre una colchoneta, en un estudio con pared de piedra" width="1664" height="2378" loading="lazy" data-source="stand-in" data-subject="person"></figure>
+          <p class="tile-copy">Movimiento, coordinación y control; aprender a dominar el cuerpo.</p>
         </li>
-        <li class="chapter">
-          <div class="chapter-text">
-            <span class="label num" aria-hidden="true">04</span>
-            <h3>Clubbells</h3>
-            <p>Fuerza y movimiento con clubbells, con la formación oficial.</p>
-          </div>
+        <li class="tile">
           <!-- MOCK: foto provisional (clubbells.webp). -->
           <figure class="photo"><img src="./assets/clubbells.webp" alt="Hombre de pie sobre una colchoneta sosteniendo un clubbell con ambas manos" width="1600" height="2456" loading="lazy" data-source="stand-in" data-subject="person"></figure>
+          <p class="tile-copy">Desarrollar fuerza es ampliar nuestras posibilidades de acción.</p>
         </li>
-        <li class="chapter">
-          <div class="chapter-text">
-            <span class="label num" aria-hidden="true">05</span>
-            <h3>Preparación física</h3>
-            <p>Preparación física y nutrición deportiva, aplicadas a cada persona.</p>
-          </div>
+        <li class="tile">
           <!-- MOCK: foto provisional (section1.webp). -->
           <figure class="photo"><img src="./assets/section1.webp" alt="Hombre de pie sobre una colchoneta, con una kettlebell levantada por encima de la cabeza" width="1664" height="2386" loading="lazy" data-source="stand-in" data-subject="person"></figure>
+          <p class="tile-copy">El movimiento también es libertad, naturaleza y disfrute.</p>
         </li>
-        <li class="chapter">
-          <div class="chapter-text">
-            <span class="label num" aria-hidden="true">06</span>
-            <h3>Acompañamiento</h3>
-            <p>Más de tres años acompañando personas desde su punto de partida.</p>
-          </div>
+        <li class="tile">
           <!-- MOCK: foto provisional (section2.webp). -->
           <figure class="photo"><img src="./assets/section2.webp" alt="Grupo de personas sentadas y arrodilladas sobre colchonetas en un estudio de movimiento" width="1512" height="2688" loading="lazy" data-source="stand-in" data-subject="person"></figure>
+          <p class="tile-copy">Acompañar a personas a conectar con su potencial, libertad y autonomía.</p>
         </li>
-      </ol>
+      </ul>
     </div>
   </section>
 
@@ -367,7 +368,7 @@
     </div>
   </section>
 
-  <!-- 5 · Credenciales: banda oscura con las ocho líneas del propietario (S3), verbatim. -->
+  <!-- 5 · Credenciales: banda oscura con las ocho líneas del propietario (S3), verbatim, y la única acción de reserva de la página. -->
   <section class="section proof" id="credenciales" aria-labelledby="credenciales-titulo">
     <div class="wrap">
       <div class="section-head">
@@ -386,58 +387,10 @@
         <li><span class="label num" aria-hidden="true">07</span><p>Formación en coaching holístico y naturopatía.</p></li>
         <li><span class="label num" aria-hidden="true">08</span><p>Más de 3 años de experiencia acompañando a personas. Mi compromiso: ofrecerte un acompañamiento cercano, profesional y adaptado a tu punto de partida.</p></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- 6 · Vídeos (S6): tres Shorts verticales. Títulos del propietario; miniaturas y líneas MOCK. -->
-  <section class="section" id="videos" aria-labelledby="videos-titulo">
-    <div class="wrap">
-      <div class="shorts-head">
-        <!-- MOCK: título y entradilla de sección. -->
-        <h2 id="videos-titulo">Vídeos</h2>
-        <p class="lead">Tres vídeos cortos del canal de CorporeVivo en YouTube.</p>
+      <!-- MOCK: enlace provisional a la portada del idioma hasta el enlace de TidyCal (#16), como el Inicio. -->
+      <div class="proof-cta">
+        <a class="btn-cta" href="/es/" target="_blank" rel="noopener">Reserva ahora</a>
       </div>
-      <ul class="shorts">
-        <li class="short">
-          <h3>Presentación CV</h3>
-          <!-- MOCK: línea de apoyo del vídeo. -->
-          <p>Mi recorrido y mi formación, en breve.</p>
-          <!-- MOCK: miniatura provisional (section1.webp) hasta el id del vídeo del propietario. -->
-          <a class="short-frame" href="https://www.youtube.com/@CORPOREVIVO-j6d" target="_blank" rel="noopener" aria-label="Ver «Presentación CV» en el canal de YouTube">
-            <img src="./assets/section1.webp" alt="" width="1664" height="2386" loading="lazy" data-source="stand-in" data-subject="video">
-            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"></path></svg></span>
-          </a>
-        </li>
-        <li class="short">
-          <h3>Espacio</h3>
-          <!-- MOCK: línea de apoyo del vídeo. -->
-          <p>El estudio, por dentro.</p>
-          <!-- MOCK: miniatura provisional (ground.webp). -->
-          <a class="short-frame" href="https://www.youtube.com/@CORPOREVIVO-j6d" target="_blank" rel="noopener" aria-label="Ver «Espacio» en el canal de YouTube">
-            <img src="./assets/ground.webp" alt="" width="1512" height="2688" loading="lazy" data-source="stand-in" data-subject="video">
-            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"></path></svg></span>
-          </a>
-        </li>
-        <li class="short">
-          <h3>Testimonios</h3>
-          <!-- MOCK: línea de apoyo del vídeo recopilatorio. -->
-          <p>Una recopilación de testimonios.</p>
-          <!-- MOCK: miniatura provisional (functional+.webp). -->
-          <a class="short-frame" href="https://www.youtube.com/@CORPOREVIVO-j6d" target="_blank" rel="noopener" aria-label="Ver «Testimonios» en el canal de YouTube">
-            <img src="./assets/functional+.webp" alt="" width="1706" height="2368" loading="lazy" data-source="stand-in" data-subject="video">
-            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"></path></svg></span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 7 · Cierre: una acción de reserva. Placeholder hasta el enlace de TidyCal (#16): como el Inicio, a la portada del idioma. -->
-  <section class="closing" id="cierre" aria-labelledby="cierre-titulo">
-    <div class="wrap">
-      <!-- MOCK: titular de cierre (el del Inicio, copy no entregado para esta página). -->
-      <h2 id="cierre-titulo">Da el primer paso</h2>
-      <a class="btn-dark" href="/es/" target="_blank" rel="noopener">Reserva ahora</a>
     </div>
   </section>
 

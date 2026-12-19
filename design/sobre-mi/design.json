@@ -1,26 +1,12 @@
 {
   "title": "CorporeVivo — Sobre mí page",
-  "brief": "Redesign (v2) of the three desktop light artboards (1440×900) for the Sobre mí page, issue #55, ODD odd/tasks/sobre-mi-page.md T1 (specs S1, S3–S10). The owner rejected v1 as disorganised, with elements over other elements and misaligned paragraphs, so every artboard is rebuilt in place with the gentle-design skill only. Content: the S3 heading and the eight credentials verbatim, the S4 philosophy verbatim (its last paragraph as the statement), the S9 story verbatim from src/content/copy/es/07-about.md, the S6 three vertical Shorts (Presentación CV, Espacio, Testimonios). Name: «Jesús» only (S10). Six photo+copy chapters (S5) are mocked with stand-in photos from design/sobre-mi/assets/ and mock copy marked <!-- MOCK -->. One closing booking CTA «Reserva ahora» to the placeholder /es/ in a new tab (until TidyCal, #16). Layout rules: one shared .wrap, normal flow, no fixed heights, one column at 820 px and below, the header collapses to the mobile menu at 1024 px as on the built site. Brand tokens from src/styles/tokens.css and typography from src/styles/base.css; the repo header and footer look.",
+  "brief": "Sobre mí page, issue #55, ODD odd/tasks/sobre-mi-page.md T1 (specs S1, S3–S10). Only artboard 03 is kept, after the owner's canvas comments of 2026-12-19: the three Shorts move up under the h1 and lead; the separate Vídeos section and the orange closing band are removed; the chapters use the 02 grid (3 × 2, square mock photos) with the owner's six copies below each image; the single booking CTA «Reserva ahora» (placeholder /es/ until TidyCal, #16) sits at the end of the credentials band. Content: the S3 heading and the eight credentials verbatim, the S4 philosophy verbatim (its last paragraph as the statement), the S9 story verbatim from src/content/copy/es/07-about.md. Name: «Jesús» only (S10). Photos stay MOCK stand-ins from design/sobre-mi/assets/.",
   "feature": "odd/tasks/sobre-mi-page.md",
   "artboards": [
     {
-      "file": "01-ledger-editorial.html",
-      "title": "01 · Ledger editorial",
-      "tradeoff": "Text-led: the owner's h1 and a short lead first, then a 16:9 stand-in photo band below the text (no text over it). The eight credentials as a numbered ledger, one line per row. Six chapters as rows with the copy beside a 3:2 photo. Philosophy in two columns with its last paragraph as the statement; the story as one reading column; three 9:16 shorts beside the heading; the orange closing band. The most orderly reading and the fastest scan of the credentials; the most text-led, and six chapter rows make it the longest page.",
-      "width": 1440,
-      "height": 900
-    },
-    {
-      "file": "02-credenciales-primero.html",
-      "title": "02 · Credenciales primero",
-      "tradeoff": "Proof first: a split header (h1 and lead on the left, a 4:5 stand-in portrait on the right), then the eight credentials as equal-height cards in a 4×2 grid, straight after the header. Six chapter cards with the copy above each 4:5 photo; the story and the philosophy as heading-left blocks; three shorts in a row; the closing band. The most direct path to the credentials and the strongest portrait; the cards are denser and more boxed than the ledger of 01.",
-      "width": 1440,
-      "height": 900
-    },
-    {
       "file": "03-relato-continuo.html",
       "title": "03 · Relato continuo",
-      "tradeoff": "Narrative: a 16:9 stand-in photo band first, then the owner's h1 below it (never over the photo); the whole story as a large reading column; six chapters in zig-zag rows where the text and the 4:3 photo alternate; the philosophy as continuous prose with its last paragraph as the statement; the eight credentials as a dark proof band before the shorts; the closing band. The most emotional and continuous read; the credentials sit lower on the page, so they are less prominent at first glance than in 02.",
+      "tradeoff": "Narrative with the videos first: a 16:9 stand-in photo band, then the owner's h1 and lead below it (never over the photo), then the three 9:16 Shorts in a row right under them. The whole story as a large reading column; six square mock photos in a 3 × 2 grid with the owner's copy centred below each; the philosophy as continuous prose with its last paragraph as the statement; the eight credentials as a dark proof band that ends with the single «Reserva ahora» action. The videos carry the most weight on the first screen, so the credentials and the booking action sit lower; the chapter grid makes the page long.",
       "width": 1440,
       "height": 900
     }
