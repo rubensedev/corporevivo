@@ -133,7 +133,7 @@
   /* 4 · Credenciales: banda oscura de prueba; ocho líneas en dos columnas (una en móvil); la reserva al final de la banda. */
   .proof{background:var(--bi-neutral-950);color:var(--bi-on-ext-1)}
   .proof h2{color:var(--bi-on-ext-1)}
-  .proof .section-head{display:grid;gap:var(--space-3);margin-bottom:var(--space-7)}
+  .proof .section-head{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:var(--space-3);margin-bottom:var(--space-7)}
   .proof .note{color:color-mix(in srgb,var(--bi-on-ext-1) 78%,transparent);font-size:var(--t-lead);max-width:50ch}
   .proof-list{list-style:none;display:grid;gap:0 var(--gap);border-top:1px solid color-mix(in srgb,var(--bi-on-ext-1) 20%,transparent)}
   .proof-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-5);align-items:baseline;padding-block:var(--space-5);border-bottom:1px solid color-mix(in srgb,var(--bi-on-ext-1) 20%,transparent)}
@@ -181,7 +181,6 @@
 
   /* ---------- Responsive ---------- */
   @media (min-width:821px){
-    .section-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:var(--gap)}
     .shorts{grid-template-columns:repeat(3,minmax(0,1fr))}
     .proof-list{grid-template-columns:repeat(2,minmax(0,1fr))}
     .philosophy{max-width:none}
@@ -268,7 +267,7 @@
       <div class="hero-text">
         <h1 id="titulo">Experiencia, formación y acompañamiento.</h1>
         <!-- MOCK: presentación del propietario (propuesta, pendiente de aprobar). -->
-        <p class="lead">Soy Jesús y trabajo el movimiento en CorporeVivo, mi estudio en Donostia. Acompaño a cada persona desde su punto de partida, con una mirada que integra lo físico, lo mental y lo emocional. En esta página te cuento mi historia, mi formación, cómo trabajo y algunos vídeos para que me conozcas.</p>
+        <p class="lead">Soy Jesús y estoy al frente de CorporeVivo, mi estudio de movimiento en Donostia. Acompaño a cada persona desde su punto de partida, con una mirada que integra lo físico, lo mental y lo emocional. En esta página te cuento mi historia, mi formación, cómo trabajo y algunos vídeos para que me conozcas.</p>
       </div>
       <!-- S6: tres vídeos del canal, Shorts 9:16 en fila (una columna en móvil). Títulos del propietario; líneas y miniaturas MOCK. -->
       <ul class="shorts" aria-label="Vídeos del canal de CorporeVivo en YouTube">

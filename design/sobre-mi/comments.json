@@ -145,6 +145,28 @@
       "status": "resolved",
       "sentAt": "2026-12-19T08:35:16.572Z",
       "resolvedAt": "2026-12-19T08:37:00.000Z"
+    },
+    {
+      "id": "6xnfjnb2",
+      "file": "03-relato-continuo.html",
+      "selector": "#inicio > div > div > p",
+      "excerpt": "Soy Jesús y trabajo el movimiento en CorporeVivo, mi estudio en Donostia. Acompaño a cada persona desde su punto de partida, con una mirada que integra lo físico, lo mental y lo emocional. En esta página te cuento mi historia, mi formación, cómo trabajo y algunos vídeos para que me conozcas.",
+      "comment": "Place, y estoy al frente de CorporeVivo, mi estudio de movimiento en Donostia",
+      "createdAt": "2026-12-19T08:42:04.826Z",
+      "status": "resolved",
+      "sentAt": "2026-12-19T08:42:50.570Z",
+      "resolvedAt": "2026-12-19T08:43:27.074Z"
+    },
+    {
+      "id": "sbvruqu7",
+      "file": "03-relato-continuo.html",
+      "selector": "#credenciales > div > div:nth-of-type(1) > p",
+      "excerpt": "Mi compromiso: ofrecerte un acompañamiento cercano, profesional y adaptado a tu punto de partida.",
+      "comment": "Place this copy below formación y experiencia title",
+      "createdAt": "2026-12-19T08:42:40.503Z",
+      "status": "resolved",
+      "sentAt": "2026-12-19T08:42:50.570Z",
+      "resolvedAt": "2026-12-19T08:43:27.074Z"
     }
   ]
 }
