@@ -15,9 +15,12 @@
 //
 // Photos are Astro asset imports from src/assets/photos/studio/ served
 // through astro:assets as responsive webp srcsets (480/960/1600) with sizes
-// matching the wrap, tile grid and Shorts columns; the three Shorts
-// thumbnails are local files of the owner's real YouTube videos in
-// src/assets/photos/testimonials/<id>.jpg (docs/knowledge/photography.md).
+// matching the wrap and tile grid. The three Shorts thumbnails are landscape
+// 1280x720 local files of the owner's real YouTube videos in
+// src/assets/photos/testimonials/<id>.jpg (docs/knowledge/photography.md),
+// rendered as a single 1280w webp with no srcset/sizes: object-fit cover crops
+// them by height into a tall 9:16 frame, so a width-based candidate would be
+// upscaled and look blurred.
 // The Shorts reuse the home's click-to-load video facade: a native button
 // that swaps for a lazy youtube-nocookie iframe on click, tap or Enter/Space;
 // nothing loads from YouTube until the visitor plays a video. No client-side
@@ -68,15 +71,12 @@ const storyParagraphs = storyBody
 // names the file and a missing file fails the build instead of shipping a
 // broken image. Widths cover the three grid scales (480/960/1600) and sizes
 // describe the actual column: hero full wrap up to 1280px, tiles 3 columns
-// above 1024px, 2 columns at 821-1024px and 1 column at <=820px, Shorts 3
-// across above 820px and 1 column at <=820px.
+// above 1024px, 2 columns at 821-1024px and 1 column at <=820px.
 const PHOTO_WIDTHS = [480, 960, 1600];
 const HERO_SIZES =
   '(min-width: 1440px) 1280px, (min-width: 1025px) calc(100vw - 160px), calc(100vw - 48px)';
 const TILE_SIZES =
   '(min-width: 1440px) 411px, (min-width: 1025px) calc((100vw - 208px) / 3), (min-width: 821px) calc((100vw - 72px) / 2), calc(100vw - 48px)';
-const SHORT_SIZES =
-  '(min-width: 1440px) 405px, (min-width: 1025px) calc((100vw - 224px) / 3), (min-width: 821px) calc((100vw - 112px) / 3), calc(100vw - 48px)';
 const studioPhotos = import.meta.glob<ImageMetadata>('../assets/photos/studio/*.{jpg,webp}', {
   eager: true,
   import: 'default',
@@ -161,8 +161,7 @@ const shortsScript = inlineScript(
                 <Image
                   src={shortThumb(short.id)}
                   alt=""
-                  widths={PHOTO_WIDTHS}
-                  sizes={SHORT_SIZES}
+                  width={1280}
                   format="webp"
                   loading="lazy"
                 />

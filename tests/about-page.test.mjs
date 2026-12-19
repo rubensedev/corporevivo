@@ -48,8 +48,6 @@ const HERO_SIZES =
   '(min-width: 1440px) 1280px, (min-width: 1025px) calc(100vw - 160px), calc(100vw - 48px)';
 const TILE_SIZES =
   '(min-width: 1440px) 411px, (min-width: 1025px) calc((100vw - 208px) / 3), (min-width: 821px) calc((100vw - 72px) / 2), calc(100vw - 48px)';
-const SHORT_SIZES =
-  '(min-width: 1440px) 405px, (min-width: 1025px) calc((100vw - 224px) / 3), (min-width: 821px) calc((100vw - 112px) / 3), calc(100vw - 48px)';
 const PLAY_LABELS = {
   es: ['Reproducir «Presentación CV»', 'Reproducir «Espacio»', 'Reproducir «Testimonios»'],
   eu: ['«CV aurkezpena» erreproduzitu', '«Espazioa» erreproduzitu', '«Testigantzak» erreproduzitu'],
@@ -397,17 +395,12 @@ describe('Sobre mí Shorts are the three real channel videos as click-to-load fa
         expect(attrOf(img, 'width'), `/${lang} short ${i + 1}: width kept`).toBe('1280');
         expect(attrOf(img, 'height'), `/${lang} short ${i + 1}: height kept`).toBe('720');
         expect(attrOf(img, 'loading'), `/${lang} short ${i + 1}: lazy`).toBe('lazy');
-        expect(attrOf(img, 'sizes'), `/${lang} short ${i + 1}: sizes`).toBe(SHORT_SIZES);
-        const srcset = attrOf(img, 'srcset') ?? '';
-        expect(srcset, `/${lang} short ${i + 1}: responsive srcset`).not.toBe('');
-        expect(srcset, `/${lang} short ${i + 1}: srcset has 480w`).toContain('480w');
-        expect(srcset, `/${lang} short ${i + 1}: srcset has 960w`).toContain('960w');
-        expect(srcset, `/${lang} short ${i + 1}: srcset capped at source 1280w`).toContain('1280w');
-        for (const candidate of srcset.split(',')) {
-          expect(candidate.trim().split(' ')[0], `/${lang} short ${i + 1}: webp candidate`).toMatch(
-            /\.webp$/,
-          );
-        }
+        // The landscape 1280x720 thumbnail is cropped by height into a tall
+        // 9:16 facade, so a width-based srcset chose smaller candidates that
+        // were then upscaled and looked blurred; it ships as the single
+        // 1280w webp with no srcset or sizes.
+        expect(attrOf(img, 'sizes'), `/${lang} short ${i + 1}: no sizes`).toBeUndefined();
+        expect(attrOf(img, 'srcset'), `/${lang} short ${i + 1}: no srcset`).toBeUndefined();
       });
       expect(html, `/${lang}: no external thumbnail`).not.toContain('i.ytimg.com');
       expect(html, `/${lang}: no iframe until click`).not.toMatch(/<iframe\b/i);
