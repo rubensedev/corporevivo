@@ -72,6 +72,40 @@ const TILE_COPIES = {
     'Accompanying people as they connect with their potential, freedom and autonomy.',
   ],
 };
+const TILE_FILES = [
+  'aboutme-1.webp',
+  'aboutme-2.webp',
+  'aboutme-3.webp',
+  'aboutme-4.webp',
+  'aboutme-5.webp',
+  'aboutme-6.webp',
+];
+const TILE_ALTS = {
+  es: [
+    'Jesús en postura de triángulo sobre una esterilla azul, con una mano apoyada en una silla roja y el otro brazo extendido hacia arriba, en un estudio con pared de piedra',
+    'Jesús en equilibrio invertido sobre la cabeza y las manos, con las piernas flexionadas, sobre una colchoneta en un estudio con pared de piedra y kettlebells',
+    'Jesús en cuclillas sobre una colchoneta, sosteniendo un clubbell en vertical con ambas manos frente a él, en un estudio con pared de piedra',
+    'Jesús de pie con una kettlebell levantada por encima de la cabeza con un brazo, en un estudio con pared de piedra',
+    'Jesús con neopreno y tabla de bodyboard deslizándose dentro de una ola, junto a la espuma y la orilla',
+    'Grupo de personas abrazadas en el suelo de una sala luminosa con suelo de madera',
+  ],
+  eu: [
+    'Jesús triangelu-jarreran esterilla urdin baten gainean, esku bat aulki gorri batean bermatuta eta beste besoa gora luzatuta, harrizko horma duen estudio batean',
+    'Jesús buruz behera orekan buruaren eta eskuen gainean, hankak tolestuta, mat batean, harrizko horma eta kettlebell-ak dituen estudio batean',
+    'Jesús kukubilkatuta mat batean, clubbell bat bertikalean bi eskuekin aurrean eutsita, harrizko horma duen estudio batean',
+    'Jesús zutik, kettlebell bat beso batekin buruaren gainetik altxatuta, harrizko horma duen estudio batean',
+    'Jesús neopreno eta bodyboard-arekin olatu baten barruan irristatzen, aparraren eta itsasertzaren ondoan',
+    'Pertsona-talde bat besarkatuta zurako zorua duen gela argitsu batean',
+  ],
+  en: [
+    'Jesús in a triangle pose on a blue mat, one hand resting on a red chair and the other arm reaching up, in a studio with a stone wall',
+    'Jesús in an inverted balance on his head and hands, legs bent, on a mat in a studio with a stone wall and kettlebells',
+    'Jesús squatting on a mat, holding a clubbell vertically with both hands in front of him, in a studio with a stone wall',
+    'Jesús standing with a kettlebell raised overhead in one arm, in a studio with a stone wall',
+    'Jesús in a wetsuit with a bodyboard riding inside a wave, beside the spray and the shore',
+    'A group of people hugging on the wooden floor of a bright room',
+  ],
+};
 const ES_CREDENTIALS = [
   'Técnico Superior en Actividades Físicas y Deportivas',
   'Especialización en preparación física y nutrición deportiva.',
@@ -115,7 +149,6 @@ const BOOKING = {
 const ABOUT_LABELS = { es: 'Sobre mí', eu: 'Niri buruz', en: 'About me' };
 const CONTACT_LABELS = { es: 'Contacto', eu: 'Kontaktua', en: 'Contact' };
 
-const mainOf = (html) => html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
 const headerOf = (html) => html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
 const desktopBar = (html) => headerOf(html).replace(/<nav id="mobile-menu"[\s\S]*?<\/nav>/, '');
 const menuOf = (html) => html.match(/<nav id="mobile-menu"[\s\S]*?<\/nav>/)?.[0] ?? '';
@@ -198,7 +231,7 @@ describe('Sobre mí hero, story, tiles, philosophy and credentials (#55, S3-S10)
       }
     });
 
-    it(`/${lang}: the six tile copies render under their six local photos with alt text`, () => {
+    it(`/${lang}: the six tile copies render under the owner's six photos, in order, with their alt text`, () => {
       const html = pages[lang];
       const grid = html.match(/<ul class="about-tiles">[\s\S]*?<\/ul>/)?.[0] ?? '';
       expect(grid, `/${lang}: tiles grid`).not.toBe('');
@@ -208,11 +241,23 @@ describe('Sobre mí hero, story, tiles, philosophy and credentials (#55, S3-S10)
       for (const copy of TILE_COPIES[lang]) expect(grid).toContain(copy);
       const images = [...grid.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
       expect(images, `/${lang}: six tile photos`).toHaveLength(6);
-      for (const image of images) {
-        expect(attrOf(image, 'alt'), `/${lang}: tile photo alt`).toBeTruthy();
+      images.forEach((image, i) => {
+        expect(attrOf(image, 'alt'), `/${lang}: tile ${i + 1} alt`).toBe(TILE_ALTS[lang][i]);
         const src = attrOf(image, 'src') ?? '';
         expect(src, `/${lang}: tile photo is served locally`).toMatch(/^\/_astro\//);
-      }
+        expect(src, `/${lang}: tile ${i + 1} is the owner's photo`).toContain(TILE_FILES[i].replace('.webp', ''));
+      });
+    });
+
+    it(`/${lang}: the tiles use the six aboutme photos with no old folder path or old picture suffix`, () => {
+      const html = pages[lang];
+      const oldSuffix = ['_impro', 'ved'].join('');
+      expect(html).not.toContain('functional+');
+      expect(html).not.toContain(oldSuffix);
+      const raw = readFileSync(join('src', 'content', 'copy', lang, '07-about.md'), 'utf8');
+      expect(raw).not.toContain(['photos', 'provisional'].join('/'));
+      expect(raw).not.toContain(oldSuffix);
+      for (const file of TILE_FILES) expect(raw, `/${lang}: ${file} named`).toContain(`"${file}"`);
     });
 
     it(`/${lang}: philosophy keeps S4 verbatim with the statement last`, () => {
@@ -321,16 +366,38 @@ describe('Sobre mí Shorts are the three real channel videos as click-to-load fa
 });
 
 describe('Sobre mí mock markers and first-name rule (#55, specs S3, S5, S10)', () => {
-  it('marks only the hero mock sentences and stand-in photos as mock, not the real Shorts', () => {
+  it('marks only the hero mock sentences and hero stand-in photo as mock, not the real Shorts or tile photos', () => {
     for (const lang of LANGS) {
       const raw = readFileSync(join('src', 'content', 'copy', lang, '07-about.md'), 'utf8');
       const mocks = raw.match(/^mocks:\s*(.*)$/m)?.[1] ?? '';
       expect(mocks, `/${lang}: hero mock sentences marked`).toContain('hero.lead_mock');
-      expect(mocks, `/${lang}: hero photo marked`).toMatch(/photo/);
-      expect(mocks, `/${lang}: tile photos marked`).toMatch(/tiles\./);
+      expect(mocks, `/${lang}: hero stand-in photo marked`).toContain('hero.photo');
+      expect(mocks, `/${lang}: hero stand-in alt marked`).toContain('hero.photo_alt');
+      expect(mocks, `/${lang}: tile photos are the owner\'s real photos`).not.toContain('tiles');
       expect(mocks, `/${lang}: the real Shorts are not mocked`).not.toContain('shorts');
       expect(raw, `/${lang}: hero lead_mock field`).toMatch(/^\s*lead_mock:/m);
     }
+  });
+
+  it('no reference to the old provisional photo path or old picture suffix remains in src, tests or docs', () => {
+    const oldPath = ['photos', 'provisional'].join('/');
+    const oldSuffix = ['_impro', 'ved'].join('');
+    for (const dir of ['src', 'tests', 'docs']) {
+      for (const file of walk(join(dir)).filter((f) => !f.includes('node_modules'))) {
+        const text = readFileSync(file, 'utf8');
+        expect(text, `${file}: no ${oldPath}`).not.toContain(oldPath);
+        expect(text, `${file}: no old picture suffix`).not.toContain(oldSuffix);
+      }
+    }
+  });
+
+  it('the six owner aboutme photos exist in src/assets/photos/studio as six distinct files', () => {
+    const sizes = TILE_FILES.map((file) => {
+      const path = join('src', 'assets', 'photos', 'studio', file);
+      expect(existsSync(path), `${file} exists`).toBe(true);
+      return readFileSync(path).length;
+    });
+    expect(new Set(sizes).size, 'six distinct photo files').toBe(6);
   });
 
   it('never shows the old mocked surname Iker Etxeberria', () => {

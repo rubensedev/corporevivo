@@ -37,7 +37,19 @@ booking:
 # Footer (#pie), common to every page (#38, odd/tasks/footer-theme.md S3-S7).
 footer:
   groups: ["Explora", "Actúa", "Síguenos"]
-  nav: ["Inicio", "Método", "Servicios", "Sobre mí", "FAQ", "Contacto"]
+  nav:
+    - page: home
+      label: "Inicio"
+    - page: approach
+      label: "Método"
+    - page: services
+      label: "Servicios"
+    - page: about
+      label: "Sobre mí"
+    - page: faq
+      label: "FAQ"
+    - page: contact
+      label: "Contacto"
   reservar: "Reserva tu valoración inicial gratis"
   instagram: "Instagram"
   youtube: "YouTube"

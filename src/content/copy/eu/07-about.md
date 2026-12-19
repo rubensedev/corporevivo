@@ -27,23 +27,23 @@ shorts:
     copy: "Testigantzen bilduma bat."
     play_label: "«Testigantzak» erreproduzitu"
 tiles:
-  - photo: "functional+.webp"
-    alt: "Bi emakume kettlebell-ekin entrenatzen mugimendu-estudio batean"
+  - photo: "aboutme-1.webp"
+    alt: "Jesús triangelu-jarreran esterilla urdin baten gainean, esku bat aulki gorri batean bermatuta eta beste besoa gora luzatuta, harrizko horma duen estudio batean"
     copy: "Gorputzea bizitzen ikasi, presentzia landu eta oreka aurkitu."
-  - photo: "ground.webp"
-    alt: "Hiru pertsona mugimendu-estudio batean: gizon bat kukubilkatuta mat batean besoak luzatuta, eta bi emakume zutik"
+  - photo: "aboutme-2.webp"
+    alt: "Jesús buruz behera orekan buruaren eta eskuen gainean, hankak tolestuta, mat batean, harrizko horma eta kettlebell-ak dituen estudio batean"
     copy: "Muga berriak esploratu gaitasun berriak aurkitzeko."
-  - photo: "bodyweight.webp"
-    alt: "Gizon bat eskuekin orekan mat batean, harrizko horma duen estudio batean"
+  - photo: "aboutme-3.webp"
+    alt: "Jesús kukubilkatuta mat batean, clubbell bat bertikalean bi eskuekin aurrean eutsita, harrizko horma duen estudio batean"
     copy: "Mugimendua, koordinazioa eta kontrola; gorputza menderatzen ikastea."
-  - photo: "clubbells.webp"
-    alt: "Gizon bat zutik mat batean, clubbell bat bi eskuekin eusten"
+  - photo: "aboutme-4.webp"
+    alt: "Jesús zutik, kettlebell bat beso batekin buruaren gainetik altxatuta, harrizko horma duen estudio batean"
     copy: "Indarra garatzea gure ekintza-aukerak zabaltzea da."
-  - photo: "section1.webp"
-    alt: "Gizon bat zutik mat batean, kettlebell bat buruaren gainetik altxatuta"
+  - photo: "aboutme-5.webp"
+    alt: "Jesús neopreno eta bodyboard-arekin olatu baten barruan irristatzen, aparraren eta itsasertzaren ondoan"
     copy: "Mugimendua askatasuna, natura eta gozamena ere bada."
-  - photo: "section2.webp"
-    alt: "Pertsona-talde bat matetan eserita eta belauniko, mugimendu-estudio batean"
+  - photo: "aboutme-6.webp"
+    alt: "Pertsona-talde bat besarkatuta zurako zorua duen gela argitsu batean"
     copy: "Pertsonak beren potentzialarekin, askatasunarekin eta autonomiarekin konektatzen laguntzea."
 philosophy:
   title: "Filosofia"
@@ -65,7 +65,7 @@ credentials:
     - "Masterra Programazio Neuromotorrean (PNM)."
     - "Formakuntza coaching holistikoan eta naturapatian."
     - "3 urte baino gehiagoko esperientzia pertsonei laguntzen."
-mocks: [page_title, page_lead, hero.lead_mock, hero.photo, hero.photo_alt, tiles.photo, tiles.alt]
+mocks: [page_title, page_lead, hero.lead_mock, hero.photo, hero.photo_alt]
 ---
 
 Nire estudioa Donostiako Antiguo–Benta Berri auzoan dago. Proiektu honen atzean ibilbide pertsonal bat dago, denborarekin nire asmo profesional bihurtu zena.

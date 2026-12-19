@@ -12,7 +12,7 @@
 // stand-in photos are listed in the draft's `mocks:` key. The booking card
 // copy comes from the same 11-contact draft Contacto renders.
 //
-// Photos are Astro asset imports from src/assets/photos/provisional/; the
+// Photos are Astro asset imports from src/assets/photos/studio/; the
 // three Shorts thumbnails are local files of the owner's real YouTube videos
 // in src/assets/photos/testimonials/<id>.jpg (docs/knowledge/photography.md).
 // The Shorts reuse the home's click-to-load video facade: a native button
@@ -50,18 +50,18 @@ const storyParagraphs = storyBody
   .split(/\n\s*\n/)
   .map((paragraph: string) => paragraph.trim());
 
-// Photos of the owner's provisional folder, resolved at build time through the
+// Photos of the owner's studio folder, resolved at build time through the
 // Astro asset pipeline: the content names the file and a missing file fails the
 // build instead of shipping a broken image.
-const photoFiles = import.meta.glob<string>('../assets/photos/provisional/*.{jpg,webp}', {
+const photoFiles = import.meta.glob<string>('../assets/photos/studio/*.{jpg,webp}', {
   query: '?url',
   import: 'default',
   eager: true,
 });
 function photoUrl(file: string): string {
-  const url = photoFiles[`../assets/photos/provisional/${file}`];
+  const url = photoFiles[`../assets/photos/studio/${file}`];
   if (!url) {
-    throw new Error(`missing about page photo: src/assets/photos/provisional/${file}`);
+    throw new Error(`missing about page photo: src/assets/photos/studio/${file}`);
   }
   return url;
 }
@@ -155,7 +155,7 @@ const shortsScript = inlineScript(
         tiles.map((tile: { photo: string; alt: string; copy: string }) => (
           <li class="about-tile">
             <figure class="photo">
-              <img src={photoUrl(tile.photo)} alt={tile.alt} width="1664" height="2386" loading="lazy" />
+              <img src={photoUrl(tile.photo)} alt={tile.alt} width="2048" height="2048" loading="lazy" />
             </figure>
             <p class="about-tile-copy">{tile.copy}</p>
           </li>

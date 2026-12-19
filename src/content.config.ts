@@ -22,7 +22,7 @@ const euPendingNative = z.object({ eu: z.literal('pending-native') }).optional()
 // src/content/sessions.yaml, read with Astro's `file()` loader. es is the
 // source (docs/knowledge/site-copy.md). `order` is the card order of the
 // section (the old file numbers 01-, 02-, …); the photo names an owner photo
-// of src/assets/photos/provisional/ (docs/knowledge/photography.md) and alt
+// of src/assets/photos/studio/ (docs/knowledge/photography.md) and alt
 // carries its alt text in each language. `review` keeps the eu pending-native
 // marker; the scaffold placeholder of #6 is retired with the per-item files.
 const sessions = defineCollection({
@@ -158,7 +158,12 @@ const copy = defineCollection({
     footer: z
       .object({
         groups: z.array(z.string()),
-        nav: z.array(z.string()),
+        nav: z.array(
+          z.object({
+            page: z.enum(['home', 'approach', 'services', 'about', 'faq', 'contact']),
+            label: z.string(),
+          }),
+        ),
         reservar: z.string(),
         instagram: z.string(),
         youtube: z.string(),

@@ -26,25 +26,25 @@ shorts:
     title: "Testimonios"
     copy: "Una recopilación de testimonios."
     play_label: "Reproducir «Testimonios»"
-# S5: seis fotos provisionales con el copy real del propietario bajo cada una.
+# S5: seis fotos reales del propietario con su copy real debajo de cada una.
 tiles:
-  - photo: "functional+.webp"
-    alt: "Dos mujeres entrenando con kettlebells en un estudio de movimiento"
+  - photo: "aboutme-1.webp"
+    alt: "Jesús en postura de triángulo sobre una esterilla azul, con una mano apoyada en una silla roja y el otro brazo extendido hacia arriba, en un estudio con pared de piedra"
     copy: "Habitar el cuerpo, cultivar la presencia y encontrar equilibrio."
-  - photo: "ground.webp"
-    alt: "Tres personas en un estudio de movimiento: un hombre en cuclillas sobre una colchoneta con los brazos extendidos y dos mujeres de pie"
+  - photo: "aboutme-2.webp"
+    alt: "Jesús en equilibrio invertido sobre la cabeza y las manos, con las piernas flexionadas, sobre una colchoneta en un estudio con pared de piedra y kettlebells"
     copy: "Explorar nuevos límites para descubrir nuevas capacidades."
-  - photo: "bodyweight.webp"
-    alt: "Hombre en equilibrio sobre las manos sobre una colchoneta, en un estudio con pared de piedra"
+  - photo: "aboutme-3.webp"
+    alt: "Jesús en cuclillas sobre una colchoneta, sosteniendo un clubbell en vertical con ambas manos frente a él, en un estudio con pared de piedra"
     copy: "Movimiento, coordinación y control; aprender a dominar el cuerpo."
-  - photo: "clubbells.webp"
-    alt: "Hombre de pie sobre una colchoneta sosteniendo un clubbell con ambas manos"
+  - photo: "aboutme-4.webp"
+    alt: "Jesús de pie con una kettlebell levantada por encima de la cabeza con un brazo, en un estudio con pared de piedra"
     copy: "Desarrollar fuerza es ampliar nuestras posibilidades de acción."
-  - photo: "section1.webp"
-    alt: "Hombre de pie sobre una colchoneta, con una kettlebell levantada por encima de la cabeza"
+  - photo: "aboutme-5.webp"
+    alt: "Jesús con neopreno y tabla de bodyboard deslizándose dentro de una ola, junto a la espuma y la orilla"
     copy: "El movimiento también es libertad, naturaleza y disfrute."
-  - photo: "section2.webp"
-    alt: "Grupo de personas sentadas y arrodilladas sobre colchonetas en un estudio de movimiento"
+  - photo: "aboutme-6.webp"
+    alt: "Grupo de personas abrazadas en el suelo de una sala luminosa con suelo de madera"
     copy: "Acompañar a personas a conectar con su potencial, libertad y autonomía."
 # S4: filosofía del propietario, verbatim; el último párrafo es el statement.
 philosophy:
@@ -68,7 +68,7 @@ credentials:
     - "Máster en Programación Neuromotriz (PNM)."
     - "Formación en coaching holístico y naturopatía."
     - "Más de 3 años de experiencia acompañando a personas."
-mocks: [page_title, page_lead, hero.lead_mock, hero.photo, hero.photo_alt, tiles.photo, tiles.alt]
+mocks: [page_title, page_lead, hero.lead_mock, hero.photo, hero.photo_alt]
 ---
 
 Mi estudio está en el barrio del Antiguo–Benta Berri, en Donostia. Detrás de este proyecto hay un recorrido personal que, con el tiempo, se convirtió en mi propósito profesional.

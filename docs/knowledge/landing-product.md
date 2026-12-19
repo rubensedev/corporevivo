@@ -80,7 +80,7 @@ Drafted by the agent and reviewed by the owner: "Borrador del agente que yo revi
 
 ## Photography
 
-The owner already has a photo shoot: "tengo ya sesión de fotos. Pero de momento, añade fotos provisionales de stock para hacerme una idea". Stock photos are provisional placeholders until the shoot is integrated.
+The owner already has a photo shoot: "tengo ya sesión de fotos. Pero de momento, añade fotos provisionales de stock para hacerme una idea". The owner's shoot is integrated (the six service photos, two section photos and, since 2026-12-19, the six about-page photos in `src/assets/photos/studio/`). Only the hero background (`mock-hero-reference.jpg`) remains a stand-in and must be replaced before launch; see [photography.md](photography.md).
 
 ## Testimonials
 

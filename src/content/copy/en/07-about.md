@@ -26,23 +26,23 @@ shorts:
     copy: "A compilation of testimonials."
     play_label: "Play “Testimonials”"
 tiles:
-  - photo: "functional+.webp"
-    alt: "Two women training with kettlebells in a movement studio"
+  - photo: "aboutme-1.webp"
+    alt: "Jesús in a triangle pose on a blue mat, one hand resting on a red chair and the other arm reaching up, in a studio with a stone wall"
     copy: "Inhabit the body, cultivate presence and find balance."
-  - photo: "ground.webp"
-    alt: "Three people in a movement studio: a man squatting on a mat with his arms outstretched and two women standing"
+  - photo: "aboutme-2.webp"
+    alt: "Jesús in an inverted balance on his head and hands, legs bent, on a mat in a studio with a stone wall and kettlebells"
     copy: "Explore new limits to discover new capacities."
-  - photo: "bodyweight.webp"
-    alt: "A man balancing on his hands on a mat in a studio with a stone wall"
+  - photo: "aboutme-3.webp"
+    alt: "Jesús squatting on a mat, holding a clubbell vertically with both hands in front of him, in a studio with a stone wall"
     copy: "Movement, coordination and control; learning to master the body."
-  - photo: "clubbells.webp"
-    alt: "A man standing on a mat holding a clubbell with both hands"
+  - photo: "aboutme-4.webp"
+    alt: "Jesús standing with a kettlebell raised overhead in one arm, in a studio with a stone wall"
     copy: "Building strength is widening our possibilities for action."
-  - photo: "section1.webp"
-    alt: "A man standing on a mat with a kettlebell raised overhead"
+  - photo: "aboutme-5.webp"
+    alt: "Jesús in a wetsuit with a bodyboard riding inside a wave, beside the spray and the shore"
     copy: "Movement is also freedom, nature and enjoyment."
-  - photo: "section2.webp"
-    alt: "A group of people sitting and kneeling on mats in a movement studio"
+  - photo: "aboutme-6.webp"
+    alt: "A group of people hugging on the wooden floor of a bright room"
     copy: "Accompanying people as they connect with their potential, freedom and autonomy."
 philosophy:
   title: "Philosophy"
@@ -64,7 +64,7 @@ credentials:
     - "Master's in Neuromotor Programming (PNM)."
     - "Training in holistic coaching and naturopathy."
     - "More than 3 years' experience accompanying people."
-mocks: [page_title, page_lead, hero.lead_mock, hero.photo, hero.photo_alt, tiles.photo, tiles.alt]
+mocks: [page_title, page_lead, hero.lead_mock, hero.photo, hero.photo_alt]
 ---
 
 My studio is in the Antiguo–Benta Berri neighbourhood of Donostia. Behind this project there is a personal journey that, over time, became my professional purpose.
