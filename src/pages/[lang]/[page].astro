@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import AboutSection from '../../components/AboutSection.astro';
 import ContactSection from '../../components/ContactSection.astro';
 import ContactFaq from '../../components/ContactFaq.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
@@ -10,16 +11,15 @@ import languageSource from '../../i18n/language.mjs?raw';
 import slugsSource from '../../i18n/slugs.mjs?raw';
 import { inlineScript } from '../../scripts/inline-module.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { CollectionEntry } from 'astro:content';
 
 // The inner-page route (#58, spec S3): one file renders every inner page at its
 // own translated slug, so no page file is duplicated per language. The central
 // slug table (src/i18n/slugs.mjs) is the single source: each row's entry per
 // language becomes that language's route, and the home stays [lang]/index.astro.
-// Today the only row is Contact: its es slug stays the source one, the eu slug
-// is «harremana» and the en slug is «contact» (spec S1; the eu slug is a draft
-// pending native review, like the eu copy). The old untranslated eu and en
-// Contact URLs are gone: the site is unlaunched, so no redirect is kept (spec
-// S7).
+// Contact (es «contacto», eu «harremana», en «contact») and Sobre mí (#55, spec
+// S2: es «sobre-mi», eu «niri-buruz», en «about») each have their branch here;
+// the eu slugs are drafts pending native review, like the eu copy.
 //
 // Contacto page (#56, T1, T2 and T3): copy comes from the 09-faq, 10-location
 // and 11-contact per-language drafts (src/content/copy/<lang>/); the footer and
@@ -30,6 +30,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 // points the header/footer Contacto links at this page and gives the shared
 // header the footer #pie hide threshold here. T8 (spec S20) adds this page's
 // `#top` target for the header logo.
+//
+// Sobre mí page (#55, T2): copy comes from the 07-about per-language drafts
+// (story, hero, three real Shorts, six photo tiles, philosophy and eight
+// credentials). It carries its own `#top` target, header current state and the
+// same translated alternates.
 export function getStaticPaths() {
   return Object.entries(PAGE_SLUGS).flatMap(([, slugs]) =>
     Object.entries(slugs).map(([lang, slug]) => ({ params: { lang, page: slug } })),
@@ -50,7 +55,9 @@ const lang = langParam;
 // page the table promises and this file does not render yet.
 const page = pageBySlug(lang, Astro.params.page);
 if (!page) throw new Error(`unknown page route: ${lang}/${Astro.params.page}`);
-if (page !== 'contact') throw new Error(`page route without a body: ${page}`);
+if (page !== 'contact' && page !== 'about') {
+  throw new Error(`page route without a body: ${page}`);
+}
 
 // Language switcher script, same single-source approach as the language home:
 // the tested module is inlined at build time with the slug table it imports
@@ -70,39 +77,76 @@ const href = (path: string) => new URL(path, Astro.site).href;
 const pageEntries = await getCollection(
   'copy',
   (entry) =>
-    ['contact', 'location', 'faq'].includes(entry.data.section) && entry.data.lang === lang,
+    ['contact', 'location', 'faq', 'about'].includes(entry.data.section) &&
+    entry.data.lang === lang,
 );
 const section = (name: string) => pageEntries.find((entry) => entry.data.section === name);
 const contact = section('contact');
-const location = section('location');
-const faqCopy = section('faq');
-if (!contact || !location || !faqCopy) {
-  throw new Error(`contact page copy incomplete for ${lang}: contact, location, faq`);
-}
-const title = contact.data.page_title;
-const description = contact.data.page_lead;
-if (!title || !description) {
-  throw new Error(`contact page copy for ${lang} is missing page_title or page_lead`);
+if (!contact) {
+  throw new Error(`page copy for ${lang} is missing the 11-contact draft`);
 }
 
-// FAQPage structured data (#17): generated from the exact same 09-faq entries
-// the FAQ section renders, so the schema text can never drift from the page.
-const faq = faqCopy.data.faq;
-if (!faq || faq.length === 0) {
-  throw new Error(`contact page copy for ${lang} is missing the FAQ entries of its JSON-LD`);
+type PageContent =
+  | {
+      kind: 'contact';
+      contact: CollectionEntry<'copy'>;
+      location: CollectionEntry<'copy'>;
+      faq: CollectionEntry<'copy'>;
+      title: string;
+      description: string;
+      faqJsonLd: string;
+    }
+  | {
+      kind: 'about';
+      about: CollectionEntry<'copy'>;
+      title: string;
+      description: string;
+    };
+
+let content: PageContent;
+
+if (page === 'contact') {
+  const location = section('location');
+  const faqCopy = section('faq');
+  if (!location || !faqCopy) {
+    throw new Error(`contact page copy incomplete for ${lang}: contact, location, faq`);
+  }
+  const title = contact.data.page_title;
+  const description = contact.data.page_lead;
+  if (!title || !description) {
+    throw new Error(`contact page copy for ${lang} is missing page_title or page_lead`);
+  }
+  // FAQPage structured data (#17): generated from the exact same 09-faq entries
+  // the FAQ section renders, so the schema text can never drift from the page.
+  const faq = faqCopy.data.faq;
+  if (!faq || faq.length === 0) {
+    throw new Error(`contact page copy for ${lang} is missing the FAQ entries of its JSON-LD`);
+  }
+  const faqJsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item: { q: string; a: string }) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  }).replace(/</g, '\\u003c');
+  content = { kind: 'contact', contact, location, faq: faqCopy, title, description, faqJsonLd };
+} else {
+  const about = section('about');
+  if (!about) {
+    throw new Error(`about page copy incomplete for ${lang}: about`);
+  }
+  const title = about.data.page_title;
+  const description = about.data.page_lead;
+  if (!title || !description) {
+    throw new Error(`about page copy for ${lang} is missing page_title or page_lead`);
+  }
+  content = { kind: 'about', about, title, description };
 }
-const faqJsonLd = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faq.map((item: { q: string; a: string }) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: { '@type': 'Answer', text: item.a },
-  })),
-}).replace(/</g, '\\u003c');
 ---
 
-<BaseLayout lang={lang} title={title} description={description}>
+<BaseLayout lang={lang} title={content.title} description={content.description}>
   <Fragment slot="head">
     <!-- hreflang alternates of this page, each at its own translated slug
          (spec S5); x-default is the es page, the default language (ADR 0002). -->
@@ -110,16 +154,24 @@ const faqJsonLd = JSON.stringify({
       <link rel="alternate" hreflang={altLang} href={href(altPath)} />
     ))}
     <link rel="alternate" hreflang="x-default" href={href(pagePath('es', page))} />
-    <script type="application/ld+json" is:inline set:html={faqJsonLd}></script>
+    {content.kind === 'contact' && (
+      <script type="application/ld+json" is:inline set:html={content.faqJsonLd}></script>
+    )}
   </Fragment>
-  <SiteHeader lang={lang} />
+  <SiteHeader lang={lang} current={page} />
   <main id="contenido">
     <!-- `#top` scroll target of the header logo (spec S20): the logo links
          `#top` on every page; the home's hero carries that id, this page its
          own target above every section, so the click returns to the top. -->
     <div id="top"></div>
-    <ContactSection contact={contact} location={location} lang={lang} />
-    <ContactFaq faqCopy={faqCopy} contact={contact} lang={lang} />
+    {content.kind === 'contact' ? (
+      <>
+        <ContactSection contact={content.contact} location={content.location} lang={lang} />
+        <ContactFaq faqCopy={content.faq} contact={content.contact} lang={lang} />
+      </>
+    ) : (
+      <AboutSection about={content.about} lang={lang} />
+    )}
   </main>
   <script is:inline set:html={switcherScript}></script>
 </BaseLayout>

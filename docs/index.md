@@ -19,7 +19,7 @@ Read this before searching anything else. Every question has exactly one owning 
 | Which pages does the site have, and where does each section live? | [landing-product.md](knowledge/landing-product.md) |
 | How does the landing move (scroll and load effects)? | [landing-behaviour.md](knowledge/landing-behaviour.md) |
 | How is a page URL built, and where is the translated slug table? | [landing-behaviour.md](knowledge/landing-behaviour.md) |
-| Which photos does the site use, and which are provisional? | [photography.md](knowledge/photography.md) |
+| Which photos does the site use, and what is each one's status? | [photography.md](knowledge/photography.md) |
 | Where does the site copy live, and which values are still mock data? | [site-copy.md](knowledge/site-copy.md) |
 | How do AI assistants find the site? | [ai-discoverability.md](knowledge/ai-discoverability.md) |
 | May I, or must I? (issues, branches, commits, pull requests) | [CONTRIBUTING.md](../CONTRIBUTING.md) |

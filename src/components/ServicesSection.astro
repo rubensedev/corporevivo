@@ -32,15 +32,15 @@ const { sessions, cards, lang } = Astro.props;
 const homePath = `/${lang}/`;
 
 // The owner photos (docs/knowledge/photography.md), resolved at build time
-// from src/assets/photos/provisional/: the session content names its photo
+// from src/assets/photos/studio/: the session content names its photo
 // file, so a photo swap stays a content-only change. The glob covers both the
 // webp owner photos and the older jpg stand-ins still in the folder.
-const photoFiles = import.meta.glob<string>('../assets/photos/provisional/*.{jpg,webp}', {
+const photoFiles = import.meta.glob<string>('../assets/photos/studio/*.{jpg,webp}', {
   query: '?url',
   import: 'default',
   eager: true,
 });
-const photoUrl = (file: string): string => photoFiles[`../assets/photos/provisional/${file}`];
+const photoUrl = (file: string): string => photoFiles[`../assets/photos/studio/${file}`];
 
 // The track script: the shared scroll helper, then the component module, composed
 // by the build helper (src/scripts/inline-module.ts), then the entry call.

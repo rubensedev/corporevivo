@@ -168,7 +168,7 @@ describe('Contacto routes in es, eu and en', () => {
       expect(html).toContain(`<html lang="${lang}"`);
       expect(html).toContain(`<h1 id="contacto-title">${PAGE_TITLE[lang]}</h1>`);
       expect(html.match(/<h1\b/g) ?? [], `/${lang}: one h1`).toHaveLength(1);
-      expect(html).toContain('<header class="nav">');
+      expect(html).toContain('<header class="nav nav--solid">');
       expect(html).toContain('<footer class="footer" id="pie">');
       // hreflang alternates for the Contacto page, each at its translated slug.
       for (const alt of LANGS) {
@@ -194,44 +194,42 @@ describe('Contacto routes in es, eu and en', () => {
 });
 
 describe('Contacto layout from artboard 01 (spec S5)', () => {
-  it('every language renders the channels card, booking card, visit column and hours card', () => {
+  it('every language renders the channels card, visit column and hours card, with no booking card', () => {
     for (const lang of LANGS) {
       const main = mainOf(pages[lang]);
       expect(main, `/${lang}: channels card`).toContain('contacto-card contacto-card--channels');
-      expect(main, `/${lang}: booking card`).toContain('class="booking-card"');
+      expect(main, `/${lang}: no booking card`).not.toContain('class="booking-card"');
+      expect(main, `/${lang}: no booking lead`).not.toContain('booking-lead');
+      expect(main, `/${lang}: no booking title`).not.toContain(BOOKING_TITLE[lang]);
       expect(main, `/${lang}: visit column`).toContain('contacto-col contacto-col--visit');
       expect(main, `/${lang}: hours card`).toContain('contacto-card contacto-card--hours');
       // channel dividers are bottom-only: the rule draws a bottom border, no top border.
       const css = readFileSync(join('src', 'styles', 'contacto.css'), 'utf8');
       expect(css).toMatch(/\.channel\s*\{[^}]*border-bottom:\s*1px solid var\(--bi-border\)/s);
       expect(css).not.toMatch(/\.channel\s*\{[^}]*border-top:/s);
+      expect(css, `/${lang}: booking CSS removed`).not.toMatch(/\.booking-card\b/);
+      expect(css, `/${lang}: booking lead CSS removed`).not.toMatch(/\.booking-lead\b/);
     }
   });
 
-  it('the booking title says «sin compromiso» in every language (spec S13)', () => {
+  it('the booking card is gone from the page, the copy draft and the schema in every language', () => {
     for (const lang of LANGS) {
       const main = mainOf(pages[lang]);
-      expect(main, `/${lang}: booking title`).toContain(
-        `<h3 class="contacto-card-title">${BOOKING_TITLE[lang]}</h3>`,
+      expect(main, `/${lang}: no booking title`).not.toContain(BOOKING_TITLE[lang]);
+      expect(main, `/${lang}: no booking lead`).not.toContain(
+        'El primer paso no es hacer más. Es empezar a escucharte.',
       );
+      expect(main, `/${lang}: no booking note`).not.toContain(BOOKING_NOTE[lang]);
+      expect(main, `/${lang}: no booking body`).not.toContain(
+        'Si quieres cuidar tu cuerpo, mejorar tu movilidad o recuperar confianza en el movimiento, podemos empezar por conocerte.',
+      );
+      const raw = readFileSync(join('src', 'content', 'copy', lang, '11-contact.md'), 'utf8');
+      expect(raw, `/${lang}: 11-contact booking block removed`).not.toMatch(/^booking:/m);
+      expect(raw, `/${lang}: 11-contact booking title removed`).not.toContain(BOOKING_TITLE[lang]);
+      expect(raw, `/${lang}: footer CTA label stays`).toContain(copyFile(lang, '11-contact').ctaLabel);
     }
-    expect(mainOf(pages.es), 'es: the old title without «sin compromiso» is gone').not.toContain(
-      '<h3 class="contacto-card-title">Valoración inicial gratuita</h3>',
-    );
-  });
-
-  it('the redundant booking note is gone now the title carries it (spec S13)', () => {
-    for (const lang of LANGS) {
-      const main = mainOf(pages[lang]);
-      expect(main, `/${lang}: no booking-note element`).not.toContain('booking-note');
-      expect(main, `/${lang}: the note text is not repeated`).not.toContain(BOOKING_NOTE[lang]);
-    }
-  });
-
-  it('/es/ carries the owner booking lead and body verbatim (spec S5)', () => {
-    const main = mainOf(pages.es);
-    expect(main).toContain('<p class="booking-lead">El primer paso no es hacer más. Es empezar a escucharte.</p>');
-    expect(main).toContain('Si quieres cuidar tu cuerpo, mejorar tu movilidad o recuperar confianza en el movimiento, podemos empezar por conocerte.');
+    const schema = readFileSync(join('src', 'content.config.ts'), 'utf8');
+    expect(schema, 'copy schema has no booking field').not.toMatch(/\bbooking:\s*z\b/);
   });
 
   it('the studio map iframe loads by default with the CORPOREVIVO place and the Maps link (spec S9)', () => {
@@ -731,16 +729,14 @@ describe('Contacto contact facts and links (spec S6, S12)', () => {
     }
   });
 
-  it('the booking CTA links as the home does and claims free only for the initial assessment', () => {
+  it('no booking CTA renders inside Contacto main, while the footer booking CTA stays', () => {
     for (const lang of LANGS) {
       const main = mainOf(pages[lang]);
-      const label = copyFile(lang, '11-contact').ctaLabel;
-      const cta = main.match(new RegExp(`<a\\b([^>]*)>${label}</a>`));
-      expect(cta, `/${lang}: booking CTA renders`).not.toBeNull();
-      expect(cta[1]).toContain(`href="/${lang}/"`);
-      expect(cta[1]).toContain('target="_blank"');
-      expect(cta[1]).toContain('rel="noopener"');
-      expect(cta[1]).not.toContain(TIDYCAL);
+      const copy = copyFile(lang, '11-contact');
+      expect(main, `/${lang}: no booking CTA in main`).not.toContain(copy.ctaLabel);
+      expect(main, `/${lang}: no booking card`).not.toContain('booking-card');
+      const footer = pages[lang].match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+      expect(footer, `/${lang}: footer booking CTA stays`).toContain(`>${copy.ctaLabel}</a>`);
       expect(pages[lang], `/${lang}: no TidyCal URL ships`).not.toContain(TIDYCAL);
     }
   });

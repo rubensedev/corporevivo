@@ -5,7 +5,7 @@
 # recorded in docs/knowledge/site-copy.md). es is the source: when copy
 # changes, change Spanish first, then port to eu and en. `order` is the
 # card order of the section; the photo names an owner photo of
-# src/assets/photos/provisional/ (docs/knowledge/photography.md) and alt
+# src/assets/photos/studio/ (docs/knowledge/photography.md) and alt
 # carries its alt text in each language. `review` keeps the eu pending-native
 # marker of the unreviewed Basque drafts.
 - id: ground

@@ -29,6 +29,7 @@
 import StarIcon from './icons/StarIcon.astro';
 import GoogleG from './icons/GoogleG.astro';
 import scrollProgressSource from '../scripts/scroll-progress.mjs?raw';
+import videoFacadeSource from '../scripts/video-facade.mjs?raw';
 import testimonialsTrackSource from '../scripts/testimonials-track.mjs?raw';
 import { inlineScript } from '../scripts/inline-module.ts';
 
@@ -70,11 +71,13 @@ function starsLabel(language: string, rating: number): string {
   return `${rating} de 5 estrellas`;
 }
 
-// The testimonials script: the shared scroll helper, then the component module, composed
-// by the build helper (src/scripts/inline-module.ts), then the entry call.
+// The testimonials script: the shared scroll helper, the shared video facade
+// handler, then the component module, composed by the build helper
+// (src/scripts/inline-module.ts), then the entry call.
 const testimonialsScript = inlineScript(
   [
     { name: 'scroll-progress.mjs', source: scrollProgressSource },
+    { name: 'video-facade.mjs', source: videoFacadeSource },
     { name: 'testimonials-track.mjs', source: testimonialsTrackSource },
   ],
   ['enhanceTestimonials();'],

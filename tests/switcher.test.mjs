@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { CONTACT_SLUGS } from './helpers/landing.mjs';
+import { ABOUT_SLUGS, CONTACT_SLUGS } from './helpers/landing.mjs';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 
@@ -15,9 +15,12 @@ const LANGUAGES = [
 
 // The Contact page of each language, at its translated slug (#58, spec S1).
 const CONTACT_HREFS = ['/es/contacto/', '/eu/harremana/', '/en/contact/'];
+// The Sobre mí page of each language, at its translated slug (#55, spec S2).
+const ABOUT_HREFS = ['/es/sobre-mi/', '/eu/niri-buruz/', '/en/about/'];
 
 let pages;
 let contactPages;
+let aboutPages;
 
 beforeAll(() => {
   pages = Object.fromEntries(
@@ -30,6 +33,12 @@ beforeAll(() => {
     LANGUAGES.map(({ code }) => [
       code,
       readFileSync(join(DIST, code, CONTACT_SLUGS[code], 'index.html'), 'utf8'),
+    ]),
+  );
+  aboutPages = Object.fromEntries(
+    LANGUAGES.map(({ code }) => [
+      code,
+      readFileSync(join(DIST, code, ABOUT_SLUGS[code], 'index.html'), 'utf8'),
     ]),
   );
 });
@@ -98,6 +107,24 @@ describe('language switcher on the translated Contact page', () => {
       expect(links.map((link) => link.href)).not.toContain('/es/');
       expect(links.map((link) => link.href)).not.toContain('/eu/');
       expect(links.map((link) => link.href)).not.toContain('/en/');
+    });
+  }
+});
+
+// #55 (spec S2): the Sobre mí page translates its slug through the same table.
+describe('language switcher on the translated Sobre mí page', () => {
+  for (const { code } of LANGUAGES) {
+    it(`on /${code}/${ABOUT_SLUGS[code]}/ every language links to its own Sobre mí slug`, () => {
+      const links = switcherLinks(aboutPages[code]);
+      expect(links.map((link) => link.dataLang)).toEqual(['es', 'eu', 'en']);
+      expect(links.map((link) => link.href)).toEqual(ABOUT_HREFS);
+      expect(links.map((link) => link.lang)).toEqual(['es', 'eu', 'en']);
+      expect(links.map((link) => link.text)).toEqual(['Español', 'Euskara', 'English']);
+    });
+
+    it(`on /${code}/${ABOUT_SLUGS[code]}/ only the current language carries aria-current="page"`, () => {
+      const links = switcherLinks(aboutPages[code]);
+      expect(links.filter((link) => link.current).map((link) => link.dataLang)).toEqual([code]);
     });
   }
 });

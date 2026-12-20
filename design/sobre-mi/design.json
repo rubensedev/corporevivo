@@ -1,0 +1,14 @@
+{
+  "title": "CorporeVivo — Sobre mí page",
+  "brief": "Sobre mí page, issue #55, ODD odd/tasks/sobre-mi-page.md T1 (specs S1, S3–S10). Only artboard 03 is kept, after the owner's canvas comments of 2026-12-19: the three Shorts move up under the h1 and lead; the separate Vídeos section and the orange closing band are removed; the chapters use the 02 grid (3 × 2, square mock photos) with the owner's six copies below each image; the single booking CTA «Reserva ahora» (placeholder /es/ until TidyCal, #16) sits at the end of the credentials band. Content: the S3 heading and the eight credentials verbatim, the S4 philosophy verbatim (its last paragraph as the statement), the S9 story verbatim from src/content/copy/es/07-about.md. Name: «Jesús» only (S10). Photos stay MOCK stand-ins from design/sobre-mi/assets/.",
+  "feature": "odd/tasks/sobre-mi-page.md",
+  "artboards": [
+    {
+      "file": "03-relato-continuo.html",
+      "title": "03 · Relato continuo",
+      "tradeoff": "Narrative with the videos first: a 16:9 stand-in photo band, then the owner's h1 and lead below it (never over the photo), then the three 9:16 Shorts in a row right under them. The whole story as a large reading column; six square mock photos in a 3 × 2 grid with the owner's copy centred below each; the philosophy as continuous prose with its last paragraph as the statement; the eight credentials as a dark proof band that ends with the single «Reserva ahora» action. The videos carry the most weight on the first screen, so the credentials and the booking action sit lower; the chapter grid makes the page long.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

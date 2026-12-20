@@ -73,6 +73,24 @@ const ALLOWED_SCRIPTS = [
   { file: join('en', 'contact', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
   { file: join('en', 'contact', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher', count: 1 },
   { file: join('en', 'contact', 'index.html'), description: 'FAQPage JSON-LD', marker: 'FAQPage', count: 1 },
+  // Sobre mí page (#55): theme head script, shared header, footer logo reveal,
+  // language switcher (the slug table maps its translated route) and the video
+  // facade script of its three real Shorts.
+  { file: join('es', 'sobre-mi', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
+  { file: join('es', 'sobre-mi', 'index.html'), description: 'site header (nav + mobile menu)', marker: 'enhanceSiteHeader', count: 1 },
+  { file: join('es', 'sobre-mi', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
+  { file: join('es', 'sobre-mi', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher', count: 1 },
+  { file: join('es', 'sobre-mi', 'index.html'), description: 'video facade click-to-load', marker: 'enhanceVideoFacades', count: 1 },
+  { file: join('eu', 'niri-buruz', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
+  { file: join('eu', 'niri-buruz', 'index.html'), description: 'site header (nav + mobile menu)', marker: 'enhanceSiteHeader', count: 1 },
+  { file: join('eu', 'niri-buruz', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
+  { file: join('eu', 'niri-buruz', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher', count: 1 },
+  { file: join('eu', 'niri-buruz', 'index.html'), description: 'video facade click-to-load', marker: 'enhanceVideoFacades', count: 1 },
+  { file: join('en', 'about', 'index.html'), description: 'theme head script', marker: 'applyStoredTheme', count: 1 },
+  { file: join('en', 'about', 'index.html'), description: 'site header (nav + mobile menu)', marker: 'enhanceSiteHeader', count: 1 },
+  { file: join('en', 'about', 'index.html'), description: 'footer logo reveal', marker: 'enhanceFooterName', count: 1 },
+  { file: join('en', 'about', 'index.html'), description: 'language switcher', marker: 'enhanceSwitcher', count: 1 },
+  { file: join('en', 'about', 'index.html'), description: 'video facade click-to-load', marker: 'enhanceVideoFacades', count: 1 },
 ];
 
 let htmlFiles;

@@ -14,9 +14,8 @@ whatsapp_message: "Hi Jesús, I'm writing from the CorporeVivo website. I haven'
 email: "jesus@corporevivo.com"
 instagram: "https://www.instagram.com/corporevivo/"
 address: "Zarautz Kalea, 33, 20018 Donostia / San Sebastián, Gipuzkoa"
-# Contacto page (#56, spec S5): page heading, lead and card copy. The channels
-# reuse phone, phone_href, email and whatsapp_message above; the booking CTA
-# reuses cta.label and links as the home does (placeholder language home).
+# Contacto page (#56, spec S5): page heading, lead and channel card copy.
+# The channels reuse phone, phone_href, email and whatsapp_message above.
 page_title: "Contact"
 page_lead: "Message me on WhatsApp, by email or phone, or drop by the studio. We are in Donostia, opposite the Benta Berri sports centre."
 channels_title: "Ways to get in touch"
@@ -28,16 +27,22 @@ email_detail: "For longer questions, or if you would rather write at your own pa
 phone_title: "Phone"
 phone_detail: "If you would rather talk on the phone."
 socials_title: "Social"
-# The booking title carries the free-and-no-obligation wording the note used to
-# say (owner L11, spec S13 of odd/tasks/contacto-page.md).
-booking:
-  title: "Free initial assessment, with no obligation"
-  lead: "The first step is not to do more. It is to start listening to yourself."
-  body: "If you want to look after your body, improve your mobility or regain confidence in movement, we can start by getting to know each other."
 # Footer (#pie), common to every page (#38).
 footer:
   groups: ["Explore", "Get started", "Follow us"]
-  nav: ["Home", "Method", "Services", "About me", "FAQ", "Contact"]
+  nav:
+    - page: home
+      label: "Home"
+    - page: approach
+      label: "Method"
+    - page: services
+      label: "Services"
+    - page: about
+      label: "About me"
+    - page: faq
+      label: "FAQ"
+    - page: contact
+      label: "Contact"
   reservar: "Book your free initial assessment"
   instagram: "Instagram"
   youtube: "YouTube"

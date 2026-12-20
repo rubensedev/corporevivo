@@ -4,6 +4,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import {
   DIST,
   LANGS,
+  aboutPath,
   contactPath,
   copyFile,
   footerLinks,
@@ -191,7 +192,9 @@ describe('footer on every page', () => {
               ? `${contactPath(lang)}#preguntas`
               : text === f.nav[f.nav.length - 1]
                 ? contactPath(lang)
-                : `/${lang}/`,
+                : text === f.nav[3]
+                  ? aboutPath(lang)
+                  : `/${lang}/`,
           text,
         })),
       );
@@ -309,6 +312,11 @@ describe('footer on the root page too', () => {
   it('the root page footer FAQ link goes to the FAQ section on the Contacto page (spec S17)', () => {
     const faq = footerLinks(footerOf(root)).find((link) => link.text === 'FAQ');
     expect(faq).toEqual({ href: `${contactPath('es')}#preguntas`, text: 'FAQ' });
+  });
+
+  it('the root page footer Sobre mí link goes to the real Sobre mí page /es/sobre-mi/ (#55)', () => {
+    const about = footerLinks(footerOf(root)).find((link) => link.text === 'Sobre mí');
+    expect(about).toEqual({ href: aboutPath('es'), text: 'Sobre mí' });
   });
 
   it('the root page loads the footer styles and the footer logo reveal', () => {

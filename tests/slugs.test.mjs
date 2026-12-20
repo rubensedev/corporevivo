@@ -15,6 +15,10 @@ describe('translated slug table', () => {
     expect(PAGE_SLUGS.contact).toEqual({ es: 'contacto', eu: 'harremana', en: 'contact' });
   });
 
+  it('pins the Sobre mí slug of every language (#55, spec S2)', () => {
+    expect(PAGE_SLUGS.about).toEqual({ es: 'sobre-mi', eu: 'niri-buruz', en: 'about' });
+  });
+
   it('gives every page one plain-ASCII slug per supported language', () => {
     for (const [page, slugs] of Object.entries(PAGE_SLUGS)) {
       expect(Object.keys(slugs).sort(), `${page}: one slug per language`).toEqual([...LANGS].sort());
@@ -30,6 +34,9 @@ describe('translated slug table', () => {
     expect(pagePath('es', 'contact')).toBe('/es/contacto/');
     expect(pagePath('eu', 'contact')).toBe('/eu/harremana/');
     expect(pagePath('en', 'contact')).toBe('/en/contact/');
+    expect(pagePath('es', 'about')).toBe('/es/sobre-mi/');
+    expect(pagePath('eu', 'about')).toBe('/eu/niri-buruz/');
+    expect(pagePath('en', 'about')).toBe('/en/about/');
   });
 
   it('lists every language path of a page, for the sitemap and the hreflang alternates', () => {
@@ -38,12 +45,20 @@ describe('translated slug table', () => {
       eu: '/eu/harremana/',
       en: '/en/contact/',
     });
+    expect(pagePaths('about')).toEqual({
+      es: '/es/sobre-mi/',
+      eu: '/eu/niri-buruz/',
+      en: '/en/about/',
+    });
   });
 
   it('resolves a language slug back to its page', () => {
     expect(pageBySlug('es', 'contacto')).toBe('contact');
     expect(pageBySlug('eu', 'harremana')).toBe('contact');
     expect(pageBySlug('en', 'contact')).toBe('contact');
+    expect(pageBySlug('es', 'sobre-mi')).toBe('about');
+    expect(pageBySlug('eu', 'niri-buruz')).toBe('about');
+    expect(pageBySlug('en', 'about')).toBe('about');
   });
 
   it('resolves no page for another language slug or an unknown slug', () => {
@@ -51,6 +66,8 @@ describe('translated slug table', () => {
     expect(pageBySlug('eu', 'contact')).toBeNull();
     expect(pageBySlug('es', '')).toBeNull();
     expect(pageBySlug('es', 'nope')).toBeNull();
+    expect(pageBySlug('en', 'sobre-mi')).toBeNull();
+    expect(pageBySlug('eu', 'about')).toBeNull();
   });
 
   it('refuses an unknown page or language', () => {

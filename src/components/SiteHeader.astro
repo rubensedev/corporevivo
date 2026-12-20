@@ -2,10 +2,11 @@
 // Site header, from the artboard design/landing/02-bloques-limpios.html: a
 // nav-split bar with the centred logo as Inicio, the four links (Método and
 // Servicios left; Sobre mí and Contacto right) and a mobile menu panel at ≤1024px.
-// Every link goes to the current language's home until the dedicated pages
-// exist. The language switcher is not in the bar: it is in the mobile menu and the
-// footer. The mobile menu carries the three-way theme switch (name "tema-menu");
-// the dark roles and the logo swap live in site.css and tokens.css.
+// Método and Servicios keep the language-home placeholder until their pages
+// exist; Sobre mí and Contacto open their real translated pages. The language
+// switcher is not in the bar: it is in the mobile menu and the footer. The mobile
+// menu carries the three-way theme switch (name "tema-menu"); the dark roles and
+// the logo swap live in site.css and tokens.css.
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import ThemeSwitcher from './ThemeSwitcher.astro';
 import logoColour from '../assets/brand/master-lockup-horizontal.svg';
@@ -18,9 +19,10 @@ import type { Language } from '../i18n/language.ts';
 interface Props {
   lang: Language;
   isHome?: boolean;
+  current?: 'about' | 'contact';
 }
 
-const { lang, isHome = false } = Astro.props;
+const { lang, isHome = false, current } = Astro.props;
 
 // UI strings in the language of the current page: Inicio (inner pages only),
 // Método, Servicios, Sobre mí, Contacto. The eu labels are drafts pending native
@@ -59,15 +61,17 @@ const LABELS = {
 };
 const label = LABELS[lang];
 
-// Método, Servicios and Sobre mí keep the placeholder language home until
-// their pages exist; Contacto goes to the real Contacto page of this language
-// at its translated slug (spec S10 of odd/tasks/contacto-page.md, and spec S6
-// of #58: the path comes from the central slug table, never a hard-coded one).
-// On every inner page the left group opens with the Home link (spec S14), the
-// only header way to the language home. The centred logo always scrolls to
-// the top of the current page through `#top` (spec S20, superseding S18):
-// the home's hero carries that id, every other page its own target.
+// Método and Servicios keep the placeholder language home until their pages
+// exist; Sobre mí and Contacto go to their real pages of this language at
+// their translated slugs (#58, spec S6; #55, spec S2), read from the central
+// slug table, never hard-coded. On every inner page the left group opens with
+// the Home link (spec S14), the only header way to the language home. The
+// centred logo always scrolls to the top of the current page through `#top`
+// (spec S20, superseding S18): the home's hero carries that id, every other
+// page its own target. `current` marks the active nav link with
+// aria-current="page".
 const homePath = `/${lang}/`;
+const aboutPath = pagePath(lang, 'about');
 const contactPath = pagePath(lang, 'contact');
 const logoHref = '#top';
 
@@ -83,7 +87,7 @@ const headerScript = inlineScript(
 );
 ---
 
-<header class="nav">
+<header class={isHome ? 'nav' : 'nav nav--solid'}>
   <a class="skip" href="#contenido">{label.skip}</a>
   <div class="wrap">
     <!-- Navigation: Contacto goes to the real Contacto page of this language
@@ -104,8 +108,8 @@ const headerScript = inlineScript(
       <img class="logo-colour" src={logoColour.src} alt="" aria-hidden="true" width="1005" height="136" />
     </a>
     <ul class="site-nav-group site-nav-group--end">
-      <li><a href={homePath}>{label.about}</a></li>
-      <li><a href={contactPath}>{label.contact}</a></li>
+      <li><a href={aboutPath} aria-current={current === 'about' ? 'page' : undefined}>{label.about}</a></li>
+      <li><a href={contactPath} aria-current={current === 'contact' ? 'page' : undefined}>{label.contact}</a></li>
     </ul>
     <button
       class="menu-btn"
@@ -126,8 +130,8 @@ const headerScript = inlineScript(
       {!isHome && <li><a href={homePath}>{label.homeLink}</a></li>}
       <li><a href={homePath}>{label.approach}</a></li>
       <li><a href={homePath}>{label.services}</a></li>
-      <li><a href={homePath}>{label.about}</a></li>
-      <li><a href={contactPath}>{label.contact}</a></li>
+      <li><a href={aboutPath} aria-current={current === 'about' ? 'page' : undefined}>{label.about}</a></li>
+      <li><a href={contactPath} aria-current={current === 'contact' ? 'page' : undefined}>{label.contact}</a></li>
     </ul>
     <div class="menu-theme">
       <ThemeSwitcher lang={lang} name="tema-menu" />
