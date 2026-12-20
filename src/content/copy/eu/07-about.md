@@ -5,7 +5,6 @@ review: pending-native
 page_title: "Niri buruz — CorporeVivo"
 page_lead: "Nire formakuntza, nire esperientzia eta CorporeVivo-n laguntzeko nire modua, Donostiako mugimendu-estudioan."
 title: "CorporeVivoren atzean"
-shorts_title: "Bideoak"
 hero:
   title: "Esperientzia, formakuntza eta laguntza."
   lead: "Jesús naiz eta CorporeVivo-ren buru nago, Donostiako nire mugimendu-estudioan."

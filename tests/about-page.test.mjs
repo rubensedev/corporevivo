@@ -19,10 +19,10 @@ import {
 } from './helpers/landing.mjs';
 
 // Sobre mí page (#55, specs S1-S10): translated route (/es/sobre-mi/,
-// /eu/niri-buruz/, /en/about/), hero with the owner's h1 and lead, the three
+// /eu/niri-buruz/, /en/about/), hero with the owner's h1, lead and the three
 // real YouTube Shorts of the channel as click-to-load facades, the whole
 // first-person story, six photo tiles with their six copies, the philosophy,
-// the eight credentials with «Mi compromiso…» and the Contacto booking card.
+// the eight credentials with «Mi compromiso…» and no Contacto booking card.
 const HERO_TITLES = {
   es: 'Experiencia, formación y acompañamiento.',
   eu: 'Esperientzia, formakuntza eta laguntza.',
@@ -316,19 +316,28 @@ describe('Sobre mí hero, story, tiles, philosophy and credentials (#55, S3-S10)
       }
     });
 
-    it(`/${lang}: the Contacto booking card renders with its copy and home-placeholder CTA`, () => {
+    it(`/${lang}: the Contacto booking card is gone from the page, the 11-contact draft and the schema`, () => {
       const html = pages[lang];
       const b = BOOKING[lang];
-      expect(html).toContain('<div class="booking-card">');
-      expect(html).toContain(`<h3 class="contacto-card-title">${b.title}</h3>`);
-      expect(html).toContain(`<p class="booking-lead">${b.lead}</p>`);
-      expect(html).toContain(`<p>${b.body}</p>`);
-      expect(html).toContain(
-        `<a class="btn btn-primary" href="/${lang}/" target="_blank" rel="noopener">${b.cta}</a>`,
-      );
+      const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
+      expect(main, `/${lang}: no booking card`).not.toContain('booking-card');
+      expect(main, `/${lang}: no booking card title`).not.toContain(b.title);
+      expect(main, `/${lang}: no booking card lead`).not.toContain(b.lead);
+      expect(main, `/${lang}: no booking card body`).not.toContain(b.body);
+      expect(main, `/${lang}: no proof-band card CTA`).not.toContain(`>${b.cta}</a>`);
+      const raw = readFileSync(join('src', 'content', 'copy', lang, '11-contact.md'), 'utf8');
+      expect(raw, `/${lang}: 11-contact booking block removed`).not.toMatch(/^booking:/m);
+      expect(raw, `/${lang}: 11-contact booking title removed`).not.toContain(b.title);
+      expect(raw, `/${lang}: 11-contact keeps its footer CTA label`).toContain(b.cta);
       expect(html, `/${lang}: no TidyCal URL ships`).not.toContain(TIDYCAL);
     });
   }
+
+  it('the shared BookingCard component and its schema key are deleted', () => {
+    expect(existsSync(join('src', 'components', 'BookingCard.astro'))).toBe(false);
+    const schema = readFileSync(join('src', 'content.config.ts'), 'utf8');
+    expect(schema, 'copy schema has no booking field').not.toMatch(/\bbooking:\s*z\b/);
+  });
 
   it('the es story and tiles are the artboard texts verbatim', () => {
     const html = pages.es;
@@ -342,22 +351,23 @@ describe('Sobre mí hero, story, tiles, philosophy and credentials (#55, S3-S10)
 
 describe('Sobre mí Shorts are the three real channel videos as click-to-load facades (#55, spec S6)', () => {
   for (const lang of LANGS) {
-    it(`/${lang}: three vertical facades carry the real YouTube ids, titles, play labels and local thumbnails`, () => {
+    it(`/${lang}: three vertical facades sit inside the hero under the h1 and lead`, () => {
       const html = pages[lang];
-      const section = html.match(/<section\b[^>]*class="about-videos"[\s\S]*?<\/section>/)?.[0] ?? '';
-      expect(section, `/${lang}: the Shorts have their own section`).not.toBe('');
-      expect(section, `/${lang}: one Vídeos h2`).toContain(
-        `<h2 id="videos-title">${VIDEOS_TITLE[lang]}</h2>`,
-      );
-      expect(section.match(/<h2\b/g) ?? [], `/${lang}: one h2 in the videos section`).toHaveLength(1);
+      expect(html, `/${lang}: no separate videos section`).not.toContain('about-videos');
+      expect(html, `/${lang}: no «Vídeos» heading id`).not.toContain('videos-title');
+      expect(html, `/${lang}: no «Vídeos» h2 text`).not.toContain(`>${VIDEOS_TITLE[lang]}</h2>`);
       const hero = html.match(/<section\b[^>]*class="about-hero"[\s\S]*?<\/section>/)?.[0] ?? '';
-      expect(hero, `/${lang}: the hero no longer carries the Shorts`).not.toContain('about-shorts');
-      expect(
-        html.indexOf('class="about-videos"'),
-        `/${lang}: the videos section sits right after the hero`,
-      ).toBeGreaterThan(html.indexOf('class="about-hero"'));
-      expect(html.indexOf('class="about-videos"')).toBeLessThan(html.indexOf('class="about-story"'));
-      const list = section.match(/<ul class="about-shorts"[\s\S]*?<\/ul>/)?.[0] ?? '';
+      expect(hero, `/${lang}: hero section`).not.toBe('');
+      expect(hero, `/${lang}: no h2 in the hero`).not.toContain('<h2');
+      expect(hero, `/${lang}: hero h1`).toContain(`<h1 id="about-title">${HERO_TITLES[lang]}</h1>`);
+      const leadAt = hero.indexOf('<p class="lead">');
+      const listAt = hero.indexOf('<ul class="about-shorts"');
+      const textEnd = hero.indexOf('</div>', hero.indexOf('class="about-hero-text"'));
+      expect(leadAt, `/${lang}: hero lead`).toBeGreaterThan(-1);
+      expect(listAt, `/${lang}: Shorts list inside the hero`).toBeGreaterThan(-1);
+      expect(listAt, `/${lang}: Shorts sit after the h1 and lead`).toBeGreaterThan(textEnd);
+      expect(textEnd, `/${lang}: hero text block precedes the Shorts`).toBeGreaterThan(leadAt);
+      const list = hero.match(/<ul class="about-shorts"[\s\S]*?<\/ul>/)?.[0] ?? '';
       expect(list, `/${lang}: shorts list`).not.toBe('');
       const items = list.match(/<li class="about-short">/g) ?? [];
       expect(items, `/${lang}: three shorts`).toHaveLength(3);
@@ -424,6 +434,15 @@ describe('Sobre mí Shorts are the three real channel videos as click-to-load fa
       expect(existsSync(file), `${file} exists`).toBe(true);
       expect(readFileSync(file).length, `${file} non-empty`).toBeGreaterThan(1000);
     }
+  });
+
+  it('the shorts_title copy field and schema key are gone', () => {
+    for (const lang of LANGS) {
+      const raw = readFileSync(join('src', 'content', 'copy', lang, '07-about.md'), 'utf8');
+      expect(raw, `/${lang}: no shorts_title`).not.toMatch(/^shorts_title:/m);
+    }
+    const schema = readFileSync(join('src', 'content.config.ts'), 'utf8');
+    expect(schema, 'no shorts_title schema key').not.toMatch(/\bshorts_title:/);
   });
 });
 
@@ -656,67 +675,60 @@ describe('Sobre mí polish: philosophy two columns and the full-width proof card
     const body = declValue(css, '.about-philosophy-body p', 'max-width') ?? '';
     const statement = declValue(css, '.about-philosophy .statement', 'max-width') ?? '';
     expect(body, 'paragraph measure kept').toBe('60ch');
-    expect(statement, 'statement measure kept').toBe('24ch');
+    expect(statement, 'statement matches the left column measure').toBe('60ch');
     expect(parseFloat(body), 'paragraphs within ~68ch per column').toBeLessThanOrEqual(68);
     expect(parseFloat(statement), 'statement within ~68ch per column').toBeLessThanOrEqual(68);
     expect(declRules(base, '.about-philosophy .wrap'), 'base (<=1024px) stays one column').toEqual([]);
     expect(declRules(narrow, '.about-philosophy .wrap'), 'narrow media blocks add no grid').toEqual([]);
   });
 
-  it('spans the proof-band booking card the full wrap width, with its inner text capped at 60ch', () => {
-    expect(declValue(css, '.about-proof .booking-card', 'max-width'), 'the 760px cap is gone').toBe('none');
-    expect(
-      declRules(css, '.about-proof-cta').some((d) => d.has('max-width')),
-      'the CTA wrapper adds no cap',
-    ).toBe(false);
-    expect(
-      declRules(css, '.about-proof-list').some((d) => d.has('max-width')),
-      'the credential list above has no cap either',
-    ).toBe(false);
-    const copy = declValue(css, '.about-proof .booking-card p', 'max-width') ?? '';
-    expect(copy, 'card copy readable measure').toBe('60ch');
-    expect(parseFloat(copy), 'card copy within ~60ch').toBeLessThanOrEqual(68);
-    expect(declValue(css, '.about-proof .booking-card', 'background-color'), 'light surface kept').toBe(
-      'var(--bi-neutral-50)',
-    );
-    expect(
-      declValue(desktop, '.about-proof .booking-card', 'grid-template-columns'),
-      'desktop: copy left, CTA right',
-    ).toBe('minmax(0, 1fr) auto');
-    expect(declValue(desktop, '.about-proof .booking-card h3', 'grid-column'), 'title in the copy column').toBe(
-      '1',
-    );
-    expect(declValue(desktop, '.about-proof .booking-card p', 'grid-column'), 'copy in the copy column').toBe('1');
-    expect(declValue(desktop, '.about-proof .booking-card .btn', 'grid-column'), 'CTA in the right column').toBe(
-      '2',
-    );
-    expect(declValue(desktop, '.about-proof .booking-card .btn', 'align-self'), 'CTA vertically centred').toBe(
-      'center',
-    );
+  it('removes the booking card CSS from both sheets', () => {
+    const contacto = readFileSync(join('src', 'styles', 'contacto.css'), 'utf8');
+    for (const sheet of [css, contacto]) {
+      expect(sheet).not.toMatch(/\.booking-card\b/);
+      expect(sheet).not.toMatch(/\.booking-lead\b/);
+      expect(sheet).not.toMatch(/\.contacto-card-title\b/);
+    }
+    expect(declRules(css, '.about-proof-cta')).toEqual([]);
   });
 
-  it('leaves the Contacto booking card CSS untouched: every Sobre mí card override is scoped to .about-proof', () => {
-    const contacto = readFileSync(join('src', 'styles', 'contacto.css'), 'utf8');
+  it('gives the story, philosophy paragraphs and statement the hero lead type from the shared tokens', () => {
+    const layout = readFileSync(join('src', 'styles', 'layout.css'), 'utf8');
+    const leadSize = declValue(layout, '.lead', 'font-size');
+    const leadLine = declValue(layout, '.lead', 'line-height');
+    expect(leadSize, 'hero lead size token').toBe('var(--t-lead)');
+    expect(leadLine, 'hero lead line-height token').toBe('var(--lh-lead)');
+    for (const selector of [
+      '.about-hero-text .lead',
+      '.about-narrative p',
+      '.about-philosophy-body p',
+      '.about-philosophy .statement',
+    ]) {
+      expect(declValue(css, selector, 'font-size'), `${selector}: font-size`).toBe(leadSize);
+      expect(declValue(css, selector, 'line-height'), `${selector}: line-height`).toBe(leadLine);
+      expect(declValue(css, selector, 'font-family'), `${selector}: font-family`).toBe(
+        'var(--font-text)',
+      );
+    }
     expect(
-      declRules(contacto, '.booking-card').some((d) => d.has('max-width')),
-      'Contacto card keeps no width cap of its own',
-    ).toBe(false);
-    expect(declValue(contacto, '.booking-card', 'padding'), 'Contacto card padding').toBe('var(--space-6)');
-    expect(declValue(contacto, '.booking-card', 'background-color'), 'Contacto card surface').toBe(
-      'var(--bi-surface)',
-    );
-    expect(declValue(contacto, '.booking-card', 'border'), 'Contacto card border').toBe(
-      '1px solid var(--bi-border)',
-    );
-    expect(declValue(contacto, '.booking-card p', 'max-width'), 'Contacto card copy measure').toBe('52ch');
-    const bare = css.replace(/\/\*[\s\S]*?\*\//g, '');
-    const cardSelectors = [...bare.matchAll(/([^{}]+)\{[^{}]*\}/g)]
-      .flatMap(([, list]) => list.split(','))
-      .map((selector) => selector.trim())
-      .filter((selector) => selector.includes('booking-card'));
-    expect(cardSelectors.length, 'the Sobre mí sheet carries its card overrides').toBeGreaterThan(0);
-    for (const selector of cardSelectors) {
-      expect(selector, `${selector} is scoped to .about-proof`).toContain('.about-proof');
+      declValue(css, '.about-philosophy .statement', 'font-weight'),
+      'statement keeps the display weight as a quote',
+    ).toBe('var(--font-display-weight)');
+    expect(
+      declValue(css, '.about-philosophy .statement', 'font-family'),
+      'statement drops the display family',
+    ).not.toBe('var(--font-display)');
+    const phone = mediaCss(css, (header) => /max-width:\s*640px/.test(header));
+    for (const selector of [
+      '.about-narrative p',
+      '.about-philosophy-body p',
+      '.about-philosophy .statement',
+    ]) {
+      const declarations = declRules(phone, selector);
+      expect(
+        declarations.some((d) => d.has('font-size') || d.has('line-height') || d.has('font-family')),
+        `${selector}: no phone size override, it follows the shared token`,
+      ).toBe(false);
     }
   });
 });

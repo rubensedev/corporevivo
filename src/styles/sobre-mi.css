@@ -7,7 +7,6 @@
    tablet and 1 at <=820px. */
 
 .about-hero,
-.about-videos,
 .about-story,
 .about-philosophy,
 .about-proof {
@@ -57,14 +56,28 @@
   max-width: 50ch;
 }
 
-/* Three vertical 9:16 Shorts: 1 column by default (<=820px), 3 in a row on
-   wider screens; each slot reuses .video-slot / .video-facade / .video-play
-   from testimonials.css so the click-to-load swap fills the slot. */
+/* One body type for the story, philosophy paragraphs and the closing
+   statement (owner polish): the same size, line-height and family as the
+   hero lead paragraph, read from the shared tokens so they cannot drift.
+   The statement keeps the display weight so it still reads as a quote. */
+.about-hero-text .lead,
+.about-narrative p,
+.about-philosophy-body p,
+.about-philosophy .statement {
+  font-family: var(--font-text);
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
+}
+
+/* Three vertical 9:16 Shorts inside the hero section under the h1 + lead:
+   1 column by default (<=820px), 3 in a row on wider screens; each slot
+   reuses .video-slot / .video-facade / .video-play from testimonials.css so
+   the click-to-load swap fills the slot. */
 .about-shorts {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
-  margin-top: var(--space-7);
+  margin-top: 0;
   list-style: none;
 }
 
@@ -105,8 +118,6 @@
 }
 
 .about-narrative p {
-  font-size: clamp(22px, 2vw, 26px);
-  line-height: 1.5;
   max-width: 60ch;
 }
 
@@ -156,24 +167,18 @@
 }
 
 .about-philosophy-body p {
-  font-size: 24px;
-  line-height: 1.5;
   max-width: 60ch;
 }
 
 .about-philosophy .statement {
   margin-top: var(--space-6);
-  max-width: 24ch;
-  font-family: var(--font-display);
+  max-width: 60ch;
   font-weight: var(--font-display-weight);
-  font-size: clamp(32px, 3.6vw, 48px);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 /* Credentials (S3): dark proof band with the eight lines in two columns on
-   wide screens and the shared Contacto booking card at the end. */
+   wide screens. */
 .about-proof {
   padding-bottom: 0;
   background-color: var(--bi-neutral-950);
@@ -232,36 +237,6 @@
   letter-spacing: -0.01em;
 }
 
-.about-proof-cta {
-  margin-top: var(--space-7);
-}
-
-/* The band is dark in both themes, so the booking card keeps the light
-   neutral surface and ink (the same neutral values as the artboard). Inside
-   the proof band the card spans the full wrap width — the same left and right
-   edges as the credential list above (max-width: none) — while its inner text
-   keeps a readable measure (60ch). Every override here is scoped to
-   .about-proof so the shared card on Contacto is unchanged. */
-.about-proof .booking-card {
-  max-width: none;
-  background-color: var(--bi-neutral-50);
-  border-color: var(--bi-neutral-200);
-}
-
-.about-proof .booking-card h3 {
-  max-width: 60ch;
-  color: var(--bi-neutral-900);
-}
-
-.about-proof .booking-card p {
-  max-width: 60ch;
-  color: var(--bi-neutral-600);
-}
-
-.about-proof .booking-card .booking-lead {
-  color: var(--bi-neutral-900);
-}
-
 @media (min-width: 821px) {
   .about-shorts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -310,41 +285,10 @@
     grid-row: 2;
     margin-top: 0;
   }
-
-  /* Proof band card on desktop: full-width banner with the copy (capped at
-     60ch) on the left and the CTA on the right, vertically centred. */
-  .about-proof .booking-card {
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: var(--space-6);
-  }
-
-  .about-proof .booking-card h3,
-  .about-proof .booking-card p {
-    grid-column: 1;
-  }
-
-  .about-proof .booking-card .btn {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    align-self: center;
-  }
 }
 
 @media (max-width: 640px) {
-  .about-narrative p,
-  .about-philosophy-body p {
-    font-size: 20px;
-  }
-
-  .about-philosophy .statement {
-    font-size: 32px;
-  }
-
   .about-proof-list p {
     font-size: 20px;
-  }
-
-  .about-proof .booking-card {
-    padding: var(--space-5);
   }
 }

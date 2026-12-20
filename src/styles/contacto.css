@@ -1,5 +1,5 @@
 /* Contacto page (#56, specs S1, S2, S5, S6, S8): contact channels card,
-   booking card, visit (address, default-loaded map iframe, hours card) and FAQ.
+   visit (address, default-loaded map iframe, hours card) and FAQ.
    Tokens come from tokens.css and layout.css; the page uses the shared
    section, wrap and button rhythm. */
 
@@ -55,13 +55,6 @@
   font-size: var(--t-h2);
   line-height: var(--lh-h2);
   font-weight: var(--font-display-weight);
-}
-
-.contacto-card-title {
-  font-family: var(--font-text);
-  font-size: var(--t-lead);
-  line-height: 1.3;
-  font-weight: 600;
 }
 
 .channels {
@@ -240,27 +233,6 @@
 
 .social-inline a:hover {
   color: var(--bi-link);
-}
-
-.booking-card {
-  display: grid;
-  gap: var(--space-3);
-  justify-items: start;
-  padding: var(--space-6);
-  background-color: var(--bi-surface);
-  border: 1px solid var(--bi-border);
-  border-radius: var(--r-lg);
-}
-
-.booking-card p {
-  max-width: 52ch;
-  color: var(--bi-text-muted);
-}
-
-.booking-card .booking-lead {
-  color: var(--bi-text);
-  font-size: var(--t-lead);
-  line-height: 1.4;
 }
 
 .visit-address {
@@ -488,8 +460,7 @@ html:has(.contacto):has(:focus-visible) {
     gap: var(--space-7);
   }
 
-  .contacto-card,
-  .booking-card {
+  .contacto-card {
     padding: var(--space-5);
   }
 

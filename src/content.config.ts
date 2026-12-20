@@ -197,7 +197,6 @@ const copy = defineCollection({
         photo_alt: z.string(),
       })
       .optional(),
-    shorts_title: z.string().optional(),
     shorts: z
       .array(
         z.object({
@@ -231,10 +230,10 @@ const copy = defineCollection({
         items: z.array(z.string()),
       })
       .optional(),
-    // Contacto page (#56, T1, specs S5-S8): page head, channels, booking card,
-    // location map/hours and FAQ copy of the 11-contact, 10-location and
-    // 09-faq drafts. es is the source; eu and en are drafts (the eu files keep
-    // their pending-native marker).
+    // Contacto page (#56, T1, specs S5-S8): page head, channels, location
+    // map/hours and FAQ copy of the 11-contact, 10-location and 09-faq drafts.
+    // es is the source; eu and en are drafts (the eu files keep their
+    // pending-native marker).
     page_title: z.string().optional(),
     page_lead: z.string().optional(),
     channels_title: z.string().optional(),
@@ -246,15 +245,6 @@ const copy = defineCollection({
     phone_title: z.string().optional(),
     phone_detail: z.string().optional(),
     socials_title: z.string().optional(),
-    // Booking card of the Contacto page (spec S13, owner L11): the title carries
-    // the free and no-obligation claim, so the separate note line is gone.
-    booking: z
-      .object({
-        title: z.string(),
-        lead: z.string(),
-        body: z.string(),
-      })
-      .optional(),
     address: z.string().optional(),
     street: z.string().optional(),
     district: z.string().optional(),

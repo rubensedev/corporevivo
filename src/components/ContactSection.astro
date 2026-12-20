@@ -3,12 +3,9 @@
 // heading «Contacto» with the place in the lead, the channels card (WhatsApp
 // as an editable pre-filled form that works without JS, email, phone, both
 // Instagram accounts and the YouTube channel in circles like the other
-// channels), the booking card
-// with the free and no-obligation initial assessment copy (the title carries
-// the claim, S13, so no note line repeats it) and its home-placeholder CTA,
-// and the visit column with the street/district address, the landmark note, the
-// studio-location map loaded by default (S9, owner L8) and the opening-hours
-// card.
+// channels), and the visit column with the street/district address, the
+// landmark note, the studio-location map loaded by default (S9, owner L8)
+// and the opening-hours card.
 //
 // All visible copy comes from the per-language contact (11-contact) and
 // location (10-location) drafts. Phone, WhatsApp number, email, address note
@@ -18,7 +15,6 @@ import LucideIcon from './icons/LucideIcon.astro';
 import InstagramMark from './icons/InstagramMark.astro';
 import WhatsAppMark from './icons/WhatsAppMark.astro';
 import YouTubeMark from './icons/YouTubeMark.astro';
-import BookingCard from './BookingCard.astro';
 import { mapEmbedUrl } from '../scripts/contacto-map.mjs';
 import type { CollectionEntry } from 'astro:content';
 import type { Language } from '../i18n/language.ts';
@@ -92,7 +88,7 @@ if (
   !hours
 ) {
   throw new Error(
-    `contact page copy for ${lang} is incomplete: page, channels, booking, contact, visit, map or hours fields`,
+    `contact page copy for ${lang} is incomplete: page, channels, contact, visit, map or hours fields`,
   );
 }
 
@@ -131,10 +127,6 @@ if (youtubeUrl !== YOUTUBE_CHANNEL_URL) {
     `contact location copy for ${lang}: youtube must point to the channel root ${YOUTUBE_CHANNEL_URL}`,
   );
 }
-
-// Booking CTA placeholder, as on the home: the final TidyCal URL (#16) and
-// conversion landing (#50) do not exist yet, so the CTA opens the current
-// language's home in a new tab (the shared BookingCard renders it).
 ---
 
 <section class="contacto" id="contacto" aria-labelledby="contacto-title">
@@ -207,7 +199,6 @@ if (youtubeUrl !== YOUTUBE_CHANNEL_URL) {
             </li>
           </ul>
         </div>
-        <BookingCard contact={contact} lang={lang} />
       </div>
       <div class="contacto-col contacto-col--visit">
         <h2 class="contacto-section-title" id="visit-title">{visitTitle}</h2>

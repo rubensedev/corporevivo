@@ -33,8 +33,8 @@ import type { CollectionEntry } from 'astro:content';
 //
 // Sobre mí page (#55, T2): copy comes from the 07-about per-language drafts
 // (story, hero, three real Shorts, six photo tiles, philosophy and eight
-// credentials) and the booking card from the 11-contact draft. It carries its
-// own `#top` target, header current state and the same translated alternates.
+// credentials). It carries its own `#top` target, header current state and the
+// same translated alternates.
 export function getStaticPaths() {
   return Object.entries(PAGE_SLUGS).flatMap(([, slugs]) =>
     Object.entries(slugs).map(([lang, slug]) => ({ params: { lang, page: slug } })),
@@ -83,7 +83,7 @@ const pageEntries = await getCollection(
 const section = (name: string) => pageEntries.find((entry) => entry.data.section === name);
 const contact = section('contact');
 if (!contact) {
-  throw new Error(`page copy for ${lang} is missing the 11-contact draft (footer and booking card)`);
+  throw new Error(`page copy for ${lang} is missing the 11-contact draft`);
 }
 
 type PageContent =
@@ -98,7 +98,6 @@ type PageContent =
     }
   | {
       kind: 'about';
-      contact: CollectionEntry<'copy'>;
       about: CollectionEntry<'copy'>;
       title: string;
       description: string;
@@ -136,14 +135,14 @@ if (page === 'contact') {
 } else {
   const about = section('about');
   if (!about) {
-    throw new Error(`about page copy incomplete for ${lang}: about, contact`);
+    throw new Error(`about page copy incomplete for ${lang}: about`);
   }
   const title = about.data.page_title;
   const description = about.data.page_lead;
   if (!title || !description) {
     throw new Error(`about page copy for ${lang} is missing page_title or page_lead`);
   }
-  content = { kind: 'about', contact, about, title, description };
+  content = { kind: 'about', about, title, description };
 }
 ---
 
@@ -171,7 +170,7 @@ if (page === 'contact') {
         <ContactFaq faqCopy={content.faq} contact={content.contact} lang={lang} />
       </>
     ) : (
-      <AboutSection about={content.about} contact={content.contact} lang={lang} />
+      <AboutSection about={content.about} lang={lang} />
     )}
   </main>
   <script is:inline set:html={switcherScript}></script>
