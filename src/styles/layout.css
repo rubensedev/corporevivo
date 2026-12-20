@@ -3,6 +3,7 @@
    photo frame. Brand tokens are in tokens.css. */
 
 :root {
+  --measure: 820px; /* Shared reading measure of the lead and body paragraphs (Contacto lead and the Sobre mí lead, story and philosophy), so they cannot drift. */
   /* Stylelint does not check font sizes yet. */
   --t-display: 64px;
   --lh-display: 1.05;

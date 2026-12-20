@@ -48,12 +48,11 @@
 
 .about-hero-text h1 {
   max-width: 20ch;
-  overflow-wrap: anywhere;
-  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .about-hero-text .lead {
-  max-width: 50ch;
+  max-width: var(--measure);
 }
 
 /* One body type for the story, philosophy paragraphs and the closing
@@ -118,7 +117,7 @@
 }
 
 .about-narrative p {
-  max-width: 60ch;
+  max-width: var(--measure);
 }
 
 .about-tiles {
@@ -167,12 +166,12 @@
 }
 
 .about-philosophy-body p {
-  max-width: 60ch;
+  max-width: var(--measure);
 }
 
 .about-philosophy .statement {
   margin-top: var(--space-6);
-  max-width: 60ch;
+  max-width: var(--measure);
   font-weight: var(--font-display-weight);
   text-wrap: balance;
 }
@@ -255,15 +254,20 @@
   .about-tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
 
-  /* Philosophy on desktop: two equal columns inside the wrap. The h2 and the
-     four paragraphs take the left column, the statement the right one,
-     top-aligned with the first paragraph. The 64px column gap matches the
-     photo tile grid rhythm; the row gap replaces the paragraphs' top margin
-     so the statement starts on the same line as the first paragraph. */
+/* Philosophy on wide desktop: only where the wrap can hold the shared 820px
+   measure beside a readable statement column (wrap = 100vw - 160px, so 1365px
+   gives 1205px = 820 + 64 gap + 321px statement). Below it, from 1025 to 1364px,
+   the section stays one column so the paragraphs keep the measure. The h2 and
+   the four paragraphs take the left column, the statement the right one,
+   top-aligned with the first paragraph. The 64px column gap matches the photo
+   tile grid rhythm; the row gap replaces the paragraphs' top margin so the
+   statement starts on the same line as the first paragraph. */
+@media (min-width: 1365px) {
   .about-philosophy .wrap {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
     column-gap: var(--space-8);
     row-gap: var(--space-6);
     align-items: start;
@@ -284,6 +288,15 @@
     grid-column: 2;
     grid-row: 2;
     margin-top: 0;
+  }
+}
+
+/* Narrow phones (320-480px): size the h1 so the longest word
+   («acompañamiento.», es source) fits the wrap at 320px without hyphenation
+   or a mid-word break; break-word stays only as a last-resort safety. */
+@media (max-width: 480px) {
+  .about-hero-text h1 {
+    font-size: clamp(26px, 8.5vw, 38px);
   }
 }
 

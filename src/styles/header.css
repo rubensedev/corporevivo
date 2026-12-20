@@ -39,6 +39,18 @@
   opacity: 1;
 }
 
+/* Inner pages (every page except the language homes) always keep the solid bar:
+   the over-hero state is keyed off isHome, so nav--solid never turns transparent
+   and carries no veil, at every width, scroll position and theme. */
+.nav.nav--solid {
+  background-color: var(--bi-background);
+  border-bottom-color: var(--bi-border);
+}
+
+.nav.nav--solid::before {
+  opacity: 0;
+}
+
 /* Hides on scroll down past who-it-is-for, at ≥1025px only. Focus inside the bar keeps it visible; without script it never hides. */
 .nav--hidden {
   transform: translateY(-100%);

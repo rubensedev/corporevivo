@@ -168,7 +168,7 @@ describe('Contacto routes in es, eu and en', () => {
       expect(html).toContain(`<html lang="${lang}"`);
       expect(html).toContain(`<h1 id="contacto-title">${PAGE_TITLE[lang]}</h1>`);
       expect(html.match(/<h1\b/g) ?? [], `/${lang}: one h1`).toHaveLength(1);
-      expect(html).toContain('<header class="nav">');
+      expect(html).toContain('<header class="nav nav--solid">');
       expect(html).toContain('<footer class="footer" id="pie">');
       // hreflang alternates for the Contacto page, each at its translated slug.
       for (const alt of LANGS) {

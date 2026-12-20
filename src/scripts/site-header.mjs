@@ -51,8 +51,13 @@ function enhanceSiteHeader() {
   const header = document.querySelector('.nav');
   const hero = document.getElementById('top');
 
+  // Every inner page keeps the solid bar (owner polish): the over-hero state is
+  // keyed off the header's nav--solid class, set from isHome. Only the language
+  // home observes #top and toggles nav--hero.
+  const solid = Boolean(header && header.classList.contains('nav--solid'));
+
   // Opaque by default. The initial state is set once, synchronously, so nothing flashes on load.
-  if (header && hero && 'IntersectionObserver' in window) {
+  if (!solid && header && hero && 'IntersectionObserver' in window) {
     const heroIo = new IntersectionObserver(
       (entries) => {
         header.classList.toggle('nav--hero', entries[0].isIntersecting);

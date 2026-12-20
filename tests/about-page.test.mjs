@@ -188,7 +188,7 @@ describe('Sobre mí routes and head (#55, spec S2)', () => {
       expect(html).toContain(`<html lang="${lang}"`);
       expect(html).toContain(`<h1 id="about-title">${HERO_TITLES[lang]}</h1>`);
       expect(html.match(/<h1\b/g) ?? [], `/${lang}: one h1`).toHaveLength(1);
-      expect(html).toContain('<header class="nav">');
+      expect(html).toContain('<header class="nav nav--solid">');
       expect(html).toContain('<footer class="footer" id="pie">');
       for (const alt of LANGS) {
         expect(html).toContain(
@@ -584,7 +584,7 @@ describe('Sobre mí stylesheet keeps normal flow and the 3/2/1 layout (#55, spec
     );
   });
 
-  it('keeps narrow-phone hero text inside the wrap: minmax(0,1fr) column, min-width 0, wrapping h1', () => {
+  it('keeps narrow-phone hero text inside the wrap and sizes the h1 without breaking words', () => {
     expect(
       declValue(css, '.about-hero .wrap', 'grid-template-columns'),
       'hero wrap column cannot grow past the viewport',
@@ -593,11 +593,24 @@ describe('Sobre mí stylesheet keeps normal flow and the 3/2/1 layout (#55, spec
       hasDecl(css, '.about-hero .wrap > *', 'min-width', /^0/),
       'hero children can shrink',
     ).toBe(true);
+    const h1 = declRules(css, '.about-hero-text h1');
+    expect(
+      h1.some((d) => d.get('hyphens') === 'auto'),
+      'the h1 is never hyphenated mid-word',
+    ).toBe(false);
+    expect(
+      h1.some((d) => d.get('overflow-wrap') === 'anywhere'),
+      'the h1 never breaks words anywhere',
+    ).toBe(false);
     expect(
       declValue(css, '.about-hero-text h1', 'overflow-wrap'),
-      'long h1 words wrap',
-    ).toBe('anywhere');
-    expect(declValue(css, '.about-hero-text h1', 'hyphens'), 'h1 hyphenates by lang').toBe('auto');
+      'break-word stays only as a last-resort safety',
+    ).toBe('break-word');
+    const narrow = mediaCss(css, (header) => /max-width:\s*480px/.test(header));
+    const size = declValue(narrow, '.about-hero-text h1', 'font-size') ?? '';
+    expect(size, 'narrow screens get a smaller h1 size rule').toMatch(/^clamp\(/);
+    const max = Number(size.match(/clamp\([^,]+,[^,]+,\s*(\d+(?:\.\d+)?)px\)/)?.[1]);
+    expect(max, 'the narrow h1 cap never exceeds the phone display size').toBeLessThanOrEqual(38);
   });
 
   it('puts tile copy start-aligned and short titles at card-title size below the section h2', () => {
@@ -640,16 +653,16 @@ describe('Sobre mí stylesheet keeps normal flow and the 3/2/1 layout (#55, spec
 describe('Sobre mí polish: philosophy two columns and the full-width proof card (owner polish, specs S1, S4, S7)', () => {
   const css = readFileSync(join('src', 'styles', 'sobre-mi.css'), 'utf8');
   const base = css.split('@media')[0];
-  const desktop = mediaCss(css, (header) => /min-width:\s*1025px/.test(header));
+  const desktop = mediaCss(css, (header) => /min-width:\s*1365px/.test(header));
   const narrow = mediaCss(css, (header) => /max-width:\s*\d+px/.test(header));
 
-  it('lays the philosophy out as a two-column grid inside the wrap at >=1025px', () => {
-    expect(declValue(desktop, '.about-philosophy .wrap', 'display'), 'desktop: the wrap is a grid').toBe('grid');
+  it('lays the philosophy out as a two-column grid inside the wrap only where the measure fits (>=1365px)', () => {
+    expect(declValue(desktop, '.about-philosophy .wrap', 'display'), 'wide desktop: the wrap is a grid').toBe('grid');
     expect(
       declValue(desktop, '.about-philosophy .wrap', 'grid-template-columns'),
-      'desktop: two equal columns',
-    ).toBe('minmax(0, 1fr) minmax(0, 1fr)');
-    expect(declValue(desktop, '.about-philosophy .wrap', 'column-gap'), 'desktop: column gap').toBe(
+      'wide desktop: left column holds the measure, statement takes the rest',
+    ).toBe('minmax(0, var(--measure)) minmax(0, 1fr)');
+    expect(declValue(desktop, '.about-philosophy .wrap', 'column-gap'), 'wide desktop: column gap').toBe(
       'var(--space-8)',
     );
     expect(declValue(desktop, '.about-philosophy h2', 'grid-column'), 'h2 in the left column').toBe('1');
@@ -671,14 +684,29 @@ describe('Sobre mí polish: philosophy two columns and the full-width proof card
     ).toBe('0');
   });
 
-  it('caps each philosophy column at a readable measure and stays one column at <=1024px', () => {
-    const body = declValue(css, '.about-philosophy-body p', 'max-width') ?? '';
-    const statement = declValue(css, '.about-philosophy .statement', 'max-width') ?? '';
-    expect(body, 'paragraph measure kept').toBe('60ch');
-    expect(statement, 'statement matches the left column measure').toBe('60ch');
-    expect(parseFloat(body), 'paragraphs within ~68ch per column').toBeLessThanOrEqual(68);
-    expect(parseFloat(statement), 'statement within ~68ch per column').toBeLessThanOrEqual(68);
-    expect(declRules(base, '.about-philosophy .wrap'), 'base (<=1024px) stays one column').toEqual([]);
+  it('shares the Contacto lead measure across the Sobre mí lead, story, philosophy and statement', () => {
+    const layout = readFileSync(join('src', 'styles', 'layout.css'), 'utf8');
+    const contacto = readFileSync(join('src', 'styles', 'contacto.css'), 'utf8');
+    const measure = declValue(layout, ':root', '--measure');
+    expect(measure, 'one shared measure token').toBe('820px');
+    expect(declValue(contacto, '.contacto-head', 'max-width'), 'Contacto lead uses the shared token').toBe(
+      'var(--measure)',
+    );
+    for (const selector of [
+      '.about-hero-text .lead',
+      '.about-narrative p',
+      '.about-philosophy-body p',
+      '.about-philosophy .statement',
+    ]) {
+      expect(declValue(css, selector, 'max-width'), `${selector}: same measure as Contacto`).toBe(
+        'var(--measure)',
+      );
+    }
+    // 1025-1364px cannot hold the 820px measure beside a statement column:
+    // philosophy stays one column there, and only the wide block turns into a grid.
+    const laptop = mediaCss(css, (header) => /min-width:\s*1025px/.test(header));
+    expect(declRules(laptop, '.about-philosophy .wrap'), '1025-1364px stays one column').toEqual([]);
+    expect(declRules(base, '.about-philosophy .wrap'), 'base stays one column').toEqual([]);
     expect(declRules(narrow, '.about-philosophy .wrap'), 'narrow media blocks add no grid').toEqual([]);
   });
 

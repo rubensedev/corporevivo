@@ -87,7 +87,7 @@ const headerScript = inlineScript(
 );
 ---
 
-<header class="nav">
+<header class={isHome ? 'nav' : 'nav nav--solid'}>
   <a class="skip" href="#contenido">{label.skip}</a>
   <div class="wrap">
     <!-- Navigation: Contacto goes to the real Contacto page of this language
