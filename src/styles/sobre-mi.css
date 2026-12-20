@@ -176,14 +176,12 @@
   text-wrap: balance;
 }
 
-/* Credentials (S3): dark proof band with the eight lines in two columns on
-   wide screens. */
-.about-proof {
-  padding-bottom: 0;
-  background-color: var(--bi-neutral-950);
-  color: var(--bi-on-ext-1);
-}
-
+/* Credentials (S3): the same light-grey alternate ground as the Contacto FAQ
+   section (the shared .alt class on main > section -> --bi-surface-alt) with
+   the normal light-section ink, accent ink and hairlines in both themes; the
+   eight lines in two columns on wide screens. The footer stays black. The
+   shared section padding above still supplies the normal bottom padding
+   (--padb, same as the Contacto FAQ) so the grey band clears the footer. */
 .about-proof-head {
   display: grid;
   gap: var(--space-3);
@@ -192,12 +190,12 @@
 }
 
 .about-proof h2 {
-  color: var(--bi-on-ext-1);
+  color: var(--bi-text);
 }
 
 .about-proof-note {
   max-width: 50ch;
-  color: color-mix(in srgb, var(--bi-on-ext-1) 78%, transparent);
+  color: var(--bi-text);
   font-size: var(--t-lead);
   line-height: var(--lh-lead);
 }
@@ -215,12 +213,12 @@
   gap: var(--space-5);
   align-items: baseline;
   padding-block: var(--space-5);
-  border-bottom: 1px solid color-mix(in srgb, var(--bi-on-ext-1) 20%, transparent);
+  border-bottom: 1px solid var(--bi-border);
 }
 
 .about-proof-num {
   min-width: 2.5ch;
-  color: var(--bi-primary-300);
+  color: var(--accent-ink);
   font-size: var(--t-label);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -229,6 +227,7 @@
 
 .about-proof-list p {
   max-width: none;
+  color: var(--bi-text);
   font-family: var(--font-display);
   font-weight: var(--font-display-weight);
   font-size: 22px;

@@ -302,9 +302,9 @@ describe('Sobre mí hero, story, tiles, philosophy and credentials (#55, S3-S10)
       expect(html.match(/<p class="statement">/g) ?? [], `/${lang}: one statement`).toHaveLength(1);
     });
 
-    it(`/${lang}: the eight credentials and the commitment lead render in the dark proof band`, () => {
+    it(`/${lang}: the eight credentials and the commitment lead render in the alternate-ground proof band`, () => {
       const html = pages[lang];
-      const proof = html.match(/<section\b[^>]*class="about-proof"[\s\S]*?<\/section>/)?.[0] ?? '';
+      const proof = html.match(/<section\b[^>]*class="about-proof alt"[\s\S]*?<\/section>/)?.[0] ?? '';
       expect(proof, `/${lang}: proof band`).not.toBe('');
       const items = proof.match(/<li>[\s\S]*?<\/li>/g) ?? [];
       expect(items, `/${lang}: eight credentials`).toHaveLength(8);
@@ -637,16 +637,24 @@ describe('Sobre mí stylesheet keeps normal flow and the 3/2/1 layout (#55, spec
     ).toBe(false);
   });
 
-  it('drops the credentials top rule, keeps row hairlines and tightens the footer gap', () => {
+  it('drops the credentials top rule, keeps row hairlines and restores the normal section bottom padding', () => {
     expect(declRules(css, '.about-proof-list').some((d) => d.has('border-top')), 'no rule above the list').toBe(
       false,
     );
     expect(hasDecl(css, '.about-proof-list li', 'border-bottom', /1px solid/), 'row hairlines kept').toBe(
       true,
     );
-    expect(hasDecl(css, '.about-proof', 'padding-bottom', /^0$/), 'no extra bottom padding before the footer').toBe(
-      true,
+    const faq = readFileSync(join('src', 'styles', 'contacto.css'), 'utf8');
+    expect(declValue(css, '.about-proof', 'padding-bottom'), 'normal section bottom padding token').toBe(
+      'var(--padb)',
     );
+    expect(declValue(faq, '.contacto-faq', 'padding-bottom'), 'same token as the Contacto FAQ section').toBe(
+      'var(--padb)',
+    );
+    expect(
+      declRules(css, '.about-proof').some((d) => d.get('padding-bottom') === '0'),
+      'no bottom padding override under the last row',
+    ).toBe(false);
   });
 });
 
@@ -758,5 +766,58 @@ describe('Sobre mí polish: philosophy two columns and the full-width proof card
         `${selector}: no phone size override, it follows the shared token`,
       ).toBe(false);
     }
+  });
+});
+
+describe('Sobre mí credentials band shares the Contacto FAQ alternate ground (owner polish, specs S1, S7)', () => {
+  const css = readFileSync(join('src', 'styles', 'sobre-mi.css'), 'utf8');
+  const contacto = readFileSync(join('src', 'styles', 'contacto.css'), 'utf8');
+  const layout = readFileSync(join('src', 'styles', 'layout.css'), 'utf8');
+
+  it('renders the credentials section with the same alt ground class as the Contacto FAQ section', () => {
+    const faqSection = readFileSync(join('src', 'components', 'ContactFaq.astro'), 'utf8')
+      .match(/<section\b[^>]*class="contacto-faq alt"[^>]*>/)?.[0] ?? '';
+    expect(faqSection, 'Contacto FAQ carries the alt class').not.toBe('');
+    for (const lang of LANGS) {
+      const proof = pages[lang].match(/<section\b[^>]*class="about-proof[^"]*"[^>]*>/)?.[0] ?? '';
+      expect(proof, `/${lang}: proof section`).not.toBe('');
+      expect(
+        (attrOf(proof, 'class') ?? '').split(/\s+/),
+        `/${lang}: proof carries the FAQ alt ground class`,
+      ).toContain('alt');
+    }
+    expect(layout, 'the alt class resolves to the shared surface-alt token').toMatch(
+      /main > section\.alt\s*\{[^}]*background-color:\s*var\(--bi-surface-alt\)/s,
+    );
+  });
+
+  it('uses the light-section ink, hairlines and accent tokens with no fixed dark background', () => {
+    const proof = declRules(css, '.about-proof');
+    expect(
+      proof.some((d) => d.has('background') || d.has('background-color')),
+      'no fixed background on .about-proof',
+    ).toBe(false);
+    expect(
+      css,
+      'no hard-coded dark colours left in the about-proof rules',
+    ).not.toMatch(/--bi-neutral-950|--bi-on-ext-1/);
+    expect(declValue(css, '.about-proof h2', 'color'), 'h2 uses page ink').toBe('var(--bi-text)');
+    expect(declValue(css, '.about-proof-note', 'color'), 'lead uses light-section ink').toBe('var(--bi-text)');
+    expect(declValue(css, '.about-proof-num', 'color'), 'numbers use the accent ink token').toBe(
+      'var(--accent-ink)',
+    );
+    expect(
+      declValue(css, '.about-proof-list li', 'border-bottom'),
+      'row hairlines use the border token',
+    ).toBe('1px solid var(--bi-border)');
+    expect(declValue(css, '.about-proof-list p', 'color'), 'credential text uses page ink').toBe(
+      'var(--bi-text)',
+    );
+    expect(declValue(contacto, '.faq details', 'border-top'), 'FAQ uses the same hairline token').toBe(
+      '1px solid var(--bi-border)',
+    );
+    expect(declValue(contacto, '.faq .answer', 'color'), 'FAQ uses the same body ink token').toBe(
+      'var(--bi-text)',
+    );
   });
 });
